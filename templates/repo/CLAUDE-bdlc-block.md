@@ -1,0 +1,81 @@
+<!-- BDLC block v0.1.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+remove. bdlc-doctor compares this version stamp to the installed plugin and offers a
+sync PR when the block lags; keep the stamp when editing. -->
+
+# BDLC
+
+This repo is a VENTURE repo, not a software repo. It runs the BDLC (Business Development
+Life Cycle) methodology, the business-plan sibling of NDLC: canon docs, phases, a PRD per
+phase, typed epic prompts, an adversarial critic loop with a hard cycle cap, human
+acceptance, closeout with look-back/look-forward. A business is executed by people making
+calls, signing partners, and spending money, so the "builder" here is the operator; the
+agent coaches, drafts, scores what it can observe, and never pretends to do the rest.
+
+## Where things live
+
+- **Content lives HERE** (authoritative markdown): `docs/canon/*`, `docs/governance/*`,
+  `docs/phase-plan.md`, `docs/phase-N/prd-phase-N.md`, `docs/phase-N/epic-M/{epic-prompt,
+  plan,acceptance,deviations}.md`, `docs/phase-N/closeout.md`, `docs/intake/inventory.md`.
+- **State lives in NOTION** (the BDLC teamspace; ids in `.bdlc/config.md`): epic and phase
+  states, decisions, assumptions, metrics, readouts, partners. Notion holds state and
+  human-readable mirrors and links back to the file paths here. The day a plan gets pasted
+  into a Notion page body as the source of truth, the copy-paste hop has been rebuilt.
+- Sessions write Notion; humans read it. Nobody hand-edits state (brief principle 1).
+- `.bdlc/config.md` - the venture knobs: people, tiers, cycle cap, burn rate, Notion ids.
+
+## Canon (read-only during planning)
+
+`docs/canon/`: venture, goals, market, offer, economics, operations, legal-regulatory,
+investment-thesis, assumptions (the register), kpis. `docs/governance/`: decision-rights,
+operating-rhythm, raci, decision-log. Canon changes ONLY through a human-approved closeout
+patch or replan, never silently and never as a side effect of an epic. A plan that needs a
+canon change says so and stops (the critic escalates it); it does not edit canon.
+
+## Epic states (Notion `Epics.State`, exact strings)
+
+`scoped -> planned -> in-review -> approved -> in-progress -> waiting-external -> accepted |
+parked | killed`. Phase states: `scoped -> active -> gate-pending -> closed`. One state per
+epic. Only a skill flips a state, and it flips it as the last act of the step that earned it.
+
+## The roles (from `.bdlc/config.md` People; brief section 3)
+
+- **Operator** - executes, accepts epics, writes readouts.
+- **Mentor** - reviews critic verdicts, approves `decide-with-review` decisions, runs
+  look-backs.
+- **Investor** - gates phases and capital, reads the investor readout.
+Questions go to the operator BY NAME even when the mentor is driving the session; every
+recorded answer carries `answered by:`.
+
+## The critic rule
+
+Nothing is "real" until it has a critic pass: canon, the investment thesis, every phase PRD,
+every epic plan. Passes append to the reviewed file under `## Critic Pass N`; the count IS
+the cycle counter; at `cycle_cap` (config, default 6) the critic ESCALATEs to the mentor.
+Verdicts are APPROVED / REVISE / ESCALATE, written to be read by a learner. Ruleset: the
+plugin's `references/critic-ruleset.md`. Never delete or edit an earlier pass.
+
+## Agents score, humans report (brief principle 3)
+
+An agent may compute anything it can OBSERVE (a CRM count, a QuickBooks actual, a file
+exists, a site is live). It NEVER fills in an outcome it cannot observe (a contractor's
+verbal yes, how a showing went). Every metric and every acceptance criterion carries a
+source tag: `AUTOMATED` / `agent-observed` or `REPORTED` / `operator-reported`. An agent
+that writes a REPORTED value itself has broken the methodology; leave it blank and ask.
+
+## Build epics hand off to NDLC (brief section 1)
+
+BDLC owns the why and when; NDLC owns the how for anything that is software. An epic of
+type Build does not build here. Its plan is an NDLC brief; the session opens that product's
+own repo (listed under `product_repos` in `.bdlc/config.md`) and says `start discovery` or
+`run a solo` there. The Build epic moves to `waiting-external` while NDLC runs and is
+accepted here on NDLC merge plus the operator's walkthrough. Never duplicate NDLC's git, PR,
+label, or test machinery in this repo. Doctrine: the plugin's `references/ndlc-integration.md`.
+
+## Cite and define (interactive turns)
+
+In prose written for a human: never a bare Notion id, epic number, criterion number, or rule
+name. Every epic mention is its number plus its title, every criterion carries its text,
+every named rule its one-clause gist, every money figure its source - on EVERY mention.
+Routine output and machine-readable blocks are exempt. Plain-English definitions for any
+business term come from the plugin's `references/plain-english.md`. Full doctrine: the
+plugin's `references/cite-and-define.md`.

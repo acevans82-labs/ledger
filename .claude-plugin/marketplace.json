@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bdlc",
+  "metadata": {
+    "description": "BDLC: the Business Development Life Cycle, NDLC's sibling for building a business in Claude Code."
+  },
+  "owner": {
+    "name": "Avery Evans"
+  },
+  "plugins": [
+    {
+      "name": "bdlc",
+      "description": "BDLC: an interactive venture session (intake, discovery, scoping, critic, acceptance, readouts, closeout, replan) with Notion as the state store and human surface, three-role governance (operator, mentor, investor), money and time as first-class canon, and a handoff to NDLC for anything that is software.",
+      "author": {
+        "name": "Avery Evans"
+      },
+      "source": "./",
+      "category": "workflow",
+      "tags": [
+        "bdlc",
+        "ndlc",
+        "notion",
+        "business-plan",
+        "venture",
+        "claude-code"
+      ]
+    }
+  ]
+}

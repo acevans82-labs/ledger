@@ -1,0 +1,250 @@
+---
+name: bdlc-discovery
+description: Run the discovery sequence for a new BDLC venture, once per venture. Includes entry-point routing (Fresh Idea, Existing Business, Takeover, Turnaround), a Stage 0 thesis sniff test, the Stage 1 deep interview driven by the business-plan checklist (goals by horizon, target dates, contingencies, kill criteria, roles, driver-vs-operator mode), Stage 2 canon and governance generation with a mandatory critic spar on canon and the investment thesis, and Stage 3 phase plan, Phase 0 PRD, typed epic prompts, critic spar on the PRD, Notion sync, and kickoff. Use when starting any new BDLC venture regardless of starting context. Also trigger when the user says things like "start bdlc", "new venture", "begin business discovery", "run discovery for the business", "I have a business idea", "turn my side business into a real one", "generate the business canon", "write the investment thesis", "build the phase plan for the venture", "scope phase 0 of the venture", or advances through any discovery stage.
+---
+
+# BDLC-Discovery Skill
+
+## Purpose
+
+Run the initial discovery sequence for a new BDLC venture, once per venture. This is a 4-stage state machine that takes a business from any starting point (an idea on a napkin, a hobby that has started making money, a business someone handed you, a business that is failing) to "we have locked canon and governance docs that survived a critic spar, a phase plan with gate metrics and kill criteria, a locked Phase 0 PRD that survived a critic spar, every Phase 0 epic prompt generated and self-checked, Notion mirroring all of it, and the first epic in progress with the operator told exactly what to do Monday morning." The first step is route detection, which adjusts the interview focus, the canon approach, and the shape of Phase 0 for the rest of the flow.
+
+Everything runs in your interactive Claude Code session. Where NDLC's discovery ends by handing an epic to cloud routines, BDLC's ends by handing an epic to a person: the operator, who executes it with the agent coaching (default mode) or drafting (grunt-work mode). Read `references/design-brief.md` (plugin root) section 1 before adapting any NDLC habit here: a business is executed by people making calls, signing partners, and spending money, not by a builder merging code.
+
+## Trigger phrases
+
+Trigger phrases are in the frontmatter description; each advances the state machine. Stage-advancing phrases to recognize: "ready to generate canon" -> Stage 2; "canon done build phase plan" (or "scope phase 0" if the plan already exists) -> Stage 3; "sniff test" / "is this worth it" / "I have a business idea" -> Stage 0. Everything else ("start bdlc", "new venture", "begin business discovery") runs the preflight, then route detection, then Stage 0 or Stage 1 per the route.
+
+## Preflight: bdlc-doctor
+
+Before route detection or any stage runs, run the bdlc-doctor preflight (see the bdlc-doctor skill; do not duplicate its logic here). Doctor verifies: `.bdlc/config.md` exists and names three roles, the BDLC Notion teamspace and its databases exist, the Notion MCP connector answers, the venture is registered in `~/.claude/bdlc/registry.md`, and the `docs/` scaffold is present. Anything it cannot fix routes to bdlc-setup. A venture with no Notion connected may proceed in repo-only mode, but only after a loud one-paragraph warning that no human surface exists and every Notion step below becomes a no-op recorded in `docs/discovery/venture-config.md` under "Notion: not connected".
+
+If `docs/intake/inventory.md` exists, bdlc-intake has run. Read it and `docs/discovery/venture-config.md` before the interview: intake-derived facts are pre-answers, not answers (see Stage 1 step 5).
+
+## Entry-point routing
+
+Before any stage begins, detect which route the venture enters through. Ask the user or infer from context:
+
+| Route | Signal | What is different |
+|---|---|---|
+| **1. Fresh Idea** | No revenue, no customers, maybe a name | Stage 0 is mandatory. Canon is 100% interview-derived. The proof point is a hypothesis, and the Assumptions Register is the longest document produced. Phase 0 = prove the first unit. |
+| **2. Existing Business** | A hobby or side business becoming real (the Harbor Lane case): some revenue, some customers, no structure | Stage 0 is a proof-point interview, not a sniff test: what already happened, and does it repeat. Intake is strongly recommended first. Canon separates "how it runs today" from "how it should run." Phase 0 = make the existing thing repeatable and measured. |
+| **3. Takeover** | Inheriting or buying someone else's business | Intake is mandatory (contracts, leases, books, lists). Interview emphasizes original intent, what the prior owner knew that is not written down, and obligations already signed. Canon captures as-is before to-be. Phase 0 = audit and stabilize. |
+| **4. Turnaround** | A business that is losing money or has stalled | Read the books and the pipeline first. Interview focuses on what went wrong, what is salvageable, and what the runway actually is. Canon carries both the intended and the actual state. Phase 0 = stop the bleeding; kill criteria are the first thing written, not the last. |
+
+Write the detected route to `docs/discovery/venture-config.md` together with the roles from `.bdlc/config.md` and the driver/operator mode (next section). If the user's description does not clearly match a route, present the four options as buttons and ask. Do not guess.
+
+## Driver ≠ operator mode
+
+Read the three roles from `.bdlc/config.md` (operator, mentor, investor; one person may hold several). Ask once, as buttons: "Who is answering today?" If the person driving the session is not the operator (the Harbor Lane default: Avery drives, Kira answers), enter driver-≠-operator mode for the whole run:
+
+- Every interview question is addressed to the operator by name ("Kira, what happened with the first family?"), never to "you".
+- Every recorded answer carries who answered: `(answered: Kira)` or `(answered: Avery on Kira's behalf - confirm with Kira)`. A mentor answering for the operator is a pre-answer, not an answer; it lands in the Assumptions Register as `unconfirmed` until the operator confirms it.
+- The transcript at `docs/discovery/interview-transcript.md` records the who-answered on every line.
+- At the end of each stage, list the questions the operator has not personally answered and offer to pause until they can.
+
+This mode is written into `docs/discovery/venture-config.md` and every downstream skill reads it.
+
+## State machine
+
+### Stage 0: Thesis sniff test
+
+**Applies to:** Fresh Idea (mandatory) and Existing Business (as the proof-point interview). Takeover and Turnaround skip to Stage 1 after intake.
+
+**Purpose:** Decide whether this is worth a full discovery BEFORE spending a day on it. Stage 0 produces a one-page thesis sketch, not canon.
+
+**Process:**
+
+1. **Triage.** Ask, in plain English: What is the one-line business? Who pays, and for what? Why now, and why you? Is there a date that matters (a lease, a season, a job you are leaving)? Who else is involved and what do they expect back?
+
+   If triage shows this is one deal, one task, or one document rather than a venture (sell the boat, set up a CRM, sign one contract), recommend bdlc-solo instead. STOP.
+
+2. **Proof point (the load-bearing question for Existing Business).** Ask the operator by name: What has already happened that makes you believe this works? One family housed, one contractor who sent a referral, one month that cleared costs? Then: Did it happen once, or has it repeated? If it repeated, what was the same each time and what was luck? If it happened once, what would have to be true for it to happen again next month without you forcing it?
+
+   Write the answers down as they are said. One anecdote is not proof (the critic names this smell in `references/critic-ruleset.md`), and saying so now, gently, is the first teaching moment of the venture.
+
+3. **The money and the time, roughly.** What would it cost to find out whether this repeats? Who pays for that? How long until you would know? What result would make you stop?
+
+4. **Thesis sketch.** Write `docs/discovery/thesis-sketch.md`: the one-line business, the proof point, the repeatability claim as a hypothesis, the cost to test it, the stop condition, and the open questions. Present it to the operator and the driver.
+
+5. **Decision, as buttons:** "Run full discovery" / "Park it" / "It is a solo, not a venture". Parking writes the sketch to Notion's Ventures database with status `parked` and stops.
+
+**Output:** `docs/discovery/thesis-sketch.md`.
+
+**Hard stop:** Do NOT proceed to Stage 1 until the decision button is "Run full discovery".
+
+### Stage 1: Deep interview
+
+**Input:** Doctor green. Route detected. Driver/operator mode recorded. Stage 0 sketch if it ran. Intake inventory if bdlc-intake ran.
+
+**Process:**
+
+1. Detect whether `docs/discovery/interview-transcript.md` already exists with real content. If yes, summarize what is answered, list what is not, and resume from the gaps.
+
+2. **Route-specific pre-work (before the interview):**
+
+   **Fresh Idea:** None. Proceed.
+
+   **Existing Business:** Read the intake inventory. Pull whatever the connected systems will give: QuickBooks P&L and customer list if connected, CRM counts if connected, the calendar for recurring commitments. Present: "Here is what the records say the business has done so far. Correct anything wrong before we start."
+
+   **Takeover:** Read every intake item classified contract/lease, financial, and legal/entity. List every signed obligation with its date and counterparty. Present: "Here is what you inherited. Fill in what the previous owner knew that is not in these documents."
+
+   **Turnaround:** Read the books for the last 12 months and the pipeline. Compute burn and runway from what is observable and say so with `source: agent-observed`. Present: "Here is where the money and the pipeline say you are. Tell me what the plan was and where it went wrong."
+
+3. **Tell the operator what to have open,** by route: Fresh Idea needs nothing but notes; Existing Business needs bank statements or books, the customer list, any partner contacts, and anything signed; Takeover needs the purchase or handoff documents, leases, contracts, the books, and the prior owner's phone number; Turnaround needs the books, the pipeline, the original plan if any, and a current list of obligations.
+
+4. **Run the checklist interview.** Work through `references/business-plan-checklist.md` (plugin root) top to bottom. It is the source of truth for what must be asked; this skill adds the mechanics:
+
+   - **Goals by horizon, financial AND anecdotal.** For 30 days, 90 days, 1 year, and 3-5 years, ask for a number (revenue, units, margin, hours the operator works) AND a sentence that would make the operator say "it worked" (the first referral that arrives without a phone call; the month the operator does not touch a listing). Both are canon. Anecdotal goals become REPORTED metrics; financial goals become AUTOMATED where a connected system can observe them.
+   - **Target dates.** Every goal gets a date. Every date gets a "what if we miss it by a month" answer. This is the first draft of the contingencies.
+   - **Contingencies.** For each external dependency (a partner, a lender, a regulation, a season), ask what the plan is if it does not come through.
+   - **Kill criteria.** Ask the operator by name: What result, by what date, would make you stop? Then ask the investor the same question. If the two answers differ, record both; the gap is an escalate-tier decision for Stage 3.
+   - **Roles.** Confirm the three roles and walk the RACI domains from the checklist (lead gen, partner relationships, property/product ops, finance and books, websites/tech, legal, investor relations, and whatever the venture adds). For every domain, one name is Accountable. "We both do it" is not an answer; ask again.
+   - **Money.** Budget in hand, who holds it, the operator's hourly rate for burn (ask for a real number, defaulting to nothing), the investor's terms as currently understood (loan or equity, rate, repayment trigger, what happens if Phase 0 fails).
+
+5. **If bdlc-intake ran: pre-answer, confirm, do not re-ask.** For every checklist item that `docs/discovery/venture-config.md` marks "intake-derived, confirm in Stage 1", present the derived answer with its source document and ask for a button: "Confirmed" / "Wrong, let me correct it" / "Not sure". Confirmed items move to the transcript with `(source: intake, confirmed by Kira)`. Corrections replace them. "Not sure" lands in the Assumptions Register as `unconfirmed`.
+
+6. **No question cap.** Ask as many questions as needed. Quality of the interview determines quality of every downstream artifact, and the operator is learning the questions themselves, which is half the point.
+
+7. **Never invent an answer.** If the operator does not know, write `unconfirmed assumption: <the best guess and whose guess it is>` into the transcript and into `docs/canon/assumptions.md`. A plan that leans on an unconfirmed assumption will be caught by the critic; a plan that leans on an invented one will not, which is exactly why inventing is forbidden.
+
+8. Write the transcript to `docs/discovery/interview-transcript.md` (route at the top, who-answered on every line) and update `docs/discovery/venture-config.md`.
+
+**Output:** `docs/discovery/interview-transcript.md`, updated `docs/discovery/venture-config.md`, seed entries in `docs/canon/assumptions.md`.
+
+**Hard stop:** Do NOT proceed to canon generation until the user explicitly says "ready to generate canon." In driver-≠-operator mode, first list any question the operator has not personally answered and get a button: "Proceed anyway, mark them unconfirmed" / "Wait for the operator".
+
+### Stage 2: Canon and governance generation, then the critic spar
+
+**Input:** Locked transcript + route + venture-config.
+
+**Process:**
+
+1. Read the transcript, the route, and the intake inventory if present.
+2. Identify gaps that must close before canon can be written (an unclear offer, an unnamed RACI domain, a deal term nobody stated). Ask gap-closure questions. **No question cap.**
+
+3. **Route-specific canon approach:**
+
+   **Fresh Idea:** Canon is hypothesis-heavy. Every claim in `market.md`, `offer.md`, and `economics.md` that was not observed gets a row in the Assumptions Register.
+
+   **Existing Business:** `operations.md` and `economics.md` carry two clearly labeled sections, "today" and "target". Cross-reference the books: if the operator said "we clear $2,000 a month" and QuickBooks shows $900, record both with sources and flag the discrepancy as an assumption to resolve.
+
+   **Takeover:** As-is before to-be, with every inherited obligation in `legal-regulatory.md` and every undocumented behavior discovered in pre-work captured even if nobody mentioned it.
+
+   **Turnaround:** Canon documents the corrected plan, not the broken state; add a "Patterns being reversed" section to `operations.md`. Kill criteria and runway are written into `economics.md` first.
+
+4. **Canon size discipline.** Canon is loaded by every downstream skill and by the critic on every pass. Write it lean: current truth only, tables and field lists over prose, no history (history lives in the Decision Log). Soft ceilings of ~300 lines per canon file; approaching one means splitting into an optional file, never shrinking content that belongs.
+
+5. **Write the canon set** (every file in `references/design-brief.md` section 5):
+   - `docs/canon/venture.md`, `goals.md`, `market.md`, `offer.md`, `economics.md`, `operations.md`, `legal-regulatory.md`
+   - `docs/canon/investment-thesis.md`: the proof point, the repeatability claim, unit economics, payback per phase, the investor's deal terms, what happens if Phase 0 fails, what later capital would buy
+   - `docs/canon/assumptions.md`: every claim the plan depends on, status `unconfirmed | confirmed | refuted`, evidence, who can confirm it
+   - `docs/canon/kpis.md`: every metric with its `source: agent-observed | operator-reported` and, for agent-observed, which connected system observes it
+
+6. **Write the governance set** (brief section 4):
+   - `docs/governance/decision-rights.md`: three tiers (`decide-and-inform`, `decide-with-review`, `escalate`) with spend thresholds and categories per tier, taken from the interview and the config defaults
+   - `docs/governance/operating-rhythm.md`: the readout table (operator check-in weekly, pipeline readout weekly and agent-drafted, investor readout monthly plus every phase gate, phase gate per closeout), with audience, purpose, and format
+   - `docs/governance/raci.md`: RACI per domain; discovery cannot finish with an empty Accountable cell
+   - `docs/governance/decision-log.md`: seeded with the decisions discovery itself made (the route, the roles, the deal terms as understood, the kill criteria), each with what, why, tier, who decided, date
+
+7. **Mandatory critic spar on canon and the investment thesis.** Invoke bdlc-critic in-session against `docs/canon/investment-thesis.md` with the full canon and governance set as context. The critic appends `## Critic Pass N` to the thesis file; REVISE verdicts come back here for edits (the operator should read each verdict, it is written for a learner); the cycle cap from `.bdlc/config.md` (default 6) escalates to the mentor with buttons. Canon is not "real" until the thesis carries an APPROVED pass.
+
+8. **Notion sync (first write).** Create the Venture row (Ventures database) with route, roles, status `discovery`, and links to the repo paths; create one Assumptions row per register entry; create one Metrics row per KPI. Per `references/notion-schema.md`. Content stays in the repo; Notion holds state and pointers.
+
+**Output:** 10 canon files, 4 governance files, thesis with an APPROVED critic pass, Notion Venture + Assumptions + Metrics rows.
+
+**Hard stop:** Do NOT proceed to the phase plan until the user explicitly says "canon done build phase plan."
+
+### Stage 3: Phase plan + Phase 0 PRD + epic prompts + Notion + kickoff
+
+**Input:** Locked canon and governance + route.
+
+**Process:**
+
+1. Read all canon and governance files and the route.
+2. **Propose a phase decomposition.** Each phase = one funded stage gate = the smallest set of work that produces a gate-metric decision. For every phase: gate metrics (each with source), kill criteria (the result and the by-when), target date, budget, and who decides the gate (from decision-rights). Route guidance for Phase 0: Fresh Idea proves the first unit; Existing Business makes the existing thing repeatable and measured; Takeover audits and stabilizes; Turnaround stops the bleeding. Iterate with the user until accepted; push back on dependency, money, or time grounds, then defer.
+3. Write `docs/phase-plan.md`.
+4. **Generate the Phase 0 PRD** at `docs/phase-0/prd-phase-0.md`: phase summary, gate metrics and kill criteria copied from the plan, the epic list (type per brief section 7, owner from RACI, decision tier, target date, time-box, done-enough rule, gate contribution), per-epic acceptance criteria each tagged AUTOMATED or REPORTED, budget for the phase, the phase's readout schedule, and a Definition of Done. Apply an aperture rule: as few epics as the gate allows, split only on a genuine seam (different owner, different external wait, different decision tier, independently valuable result).
+5. **Critic spar on the PRD.** Invoke bdlc-critic in-session against the PRD; passes append to the PRD file; same cap and escalation as Stage 2. Lock only on APPROVED. **No question cap** during revisions.
+
+6. **Generate ALL Phase 0 epic prompts** at `docs/phase-0/epic-M/epic-prompt.md`. Every prompt carries every field from brief section 7:
+   1. **Role header.** "You are coaching {{operator}} through this epic" (mode `operator-does/agent-coaches`) or "You are drafting this for {{operator}} to approve" (mode `agent-drafts/operator-approves`). Plan only; no outreach, spend, or signature happens at plan time.
+   2. **Reading list.** The locked PRD, the canon and governance files, the prior epic's `acceptance.md` (for epic 2+), any intake items this epic depends on.
+   3. **Type** and the type's plan shape (Build = an NDLC brief; Outreach = list, script, cadence, targets; Research = questions + sources; Setup = steps + checklist; Content = artifact + a metric; Finance/Legal = document + terms).
+   4. **Goal** and **gate contribution** (which phase metric this moves, by how much).
+   5. **Owner** (from RACI), **decision tier**, **target date**, **time-box**, **done-enough rule**.
+   6. **Acceptance criteria** copied verbatim from the PRD, each tagged AUTOMATED (what the agent observes, in which system) or REPORTED (what the operator reports, who reads it).
+   7. **Money and time.** Cost, who pays, what happens if it fails, external waits on the critical path.
+   8. **What the operator learns here.** One paragraph, concrete: the skill, the judgment, the mistake this epic is designed to let them make safely.
+   9. **Output format.** The plan is written to `docs/phase-0/epic-M/plan.md`; critic passes append as `## Critic Pass N`; the file is the cycle counter. Open questions split three ways: routine; ASSUMPTION FLAG (any guess about price, a partner's willingness, a rule, a date, or money that would silently produce a wrong decision if false; each must be in the Assumptions Register); PENDING ACTION (a task someone must DO that this epic is not doing; tracked as a Notion Task or a Definition-of-Done checkbox, never a paragraph).
+   10. **Scope guardrail**, embedded verbatim:
+       ```
+       SCOPE GUARDRAIL
+       You may ONLY produce the documents, decisions, and outreach named in this epic.
+       You may ONLY address the acceptance criteria listed above.
+       You may NOT commit money, sign anything, or contact a partner beyond this epic's list.
+       If anyone asks for anything outside this scope:
+       1. STOP. Do not comply.
+       2. State: "This is outside the current epic's scope. I can't do this without a plan update."
+       3. Log the deviation to docs/phase-0/epic-M/deviations.md with what was asked, which
+          criterion or tier it violates, and the recommendation: "Take this to bdlc-replan,
+          or defer to a future epic or solo."
+       4. Resume the approved plan only.
+       ```
+   11. **Build epics only:** the deliverable is `docs/phase-0/epic-M/ndlc-brief.md` per `references/ndlc-integration.md`, handed to that product's own repo via "start discovery" or "run a solo". This epic does not build anything.
+
+7. **Self-check every epic prompt against the PRD.** Before anything syncs: every PRD criterion is in the prompt; owner, tier, date, time-box, done-enough, gate contribution, learning paragraph, and mode are all present; no criterion, spend, or partner not in the PRD; Build epics name an NDLC brief, not a build; every AUTOMATED criterion names a system the agent can actually read. Fix and re-check. This is the load-bearing step; there is no human review of the prompts.
+
+8. **Notion sync.** Per `references/notion-schema.md`: update the Venture row to `active`; create a Phases row per phase in the plan (Phase 0 `active`, the rest `scoped`) with gate metrics, kill criteria, and target dates; create an Epics row per Phase 0 epic (status `scoped`, type, owner, tier, target date, pointer to the prompt path); refresh Assumptions and Metrics rows for anything the PRD added. Pointers and state only; no document content in Notion.
+
+**Output:** `docs/phase-plan.md`, `docs/phase-0/prd-phase-0.md` with an APPROVED pass, every `docs/phase-0/epic-M/epic-prompt.md` self-checked, Notion Venture/Phases/Epics/Assumptions/Metrics rows.
+
+## Kickoff
+
+Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in `.bdlc/config.md`, which restores a "ready" stop sign):
+
+1. Set epic 0.1 to `in-progress` in Notion and in the Decision Log (a decide-and-inform entry: "Phase 0 started").
+2. Write the first Monday-morning brief to the operator, by name, in plain English: the epic's goal in one line, the first three concrete actions in order (who to call, what to open, what to write), what the agent will do alongside them, which metric moves when it works, the time-box, and the done-enough rule.
+3. Note the first readout date from the Operating Rhythm and create it as a Readouts row.
+
+**Final message to user:**
+> Discovery complete. Canon and governance locked (thesis approved by the critic on pass {{n}}), phase plan with {{K}} phases, Phase 0 PRD locked (approved on pass {{m}}), {{J}} epic prompts generated and self-checked, Notion mirroring all of it.
+>
+> Epic 0.1 ({{name}}) is in progress, owner {{operator}}. {{operator}}, Monday morning: {{three actions}}. Say "accept epic 0.1" when the done-enough rule is met, or "venture status" any time.
+>
+> **Next:** {{operator}} starts the first action above; the first check-in with {{mentor}} is {{date}}.
+
+## Hard rules
+
+1. Each stage is gated. Do NOT advance past a hard stop without the explicit trigger phrase or button. Kickoff is gated on the self-check and the PRD's APPROVED pass, not on a word.
+2. No question caps. The interview is the entire BDLC bet, and the operator is learning the questions.
+3. **Never invent an answer.** Unknown means an `unconfirmed` row in `docs/canon/assumptions.md` with whose guess it is. Never a plausible number written as fact.
+4. **Canon and governance are read-only after Stage 2's approved pass.** Downstream skills treat them as locked. Patches happen only via bdlc-closeout or bdlc-replan, never inside an epic.
+5. **Three roles, always named,** even when one person holds all three. Every gate still runs; it just lands on the same person, and the doc says so.
+6. **Build epics produce an NDLC brief, not a build.** BDLC never duplicates NDLC's git, PR, or test machinery.
+7. **Agents score, humans report.** Every metric and every acceptance criterion carries a source. The agent never fills a REPORTED value.
+8. Local files carry the content; Notion carries state and pointers. Never paste a document into a Notion page body.
+9. No em-dashes in any artifact.
+10. **Driver ≠ operator:** questions go to the operator by name; who-answered is recorded; a mentor's answer for the operator is unconfirmed until the operator confirms.
+11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per NDLC's `references/next-step.md` doctrine. Turns ending in buttons are exempt.
+12. **Cite and define (every turn).** No bare criterion numbers, rule names, or IDs in prose for the human; every mention carries its text or gist, per `references/cite-and-define.md` (plugin root). Every business term gets its plain-English gloss from `references/plain-english.md` on first use in a turn.
+
+## Outputs summary
+
+- `docs/discovery/thesis-sketch.md` (Stage 0 routes)
+- `docs/discovery/interview-transcript.md`, `docs/discovery/venture-config.md`
+- `docs/canon/`: venture, goals, market, offer, economics, operations, legal-regulatory, investment-thesis (with critic passes), assumptions, kpis
+- `docs/governance/`: decision-rights, operating-rhythm, raci, decision-log (seeded)
+- `docs/phase-plan.md`
+- `docs/phase-0/prd-phase-0.md` (with critic passes)
+- `docs/phase-0/epic-M/epic-prompt.md` for every Phase 0 epic
+- Notion: Venture, Phases, Epics (Phase 0), Assumptions, Metrics, first Readouts row
+
+## What this skill does NOT do
+
+- Does not scope phases beyond Phase 0 (bdlc-scoping).
+- Does not comb pre-existing documents (bdlc-intake; it reads intake's output).
+- Does not write epic plans or run any epic. The operator and the agent do that in the epic's own thread.
+- Does not accept epics (bdlc-acceptance) or close phases (bdlc-closeout).
+- Does not build software. Build epics hand an NDLC brief to the product's own repo.
+- Does not write to Notion outside the databases named in `references/notion-schema.md`, and never into the owner's other Notion systems.

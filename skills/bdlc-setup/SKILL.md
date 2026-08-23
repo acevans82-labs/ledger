@@ -1,0 +1,207 @@
+---
+name: bdlc-setup
+description: Wire a venture into a working BDLC pipeline with zero human clicks beyond consent buttons. Creates or confirms the venture repo, scaffolds the docs tree and .bdlc/config.md from templates, creates the BDLC Notion teamspace and every database from the schema via the Notion MCP connector (idempotent, probe first), registers the venture in the account registry, appends the BDLC block to the repo's CLAUDE.md, wires optional connectors (Pipedrive, QuickBooks, Calendar, Drive), and reports exactly what it could not do as the user's to-do. Use when the user says "set up bdlc", "onboard this venture", "wire up the venture", "install bdlc on this business", "create the bdlc notion teamspace", "new venture setup", or when bdlc-doctor reports missing pieces.
+---
+
+# BDLC-Setup Skill
+
+## Purpose
+
+Setup turns "I have a business" into "BDLC can run on it": a venture repo with the `docs/` tree and the config, a Notion teamspace with the ten databases that hold state and the human reading surface, a registry row so reporting and doctor know the venture exists, and the CLAUDE block so any session opened in the repo knows the rules. The human's entire contribution is answering the config interview and pressing the consent buttons that platforms gate on a person (OAuth grants, a workspace invite). Everything else the session does itself, at the highest rung of the tool ladder:
+
+1. **MCP tool calls:** the Notion connector (`notion-create-database`, `notion-create-pages`, `notion-update-data-source`, `notion-search`, `notion-fetch`, `notion-get-teams`) does the whole Notion side. Optional connectors (Pipedrive, QuickBooks, Google Calendar, Google Drive) are probed with one cheap read each.
+2. **CLI:** `gh` and `git` for the repo.
+3. **Raw API:** `gh api` for gaps in the porcelain.
+4. **Browser automation via the Claude Chrome extension:** the explicit last resort, for the genuinely web-only (a connector's authorize page).
+
+There is no cloud routine machinery here. BDLC's loop is people and documents; the only scheduled pieces (an optional cloud critic, readout reminders) are wired later by the skills that own them.
+
+## Scope check first: once-per-what?
+
+| Scope | Items | Frequency |
+|---|---|---|
+| Per user | This plugin installed; Notion connector authorized on claude.ai with write access; `gh` authed; `~/.claude/bdlc/registry.md` exists; optional connectors authorized (Pipedrive, QuickBooks, Calendar, Drive) | once, ever |
+| Per Notion workspace | The BDLC teamspace (or top-level page) and the ten databases; one link from the owner's Ventures database (Recall) to the BDLC teamspace page, if the owner wants it | once per workspace |
+| Per venture | The venture repo, `docs/` scaffold, `.bdlc/config.md`, CLAUDE block, the Ventures row, the registry row, the venture tag on every database | once per venture |
+
+Never set up twice what one setup covers. On the second and later ventures the per-user and per-workspace rows are expected green: probe them cheaply and move on.
+
+## Probe-what-exists doctrine
+
+Every item below is PROBE, then FIX, then VERIFY with a read-back. Re-running setup against a healthy venture changes nothing and says so in one line per item. Specifically:
+
+- A Notion database is "exists" when `notion-search` (filtered to the teamspace) returns a database whose title matches the schema name exactly; a near-match ("Epic" vs "Epics") is reported, never silently adopted or duplicated. Ask with buttons: "Use the existing one" / "Create the schema one".
+- A database with the right title but missing properties is fixed by `notion-update-data-source` adding the missing properties; existing properties and rows are never removed or renamed.
+- A repo file is "exists" when it is present and non-empty; a template file is never overwritten. The CLAUDE block is appended only when its version stamp is absent; a lagging stamp is reported and a sync offered.
+- A registry row is "exists" when the slug matches; a changed repo path or Notion id updates the row in place.
+- Notion ids discovered by probing are written to `.bdlc/config.md` so every later skill reads ids from config and never searches by title again.
+
+## The run
+
+Work through this table top to bottom.
+
+| # | Item | Probe | Fix (rung) |
+|---|---|---|---|
+| 1 | `gh` authed | `gh auth status` | guide `gh auth login` (CLI) |
+| 2 | Notion MCP connected with write access | one cheap call (`notion-get-teams` or `notion-list-recent-pages`) | browser prompt to the claude.ai connector page (4); the human presses the OAuth consent. Setup cannot proceed to items 6 to 8 without this; everything else can |
+| 3 | Venture repo | `gh repo view <owner>/<slug>`; local clone present at the path the user names | fresh: `gh repo create <owner>/<slug> --private --clone` into the parent folder the user names (ask with buttons: private is the default for a business); existing: confirm the path and the remote (2). The repo holds markdown only; no branch protection, no labels, no PR flow is required, because BDLC's state lives in Notion |
+| 4 | `docs/` scaffold | tree exists? | copy from `templates/canon/` (plugin root): `canon/`, `governance/`, `discovery/`, `intake/`, a `phase-plan.md` placeholder; commit straight to main (2) |
+| 5 | `.bdlc/config.md` filled in | file content | short interview, buttons where there are defaults (see "Config interview"); write from `templates/repo/.bdlc/config.md`; commit (2) |
+| 6 | BDLC teamspace or top-level page | `notion-get-teams` for a teamspace named "BDLC"; else `notion-search` for a top-level page titled "BDLC" | create the top-level page via `notion-create-pages` (teamspace creation is workspace-admin-only in most plans; if the human wants a true teamspace they create it by hand and setup adopts it). Never inside the owner's other systems (the Recall databases stay untouched) (1) |
+| 7 | The ten databases | `notion-search` within the BDLC page for each title in `references/notion-schema.md`: Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake | `notion-create-database` per missing database with the exact properties, options, and relations from the schema, created in dependency order (Ventures first, then Phases, Epics, then the rest, since relations need their targets to exist); `notion-update-data-source` for missing properties on existing ones (1). Record every database id in `.bdlc/config.md` |
+| 8 | Ventures row for this venture | query Ventures for the slug | `notion-create-pages` with name, slug, route (blank until discovery), roles, repo URL, status `setup` (1) |
+| 9 | Registry row | `~/.claude/bdlc/registry.md` has the slug | create the file from `templates/registry.md` if absent; append the row: slug, repo, local path, Notion Ventures row URL, status (2) |
+| 10 | CLAUDE block | `grep "BDLC v" CLAUDE.md` in the repo | append `templates/repo/CLAUDE-bdlc-block.md` to the repo's `CLAUDE.md` (create the file if absent; append, never overwrite); commit (2) |
+| 11 | Optional connectors | one cheap read each: Pipedrive (a deal count), QuickBooks (`company_info`), Calendar (`list_calendars`), Drive (`list_recent_files`) | whichever the config says the venture uses: if unauthorized, browser prompt to the connector page (4), human consent; record `connected` / `not connected` per system in `.bdlc/config.md`. Never block on an optional connector |
+| 12 | Recall bridge (optional, per workspace) | the owner's Ventures database (outside BDLC) has a row linking to the BDLC page | ask with buttons: "Add the link" / "Skip". If added, one URL property on the owner's existing row; no other write to the owner's databases (1) |
+
+## Notion creation detail (item 7)
+
+The schema file is the source of truth; this section is the mechanics.
+
+1. **Order.** Create in dependency order so relation properties can point at a real target: Ventures -> Phases (relation to Ventures) -> Epics (relations to Phases, Ventures) -> Tasks (relation to Epics) -> Decisions, Assumptions, Metrics, Readouts (relations to Ventures, and to Epics or Phases where the schema says so) -> Partners/People (relation to Ventures, Epics) -> Intake (relation to Ventures).
+2. **Parent.** Every database is a child of the BDLC page (or teamspace root) from item 6. Nothing is created at workspace root.
+3. **The venture tag.** Every database carries a `Venture` relation (to Ventures) so one teamspace serves many ventures. Setup never creates a second teamspace for a second venture; it adds a Ventures row and the tag does the rest.
+4. **Status options.** Epics carry exactly the brief's states (`scoped`, `planned`, `in-review`, `approved`, `in-progress`, `waiting-external`, `accepted`, `parked`, `killed`); Phases carry `scoped`, `active`, `gate-pending`, `closed`; Assumptions carry `unconfirmed`, `confirmed`, `refuted`; Metrics carry a `Source` select of `agent-observed`, `operator-reported`. An existing database missing an option gets it added; an option with a different spelling is reported, never renamed.
+5. **Views.** Create the default views the schema names (an Epics board by status, a Phases table by venture, an Assumptions table filtered to `unconfirmed`) via `notion-create-view`; skip any the workspace already has.
+6. **Verify.** After creation, `notion-fetch` each database and compare property names and types to the schema. Any drift is fixed in the same run or reported by name.
+7. **Record.** Write every database id and the BDLC page id into `.bdlc/config.md` under `## Notion`. Later skills read ids from config; nobody searches by title twice.
+
+Async creation: `notion-create-database` may return a task id. Poll `notion-get-async-task` until done before creating the next dependent database; never fire the whole set in parallel, since relations need the target id.
+
+## Degraded modes
+
+| Situation | What setup does |
+|---|---|
+| Notion connector not authorized | Items 3 to 5, 9, 10 complete; items 6 to 8 and 12 are listed in the to-do with the authorize link; config says `notion: not connected`; the final report opens with the warning |
+| Teamspace creation is admin-only | Create the top-level page instead and say so; offer the button "I made a teamspace, adopt it" which re-probes and moves nothing (the human moves the page if they want it inside) |
+| `gh` cannot create the repo (org permission) | Ask for the local path of a repo the human created; adopt it; to-do carries "create the repo" only if nothing exists anywhere |
+| A database exists with a near-match name | Buttons: adopt or create; never both, never silent |
+| An optional connector probe fails | `not connected` in config; the venture runs; bdlc-reporting will show the metric source as unreachable until fixed |
+| Registry file missing | Create from the template; this is the first venture on the account and the report says so |
+
+## Verify read-backs (what "green" means per item)
+
+- 1: `gh auth status` shows the expected account.
+- 2: `notion-get-teams` or `notion-list-recent-pages` returns without an auth error.
+- 3: `gh repo view` succeeds and `git -C <path> remote -v` shows it.
+- 4: every directory in the template tree exists in the repo.
+- 5: `.bdlc/config.md` parses, three roles non-blank, every threshold a number.
+- 6: `notion-fetch` on the recorded page id returns the BDLC page.
+- 7: every schema database id in config fetches and matches its property list.
+- 8: querying Ventures by slug returns exactly one row.
+- 9: the registry row's repo and local path match items 3 and 4.
+- 10: `grep "BDLC v" CLAUDE.md` finds the current stamp.
+- 11: each `connected` system answered its probe in this run.
+
+## Config interview
+
+Ask only what the template cannot default. Buttons wherever a default exists.
+
+- **People and roles:** operator, mentor, investor, each a name and a Notion user if resolvable via `notion-get-users`. One person may hold several; say so in the file. Three names are required; setup does not finish with a blank role.
+- **Decision-tier thresholds:** spend ceilings for `decide-and-inform` (default $250), `decide-with-review` (default $2,500), `escalate` (above, plus any signature, any new partner, any capital). Categories per tier from the template; the operator can adjust at discovery.
+- **Cycle cap:** critic passes before escalation (default 6).
+- **Auto-kickoff:** discovery and scoping start the first epic themselves (default on).
+- **Operator hourly rate for burn:** a real number, or "not tracked" (written explicitly; never defaulted to a guess).
+- **Connected systems:** Notion (required); Pipedrive, QuickBooks, Calendar, Drive (each `yes` / `no` / `later`).
+- **Notion ids:** filled by items 6 to 8, not asked.
+- **Venture slug and display name.**
+
+Write the result to `.bdlc/config.md` and commit to main.
+
+The template's shape, so the interview fills the right slots:
+
+```
+# BDLC venture config
+venture_slug: harbor-lane
+display_name: Harbor Lane
+repo: acevans82/harbor-lane
+local_path: /Users/ac/Documents/Ventures/harbor-lane
+
+## People
+operator: Kira (notion: @kira)
+mentor: Avery (notion: @ac)
+investor: Sam (notion: @sam)
+
+## Decision tiers (spend ceilings, USD)
+decide_and_inform: 250
+decide_with_review: 2500
+escalate: above, plus any signature, new partner, or capital
+
+## Loop
+cycle_cap: 6
+auto_kickoff: on
+operator_hourly_rate: 45   # or "not tracked"
+
+## Connected systems
+notion: connected
+pipedrive: later
+quickbooks: connected
+calendar: connected
+drive: connected
+
+## Notion (filled by setup)
+bdlc_page_id: ...
+db_ventures: ...
+db_phases: ...
+(one line per database)
+ventures_row_url: ...
+```
+
+## The CLAUDE block (item 10)
+
+`templates/repo/CLAUDE-bdlc-block.md` is appended verbatim; it tells any session opened in the repo that canon and governance are read-only outside closeout and replan, that Notion ids come from `.bdlc/config.md`, that the three roles and their gates apply, that every metric carries a source, and which skill owns which phrase. Keep its version stamp; bdlc-doctor compares the stamp to the installed plugin and offers a sync when it lags.
+
+## Second-and-later ventures: the fast path
+
+On any run after the first, items 1, 2, 6, 7, and 11 are expected green. The whole onboarding is then: repo (3) -> scaffold (4) -> config interview (5) -> Ventures row (8) -> registry row (9) -> CLAUDE block (10) -> optional Recall bridge (12). Under twenty minutes; the only human touches are the config answers.
+
+## Finishing
+
+1. Run **bdlc-doctor** end to end. Setup is not done until the doctor is green, or every yellow is explained and accepted with a button.
+2. Record the completed setup in `.bdlc/setup-state.md`: what was created, when, by whom, every Notion database id, every connector's status. This is the doctor's baseline.
+3. **Report exactly what it could not do as the user's to-do.** One list, each line the item, why the session could not do it (a connector not authorized, a teamspace needing an admin, a repo the account cannot create), and the precise action the human takes, delivered to the button where possible. An empty list is stated as empty.
+4. Tell the human the one sentence that matters: "Venture is wired. Say 'run intake' if there are old documents to comb, or 'start bdlc' to begin discovery."
+
+The final report's shape:
+
+> Setup for Harbor Lane.
+>
+> Created: repo acevans82/harbor-lane (private), docs scaffold, .bdlc/config.md, CLAUDE block, BDLC page in Notion, 10 databases, Ventures row, registry row.
+> Already existed (unchanged): gh auth, Notion connector, QuickBooks connector.
+>
+> Your to-do (the session could not do these):
+> - Authorize the Pipedrive connector: <link>, press Allow. Until then, pipeline counts are operator-reported.
+>
+> Doctor: green.
+>
+> **Next:** say `run intake` if there are old documents to comb, else `start bdlc`.
+
+## Hard rules
+
+1. **Probe before create, verify after create.** Idempotent always; a re-run against a healthy venture changes nothing and says so.
+2. **Highest rung wins.** Never send the human to a browser for something `gh` or a Notion MCP call can do.
+3. **Consent buttons are the human's.** OAuth grants and workspace invites are delivered to the button with everything pre-filled; never worked around.
+4. **Never write into the owner's other Notion systems.** The only permitted write outside the BDLC page is the one optional link on the owner's Ventures row in item 12, and only after a button.
+5. **Never overwrite.** Templates land only where nothing exists; the CLAUDE block appends; config edits are surgical.
+6. **Notion is required, everything else optional.** A venture with Notion unreachable finishes setup in repo-only mode with a loud warning in the final report and `notion: not connected` in config; bdlc-doctor nags until it is fixed.
+7. **Human gates are buttons.** Private or public repo, adopt or create a near-match database, add or skip the Recall bridge: always clickable options, never "go click X in Notion."
+8. No em-dashes.
+9. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per NDLC's `references/next-step.md` doctrine. Turns ending in buttons are exempt.
+10. **Cite and define (every turn).** No bare IDs or rule names in prose for the human; every mention carries its gist, per `references/cite-and-define.md` (plugin root). Business terms get their plain-English gloss from `references/plain-english.md`.
+
+## Outputs summary
+
+- Venture repo at the named path with `docs/` scaffold, `.bdlc/config.md`, `.bdlc/setup-state.md`, and the BDLC block in `CLAUDE.md`
+- Notion: the BDLC top-level page or teamspace, ten databases per `references/notion-schema.md`, one Ventures row
+- `~/.claude/bdlc/registry.md` with this venture's row
+- Connector status for Notion, Pipedrive, QuickBooks, Calendar, Drive recorded in config
+- The final report: what was created, what already existed, and the user's to-do list
+
+## What this skill does NOT do
+
+- Does not run intake or discovery (it ends where they begin).
+- Does not diagnose a previously working venture (bdlc-doctor).
+- Does not create Phases, Epics, Assumptions, or Metrics rows (discovery and scoping do, at their time).
+- Does not create the Notion teamspace itself when the workspace plan makes that admin-only; it adopts one the human creates or falls back to a top-level page.
+- Does not touch the owner's Recall or any other Notion database beyond the single optional bridge link.

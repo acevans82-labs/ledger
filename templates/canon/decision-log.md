@@ -1,0 +1,44 @@
+# Decision log: {{venture_name}}
+
+<!-- docs/governance/decision-log.md. Brief section 4. What, why, tier, who decided,
+date. Append-only; never rewrite an entry - add a new one that supersedes it. Mirrored
+to the Notion Decisions database (one row per entry; file authoritative). The operator
+learns from reading this, so the "why" is written for a learner, not as a receipt. -->
+
+- Entries: {{n}} | proposed {{n}} | awaiting review {{n}} | decided {{n}} | superseded {{n}}
+
+## Entry format
+
+```
+## D-{{nnn}} {{short title}}
+- Date: {{YYYY-MM-DD}}
+- Tier: {{decide-and-inform | decide-with-review | escalate}}
+- Status: {{proposed | awaiting-review | decided | superseded by D-nnn}}
+- Proposed by: {{name}}
+- Decided by: {{name(s)}} on {{date}}
+- Epic: {{N.M title | none}}
+- Cost: {{amount or none}} | Reversible: {{yes cheaply | yes at cost | no}}
+- What: {{the decision in one or two sentences}}
+- Why: {{the reasoning, including the option NOT taken and why}}
+- Leans on: {{A-nn, A-nn | none}}
+- Review note (mentor, with-review and escalate only): {{approve | revise: ... | escalate: ...}}
+- What the operator learns: {{one line, written for the learner}}
+```
+
+## Entries
+
+## D-001 {{title}}
+- Date: {{...}}
+- Tier: {{...}}
+- Status: {{...}}
+- Proposed by: {{...}}
+- Decided by: {{...}}
+- Epic: {{...}}
+- Cost: {{...}} | Reversible: {{...}}
+- What: {{...}}
+- Why: {{...}}
+- Leans on: {{...}}
+- Review note: {{...}}
+- What the operator learns: {{...}}
+
+<!-- next entry appends here -->

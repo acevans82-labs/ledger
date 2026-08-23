@@ -1,0 +1,169 @@
+---
+name: bdlc-closeout
+description: The phase gate for a BDLC venture. Confirms every epic in the phase is accepted, parked, or killed; computes every gate metric against its target with its source (agent-observed or operator-reported); runs the kill-criteria check; drafts the investor brief via bdlc-readout; runs the go/no-go with the three gates (operator, mentor, investor - buttons in session, one per person, recorded in the decision log at the escalate tier); drafts canon and governance patches for human review (canon is read-only otherwise); runs the decision-rights graduation review (what moves from decide-with-review to decide-and-inform); writes docs/phase-N/closeout.md; runs the look-back/look-forward that feeds the next phase's scoping; flips the Notion phase to closed and the next phase to scoped. Use when the user says "close out phase N", "phase gate", "run the gate for phase N", "finish phase N", "wrap up phase N", "phase N is done", "are we through the gate", "go/no-go on phase N", or when every epic in a phase has left the active states.
+---
+
+# BDLC-Closeout Skill
+
+## Purpose
+
+Run the phase gate. In NDLC, closeout is non-gating because a merged, hardened branch has already proved itself. In BDLC the phase gate IS the gate: principle 4 of the brief ("done is not worked") means a phase advances on gate metrics, decided by the people who hold the tier, not on the fact that everyone was busy. The investor funded a stage; this skill is where the stage is judged.
+
+Three things happen here and nowhere else: the gate metrics are scored against targets with their sources exposed; the three humans each press their own button; and the decision-rights graduation is reviewed, which is the mentorship progress bar made visible. Around those, the familiar bookkeeping: canon patches drafted for review, a closeout document, and the look-back/look-forward that the next phase's bdlc-scoping starts from.
+
+## Trigger phrases
+
+See the frontmatter. "Close out phase N" and its variants run the full flow. "Are we through the gate" / "gate status" runs Steps 1-3 and reports without asking for votes. A phase already `closed` in Notion gets a one-line "Phase N closed on DATE; summary at docs/phase-N/closeout.md" and stops.
+
+## Inputs
+
+- `docs/phase-plan.md` - gate metrics and targets for phase N, kill criteria and their deadlines, target dates, the outline of phase N+1.
+- `docs/phase-N/prd-phase-N.md` - the locked PRD.
+- Every `docs/phase-N/epic-M/` artifact: epic prompt, plan.md (with its `## Critic Pass N` history), acceptance.md, deviations.md.
+- `docs/canon/*.md` - the canon set, especially `kpis.md`, `economics.md`, `assumptions.md`, `investment-thesis.md`.
+- `docs/governance/decision-rights.md`, `raci.md`, `operating-rhythm.md`, `decision-log.md`.
+- `.bdlc/config.md` - people and roles by name, tiers, cycle cap.
+- Notion via the Notion MCP connector: the Phases row, every Epics row in phase N, Metrics, Assumptions, Decisions, Readouts. Notion is ground truth for STATE; the repo is ground truth for CONTENT.
+- QuickBooks and Pipedrive if connected (actuals for money and pipeline metrics); Calendar if connected (the gate meeting date).
+
+## Process
+
+### Step 1: Confirm phase state
+
+1. Via Notion, list every epic in phase N with its state. Every epic must be in a terminal state: `accepted`, `parked`, or `killed`.
+2. If any epic is still active (`scoped` through `waiting-external`): list them with owner, state, and days in state, and say "Phase N still has open epics. Accept, park, or kill each one first (bdlc-acceptance to accept; bdlc-replan to park or kill)." STOP. An epic in `waiting-external` past its time-box is a candidate for its done-enough rule; say so, but the call belongs to acceptance, not here.
+3. Set the Notion phase to `gate-pending` if it is still `active`. Announce the date and, if Calendar is connected, the gate meeting.
+
+### Step 2: Score the gate metrics
+
+For each gate metric in `docs/phase-plan.md` for phase N:
+
+1. Pull the current value from its declared source. `agent-observed` metrics come from Notion Metrics, Pipedrive, QuickBooks, or a direct check (a site is live, a document exists). `operator-reported` metrics come from the latest Metrics row the operator reported; if none is fresher than the last readout, ask the operator now, one question at a time, and record the answer with their name.
+2. Compare to target: met / not met / partially met, with the number and the source on the same line.
+3. Never upgrade a source. An operator-reported "three contractors agreed" is never presented as observed. If an agent-observed metric has no connector to observe it, say "cannot observe; operator reports" and treat it as reported.
+
+Then the **kill-criteria check**: for each kill criterion in the phase plan (the result that says stop, and by when), state plainly whether it fired. A fired kill criterion does not auto-kill the venture; it forces the go/no-go to include "stop" as a named option with the criterion quoted.
+
+Then **money**: spend vs the phase budget, burn (operator hours x rate from config, plus cash spend), runway remaining, and the investment thesis's payback claim for this phase against what happened. Sources on every number.
+
+### Step 3: The investor brief
+
+Invoke bdlc-readout to draft the phase-gate readout and the investor brief (burn vs budget, KPIs vs gate metrics, decisions needing the investor, asks). The brief is the document the three humans look at for the go/no-go. Offer a bdlc-critic spar on the brief before the gate ("spar the gate brief") - recommended when a kill criterion is near or the numbers are mostly operator-reported.
+
+### Step 4: Go/no-go - three gates, three buttons
+
+Present the scored metrics, the kill-criteria result, the money line, and the brief. Then ask each person for their call, by name and role, with buttons:
+
+- **Operator ({{name}})**: GO / GO WITH CONDITIONS / NO-GO / STOP THE VENTURE
+- **Mentor ({{name}})**: the same four
+- **Investor ({{name}})**: the same four - the investor's button is the one that commits the next phase's capital
+
+Rules for the vote:
+
+1. Every gate is recorded even when one person holds two or three roles: a solo founder presses three buttons and reads the brief three times, as operator, as mentor, as investor. The skill addresses each role by name and records which role answered.
+2. If a person is not in the session, record their vote as PENDING with the channel the operator will use to get it, and park closeout at this step. Resume when the operator reports the answer ("Sam said go"), recorded as operator-reported with the date.
+3. GO WITH CONDITIONS requires the conditions in writing; they become criteria in the next phase's PRD and are handed to bdlc-scoping.
+4. NO-GO means the phase does not close: the skill asks what must change, records it, and routes to bdlc-replan (rescope this phase, extend its date, or change gate metrics at the investor's tier).
+5. STOP THE VENTURE is recorded, the phase is closed with outcome `stopped`, and the skill writes the closeout document as a post-mortem. No look-forward.
+
+Every vote lands in `docs/governance/decision-log.md` and the Notion Decisions database as one entry: "Phase N gate", tier `escalate`, who decided (all three), outcome, date, the metrics line that justified it.
+
+### Step 5: Canon and governance patches (human-reviewed)
+
+Canon is read-only everywhere else in BDLC; here it is patched, surgically, with the human's click on each patch.
+
+1. Read the PRD, every epic's plan, critic passes, acceptance record, and deviations log.
+2. Identify drift: what the phase learned that canon does not yet say. Common kinds: a market claim in `market.md` contradicted by calls; an offer or price change in `offer.md`; unit economics in `economics.md` now measured rather than assumed; a regulatory fact in `legal-regulatory.md`; an assumption in `assumptions.md` that should flip to confirmed or refuted with its evidence; a thesis claim in `investment-thesis.md` that held or did not; a RACI row that turned out wrong in practice.
+3. Draft each patch as a surgical diff: file, exact text added or changed, reasoning (which epic surfaced it). Current truth only; the history goes in the closeout doc.
+4. Present each patch with Accept / Modify / Reject buttons. The mentor reviews canon patches; the investor reviews any patch to `investment-thesis.md` or to deal terms.
+5. Apply accepted patches and mirror assumption status changes to Notion Assumptions. Log the set under "Canon patches" in the closeout doc.
+
+If nothing drifted, say so. Do not manufacture patches.
+
+### Step 6: Decision-rights graduation review
+
+Read `docs/governance/decision-rights.md` and every decision-log entry from phase N tagged `decide-with-review`. For each category of with-review decision the operator made this phase, ask the mentor, one at a time, in plain words: "Kira made N decisions about {{category}} this phase; you approved all of them without changes. Graduate this category to decide-and-inform?" Buttons: Graduate / Keep with review / Tighten to escalate.
+
+Each graduation is a patch to `decision-rights.md` (Step 5's review rules apply; the mentor decides) and a decision-log entry at the mentor's tier. Report the progress bar: categories at each tier now vs at discovery, and what graduated this phase. This is the mentorship outcome made measurable; it is never skipped, even when the answer is "nothing graduates yet".
+
+### Step 7: Write the closeout document
+
+Write `docs/phase-N/closeout.md`:
+
+```
+# Phase N Closeout
+
+**Phase:** {{name}}   **Started:** {{date}}   **Gate:** {{date}}   **Outcome:** GO / GO WITH CONDITIONS / NO-GO / STOPPED
+
+## Gate metrics
+| Metric | Target | Actual | Source | Met |
+
+## Kill criteria
+- {{criterion}}: fired / did not fire
+
+## Money
+Budget, spend, burn, runway, payback vs thesis - with sources.
+
+## Epics
+- Epic N.M {{name}} ({{type}}, {{owner}}): accepted {{date}} / parked ({{why}}) / killed ({{why}})
+
+## The vote
+Operator / Mentor / Investor - each vote, conditions, date. Decision-log pointer.
+
+## Canon and governance patches applied
+## Decision-rights graduation
+## What the operator learned (rolled up from every epic's "what the operator learns here")
+## Open items carrying into Phase N+1 (each with its Notion pointer)
+## Look-back / look-forward (Step 8)
+```
+
+### Step 8: Look-back / look-forward
+
+Walk three questions with the operator and mentor, grounded in the artifacts:
+
+1. **What materially changed in the world while running this phase?** Assumptions confirmed or refuted, partners who said yes or no, costs that differed, rules discovered.
+2. **Do the goals still hold?** Reread `docs/canon/goals.md` by horizon and the investment thesis against what the phase measured. Name any goal weakened, strengthened, or obsolete.
+3. **Do the remaining phases and their gate metrics still make sense, in content and order?** Phase N+1 epic by epic; later phases in outline.
+
+Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of proposed changes handed to bdlc-replan with the why (closeout never edits the roadmap itself). Either way the section is written into the closeout doc; it is a declared input to bdlc-scoping for phase N+1.
+
+### Step 9: Notion and handoff
+
+1. Set the Notion phase N row to `closed` (or `stopped`), with the outcome, gate date, and closeout doc path.
+2. Set phase N+1 to `scoped` if the roadmap holds or replan settled it; leave it untouched when NO-GO sent the phase back.
+3. Mark the phase-gate Readouts row delivered with the audience and date.
+4. End with the footer: "scope phase N+1" (bdlc-scoping), or the replan phrase when the look-forward demanded changes, or "Next: nothing" when the venture stopped.
+
+## Hard rules
+
+1. **The gate is real.** No phase closes without the three votes recorded. A missing person is PENDING, not assumed.
+2. **Agents score, humans report.** Every metric on the gate table carries its source; sources are never upgraded; unobservable metrics are asked for, never estimated.
+3. **Canon patches are human-reviewed and surgical.** Drafting is the skill's; accepting is the mentor's (investor for thesis and deal terms). Never rewrite a canon file.
+4. **Gate metrics change only at the investor's tier**, and only through bdlc-replan. This skill reports them as written.
+5. **Graduation review is mandatory**, even when nothing graduates.
+6. **Look-back/look-forward is mandatory**, even when the roadmap holds. Roadmap edits go through bdlc-replan only.
+7. **Notion is written by the session, never hand-edited.** State flips and pointers here; content in the repo. No Notion: repo-only with a loud warning, and the vote still happens in session.
+8. **Plain English.** Gate metric, kill criterion, burn, runway, tier, graduation: defined from `references/plain-english.md` on first use and whenever asked.
+9. **No em-dashes.**
+10. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): End every human-facing turn with the single next human action as the absolute last content; "Next: nothing" plus what will ping them when idle is correct. Turns ending in buttons are exempt.
+11. **Cite and define (every skill, every human-facing turn).** Never a bare Notion row ID, epic number, metric name, criterion number, or rule name in prose for the human: link plus one-clause identity for every epic, target plus source for every metric, briefest gist for every rule - on every mention. Full doctrine: `references/cite-and-define.md` (plugin root).
+
+## Outputs
+
+- Scored gate-metric table with sources; kill-criteria result; money line
+- Phase-gate readout and investor brief via bdlc-readout (`docs/readouts/`)
+- Three recorded votes in `docs/governance/decision-log.md` and Notion Decisions
+- Accepted canon and governance patches, with assumption status mirrored to Notion
+- `docs/governance/decision-rights.md` graduation patches and the progress bar
+- `docs/phase-N/closeout.md` including the look-back/look-forward
+- Notion: phase N `closed` or `stopped`; phase N+1 `scoped` when decided
+- (If applicable) a change list handed to bdlc-replan
+
+## What this skill does NOT do
+
+- Does not accept, park, or kill epics (bdlc-acceptance accepts; bdlc-replan parks and kills).
+- Does not scope the next phase (bdlc-scoping, starting from this skill's look-forward).
+- Does not edit the roadmap, renumber, or change gate metrics (bdlc-replan, with the investor's tier for metrics).
+- Does not send the investor brief to anyone (the operator delivers; bdlc-readout logs it).
+- Does not run the critic itself (it offers a spar on the brief; bdlc-critic runs it).
+- Does not touch NDLC repos (a Build epic's software was accepted through NDLC before the epic reached `accepted`).

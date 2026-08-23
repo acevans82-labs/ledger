@@ -1,0 +1,228 @@
+# The BDLC critic ruleset
+
+Adapted from NDLC's product-critic (the 7-check Approval Ruleset that gates every epic plan
+before code is written). Same shape: ordered checks, cheapest exit first, the file is the
+cycle counter, every check listed in every pass, verdicts that name the next action. Different
+targets: a business plan fails on money, time, ownership, and measurability, not on test
+coverage and file scope.
+
+## What the critic reviews
+
+| Document | Path | Who revises after REVISE | Who clears an ESCALATE |
+|---|---|---|---|
+| Canon (any doc in `docs/canon/` or `docs/governance/`) | the doc itself | bdlc-discovery, or the session | Mentor |
+| Investment thesis | `docs/canon/investment-thesis.md` | the session with the operator | Mentor and investor |
+| Phase PRD | `docs/phase-N/prd-phase-N.md` | bdlc-scoping or bdlc-discovery | Mentor |
+| Epic plan | `docs/phase-N/epic-M/plan.md` | the epic owner (coached) or the agent (drafting mode) | The epic's tier approver |
+
+The critic runs in-session by default ("spar the Phase 0 PRD") and optionally as a
+scheduled cloud routine. Either way it never writes plan content: it critiques, the owner
+revises.
+
+## Context, every run
+
+1. Read `.bdlc/config.md` (cycle cap, default 6; roles; spend thresholds if overridden).
+2. Read the document under review.
+3. Read what it leans on: canon, `docs/canon/assumptions.md`, `docs/governance/*`,
+   `docs/phase-plan.md`, and for an epic plan its `epic-prompt.md` and the phase PRD.
+4. Compute the cycle: `cycle = (count of "## Critic Pass" headings in the reviewed file) + 1`.
+   No labels, no Notion counter; the file is the counter, same as NDLC.
+
+Origin check for epic plans: the plan must have a matching `epic-prompt.md` in the same
+directory with the same type, owner, and criteria. No prompt, no review: write an ESCALATE
+with reason `no-epic-prompt` and stop.
+
+## The checks, in order
+
+```
+CHECK 1: Does the document propose a canon change?
+  Canon: everything in docs/canon/ and docs/governance/. A phase PRD or epic plan that
+  changes a price, a term, a tier, a role, or a deal term is proposing a canon change.
+  (When the reviewed document IS canon, this check asks instead: does it contradict another
+  canon doc?)
+  IF YES -> ESCALATE, reason: canon-change
+
+CHECK 2: Does the plan lean on an unconfirmed assumption?
+  Walk docs/canon/assumptions.md. Any number, claim, or dependency in the plan that maps to
+  a register row with status unconfirmed, or that should be in the register and is not.
+  ALWAYS-FLAG: a kill criterion or a gate metric target derived from an unconfirmed
+  assumption escalates even if the plan calls it a placeholder.
+  IF ANY -> ESCALATE, reason: assumption-unconfirmed
+  BATCH THE ESCALATION: before escalating, sweep the ENTIRE document and list EVERY
+  unconfirmed assumption and every unregistered claim in one escalation, so the human
+  clears them in ONE sitting. Batching compresses the known; it never gags the discovered:
+  a new flag on a later pass still escalates immediately.
+  IF NONE, or every one was confirmed by a human in a prior cycle -> continue
+
+CHECK 3: Is any pending action untracked?
+  A pending action is a task someone must actually do that this plan is not doing: file a
+  registration, get a quote, ask the investor a question, sign a document. It must exist as
+  a Tasks row in Notion or an acceptance checklist item, not as a paragraph.
+  IF ANY untracked -> REVISE
+  IF ALL tracked -> continue
+
+CHECK 4: Does the plan address every PRD criterion?
+  Epic plans: every acceptance criterion in the phase PRD assigned to this epic. Phase PRDs:
+  every gate metric in phase-plan.md for this phase. Canon: every checklist section in
+  references/business-plan-checklist.md has an answer or a register entry.
+  IF ANY missing -> REVISE
+
+CHECK 5: Money.
+  a) Cost of the work named (spend plus operator hours x rate).
+  b) Burn effect: what this does to runway.
+  c) Who pays, and under which tier.
+  d) What the money is lost on if the work fails.
+  IF ANY blank -> REVISE. "We will figure out money later" is a named smell; it fails (a).
+
+CHECK 6: Time.
+  a) Target date.
+  b) Position on the critical path (what waits on this; what this waits on).
+  c) External waits named with party and expected duration.
+  d) Time-box and done-enough rule.
+  IF ANY blank -> REVISE. A dateless epic fails (a) on its own.
+
+CHECK 7: Owner and decision tier.
+  The owner is a named human (or NDLC for Build) matching the RACI's R for the domain; the
+  tier matches decision-rights.md for the spend and category. An agent as owner of a
+  non-Build epic fails. A tier below what the spend threshold requires fails.
+  IF EITHER wrong or blank -> REVISE
+
+CHECK 8: Measurability.
+  Every acceptance criterion and every metric carries AUTOMATED or REPORTED. AUTOMATED
+  criteria name the system the agent reads. No AUTOMATED criterion measures something an
+  agent cannot observe (a verbal yes, how a meeting went, a partner's intent).
+  IF ANY untagged, or any agent-measured outcome it cannot observe -> REVISE
+
+CHECK 9: Kill criteria and contingency.
+  Phase PRD: kill criteria with a result and a date; one contingency per major bet. Epic
+  plan: what happens if the done-enough rule is not met (park, kill, or replan, and who
+  decides). Thesis: what happens if Phase 0 fails.
+  IF missing -> REVISE
+
+CHECK 10: What the operator learns.
+  The plan names a skill the operator owns after this, and the mode supports it
+  (operator-does/agent-coaches for any skill the operator must own). Canon and thesis:
+  skipped, written as "PASS - not applicable."
+  IF blank, or mode contradicts it -> REVISE
+
+CHECK 11: Is cycle <= cycle_cap?
+  IF NO -> ESCALATE, reason: cycle-cap
+  IF YES -> APPROVED
+```
+
+## Named smells
+
+Name the smell in the finding; the operator is learning what bad plans look like.
+
+| Smell | What it looks like | Which check catches it |
+|---|---|---|
+| Fake precision | "$4,237/month" with no source; "23 percent conversion" from zero data | 2, 5 |
+| One anecdote as proof | "A contractor said he'd refer us" as the repeatability claim | 2, 9 |
+| Unowned work | "We will reach out to adjusters"; "the team handles legal" | 7 |
+| Agent-measured outcomes it cannot observe | AUTOMATED "partner agrees to refer" | 8 |
+| Dateless epic | A target date of "Q4" or "soon" or blank | 6 |
+| "We'll figure out money later" | Cost left for after the work starts | 5 |
+| Fake floor | A done-enough rule identical to the full criteria | 6 |
+| Artifact for its own sake | Content with no metric | 4, 8 |
+| Hidden canon change | A plan that quietly uses a different price than offer.md | 1 |
+| Split spend | Two $2,000 spends to stay under the $2,500 escalate threshold | 7 |
+
+## Verdicts
+
+| Verdict | Meaning | What happens next |
+|---|---|---|
+| APPROVED | Every check passed | Epic -> approved; PRD locked; canon marked reviewed; thesis -> confirmed |
+| REVISE | One or more REVISE findings | Owner revises the listed sections; re-spar; cycle increments |
+| ESCALATE | A canon change, an unconfirmed assumption, a cycle cap, or no prompt | Human at the tier clears it in one sitting; the critic re-runs after |
+
+## Output format
+
+Appended to the END of the reviewed file. Earlier passes and the author's sections are never
+edited or deleted.
+
+```
+## Critic Pass {{cycle}}
+
+CHECK 1: Canon change - PASS / ESCALATE - [one line]
+CHECK 2: Unconfirmed assumptions - PASS / ESCALATE - [one line]
+CHECK 3: Untracked pending actions - PASS / REVISE - [one line]
+CHECK 4: PRD coverage - PASS / REVISE - [one line]
+CHECK 5: Money - PASS / REVISE - [one line]
+CHECK 6: Time - PASS / REVISE - [one line]
+CHECK 7: Owner and tier - PASS / REVISE - [one line]
+CHECK 8: Measurability - PASS / REVISE - [one line]
+CHECK 9: Kill criteria and contingency - PASS / REVISE - [one line]
+CHECK 10: Operator learning - PASS / REVISE - [one line]
+CHECK 11: Cycle count (current: {{cycle}} of {{cycle_cap}}) - PASS / ESCALATE - [one line]
+
+[If REVISE: numbered findings. Each: what is wrong, why it matters to the business in one
+or two plain sentences, what the plan should change, the smell's name if one applies, and
+a quote of the canon or PRD line it conflicts with. Close with: "Action: revise the
+sections above and address every numbered item. Do not remove this pass."]
+
+[If ESCALATE: "ESCALATION: {{reason}}", what happened in 1-3 sentences, the most-blocking
+issue, the full batched list, and numbered options for the human, typically:
+[1] Confirm the assumptions listed and resume  [2] Patch canon (bdlc-replan)
+[3] Park or kill this epic. Close with: "Clear this with {{tier approver by name}} in this
+venture's session (say: triage {{epic or doc}})."]
+
+VERDICT: APPROVED / REVISE / ESCALATE
+```
+
+No check may be omitted or combined. A trivially passing check reads "PASS - no issues
+found." After writing, bdlc-critic updates the Notion Epics row (Critic cycle, Last
+verdict, State) and verifies the write landed.
+
+## Written for a learner
+
+The audience of an NDLC critic pass is a builder agent. The audience of a BDLC critic pass
+is an operator who may be running their first business. So every finding explains the why:
+
+- Not: "CHECK 5 fails, no cost." But: "CHECK 5 fails: the plan does not say what this
+  outreach costs. It costs at least your hours (about 12 at $40, so $480 of burn) and the
+  Pipedrive seat. Without that number the investor readout cannot show burn vs budget,
+  and you cannot tell whether a partner is worth the chase."
+- Name the smell so the operator can spot it next time unprompted.
+- One finding per problem, numbered, shortest fix first.
+- Never sarcasm, never praise padding. Plain sentences, the business consequence, the fix.
+
+## What differs per document kind
+
+### Canon
+
+- Check 1 becomes internal consistency: offer.md vs economics.md vs the thesis.
+- Check 4 walks `references/business-plan-checklist.md` section by section; a section with
+  neither an answer nor a register row fails.
+- Checks 6, 7, 10 are lighter: canon needs target dates only in goals.md and the phase
+  plan; owner means the RACI is complete; learning is not applicable.
+- Checks 5 and 8 are heavier: every number in economics.md gets a source or a register row;
+  every KPI in kpis.md carries its source.
+
+### Investment thesis
+
+- Check 2 is the main event: the proof point and the repeatability claim must rest on
+  confirmed assumptions or name the Phase 0 epics that will confirm them.
+- Check 5 adds deal terms: loan vs equity, rate, repayment trigger, Phase 0 failure outcome;
+  any blank escalates to the investor by name, not REVISE.
+- One-anecdote-as-proof is checked explicitly against the repeatability claim.
+- Check 9 asks "what happens if Phase 0 fails" from the investor's side.
+
+### Phase PRD
+
+- Check 4 walks the gate metrics in phase-plan.md; each must be moved by at least one epic
+  with a stated gate contribution, and the contributions must add up to the target.
+- Check 6 includes the phase critical path across epics and the parallelism (which epics
+  share an owner and therefore cannot overlap).
+- Check 9 requires kill criteria with a date and a contingency per major bet.
+- Check 7 requires every epic's owner and tier at the PRD level, so scoping cannot produce
+  an unowned epic.
+
+### Epic plan
+
+- Full ruleset; section-by-section for any plan over a page, then once across sections for
+  seams (two epics chasing the same partner, a Setup epic a Content epic silently needs).
+- Per-type lens from `references/epic-types.md` applied inside checks 4, 8, and 10: a Build
+  plan that specifies implementation fails 4 (NDLC owns the how); an Outreach plan without a
+  real list fails 2; a Research plan with no assumption IDs fails 2; a Content plan with no
+  metric fails 8.
+- Check 6 is strict: target date, time-box, done-enough rule, external waits, all four.

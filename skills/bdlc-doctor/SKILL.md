@@ -1,0 +1,122 @@
+---
+name: bdlc-doctor
+description: Preflight and diagnosis for a BDLC venture, in quick and full modes. Verifies .bdlc/config.md is present and complete (people and roles, decision tiers, cycle cap), the docs/ tree is present, the Notion connector is healthy and the BDLC teamspace and databases exist with the expected properties (probed via the Notion MCP), optional connectors (Pipedrive, QuickBooks, Calendar, Drive) reported as connected or absent, the registry entry is present, and no state is stale (epics in-review with no critic pass, waiting-external past its time-box, readouts overdue). Auto-fixes plain state, names exactly what it cannot, routes setup gaps to bdlc-setup. Use when the user says "run the doctor", "check the venture", "is bdlc healthy", "why is Notion out of sync", "something is stuck", at the start of every discovery, scoping, and solo kickoff, and in quick mode at the start of any session that claims a venture.
+---
+
+# BDLC-Doctor Skill
+
+## Purpose
+
+Answer one question fast: **can this venture's skills run end to end right now, against a Notion that tells the truth?** Green means yes. Anything else comes with the exact fix, applied automatically where the fix is plain state. The NDLC lesson this skill inherits: configuration and reality drift apart silently, and checking is always cheaper than the silent miss. The BDLC addition: state lives in Notion, written by sessions, and a session that crashed mid-write leaves an epic lying about itself until someone looks.
+
+## Trigger phrases
+
+In the frontmatter. "Run the doctor" is the full checkup. Quick mode is invoked by other skills (bdlc-solo's pre-flight, the venture's CLAUDE block at session claim), never scheduled by the human.
+
+## Inputs
+
+- `.bdlc/config.md` in the venture repo (people and roles, tiers pointer, cycle cap, rate, connector list, time-box default)
+- The `docs/` tree per the brief's canon set, and `CLAUDE.md` for the BDLC block
+- Notion via the MCP connector: the teamspace, the ten databases, and the venture's rows; `references/notion-schema.md` for the expected properties
+- `~/.claude/bdlc/registry.md` (every venture on this machine) and `~/.claude/bdlc/update-snooze`
+- Optional connectors named in config: Pipedrive, QuickBooks, Calendar, Drive
+- The installed plugin's `.claude-plugin/plugin.json` version and its git origin
+
+## The checkup (in order, cheapest first)
+
+Each check: probe -> if broken, auto-fix when it is plain state -> re-probe -> report. Never auto-fix anything with judgment in it (a tier threshold, a cycle cap, a person's role, a metric's source tag); flag those with the fix instead.
+
+| # | Check | Probe | On failure |
+|---|---|---|---|
+| 1 | `.bdlc/config.md` present and complete | read it; every role (operator, mentor, investor) names a person; tiers reference `docs/governance/decision-rights.md`; `cycle_cap` is an integer 1-12; `rate` present; connector list present | missing file -> bdlc-setup; missing role -> flag by name ("no investor named; a solo founder lists themselves"); insane values -> flag, never rewrite |
+| 2 | `docs/` tree present | the brief's canon set: `docs/canon/` (venture, goals, market, offer, economics, operations, legal-regulatory, investment-thesis, assumptions, kpis), `docs/governance/` (decision-rights, operating-rhythm, raci, decision-log), `docs/phase-plan.md` | missing whole tree -> bdlc-setup scaffold; missing individual canon files -> "discovery never finished; run bdlc-discovery" (never scaffold empty canon); missing `decision-log.md` alone -> create the empty file (auto-fix) |
+| 3 | Venture CLAUDE block | the venture repo's `CLAUDE.md` carries the BDLC block with a version stamp matching the installed plugin | absent: append from template (auto-fix); stale stamp: offer the sync (show the diff first) |
+| 4 | Notion connector alive | one cheap call (`notion-get-teams` or `notion-search` for the venture page) | re-auth via the connector prompt; absent connector -> loud warning "repo-only mode; every skill degrades" and bdlc-setup |
+| 5 | BDLC teamspace and databases | the teamspace (or top-level page) named in config exists; each of Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake exists with the properties in `references/notion-schema.md` (probe via `notion-fetch` on each data source and compare property names and types); the venture's row exists in Ventures | missing database -> bdlc-setup creates it (offer, not silent); missing property -> offer the `notion-update-data-source` fix, show it first; missing venture row -> bdlc-setup registers it |
+| 6 | Notion not polluting Recall | the BDLC databases are not inside any Recall database; the only bridge is one link from Recall's Ventures to the venture's BDLC page | flag; never move pages automatically |
+| 7 | Optional connectors | Pipedrive, QuickBooks, Calendar, Drive: one cheap read each, only for those listed in config | report CONNECTED / ABSENT. Absent is never a failure; a metric in `kpis.md` tagged agent-observed with no connector to observe it is flagged ("contractor count is agent-observed but Pipedrive is absent; it will be operator-reported until connected") |
+| 8 | Registry entry | `~/.claude/bdlc/registry.md` lists this venture (slug, repo path, Notion page, people, status) and matches config | append the entry (auto-fix, show it); mismatched people or path -> flag |
+| 9 | Stale state: in-review with no critic | every Notion epic in `in-review`: its plan file has at least one `## Critic Pass N` heading newer than the state change; count vs `cycle_cap` | no pass: "the critic never ran or the session died before writing the verdict; run bdlc-critic on {{epic}}"; at cap: the mentor owns it, say so |
+| 10 | Stale state: waiting-external past time-box | every epic in `waiting-external`: since-date plus time-box vs today | list each with the counterparty and the epic's done-enough rule; route to bdlc-acceptance (accept as-is) or bdlc-replan (park); never flip the state here |
+| 11 | Stale state: readouts overdue | `docs/governance/operating-rhythm.md` cadence vs the Notion Readouts log | list each with days overdue; route to bdlc-readout |
+| 12 | Notion/repo mirror consistency | every epic directory under `docs/phase-N/` and `docs/solos/` has a Notion row and vice versa; phase states in Notion match the phase plan's current phase; assumption statuses in `assumptions.md` match Notion Assumptions | orphan row or directory -> flag with both sides; status mismatch -> flag (Notion wins for state, repo for content) and name the skill that should have written the other side; never repair silently |
+| 13 | Plugin freshness | the bdlc plugin install directory vs its origin (`git fetch`, compare HEAD; offline: skip silently); respect `~/.claude/bdlc/update-snooze` | BEHIND: offer "Pull it now (Recommended)" or "Remind me in 3 days" (writes the snooze); a live snooze silences the prompt; AHEAD: remind the owner to push; DIRTY: report, never pull |
+| 14 | Money sanity | `docs/canon/economics.md` has a budget for the active phase; `investment-thesis.md` has deal terms; config has the operator rate | missing -> flag; these are canon and change only through discovery or a reviewed patch |
+
+## Where findings go (the routing table)
+
+The doctor diagnoses; the owning skill acts. Every finding names its door:
+
+| Finding | Routes to | The phrase |
+|---|---|---|
+| Config, docs tree, CLAUDE block, teamspace, databases, registry missing | bdlc-setup | "set up bdlc" |
+| Canon files missing | bdlc-discovery | "start bdlc" / "begin business discovery" |
+| Epic in-review with no critic pass | bdlc-critic | "spar the plan for epic N.M" |
+| Epic at the cycle cap | the mentor, by name, reading the last verdict | none; a human reads |
+| Waiting-external past time-box | bdlc-acceptance (accept as-is) or bdlc-replan (park) | "accept epic N.M" / "park epic N.M" |
+| Readout overdue | bdlc-readout | "draft the {{kind}} readout" |
+| Mirror mismatch | the skill that owns that state transition (named in the finding) | re-run its last step |
+| Agent-observed metric with no connector | the operator reports it; bdlc-setup to connect | "connect Pipedrive" |
+| Plugin behind origin | the pull offer in check 13 | a button |
+
+## Quick mode: the session heartbeat
+
+Runs at the start of any session that claims a venture (the venture's CLAUDE block invokes it) and inside bdlc-solo's pre-flight. It exists because the full checkup only fires at kickoffs, and the human should never have to know the right time to run the doctor.
+
+- **Checks, cheap subset only:** 1 (config), 4 (Notion ping), 8 (registry), 9-11 (the three stale-state checks, against Notion only), 13 (freshness, snooze-respecting). Nothing that walks every database's schema.
+- **Silent when healthy.** All green produces zero output.
+- **Never blocks the work.** One line per finding with the exact fix; then the session proceeds with what it was opened for. A finding may recommend the full checkup; it never runs it unasked.
+- Auto-fix follows hard rule 2: plain state only.
+
+## The stuck playbook (when the human says "something is stuck")
+
+1. **Read the literal Notion state** for the epic (`notion-fetch` the row), not a memory of it. Then read the plan file's last `## Critic Pass` heading and the acceptance file. The two sides tell you which session dropped the ball.
+2. **Check for an unread verdict.** A critic pass that says REVISE or ESCALATE with no matching state change means the verdict landed in the file and nobody read it. The fix is reading it to the operator and the mentor, not re-running the critic.
+3. **Check the external wait.** `waiting-external` with a counterparty and a date is not stuck; it is waiting. Past the time-box it has a done-enough rule. Say which.
+4. **Check the tier.** A decision pending at `escalate` with the investor not in the loop is the commonest real stall in a business. Name the person and the question.
+5. **Only then suspect configuration:** a pruned connector, a renamed database, a moved page.
+
+## Output format
+
+```
+BDLC-Doctor - {{venture}} - {{date}}
+ 1. config ................. GREEN (operator Kira, mentor Avery, investor Sam; cap 6)
+ 2. docs tree .............. GREEN
+ 3. CLAUDE block ........... GREEN
+ 4. notion connector ....... GREEN
+ 5. teamspace/databases .... YELLOW - Epics missing property "waiting-external since"; fix offered
+ 6. recall separation ...... GREEN
+ 7. optional connectors .... Pipedrive CONNECTED / QuickBooks ABSENT / Calendar CONNECTED / Drive ABSENT
+ 8. registry ............... GREEN
+ 9. in-review stale ........ GREEN
+10. waiting-external ....... YELLOW - Epic 0.3 (contractor MOU) 18 days on Acme Restoration, time-box 14; done-enough: "two of three signed"
+11. readouts ............... RED - investor readout 9 days overdue; say "draft the investor readout"
+12. mirror consistency ..... GREEN
+13. plugin freshness ....... GREEN
+14. money sanity ........... GREEN
+Verdict: READY / READY WITH WARNINGS / NOT READY - {{the one thing to do first}}
+```
+
+Every YELLOW or RED carries its exact fix: a phrase to say, a bdlc-setup item, or a connector prompt. Never a vague "check your settings."
+
+On a standalone run the footer names only doctor-scoped actions: a fix just offered, the full checkup a quick finding recommended, a re-probe after a fix. Never "accept epic X", "run the gate", or a state flip, whatever state the checkup observed: state is reported as fact in the body, and the skill that owns that state carries its own next step. When nothing doctor-scoped remains: "Next: nothing" plus what will ping the human.
+
+## Hard rules
+
+1. Probe, never assume. Verify every auto-fix with a re-probe before reporting it fixed.
+2. Auto-fix plain state only (a missing decision-log file, a registry line, a CLAUDE block). Judgment-shaped breakage (tiers, caps, roles, sources, anything in canon) gets flagged with the fix, not applied.
+3. Never flip an epic, phase, decision, or assumption state. Stale state is reported and routed to the owning skill.
+4. Optional connectors are reported as connected or absent, never as failures.
+5. UNVERIFIED is an honest status (a database the connector cannot read, a page the session lacks access to). Green-on-faith is how days get lost.
+6. **Plain English.** Every term in a finding defined from `references/plain-english.md` on first use.
+7. **No em-dashes.**
+8. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): The single next human action as the absolute last content; "Next: nothing" plus what will ping them when idle is correct. Turns ending in buttons are exempt.
+9. **Cite and define (every skill, every human-facing turn).** Never a bare Notion row ID, epic number, criterion number, or rule name: link plus one-clause identity for every epic, briefest gist for every rule - on every mention. Full doctrine: `references/cite-and-define.md` (plugin root).
+10. **The standalone footer is doctor-scoped.** A state is a snapshot; the owning skill has context the doctor cannot see.
+
+## What this skill does NOT do
+
+- Does not create the teamspace, databases, repo scaffold, or registry from scratch (bdlc-setup; the doctor routes there and offers the individual fixes setup exposes).
+- Does not run the critic, acceptance, readouts, or the gate; it names which one is owed.
+- Does not touch epic, phase, decision, or assumption state.
+- Does not write canon or governance docs.

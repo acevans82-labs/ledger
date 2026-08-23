@@ -1,0 +1,112 @@
+# BDLC venture config
+
+Per-venture knobs. Set at setup (bdlc-setup interviews you), editable any time. This file is
+the source of truth: bdlc-doctor diffs it against the live Notion teamspace and connectors
+and offers to push fixes. Nothing here is secret - credentials for connectors live in the
+connector itself (MCP) or in a cloud environment's env vars, never in this file.
+
+## Venture
+
+- venture_slug: <one word, under 15 chars>
+  <!-- the venture's short name everywhere a human sees it: thread titles
+       ("{venture} · epic 0.2 home *"), the Ventures row in Notion, portfolio reports.
+       Defaults to the repo name; set explicitly when that is long or multi-word. -->
+- route: <fresh-idea | existing-business | takeover | turnaround>
+  <!-- chosen by bdlc-discovery; changes the emphasis of the interview, not the checklist. -->
+
+## People (one line each; roles are comma-separated; a person may hold several)
+
+- <name>: <operator|mentor|investor[,...]>, notify: <channels>
+  <!-- roles (brief section 3): operator = day-to-day execution, accepts epics, writes
+       readouts; mentor = coaching, reviews critic verdicts and look-backs, approves
+       decide-with-review decisions; investor = gates phases and capital, reads the
+       investor readout. A solo founder lists all three on one line - every gate still
+       runs, it just lands on the same person.
+       notify channels, comma-separated: notion (assign/@-mention on the Notion page ->
+       Notion mobile push; the mandatory spine, listed first) | smsalert:<countrycode+
+       number, no plus> | ntfy:<topic> | mcp:<connector>:<target>.
+       Example: "- Kira: operator, notify: notion, smsalert:15555550100" -->
+- <name>: mentor, notify: notion
+- <name>: investor, notify: notion
+
+## Decision tiers (brief section 4; mirrors docs/governance/decision-rights.md)
+
+- tier_decide_and_inform: spend_max=<amount>, categories=<list>
+  <!-- operator decides alone, logs it in the decision log, moves on.
+       Example: spend_max=250, categories=supplies,software-under-50-per-month,listing-copy -->
+- tier_decide_with_review: spend_max=<amount>, categories=<list>
+  <!-- operator proposes, the mentor approves BEFORE it goes live.
+       Example: spend_max=2500, categories=pricing,partner-terms,contracts,hiring-contractors -->
+- tier_escalate: categories=<list>
+  <!-- mentor + investor together; no spend cap because these are the capital and
+       structure calls. Example: categories=capital,entity,equity,kill-criteria,phase-gate.
+       Anything above tier_decide_with_review.spend_max is escalate by default. -->
+
+## Loop
+
+- cycle_cap: 6
+  <!-- max critic passes on any one document before the critic forces ESCALATE to a human.
+       The count is derived from "## Critic Pass N" headings in the reviewed file, never
+       from Notion state. -->
+- critic_venue: session
+  <!-- session (default) | routine. session = "spar the PRD" runs the critic in the open
+       thread. routine = the optional scheduled cloud critic (templates/routines/
+       routine-critic.md) also sweeps epics in state in-review. Both append to the file. -->
+
+## Burn (brief principle 6: money is first-class)
+
+- operator_rate: <number>
+  <!-- the operator's hourly rate for burn = hours x rate. Agreed with mentor and investor;
+       until agreed it is an unconfirmed assumption in docs/canon/assumptions.md. -->
+- currency: USD
+- hours_source: operator-reported
+  <!-- operator-reported (default; the operator logs hours in the readout) |
+       agent-observed:<connector> if a time tool is connected. An agent never guesses hours. -->
+
+## Notion (required; the state store and human surface - brief section 6)
+
+- teamspace_page_id: <id of the BDLC teamspace top-level page>
+- ventures_db: <database id>
+- phases_db: <database id>
+- epics_db: <database id>
+- tasks_db: <database id>
+- decisions_db: <database id>
+- assumptions_db: <database id>
+- metrics_db: <database id>
+- readouts_db: <database id>
+- partners_db: <database id>
+- intake_db: <database id>
+- venture_page_id: <id of this venture's row/page in ventures_db>
+  <!-- all filled by bdlc-setup from templates/notion/teamspace-setup.md; schema in the
+       plugin's references/notion-schema.md. One teamspace serves many ventures - every
+       row is tagged with this venture. -->
+
+## Connected systems (notion is required above; the rest are optional)
+
+- pipedrive: <off | on, pipeline_id=<id>, stages=<comma list of stage names that count as "partner signed">>
+  <!-- the CRM the agent reads for agent-observed pipeline metrics. -->
+- quickbooks: <off | on, realm_id=<id>>
+  <!-- books actuals for burn vs budget in readouts. -->
+- calendar: <off | on, calendar_id=<id>>
+  <!-- readout scheduling and time-box checks. -->
+- drive: <off | on, folder_id=<id>>
+  <!-- where intake found the pre-BDLC documents; where exported readouts are filed. -->
+
+## NDLC (for Build epics - brief section 1; see the plugin's references/ndlc-integration.md)
+
+- product_repos:
+  - <slug>: repo=<owner/repo>, ndlc_wired=<yes|no>, linear_project=<url or none>
+  <!-- one line per software product this venture owns. A Build epic hands its NDLC brief
+       to THAT repo ("start discovery" for a new product, "run a solo" for a change) and
+       accepts the merged result here. ndlc_wired=no means the Build epic's first task is
+       ndlc-setup in that repo. No entries = this venture has no software yet. -->
+
+## Readout defaults (mirrors docs/governance/operating-rhythm.md)
+
+- readout_day: <weekday for the weekly operator check-in, e.g. Monday>
+- investor_readout_day: <day of month, e.g. 1>
+- readout_draft_lead_hours: 24
+  <!-- the readout routine pre-drafts this many hours before the cadence slot. -->
+- readout_overdue_grace_hours: 48
+  <!-- after this the watchdog flags the readout as missed and notifies per People. -->
+- timezone: <IANA zone, e.g. America/New_York>

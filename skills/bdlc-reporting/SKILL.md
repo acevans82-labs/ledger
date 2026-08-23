@@ -1,0 +1,123 @@
+---
+name: bdlc-reporting
+description: Query BDLC venture status, read-only. Answers "where are we", "what's blocked", "what's waiting on someone outside and for how long", "burn vs budget and runway", "what readouts are due or missed", "decisions pending per tier", "which unconfirmed assumptions do live epics lean on", "ETA vs target dates and the critical path", and "portfolio across my ventures" (from ~/.claude/bdlc/registry.md). Notion is ground truth for state, the repo for content; mismatches are flagged, never silently fixed. Use when the user says "venture status", "where are we", "how's Harbor Lane doing", "what's blocked", "what are we waiting on", "burn", "runway", "how much have we spent", "what's due", "what did I miss", "pending decisions", "what needs Sam", "what's the ETA", "critical path", "portfolio status", "status across my ventures", or wants any status snapshot.
+---
+
+# BDLC-Reporting Skill
+
+## Purpose
+
+Pull venture state from Notion and the venture repo and present it in plain English, in your interactive Claude Code session. Replaces the standup and the "can you send me an update" text. Read-only: never modifies venture state, never fixes a mismatch, only names it.
+
+## Data sources, and who wins
+
+1. **Notion via the MCP connector (ground truth for STATE).** Ventures, Phases, Epics (state, owner, tier, target date, time-box, waiting-external since), Metrics (value, source, date), Decisions (tier, status), Assumptions (status), Readouts (delivered, to whom, when). Schema: `references/notion-schema.md`.
+2. **The venture repo (ground truth for CONTENT).** `docs/phase-plan.md` (gate metrics, targets, kill criteria, dates), `docs/phase-N/prd-phase-N.md`, `docs/phase-N/epic-M/plan.md` (count the `## Critic Pass N` headings for the cycle count; the file is the counter), `acceptance.md`, `deviations.md`, `docs/canon/economics.md` and `kpis.md`, `docs/governance/operating-rhythm.md`, `decision-rights.md`, `decision-log.md`, `docs/canon/assumptions.md`, `.bdlc/config.md` (people, rate, tiers, cycle cap, time-box defaults).
+3. **Optional connectors**, reported as connected or absent, never failed: Pipedrive (pipeline counts), QuickBooks (actuals, cash), Calendar (meetings, gate dates).
+
+**Where Notion and the repo disagree about state, Notion wins; about content, the repo wins.** An epic the repo's plan shows with six critic passes but Notion shows `planned` is a stale mirror: report the Notion state AND flag the mismatch ("Notion says Epic 1.2 is planned; its plan file carries 6 critic passes, which is the cycle cap. The mirror is stale - the session that ran the critic did not write Notion."). Never pick one side silently.
+
+## Trigger phrases
+
+In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / "waiting on" -> Section B; "burn" / "runway" / "spent" -> Section C; "due" / "missed" / "readouts" -> Section D; "decisions" / "what needs {{name}}" -> Section E; "assumptions" -> Section F; "ETA" / "critical path" / "dates" -> Section G; "portfolio" / "across my ventures" -> Section H.
+
+## Process
+
+### A. Ad hoc status
+
+1. Read `.bdlc/config.md` (people, cycle cap, time-box default, rate).
+2. Query Notion: the venture, its phases, every epic in the active phase.
+3. Read the phase plan and each active epic's plan file for cycle counts.
+4. Reconcile; flag any mismatch.
+5. Format, no more than ~12 lines:
+
+```
+{{venture}} status as of {{timestamp}}
+
+Phase {{N}}: {{name}}. Target {{date}} ({{days}} left). Health: green / yellow / red.
+Epics: {{accepted}}/{{total}} accepted; {{parked}} parked; {{killed}} killed.
+Active: {{epic}} ({{type}}, {{owner}}, {{state}}, {{days in state}}).
+Gate metrics: {{met}}/{{total}} met - {{metric}}: {{actual}} vs {{target}} ({{source}}) ...
+Money: spent {{x}} of {{budget}}; runway {{months}} at current burn.
+Blocked / waiting: {{count}} (Section B, one line each)
+Cycle pressure: {{any epic at critic passes >= cap-2}}
+Readouts: {{due / missed}}
+Mirror check: {{mismatches, or "Notion matches the repo"}}
+Next: {{next epic, or the gate}}
+```
+
+### B. What's blocked and what's waiting
+
+Blocked in BDLC means a human owes the epic something, or the world does. In order:
+
+1. **Epics in `in-review` with no fresh critic pass** (plan file's last `## Critic Pass` older than the config's review window, or no pass at all): the critic has not run, or its verdict was never read. Who un-sticks it: the mentor (verdict review) or the session that should run bdlc-critic.
+2. **Epics at the cycle cap** (critic passes = `cycle_cap`): escalated to the mentor by definition.
+3. **Epics in `waiting-external`**: on whom (the Notion field), since when, against the epic's time-box. Past the time-box: name the epic's done-enough rule from its prompt and say it is a candidate for acceptance-as-is or a park.
+4. **Epics past target date** in any active state.
+5. **Decisions pending** that a live epic names as a dependency (Section E logic).
+6. **Build epics waiting on NDLC**: the NDLC repo's state, read only as the brief's `references/ndlc-integration.md` describes; never drive the NDLC pipeline from here.
+
+One line per item: epic (linked, identified), what it waits on, how long, who un-sticks it.
+
+### C. Burn vs budget and runway
+
+1. Budget per phase from `docs/canon/economics.md`; deal terms and capital committed from `investment-thesis.md`.
+2. Cash spend from QuickBooks when connected (this phase, this month); otherwise the operator's latest reported spend from Notion Metrics, flagged as reported.
+3. Labor burn = operator-reported hours x the rate in config. Hours are never estimated.
+4. Runway = cash on hand / monthly burn. Say the month it runs out.
+5. Compare to the phase's budget line and the thesis's payback claim. Every number carries its source.
+
+### D. Readouts due and missed
+
+From `docs/governance/operating-rhythm.md` and Notion Readouts: each readout kind, last delivered (to whom, when), next due, missed by N days. Same computation bdlc-readout uses for "what did I miss"; this section only reports and points at bdlc-readout to draft.
+
+### E. Decisions pending, per tier
+
+From Notion Decisions and the decision log: every open decision grouped by tier, with the holder named in plain words from `decision-rights.md` ("decide-with-review: Kira proposes, Avery approves before it goes live"). For each: the question in one sentence, days open, which epic waits on it. Also report the graduation bar: categories at each tier now vs at discovery.
+
+### F. Assumptions unconfirmed that live epics lean on
+
+Cross `docs/canon/assumptions.md` (status, evidence) with each active epic's prompt and plan (the critic's check 2 names the assumptions a plan leans on). List every `unconfirmed` assumption with the live epics depending on it and any `refuted` assumption a plan still assumes. The second kind is red.
+
+### G. ETA vs target dates and the critical path
+
+1. Per active epic: target date, time-box, current state, days in state, external waits.
+2. The critical path: the chain of epics whose gate contributions the phase gate cannot pass without, ordered by dependency (from the PRD and epic prompts). Name the epic that is the long pole and why.
+3. ETA for the gate vs the phase target date, in plain words ("gate likely three weeks late; the long pole is the contractor program, waiting on two signatures for 12 days").
+
+### H. Portfolio (across every BDLC venture)
+
+The venture list comes from `~/.claude/bdlc/registry.md` (slug, repo path, Notion venture page, people, status), cross-checked against Notion Ventures - a venture in one list and not the other is itself a finding.
+
+1. Per venture, one line: phase N/total, epics accepted/total, active epic and state, health, gate ETA, runway.
+2. Attention: readouts delivered vs missed per venture in the window (default 30 days), decisions pending and their ages, epics in waiting-external.
+3. Money across ventures: burn and runway side by side; the operator's hours split across ventures when the same person operates more than one.
+4. Anomalies: a venture with no readout in two cadences, a kill criterion near in one venture only, a stale Notion mirror in exactly one venture.
+
+## Hard rules
+
+1. **Read-only against venture state.** Never write canon, PRDs, plans, Notion, or the decision log. No fixing stale mirrors, only flagging them. This skill writes no files at all.
+2. **Notion beats the repo for state; the repo beats Notion for content.** Never report one side's version of a mismatch without the flag.
+3. **Agents score, humans report.** Every number carries its source; a reported number is never presented as observed.
+4. **Optional connectors are reported, never failed.** "QuickBooks not connected; spend is operator-reported" is the whole message.
+5. **Tight prose, always timestamped.** Reports go stale fast.
+6. **Health colors** (cycle cap from `.bdlc/config.md`, default 6):
+   - Green: on track for the gate date, no blockers, no waiting-external past time-box, readouts current, cycle counts below 3.
+   - Yellow: gate at risk by under two weeks, or 1-2 blockers, or a waiting-external past time-box, or a readout missed once, or a cycle count at 3 to cap-1.
+   - Red: gate at risk by over two weeks, or a kill criterion near, or runway under two months, or a cycle count at cap, or a refuted assumption a live plan leans on, or a Notion/repo mismatch.
+7. **Plain English.** Every term defined from `references/plain-english.md` when it first appears in a report and whenever asked.
+8. **No em-dashes.**
+9. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): The single next human action as the absolute last content; "Next: nothing" plus what will ping them when idle is correct. Turns ending in buttons are exempt.
+10. **Cite and define (every skill, every human-facing turn).** Never a bare Notion row ID, epic number, metric name, criterion number, or rule name: link plus one-clause identity for every epic, target plus source for every metric, briefest gist for every rule - on every mention. Full doctrine: `references/cite-and-define.md` (plugin root).
+
+## Outputs
+
+- A chat response in your interactive session. No files, no Notion writes, no scheduled anything. An HTML artifact for the portfolio timeline only when the human asks for a chart.
+
+## What this skill does NOT do
+
+- Does not modify venture state (no Notion flips, no decision-log entries, no canon patches, no mirror repairs).
+- Does not draft readouts (bdlc-readout) or run the gate (bdlc-closeout).
+- Does not run on a schedule; a periodic digest is a scheduled routine built on bdlc-readout, not this skill.
+- Does not critique plans (bdlc-critic) or change the roadmap (bdlc-replan).
+- Does not read or drive NDLC pipelines beyond the read-only state check a Build epic needs.

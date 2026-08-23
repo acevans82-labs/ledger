@@ -1,0 +1,152 @@
+# BDLC
+
+**Business Development Life Cycle.** The agentic methodology for taking a business from
+idea (or hobby) to a real, operating venture - planned, adversarially reviewed, executed by
+people, scored by agents, and run entirely from Claude Code. The sibling of
+[NDLC v2](https://github.com/acevans82/ndlc-v2), the software methodology: same bones,
+different machinery.
+
+**The operating principle (inherited):** the human never leaves Claude Code. Every gesture
+is a word or a button. Notion holds the state and is what people read; the venture repo
+holds the canon and the plans; agents write both. Nobody hand-edits a database.
+
+**The four things BDLC adds that NDLC never needed:**
+
+1. **Three humans, three gates.** An *operator* runs the business and accepts epics, a
+   *mentor* reviews the critic's verdicts and approves with-review decisions, an
+   *investor* gates phases and capital. One person can hold all three; the gates still run.
+2. **Money and time are first-class.** Budget, burn, runway, the investor's deal terms,
+   target dates, and the critical path are canon, and the critic attacks them.
+3. **Agents score, humans report.** An agent computes what it can observe (CRM counts,
+   books, a live site). It never fills in what it cannot (a handshake, how a call went).
+4. **Done is not worked.** Epics close on acceptance; phases advance only on gate
+   metrics, decided by the people who hold that tier.
+
+And the one thing carried over as the heart of it: **the adversarial critic loop runs on
+everything** - canon, the investment thesis, every phase PRD, every epic plan - with a
+hard cycle cap and escalation to a human.
+
+## How the loop works
+
+1. **Intake** (optional, first): `run intake` combs the folders, spreadsheets, and docs
+   that already exist, inventories them, lands the keepers in the venture repo and
+   Notion, and pre-answers the interview so discovery never asks what you already wrote.
+2. **Discovery** (once per venture): route detection (Fresh Idea / Existing Business /
+   Takeover / Turnaround), a thesis sniff test, then the deep interview - goals by
+   horizon (financial *and* anecdotal), market, offer, economics, operations,
+   legal, roles, target dates, contingencies, kill criteria. Canon and the governance
+   docs get generated (Investment Thesis, Decision Rights, Operating Rhythm, RACI,
+   Assumptions Register, Decision Log), the critic spars them, then the phase plan,
+   Phase 0 PRD, and typed epic prompts land - critic-sparred again - and the first epic
+   kicks off with the operator told exactly what to do Monday morning.
+3. **Execution** (people, with agents): each epic has a type (Build, Outreach, Research,
+   Setup, Content, Finance/Legal), an owner, a decision tier, a target date, a time-box,
+   a done-enough rule, and a *what the operator learns here*. Agents draft, research,
+   prep lists and scripts, and score; the operator makes the calls. Build epics hand a
+   brief to NDLC in the product's own repo and wait for "commit" there.
+4. **Readouts** (on a cadence): `draft the investor readout` pulls the observed numbers,
+   asks the operator for the reported ones, and produces the one-pager. Misses get
+   flagged.
+5. **Acceptance** (per epic): observed criteria scored with evidence, reported criteria
+   asked one at a time with buttons, the named approver for the epic's tier says yes,
+   `accept` closes it.
+6. **Closeout** (per phase): gate metrics vs targets, kill-criteria check, investor brief,
+   the three go/no-go buttons, canon patches, decision-rights graduation (what the
+   operator now decides alone), look-back / look-forward into the next phase's scoping.
+
+```mermaid
+stateDiagram-v2
+    [*] --> scoped: scoping writes the epic prompt
+    scoped --> planned: operator + agent write the plan
+    planned --> in_review: "spar epic N.M"
+    in_review --> approved: critic APPROVED
+    in_review --> planned: critic REVISE (cap 6)
+    in_review --> escalated: critic ESCALATE -> mentor decides
+    escalated --> planned: mentor triages
+    approved --> in_progress: kickoff
+    in_progress --> waiting_external: a stranger has the ball (or NDLC has it)
+    waiting_external --> in_progress
+    in_progress --> accepted: "accept" (approver per tier)
+    in_progress --> parked: replan
+    in_progress --> killed: kill criteria / replan
+    accepted --> [*]
+```
+
+## Who does what
+
+| Moment | Who | You say |
+|---|---|---|
+| Wire the venture (once) | mentor or operator | "set up bdlc for Harbor Lane" |
+| Comb the old folders | operator, mentor coaching | "run intake" |
+| Discovery | operator answers, mentor may drive | "start business discovery" |
+| Attack a document | anyone | "spar the Phase 0 PRD", "critique the thesis" |
+| Scope a phase | operator + mentor | "plan phase 1" |
+| Accept an epic | operator (+ approver per tier) | "accept epic 0.3" |
+| Readout | operator | "draft the pipeline readout", "what readout is due" |
+| Phase gate | all three | "close out phase 0" |
+| Status | anyone | "venture status", "what's blocked", "burn" |
+| Change the plan | mentor (investor for gate metrics) | "replan", "pull epic 0.4 forward" |
+
+**Driver ≠ operator.** The mentor can drive the session while the operator answers. The
+skills address questions to the operator by name and record who actually answered, so
+the canon reflects the operator's thinking.
+
+## Skills
+
+| Skill | Purpose |
+|---|---|
+| `bdlc-setup` | Venture repo scaffold, `.bdlc/config.md`, the BDLC Notion teamspace and databases, registry |
+| `bdlc-doctor` | Preflight: config, Notion, connectors, stale state; auto-fixes plain state |
+| `bdlc-intake` | Inventory, classify, keep/merge/archive pre-existing content; pre-answer the interview |
+| `bdlc-discovery` | Route, sniff test, deep interview, canon + governance docs, critic spar, phase plan, Phase 0 PRD + epics, kickoff |
+| `bdlc-scoping` | Phase N PRD, typed epics with owners/dates/tiers, critic spar, Notion sync, NDLC handoff for Build epics, mid-phase gaps |
+| `bdlc-critic` | The adversarial review of any document: canon, thesis, PRD, epic plan |
+| `bdlc-acceptance` | Per-type acceptance; scored vs reported; approver per tier; "accept" |
+| `bdlc-readout` | Drafts every Operating Rhythm readout; flags misses |
+| `bdlc-closeout` | Phase gate, investor brief, canon patches, decision-rights graduation, look-back/forward |
+| `bdlc-reporting` | Read-only status, blocked, waiting-external, burn, readouts due, portfolio |
+| `bdlc-replan` | Roadmap surgery with hard pushback and renumber-and-reconcile |
+| `bdlc-solo` | One epic outside a phase through the same gates |
+
+## Where things live
+
+- **Venture repo** - `docs/canon/*`, `docs/governance/*`, `docs/phase-plan.md`,
+  `docs/phase-N/...`, `.bdlc/config.md`. Authoritative *content*. Critic passes append
+  to the document they reviewed; the file is the cycle counter.
+- **Notion, a dedicated BDLC teamspace** - Ventures, Phases, Epics, Tasks, Decisions,
+  Assumptions, Metrics, Readouts, Partners/People, Intake. Authoritative *state* and the
+  human reading surface. Isolated from every other Notion system the owner runs; one link
+  in, nothing out. Schema: `references/notion-schema.md`.
+- **Product repos** - wherever a Build epic's software lives, under NDLC.
+  `references/ndlc-integration.md` is the contract.
+
+## Getting started
+
+1. Install this plugin (it lives in the same local marketplace as `ndlc-v2`).
+2. In a new or existing venture repo: **"set up bdlc for <venture>."**
+3. **"run intake"** if there is prior material, then **"start business discovery."**
+
+## Requirements
+
+- Claude Code with the Notion connector authorized (required - state lives there)
+- Optional connectors that make agents able to *observe* more: Pipedrive (or your CRM),
+  QuickBooks, Google Calendar, Google Drive
+- `gh` CLI if any Build epic will hand off to NDLC, and the `ndlc-v2` plugin for those repos
+
+## Reference docs
+
+- `references/design-brief.md` - the spec every skill is written against
+- `references/ndlc-integration.md` - the BDLC/NDLC contract
+- `references/business-plan-checklist.md` - everything the interview must pull out
+- `references/governance.md` - decision rights, operating rhythm, RACI, registers, scored-vs-reported
+- `references/epic-types.md` - the six types and their acceptance shapes
+- `references/critic-ruleset.md` - the adversarial checks
+- `references/notion-schema.md` - the teamspace
+- `references/plain-english.md` - the operator's answer bank
+- `references/cite-and-define.md` - no bare IDs, ever
+- `templates/` - everything `bdlc-setup` installs into a venture
+
+## Versioning + changelog
+
+Every change bumps the version in `.claude-plugin/plugin.json` and lands an entry in
+`CHANGELOG.md` in the same edit - what shipped, and the decision behind it.

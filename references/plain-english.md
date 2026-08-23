@@ -1,0 +1,183 @@
+# Plain English: what every BDLC word means
+
+The answer bank for the operator. BDLC's operator may be new to business and new to agents;
+when a human asks any question this file covers ("what is canon?", "what does the critic
+want from me?", "where does my plan actually live?"), answer FROM this file, in these terms,
+and point at it. Every word gets a translation the first time it appears, and no answer
+assumes the reader has run a business or seen a repo.
+
+## The one mental model: a plan you can argue with
+
+A business plan is usually a document you write once and never open again. BDLC makes it a
+set of living files that an agent argues with, a person executes, and three humans check at
+three different gates. The words below are just the parts of that loop.
+
+## The venture
+
+Your business, as BDLC tracks it. One venture has one repo (a folder of files with a full
+history, stored on GitHub) and one page in Notion. "Harbor Lane" is a venture.
+
+## Canon
+
+The documents that say what is true about the business: what it is, who it serves, what
+it sells, what it costs to run, how it runs, what the law requires, and why an investor
+should fund it. Canon is written once in discovery, attacked by the critic, and only
+changed on purpose with a record of why. If a plan disagrees with canon, the plan is wrong
+until someone decides canon should change.
+
+## Discovery
+
+The interview. Once per venture, the agent asks you everything in the business plan
+checklist, section by section, and writes canon from your answers. If you do not know
+something, say so; the agent writes "unconfirmed" instead of making a number up. The
+person typing may not be you (your mentor may drive); the questions are still addressed to
+you by name and the record says who answered.
+
+## A phase
+
+A chunk of the plan with a goal you can measure and a date. Phase 0 is "prove the first
+thing works." A phase does not end when its work is done; it ends when its gate metrics
+hit their targets and the people who hold that decision say so.
+
+## A PRD
+
+Product Requirements Document, borrowed from software. For a phase it is the one file that
+says what the phase must achieve, which epics will do it, and how you will know. The critic
+reads it before any epic starts.
+
+## An epic
+
+One bounded piece of work with one owner, one date, and a way to prove it is done. There
+are six kinds: Build (software, handed to NDLC), Outreach (partners and sales), Research
+(find out), Setup (tools and processes), Content (things people read), Finance/Legal
+(money and documents). Every epic says what you will learn by doing it.
+
+## A critic pass
+
+The agent reading your plan as a skeptical investor would, in a fixed order: did you change
+canon without saying so, are you betting on something unproven, is there a task nobody
+owns, did you cover what the PRD asked, what does it cost, when is it done, who owns it,
+can anyone actually measure it, what makes you stop, what do you learn. It writes its
+findings at the bottom of your plan under a heading "Critic Pass 1" (then 2, then 3). The
+verdict is APPROVED (go), REVISE (fix the numbered items and re-spar), or ESCALATE (a human
+has to decide something first). After six passes it stops and asks a human.
+
+"Spar" is the word for asking for a pass: "spar the Phase 0 PRD."
+
+## A gate metric
+
+The number a phase must hit to be allowed to end. "Three referral partners signed" is a
+gate metric. Epics contribute to it (each one says how much); the phase closes when the
+total is met and the investor agrees.
+
+## A decision tier
+
+Who gets to decide. `decide-and-inform`: you decide, you write it down, your mentor reads
+it later. `decide-with-review`: you propose, your mentor approves before it goes live.
+`escalate`: your mentor and investor decide together. Spend amounts and categories map to
+tiers in the Decision Rights doc. Over time categories graduate from with-review to
+decide-and-inform; that graduation is how BDLC measures your growth as an operator.
+
+## A readout
+
+A scheduled report. Weekly check-in with your mentor, weekly pipeline numbers, a monthly
+page for your investor, and a phase-gate meeting at each closeout. The agent drafts each
+one from Notion, the CRM, and the books; you add what only you know; it is logged. Missing
+one is flagged by name.
+
+## The assumptions register
+
+The list of things the plan is betting on without proof. Each has a status: unconfirmed,
+confirmed, refuted. The critic refuses to approve a plan that leans on an unconfirmed one
+until a human says "yes, proceed anyway" or an epic confirms it. Read this list before any
+investor conversation; it is what they will ask about.
+
+## Kill criteria
+
+The result, by a date, that means stop. "No referral-sourced placement by day 120." Written
+at discovery, confirmed by the investor, checked at every phase gate. Having one is not
+pessimism; it is the thing that keeps a bad month from becoming a bad year.
+
+## Waiting-external
+
+An epic state meaning you have done everything on your side and are waiting on someone
+outside the team: a city office, a carrier, a contractor who has not called back. Entering
+it requires naming who you are waiting on and when you will chase. The clock keeps running.
+
+## A time-box
+
+The most calendar time an epic is allowed to take. When it runs out, the epic is judged
+against its "done enough" rule (the minimum acceptable result) instead of the full target.
+Pass, and it closes with the shortfall recorded. Fail, and whoever holds its tier parks it,
+kills it, or replans.
+
+## Agent-observed vs operator-reported
+
+Every number says where it came from. `agent-observed` means the agent can read it from a
+system: a count in the CRM, an invoice in QuickBooks, a page that is live. `operator-reported`
+means only you know it: a contractor's verbal yes, how a showing went. The agent never
+fills in an operator-reported number, ever. If you see one filled in that you did not
+report, that is a bug; say so.
+
+## What Notion holds vs what the repo holds
+
+The repo (the venture's folder on GitHub) holds the words: canon, plans, critic passes, the
+decision log. Notion holds the state and a readable copy: which epic is in which state,
+which readout was delivered, what each metric reads today. If they disagree, the repo's
+words win and Notion's state wins. You read Notion; the agent writes it. Nobody edits
+Notion by hand.
+
+## What "running in the cloud" means in BDLC
+
+Same as NDLC: a borrowed computer in a data center does one job and is thrown away. In
+BDLC that job is almost always a scheduled critic pass or a readout draft: it reads the
+repo and Notion, writes its findings to the repo and its state to Notion, and ends. Your
+laptop contributes nothing. It never executes business work; no agent calls a contractor.
+
+## What happens when a Build epic hands off to NDLC
+
+A Build epic is software. BDLC does not write software; NDLC does. So the epic's plan is a
+brief: who the software is for, what it must do, how you will know. The agent hands that
+brief to NDLC in the software's own repo ("start discovery" for something new, "run a
+solo" for a change). NDLC runs its own plan, critic, build, and test loop; you accept the
+result there with NDLC's acceptance skill. When NDLC reports the merge, the BDLC epic moves
+to acceptance: you walk the live thing and report it does the job. BDLC tracks the why and
+the when; NDLC owns the how.
+
+## Parked vs killed
+
+Parked: stopped on purpose, with a reason, may resume. Killed: stopped because a kill
+criterion fired; does not resume under the same number. Both get a decision-log entry.
+
+## The decision log
+
+A running list of every decision: what, why, which tier, who decided, when. You are meant
+to read it. It is the shortest course in how this business is actually run.
+
+## Closeout
+
+The end of a phase. The agent compares gate metrics to targets, drafts the investor brief,
+proposes canon patches from what you learned, asks which decision categories graduated,
+and runs a look-back (what happened) and a look-forward (what the next phase should be).
+The investor's decision to advance, extend, or kill is recorded at the escalate tier.
+
+## A solo
+
+One epic outside a phase: a one-off deal, a quick setup task. Same critic, same acceptance,
+no phase machinery.
+
+## "What should I say?"
+
+| You want | Say |
+|---|---|
+| Start a venture | "start bdlc" or "new venture" |
+| Run the interview | "begin business discovery" |
+| Pull in old files | "run intake" |
+| Get a critic pass | "spar the Phase 0 PRD" or "critique the thesis" |
+| Plan the next phase | "plan phase 1" |
+| Close an epic | "accept epic 0.3" |
+| Get a report drafted | "draft the investor readout" |
+| Finish a phase | "close out phase 0" |
+| See where things stand | "venture status" |
+| Change the plan | "replan" |
+| One-off task | "run a solo" |
