@@ -2,6 +2,17 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.3.1 - 2026-08-23 - Linear ruled out, on the record
+
+**What shipped.** Design brief section 4c and a line in the NDLC integration table
+recording that BDLC uses no Linear integration, not even a pointers-only mirror.
+
+**Why.** Owner asked whether to keep Linear as cheap insurance for a macro roadmap and
+notifications. Declined: Notion already holds state, roadmap views, and push; a second
+store reintroduces drift for a one-truth operator; and a unified roadmap across ventures
+and NDLC products is something a session stitches together on request, not a store.
+Written down so the question is not reopened by habit.
+
 ## 0.3.0 - 2026-08-23 - named maturity stages, flexible phases
 
 **What shipped.**

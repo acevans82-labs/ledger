@@ -85,7 +85,7 @@ portfolio report does not know about ventures; BDLC's does.
 | NDLC piece | Why BDLC leaves it |
 |---|---|
 | GitHub PR labels as state | a business epic has no PR; Notion is the state |
-| Linear as human inbox | Notion is both state and inbox; one fewer system for a non-engineer operator |
+| Linear as human inbox | Notion is both state and inbox; one fewer system for a non-engineer operator. Ruled out explicitly 2026-08-23, including an optional mirror: a unified roadmap across ventures and products is a reporting job, not a second store |
 | builder-plan / builder-build routines | people execute business epics; agents draft, score, and coach |
 | coverage floor, hardening, Playwright | no code to test; acceptance is metrics + reported outcomes |
 | git-ops, branches, rollback | documents live in the venture repo's main branch; the critic pass is the history |

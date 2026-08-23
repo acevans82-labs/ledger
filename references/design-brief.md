@@ -137,6 +137,16 @@ placement, repeated) earns Proof; Phase 1 earns Repeatable; Phase 2 earns Scalab
 earns Investable. A venture may take two phases to earn one stage, or insert a hardening
 phase that earns none; the mapping is a plan, the closeouts are the record.
 
+## 4c. Linear: deliberately not used (owner ruling 2026-08-23)
+
+BDLC has no Linear integration, not even an optional mirror. Considered and declined:
+Notion already holds state, the roadmap views, and push notifications; a second store
+would reintroduce the drift NDLC's doctor exists to police, and the operator should face
+exactly one truth. The macro roadmap across ventures (and across NDLC products) is a
+REPORTING job: bdlc-reporting stitches Notion, the venture repos, and - read-only - any
+NDLC Linear projects that Build epics spawned. Linear appears in BDLC only where software
+exists, via NDLC, and BDLC never writes to it.
+
 ## 5. Canon set (venture repo `docs/`)
 
 ```
