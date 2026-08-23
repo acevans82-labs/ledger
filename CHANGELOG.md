@@ -2,6 +2,17 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.2.1 - 2026-08-22 - the release ritual, written down
+
+**What shipped.** `RELEASING.md`, ported from NDLC: the same-commit bump + changelog rule,
+the CLAUDE-block stamp rule, the marketplace mirror step, pull-based propagation via
+doctor check 13 with the 3-day snooze, "building the plugin is not a BDLC venture", one
+plugin session at a time, and how a venture's feedback becomes a release.
+
+**Why.** Owner asked whether BDLC carries all of NDLC's update and changelog rules. It had
+the mechanisms (README rule, doctor freshness, block stamp) but not the written ritual;
+an unwritten ritual drifts.
+
 ## 0.2.0 - 2026-08-22 - agents challenge before humans decide
 
 **What shipped.**

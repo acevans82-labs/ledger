@@ -1,0 +1,55 @@
+# Releasing BDLC updates
+
+How a change to the methodology reaches every venture and every person running it. Same
+model as NDLC (`ndlc-v2/RELEASING.md`): **every install is a git clone of this repo**
+(the owner's install IS the working copy), and skills load from disk on every invocation,
+so a pull is a complete update - nothing to reinstall or restart.
+
+## The ritual (every change, no exceptions)
+
+1. Edit the plugin files (any interactive session; the plugin directory is the checkout).
+2. Bump `version` in `.claude-plugin/plugin.json` - patch for fixes, minor for doctrine
+   or behavior changes, major at a generation boundary.
+3. Write the CHANGELOG entry: what shipped AND why (the why is how the next person
+   inherits the thought process; owner rulings are cited by date). No em-dashes.
+4. If `templates/repo/CLAUDE-bdlc-block.md` changed, bump its version stamp (first line)
+   to the new version in the same commit. A release that does not touch the block leaves
+   the stamp alone - it marks the block's own revision, not the plugin's.
+5. Mirror the version into `../.claude-plugin/marketplace.json` (the local marketplace
+   entry for `bdlc`).
+6. Commit and push to `main`. Check `git status` first: another session may be
+   mid-release with uncommitted edits - never sweep in work you did not do, and take the
+   next free version number if one is already claimed in the working tree.
+
+## How updates propagate (pull-based, no push infrastructure)
+
+| Layer | What | Mechanism |
+|---|---|---|
+| Plugin install (per machine) | skills, templates, references | bdlc-doctor check 13: fetch, compare to origin/main, prompt to `git pull --ff-only`. Declining writes a 3-day machine-level snooze (`~/.claude/bdlc/update-snooze`); a snooze is never broken by a newer release; pulling clears it. |
+| Venture-committed copies (per venture repo) | the CLAUDE.md BDLC block, `.bdlc/config.md` knobs that gained a field | bdlc-doctor check 3 compares the block's stamp against the installed plugin and offers a sync; new config knobs are reported with their defaults, never silently added. |
+| Optional cloud routines | critic, readout, watchdog prompts | cloned at setup from `templates/routines/`; updated by hand when a template materially changes - note it in the CHANGELOG entry when required. |
+
+Net effect: push once, and every venture offers to bring itself current at its next
+doctor run; every machine offers to pull at its next kickoff. Nobody is force-updated
+mid-phase.
+
+## Building the plugin is NOT a BDLC venture (inherited ruling, 2026-07-27)
+
+BDLC is the process for building BUSINESSES. It is not the process for building itself.
+No phase plan, no PRD, no epics, no critic loop, no Notion venture for the plugin. The
+owner is the author, the CHANGELOG is the record. Work directly in the plugin clone on
+`main` - no feature branch, no PR, no merge wait. `acevans82/bdlc` has no branch
+protection precisely so this is allowed.
+
+**The one rule: one plugin session at a time.** If a second session must run, it pulls
+before it pushes and takes the next version number.
+
+**Where plugin work happens.** In a session rooted at the plugin directory, titled
+`bdlc · <what you are doing>`. Not from a venture thread.
+
+## Feedback from a running venture becomes a release
+
+The expected flow for the first ventures: something in a skill is wrong or missing, the
+venture session notes it in one line (what happened, what the skill should have done),
+and the fix lands here as its own release with the venture and date cited in the
+CHANGELOG. The venture never patches its local copy of a skill; it pulls the release.

@@ -158,4 +158,5 @@ the canon reflects the operator's thinking.
 ## Versioning + changelog
 
 Every change bumps the version in `.claude-plugin/plugin.json` and lands an entry in
-`CHANGELOG.md` in the same edit - what shipped, and the decision behind it.
+`CHANGELOG.md` in the same edit - what shipped, and the decision behind it. The full
+ritual, propagation model, and the one-session rule: `RELEASING.md`.
