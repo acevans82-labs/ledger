@@ -1,6 +1,6 @@
 ---
 name: bdlc-setup
-description: Wire a venture into a working BDLC pipeline with zero human clicks beyond consent buttons. Creates or confirms the venture repo, scaffolds the docs tree and .bdlc/config.md from templates, creates the BDLC Notion teamspace and every database from the schema via the Notion MCP connector (idempotent, probe first), registers the venture in the account registry, appends the BDLC block to the repo's CLAUDE.md, wires optional connectors (Pipedrive, QuickBooks, Calendar, Drive), and reports exactly what it could not do as the user's to-do. Use when the user says "set up bdlc", "onboard this venture", "wire up the venture", "install bdlc on this business", "create the bdlc notion teamspace", "new venture setup", or when bdlc-doctor reports missing pieces.
+description: Wire a venture into a working BDLC pipeline with zero human clicks beyond consent buttons. Creates or confirms the venture repo, scaffolds the docs tree and .bdlc/config.md from templates, creates the BDLC Notion teamspace and every database from the schema via the Notion MCP connector (idempotent, probe first), registers the venture in the account registry, appends the BDLC block to the repo's CLAUDE.md, wires optional connectors (Pipedrive, QuickBooks, Calendar, Drive), and reports exactly what it could not do as the user's to-do. Use when the user says "set up bdlc", "onboard this venture", "wire up the venture", "install bdlc on this business", "create the bdlc notion teamspace", "new venture setup", "onboard <name>'s machine for <venture>", "onboard <name>", "second machine for <venture>", "set up Kira's laptop", or when bdlc-doctor reports missing pieces. Setup runs once on the mentor's machine; every other person is onboarded onto their own machine as a second clone.
 ---
 
 # BDLC-Setup Skill
@@ -15,6 +15,18 @@ Setup turns "I have a business" into "BDLC can run on it": a venture repo with t
 4. **Browser automation via the Claude Chrome extension:** the explicit last resort, for the genuinely web-only (a connector's authorize page).
 
 There is no cloud routine machinery here. BDLC's loop is people and documents; the only scheduled pieces (an optional cloud critic, readout reminders) are wired later by the skills that own them.
+
+## Machines and accounts (owner ruling 2026-08-23)
+
+Setup runs ONCE, on the mentor's machine. The accounts belong to the backstop: the Notion
+workspace, the GitHub repo, the connectors, and the consent grants are the mentor's to own
+because the mentor is the person who stays when an operator changes. Keyboards belong to
+the operator: discovery and everything after it is driven from the operator's own machine,
+so the answers are hers and the habit forms at her desk. Each additional person is
+therefore onboarded onto their OWN machine as a second clone (see "Onboarding another
+person (second machine)" below), never by sharing the mentor's laptop or copying anything
+off it. State is in the repo and in Notion, so no machine is precious: a lost laptop is a
+fresh clone, and nothing on disk is the only copy of anything.
 
 ## Scope check first: once-per-what?
 
@@ -156,6 +168,55 @@ ventures_row_url: ...
 
 On any run after the first, items 1, 2, 6, 7, and 11 are expected green. The whole onboarding is then: repo (3) -> scaffold (4) -> config interview (5) -> Ventures row (8) -> registry row (9) -> CLAUDE block (10) -> optional Recall bridge (12). Under twenty minutes; the only human touches are the config answers.
 
+## Onboarding another person (second machine)
+
+Triggers: "onboard <name>'s machine for <venture>", "onboard <name>", "second machine for
+<venture>", "set up Kira's laptop". This path runs ON THE NEW PERSON'S MACHINE, in a
+session opened there, with that person's own Claude account. The one input is the venture
+repo URL (`owner/slug` or the GitHub URL); everything else is read from the repo's
+`.bdlc/config.md`. The mentor's machine is not involved and nothing is copied from it.
+
+Same doctrine as the main run: probe, then fix, then verify with a read-back; zero human
+clicks beyond consent buttons; if a clone already exists, pull instead of cloning.
+
+| # | Item | Probe | Fix (rung) |
+|---|---|---|---|
+| O1 | Who this is | fetch `.bdlc/config.md` from the venture repo (`gh api repos/<owner>/<slug>/contents/.bdlc/config.md` before the clone exists; the local file after) and read `## People` | ask with buttons listing every person in config ("I am Kira (operator)" / "I am Sam (investor)" / ...); the choice sets the role for the rest of the run. A person not in config stops here: the to-do names the mentor as the one who adds them to config and commits (2) |
+| O2 | Plugin clone | `~/.claude/plugins/marketplaces/local-desktop-app-uploads/bdlc` exists and `git -C <path> remote -v` points at `acevans82/bdlc` | absent: `mkdir -p` the marketplaces folder, `git clone https://github.com/acevans82/bdlc` into that exact path (the same local marketplace convention as the mentor's machine, so doctor check 13 freshness works unchanged); present: `git pull --ff-only`. Then `../.claude-plugin/marketplace.json`: create it from the mentor-side shape if absent, append the `bdlc` entry if missing, leave it alone if present. Tell the person the app may need a restart before the skills appear; the run continues regardless since the rest is git and MCP (2) |
+| O3 | Venture repo clone | `gh auth status`; `gh repo view <owner>/<slug>`; a local clone at the path the person names (default `~/Documents/Ventures/<slug>`) | `gh` not authed: guide `gh auth login` (CLI). No access: the to-do names the mentor as the one who adds this GitHub account as a collaborator on `<owner>/<slug>` (`gh api -X PUT repos/<owner>/<slug>/collaborators/<login>` from the mentor's machine), and the run continues with what it can. Access and no clone: `gh repo clone`. Clone present: `git pull --ff-only` (2) |
+| O4 | Notion on THIS account | one cheap call (`notion-get-teams` or `notion-list-recent-pages`), then `notion-fetch` on `teamspace_page_id` from config and on every `*_db` id config names | connector absent: browser prompt to the claude.ai connector page (4), the person presses the OAuth consent. Page or a database invisible: the to-do says exactly what to share and to whom: "<mentor> shares the BDLC page (<url>) with <this person's Notion email>, full access; the databases inherit." Nothing is created here; the teamspace already exists (1) |
+| O5 | Optional connectors, by role | one cheap read each, only for what the role needs | operator: the CRM if config says one is on (Pipedrive or whichever), plus Calendar and Drive if on; investor or funder: nothing beyond Notion read; mentor: whatever the mentor's first machine had per config's `## Connected systems`. Unauthorized: browser prompt, consent button, `not connected` noted in the report; never block (4) |
+| O6 | Doctor | run bdlc-doctor quick mode in the venture clone | findings are fixed or carried to the to-do |
+| O7 | Registry on this machine | `~/.claude/bdlc/registry.md` has the slug | create from `templates/registry.md` if absent; append the venture row (2). Also append the person's line to `machines:` under `## People` in `.bdlc/config.md` (name, role, today's date) and commit to main, so config records who runs the venture from where |
+| O8 | First phrase | the role from O1 | operator: "say `start business discovery`, or `run intake` if there are old documents to comb"; investor or funder: "say `venture status`"; mentor: "say `venture status`" |
+
+Hard rules for this path, on top of the main list:
+
+- **Never copy tokens or credentials between machines.** Each account authorizes its own
+  connectors through its own consent buttons. No `gh auth` token, no Notion grant, no
+  connector secret ever leaves the machine it was granted on.
+- **The mentor owns the shares.** A missing collaborator grant or an invisible Notion page is
+  never worked around; the to-do names the mentor and the exact grant.
+- **Nothing is created in Notion.** This path reads the teamspace; creating it is the main
+  run's job on the mentor's machine.
+- **Pull, never re-clone.** An existing plugin clone or venture clone is pulled fast-forward.
+  A dirty clone is reported, never reset.
+
+The report's shape:
+
+> Onboarding Kira (operator) for Harbor Lane, on this machine.
+>
+> Done: bdlc plugin cloned and registered (restart the app if "start business discovery"
+> does not answer), harbor-lane cloned to ~/Documents/Ventures/harbor-lane, Notion sees the
+> BDLC page and 11 databases, Pipedrive connected, registry row added, machines line committed.
+>
+> Your to-do: none.
+> Avery's to-do: none.
+>
+> Doctor (quick): green.
+>
+> **Next:** say `start business discovery`.
+
 ## Finishing
 
 1. Run **bdlc-doctor** end to end. Setup is not done until the doctor is green, or every yellow is explained and accepted with a button.
@@ -197,6 +258,7 @@ The final report's shape:
 - `~/.claude/bdlc/registry.md` with this venture's row
 - Connector status for Notion, Pipedrive, QuickBooks, Calendar, Drive recorded in config
 - The final report: what was created, what already existed, and the user's to-do list
+- On a second machine: the plugin clone, the venture clone, this machine's registry row, the `machines:` line in config, and the role-specific first phrase
 
 ## What this skill does NOT do
 

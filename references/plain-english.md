@@ -247,7 +247,35 @@ which readout was delivered, what each metric reads today. If they disagree, the
 words win and Notion's state wins. You read Notion; the agent writes it. Nobody edits
 Notion by hand.
 
-## What "running in the cloud" means in BDLC
+## A second machine
+
+BDLC is set up once, on the mentor's computer, because the accounts (Notion, GitHub, the
+connectors) belong to the mentor as the person who stays. Everyone else gets the venture
+on their own computer: say "onboard Kira's machine for Harbor Lane" at Kira's
+keyboard and the agent fetches the plugin and the venture, checks that her Notion can see
+the venture's pages, and tells her the first thing to say. Nothing is copied from the
+mentor's computer; no password or token ever moves between machines. If a laptop is lost,
+nothing is lost: the words are in the repo and the state is in Notion.
+
+## A clone
+
+A full copy of a repo on one computer, kept in step with the original by "pulling" the
+latest changes. Your copy of the venture is a clone; so is the BDLC plugin itself. Two
+clones of the same repo on two machines are how two people work on one venture.
+
+## A collaborator
+
+A GitHub account that has been granted access to a private repo. The venture repo is
+private, so each person is added as a collaborator by the mentor before their machine
+can clone it. If the agent says "no access", that is the grant it is waiting on.
+
+## A connector
+
+The authorized link between your Claude account and a system it reads or writes: Notion,
+the CRM, QuickBooks, Calendar, Drive. Each person authorizes their own connectors with a
+consent button on their own account; the agent never borrows another person's. The
+operator needs Notion and the CRM; an investor or funder needs only Notion.
+
 
 Same as NDLC: a borrowed computer in a data center does one job and is thrown away. In
 BDLC that job is almost always a scheduled critic pass or a readout draft: it reads the
@@ -298,6 +326,7 @@ no phase machinery.
 | Close an epic | "accept epic 0.3" |
 | Get a report drafted | "draft the investor readout" |
 | Finish a phase | "close out phase 0" |
+| Put the venture on another person's computer | "onboard Kira's machine for Harbor Lane" |
 | See where things stand | "venture status" |
 | Change the plan | "replan" |
 | One-off task | "run a solo" |

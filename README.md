@@ -161,6 +161,7 @@ the canon reflects the operator's thinking.
 1. Install this plugin (it lives in the same local marketplace as `ndlc-v2`).
 2. In a new or existing venture repo: **"set up bdlc for <venture>."**
 3. **"run intake"** if there is prior material, then **"start business discovery."**
+4. Onboard each other person onto their own machine: **"onboard Kira's machine for Harbor Lane."** Setup runs once on the mentor's machine (the accounts are the mentor's); discovery and everything after run from the operator's keyboard.
 
 ## Requirements
 

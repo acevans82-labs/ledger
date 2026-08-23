@@ -36,6 +36,15 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - <name>: investor, notify: notion
   <!-- kind: mission uses the role word "funder" for this seat; "investor" is accepted as
        an alias and the skills say "funder" back. -->
+- machines:
+  <!-- informational, one line per person: name, role, onboarded date. The mentor's line is
+       written by bdlc-setup's first run; every other line by its "Onboarding another
+       person (second machine)" path, run on that person's own machine. bdlc-doctor check 8
+       reads it to say "this machine: <name> (<role>)". Accounts belong to the mentor,
+       keyboards to the operator; no machine is precious because state is here and in Notion.
+       Example:
+       - Kira, operator, onboarded 2026-08-23
+       - Avery, mentor, onboarded 2026-08-20 -->
 
 ## Decision tiers (brief section 4; mirrors docs/governance/decision-rights.md)
 

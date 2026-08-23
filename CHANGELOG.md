@@ -2,6 +2,45 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.4.1 - 2026-08-23 - onboarding a second person and machine
+
+**What shipped.**
+
+- **bdlc-setup, "Onboarding another person (second machine)."** A new path, triggered by
+  "onboard <name>'s machine for <venture>", "onboard <name>", "second machine for <venture>",
+  "set up Kira's laptop". It runs on the new person's machine with the venture repo URL
+  as its only input: reads who they are and their role from the repo's `.bdlc/config.md`
+  (buttons); clones or pulls the bdlc plugin into the same local marketplace path as the
+  mentor's machine and registers it in marketplace.json (the app may need a restart);
+  clones or pulls the venture repo (no access -> the to-do names the mentor as the one
+  who adds the collaborator); probes the Notion connector on THEIR account against the
+  page and database ids in config (invisible -> the to-do says exactly what to share and
+  to whom); wires optional connectors by role (operator: the CRM if configured; investor or
+  funder: Notion read only; mentor: whatever the first machine had); runs bdlc-doctor quick
+  mode; appends the registry row on that machine and the `machines:` line in config; ends
+  with the role's first phrase (operator: "start business discovery" or "run intake";
+  investor and mentor: "venture status"). Probe before fix, pull instead of re-clone,
+  never copy a token or credential between machines.
+- **bdlc-setup, "Machines and accounts" doctrine** near the top, and the frontmatter
+  triggers.
+- **bdlc-doctor check 8** now also verifies the `machines:` note names this machine's
+  person and role (asks with buttons and appends when missing; flags a name not in
+  People); quick mode prints one line on first claim, `this machine: <name> (<role>)`.
+- **config template:** a `machines:` note under People, informational, one line per person
+  (name, role, onboarded date), written by setup and the onboarding path.
+- **plain-english:** entries for a second machine, a clone, a collaborator, a connector,
+  and a "What should I say?" row for onboarding.
+- **README:** Getting started step 4, onboard each other person onto their own machine.
+
+**Why (owner ruling 2026-08-23).** Accounts belong to the backstop, keyboards belong to
+the operator. Setup runs ONCE on the mentor's machine because the Notion workspace, the
+GitHub repo, and the connectors should be owned by the person who stays when an operator
+changes. But discovery and everything after must be driven from the operator's own
+keyboard, so the answers are hers and the habit forms at her desk. That means every
+additional person is a second clone on their own machine, and bdlc-setup needed an
+explicit path for it rather than an implied "do the setup again". State is in the repo and
+in Notion, so no machine is precious. The CLAUDE block did not change; its stamp stays.
+
 ## 0.4.0 - 2026-08-23 - venture kinds and coaching tracks
 
 **What shipped.**

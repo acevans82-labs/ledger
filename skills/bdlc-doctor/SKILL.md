@@ -35,7 +35,7 @@ Each check: probe -> if broken, auto-fix when it is plain state -> re-probe -> r
 | 5 | BDLC teamspace and databases | the teamspace (or top-level page) named in config exists; each of Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching Tracks exists with the properties in `references/notion-schema.md` (Ventures has `kind`; Epics has `coaching_track` and `references_epic`; every `## Coaching tracks` line in config has a Coaching Tracks row whose Mode and attached_to match, and every row pointing at this repo has a `docs/tracks/<slug>/` folder) (probe via `notion-fetch` on each data source and compare property names and types); the venture's row exists in Ventures | missing database -> bdlc-setup creates it (offer, not silent); missing property -> offer the `notion-update-data-source` fix, show it first; missing venture row -> bdlc-setup registers it |
 | 6 | Notion not polluting Recall | the BDLC databases are not inside any Recall database; the only bridge is one link from Recall's Ventures to the venture's BDLC page | flag; never move pages automatically |
 | 7 | Optional connectors | Pipedrive, QuickBooks, Calendar, Drive: one cheap read each, only for those listed in config | report CONNECTED / ABSENT. Absent is never a failure; a metric in `kpis.md` tagged agent-observed with no connector to observe it is flagged ("contractor count is agent-observed but Pipedrive is absent; it will be operator-reported until connected") |
-| 8 | Registry entry | `~/.claude/bdlc/registry.md` lists this venture (slug, repo path, Notion page, people, status) and matches config | append the entry (auto-fix, show it); mismatched people or path -> flag |
+| 8 | Registry entry and this machine | `~/.claude/bdlc/registry.md` lists this venture (slug, repo path, Notion page, people, status) and matches config; the `machines:` note under `## People` in config has a line naming this machine's person and role (the line written by bdlc-setup's "Onboarding another person (second machine)" path, or the mentor's own line from the first setup) | append the registry entry (auto-fix, show it); mismatched people or path -> flag; no `machines:` line for this machine -> ask with buttons who this is (from config's People) and append the line (auto-fix, plain state); a person on the line who is not in People -> flag |
 | 9 | Stale state: in-review with no critic | every Notion epic in `in-review`: its plan file has at least one `## Critic Pass N` heading newer than the state change; count vs `cycle_cap` | no pass: "the critic never ran or the session died before writing the verdict; run bdlc-critic on {{epic}}"; at cap: the mentor owns it, say so |
 | 10 | Stale state: waiting-external past time-box | every epic in `waiting-external`: since-date plus time-box vs today | list each with the counterparty and the epic's done-enough rule; route to bdlc-acceptance (accept as-is) or bdlc-replan (park); never flip the state here |
 | 11 | Stale state: readouts overdue | `docs/governance/operating-rhythm.md` cadence vs the Notion Readouts log | list each with days overdue; route to bdlc-readout |
@@ -64,7 +64,7 @@ The doctor diagnoses; the owning skill acts. Every finding names its door:
 Runs at the start of any session that claims a venture (the venture's CLAUDE block invokes it) and inside bdlc-solo's pre-flight. It exists because the full checkup only fires at kickoffs, and the human should never have to know the right time to run the doctor.
 
 - **Checks, cheap subset only:** 1 (config), 4 (Notion ping), 8 (registry), 9-11 (the three stale-state checks, against Notion only), 13 (freshness, snooze-respecting). Nothing that walks every database's schema.
-- **Silent when healthy.** All green produces zero output.
+- **Silent when healthy.** All green produces zero output, except one line on first claim of a venture in a session: `this machine: <name> (<role>)`, from the `machines:` note, so the session and the human agree on who is at the keyboard before any role-gated step runs.
 - **Never blocks the work.** One line per finding with the exact fix; then the session proceeds with what it was opened for. A finding may recommend the full checkup; it never runs it unasked.
 - Auto-fix follows hard rule 2: plain state only.
 
@@ -87,7 +87,7 @@ BDLC-Doctor - {{venture}} - {{date}}
  5. teamspace/databases .... YELLOW - Epics missing property "waiting-external since"; fix offered
  6. recall separation ...... GREEN
  7. optional connectors .... Pipedrive CONNECTED / QuickBooks ABSENT / Calendar CONNECTED / Drive ABSENT
- 8. registry ............... GREEN
+ 8. registry ............... GREEN (this machine: Kira (operator))
  9. in-review stale ........ GREEN
 10. waiting-external ....... YELLOW - Epic 0.3 (contractor MOU) 18 days on Acme Restoration, time-box 14; done-enough: "two of three signed"
 11. readouts ............... RED - investor readout 9 days overdue; say "draft the investor readout"
