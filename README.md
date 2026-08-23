@@ -10,7 +10,7 @@ different machinery.
 is a word or a button. Notion holds the state and is what people read; the venture repo
 holds the canon and the plans; agents write both. Nobody hand-edits a database.
 
-**The four things BDLC adds that NDLC never needed:**
+**The five things BDLC adds that NDLC never needed:**
 
 1. **Three humans, three gates.** An *operator* runs the business and accepts epics, a
    *mentor* reviews the critic's verdicts and approves with-review decisions, an
@@ -21,6 +21,13 @@ holds the canon and the plans; agents write both. Nobody hand-edits a database.
    books, a live site). It never fills in what it cannot (a handshake, how a call went).
 4. **Done is not worked.** Epics close on acceptance; phases advance only on gate
    metrics, decided by the people who hold that tier.
+5. **Agents challenge before humans decide.** When a plan leans on a claim nobody has
+   proven, the plugin does not hand the mentor a homework list. `bdlc-validate`
+   researches comparables, competitors, pricing, regulations, demand signals, and cost
+   benchmarks itself, with dated sources, and comes back with confirmed, narrowed to a
+   range, or refuted. When a desk cannot answer (what a contractor will actually do),
+   it designs the cheapest field test with a pass/fail threshold and hands that to the
+   operator as the epic. Humans still decide; agents do the legwork.
 
 And the one thing carried over as the heart of it: **the adversarial critic loop runs on
 everything** - canon, the investment thesis, every phase PRD, every epic plan - with a
@@ -100,7 +107,8 @@ the canon reflects the operator's thinking.
 | `bdlc-intake` | Inventory, classify, keep/merge/archive pre-existing content; pre-answer the interview |
 | `bdlc-discovery` | Route, sniff test, deep interview, canon + governance docs, critic spar, phase plan, Phase 0 PRD + epics, kickoff |
 | `bdlc-scoping` | Phase N PRD, typed epics with owners/dates/tiers, critic spar, Notion sync, NDLC handoff for Build epics, mid-phase gaps |
-| `bdlc-critic` | The adversarial review of any document: canon, thesis, PRD, epic plan |
+| `bdlc-critic` | The adversarial review of any document: canon, thesis, PRD, epic plan; dispatches validate before escalating an assumption |
+| `bdlc-validate` | Researches a claim, an assumption, or a whole doc: comparables, competitors, pricing, regs, demand, benchmarks; verdicts with dated sources; designs the field test when a desk cannot answer |
 | `bdlc-acceptance` | Per-type acceptance; scored vs reported; approver per tier; "accept" |
 | `bdlc-readout` | Drafts every Operating Rhythm readout; flags misses |
 | `bdlc-closeout` | Phase gate, investor brief, canon patches, decision-rights graduation, look-back/forward |
@@ -135,7 +143,7 @@ the canon reflects the operator's thinking.
 
 ## Reference docs
 
-- `references/diagrams.md` - the whole methodology in nine Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic
+- `references/diagrams.md` - the whole methodology in ten Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation
 - `references/design-brief.md` - the spec every skill is written against
 - `references/ndlc-integration.md` - the BDLC/NDLC contract
 - `references/business-plan-checklist.md` - everything the interview must pull out

@@ -2,6 +2,46 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.2.0 - 2026-08-22 - agents challenge before humans decide
+
+**What shipped.**
+
+- New skill `bdlc-validate`: takes a claim, an assumption id, or a whole document;
+  classifies the claim (demand, pricing/comparables, competitors, unit cost, regulatory,
+  channel/conversion, timeline, customer behavior); researches it with web search and
+  fetch (listings, rate cards, competitor sites, code and statute, industry reports),
+  the venture's own connected data (Pipedrive, QuickBooks, Calendar), and base-rate and
+  sensitivity reasoning; triangulates two or more independent dated sources per number;
+  returns CONFIRMED, NARROWED (with the range), REFUTED, or UNTESTABLE-NEEDS-FIELD-TEST
+  with the cheapest real-world test designed and a pass/fail threshold. Writes evidence
+  into the assumptions register and a dated `docs/validation/` report, mirrors to Notion
+  Assumptions, owns a dated "Competitors and comparables" section in `market.md`, and
+  proposes the plan change (reprice, narrow ICP, add a contingency, move a gate metric)
+  for the owning decision tier, never applied silently. Worked example on Harbor Lane's
+  "$9k/month insurance-paid midterm rent is repeatable", with no invented numbers.
+- `bdlc-critic` Check 2 is now two steps: find every unconfirmed assumption the document
+  leans on, then dispatch `bdlc-validate` on the batch. CONFIRMED clears; NARROWED is a
+  REVISE with the evidence; only REFUTED-needing-a-canon-change and UNTESTABLE escalate
+  to the mentor. New named smell "unresearched claim". Thesis and PRD reviews require a
+  dated comparables-and-competitors section. Still eleven checks.
+- `bdlc-discovery`: Stage 0 validates the proof point and the top three assumptions
+  before the sniff-test decision; Stage 2 validates the whole register before the canon
+  spar so the critic attacks researched canon; Stage 3 types an epic Research only when
+  validate said UNTESTABLE, and the field test is the epic.
+- `references/epic-types.md`: Research is the field test or a deliverable that needs
+  human relationships; desk research is validate's job inside any skill.
+- `references/diagrams.md`: the critic's Check 2 branch now routes through validate;
+  new diagram 10, the validation flow. README lists the skill and the fifth principle.
+
+**Why (owner ruling, 2026-08-22).** The critic could only flag an unconfirmed assumption
+and escalate to a human, which turned every spar into a homework list for the mentor.
+BDLC must do its own work first: know when a claim needs challenging, go research
+comparables, competitors, pricing, demand signals, regulations, and cost benchmarks, and
+come back with evidence that confirms, refutes, or narrows the claim, strengthening the
+plan. Humans decide; agents do the legwork. Behavior claims are the line: research can
+narrow what a contractor will do, only a field test can settle it, and the skill never
+fakes a finding.
+
 ## 0.1.1 - 2026-08-22 - diagrams
 
 **What shipped.** `references/diagrams.md`: nine Mermaid diagrams covering the venture

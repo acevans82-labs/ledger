@@ -41,7 +41,8 @@ stateDiagram-v2
     Stage1: Stage 1 - deep interview<br/>(business-plan-checklist.md, operator answers by name,<br/>intake pre-answers confirmed not re-asked)
     Stage1 --> Stage2: every checklist item answered or registered as an unconfirmed assumption
     Stage2: Stage 2 - canon + governance docs<br/>venture, goals, market, offer, economics, operations,<br/>legal, investment thesis, assumptions, KPIs,<br/>decision rights, operating rhythm, RACI, decision log
-    Stage2 --> Spar1: bdlc-critic on canon + thesis
+    Stage2 --> Validate: bdlc-validate over the register (diagram 10)
+    Validate --> Spar1: bdlc-critic on researched canon + thesis
     Spar1 --> Stage2: REVISE (cap 6)
     Spar1 --> Mentor1: ESCALATE
     Mentor1 --> Stage2
@@ -239,7 +240,10 @@ flowchart TD
     C0 -- yes --> C1{1 canon change proposed?}
     C1 -- yes --> ESC[ESCALATE to mentor<br/>batch every flag into one triage]
     C1 -- no --> C2{2 leans on an unconfirmed assumption?}
-    C2 -- yes --> ESC
+    C2 -- yes --> V[bdlc-validate: research it<br/>batch every claim, dated sources]
+    V -- CONFIRMED --> C3
+    V -- NARROWED --> REV
+    V -- REFUTED / UNTESTABLE --> ESC
     C2 -- no --> C3{3 untracked pending action?}
     C3 -- yes --> REV[REVISE - findings written for a learner]
     C3 -- no --> C4{4 every PRD criterion addressed?}
@@ -262,5 +266,34 @@ flowchart TD
     CAP -- no --> IN
 ```
 
-Smells the critic names by name: fake precision, one-anecdote-as-proof, unowned work,
-dateless epics, "we'll figure out money later", optimism without a contingency.
+Smells the critic names by name: fake precision, one-anecdote-as-proof, unresearched
+claim, unowned work, dateless epics, "we'll figure out money later", optimism without a
+contingency.
+
+## 10. Validation: agents challenge before humans decide
+
+```mermaid
+flowchart LR
+    IN[claim, assumption id, or whole doc] --> K[classify the kind<br/>demand / pricing / competitors / unit cost /<br/>regulatory / channel / timeline / behavior]
+    K --> M[methods per kind]
+    M --> M1[web comps: listings, rate cards,<br/>competitor sites, code and statute]
+    M --> M2[connected data:<br/>CRM counts, books, calendar]
+    M --> M3[base rates + sensitivity:<br/>best / base / worst, what has to be true]
+    M --> M4[field-test design:<br/>cheapest real test, pass/fail threshold]
+    M1 --> T[triangulate: 2+ independent dated sources,<br/>graded primary / secondary / anecdotal]
+    M2 --> T
+    M3 --> T
+    M4 --> VU
+    T --> VC[CONFIRMED]
+    T --> VN[NARROWED to a range]
+    T --> VR[REFUTED]
+    VU[UNTESTABLE: needs field test]
+    VC --> REG[(assumptions.md + Notion Assumptions<br/>docs/validation/date-slug.md<br/>market.md comparables section)]
+    VN --> REG
+    VR --> REG
+    VU --> REG
+    REG --> REC[recommendation by tier:<br/>reprice / narrow ICP / add contingency / change gate metric<br/>applied by the tier holder, never silently]
+```
+
+The verdict table feeds the critic's second check (diagram 9) and discovery's sniff test
+and canon spar (diagram 2). A Research epic exists only for the field-test branch.

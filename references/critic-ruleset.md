@@ -42,17 +42,29 @@ CHECK 1: Does the document propose a canon change?
   canon doc?)
   IF YES -> ESCALATE, reason: canon-change
 
-CHECK 2: Does the plan lean on an unconfirmed assumption?
-  Walk docs/canon/assumptions.md. Any number, claim, or dependency in the plan that maps to
-  a register row with status unconfirmed, or that should be in the register and is not.
-  ALWAYS-FLAG: a kill criterion or a gate metric target derived from an unconfirmed
-  assumption escalates even if the plan calls it a placeholder.
-  IF ANY -> ESCALATE, reason: assumption-unconfirmed
-  BATCH THE ESCALATION: before escalating, sweep the ENTIRE document and list EVERY
-  unconfirmed assumption and every unregistered claim in one escalation, so the human
-  clears them in ONE sitting. Batching compresses the known; it never gags the discovered:
-  a new flag on a later pass still escalates immediately.
-  IF NONE, or every one was confirmed by a human in a prior cycle -> continue
+CHECK 2: Does the plan lean on an unconfirmed assumption? (two steps)
+  2a, find. Walk docs/canon/assumptions.md. Any number, claim, or dependency in the plan
+  that maps to a register row with status unconfirmed, or that should be in the register
+  and is not (register it). Sweep the ENTIRE document so the list is complete.
+  2b, research. Dispatch bdlc-validate on the whole list in one batch. Read the verdicts:
+    CONFIRMED (two or more dated independent sources) -> clears
+    NARROWED (a different or tighter range) -> REVISE with the evidence; the author
+      revises the number
+    REFUTED -> REVISE if the fix stays in this document; ESCALATE if the fix is a canon
+      change, a gate metric, a kill criterion, or a deal term
+    UNTESTABLE-NEEDS-FIELD-TEST -> ESCALATE with the designed test as option [1]
+  ALWAYS-FLAG: a kill criterion or a gate metric target derived from an assumption that
+  validate could not CONFIRM escalates even if the plan calls it a placeholder.
+  THESIS AND PHASE PRD ONLY: docs/canon/market.md carries a "Competitors and comparables
+  (refreshed by bdlc-validate)" section dated within validation_refresh_days (default 90).
+  IF absent or stale -> REVISE; bdlc-validate fills it.
+  IF any UNTESTABLE or escalating REFUTED -> ESCALATE, reason: assumption-unconfirmed
+  BATCH THE ESCALATION: one escalation lists every remaining flag with its verdict, the
+  evidence found, and the field test designed, so the human clears them in ONE sitting.
+  Batching compresses the known; it never gags the discovered: a new flag on a later pass
+  still runs 2b and escalates if research cannot settle it.
+  IF only NARROWED or in-document REFUTED remain -> REVISE
+  IF every claim is CONFIRMED with evidence and a date in the register -> continue
 
 CHECK 3: Is any pending action untracked?
   A pending action is a task someone must actually do that this plan is not doing: file a
@@ -118,6 +130,7 @@ Name the smell in the finding; the operator is learning what bad plans look like
 |---|---|---|
 | Fake precision | "$4,237/month" with no source; "23 percent conversion" from zero data | 2, 5 |
 | One anecdote as proof | "A contractor said he'd refer us" as the repeatability claim | 2, 9 |
+| Unresearched claim | "The going rate is about $8k"; "nobody else does this here"; a number or comparison that could have been looked up and was not | 2 |
 | Unowned work | "We will reach out to adjusters"; "the team handles legal" | 7 |
 | Agent-measured outcomes it cannot observe | AUTOMATED "partner agrees to refer" | 8 |
 | Dateless epic | A target date of "Q4" or "soon" or blank | 6 |
@@ -133,7 +146,7 @@ Name the smell in the finding; the operator is learning what bad plans look like
 |---|---|---|
 | APPROVED | Every check passed | Epic -> approved; PRD locked; canon marked reviewed; thesis -> confirmed |
 | REVISE | One or more REVISE findings | Owner revises the listed sections; re-spar; cycle increments |
-| ESCALATE | A canon change, an unconfirmed assumption, a cycle cap, or no prompt | Human at the tier clears it in one sitting; the critic re-runs after |
+| ESCALATE | A canon change, an assumption research could not settle (untestable, or refuted into canon), a cycle cap, or no prompt | Human at the tier clears it in one sitting; the critic re-runs after |
 
 ## Output format
 
@@ -144,7 +157,7 @@ edited or deleted.
 ## Critic Pass {{cycle}}
 
 CHECK 1: Canon change - PASS / ESCALATE - [one line]
-CHECK 2: Unconfirmed assumptions - PASS / ESCALATE - [one line]
+CHECK 2: Unconfirmed assumptions - PASS / REVISE / ESCALATE - [one line: validated n, confirmed n, narrowed n, refuted n, untestable n; comparables dated YYYY-MM-DD for thesis/PRD]
 CHECK 3: Untracked pending actions - PASS / REVISE - [one line]
 CHECK 4: PRD coverage - PASS / REVISE - [one line]
 CHECK 5: Money - PASS / REVISE - [one line]
@@ -201,7 +214,9 @@ is an operator who may be running their first business. So every finding explain
 ### Investment thesis
 
 - Check 2 is the main event: the proof point and the repeatability claim must rest on
-  confirmed assumptions or name the Phase 0 epics that will confirm them.
+  assumptions bdlc-validate confirmed with dated sources, or name the Phase 0 field-test
+  epics that will confirm them; and market.md's comparables section must be present and
+  dated.
 - Check 5 adds deal terms: loan vs equity, rate, repayment trigger, Phase 0 failure outcome;
   any blank escalates to the investor by name, not REVISE.
 - One-anecdote-as-proof is checked explicitly against the repeatability claim.

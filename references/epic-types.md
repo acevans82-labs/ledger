@@ -103,14 +103,26 @@ Partnerships, referral programs, sales.
 
 ### Research
 
-Regulations, competitor rates, the adjuster landscape.
+The field test, or a deliverable that needs human relationships: five contractor calls
+with a script and a threshold, a listing posted at the proposed price, an adjuster asked
+one question in person, a conversation with the city clerk that no web page replaces.
 
-- **Plan looks like:** the questions to answer, the sources to consult (named offices,
-  sites, people), the form of the output (a document in `docs/`), and which assumptions
-  in the register the research will confirm or refute.
-- **Critic looks for:** every question tied to an assumption ID; sources that can actually
-  answer it; a time-box (research expands to fill any box); a stated use ("this sets the
-  price" or "this is a kill-criteria input").
+Desk research is not an epic. Looking up competitor rates, comparables, regulations,
+demand signals, and cost benchmarks is bdlc-validate's job, and it runs inside whichever
+skill needs the answer (discovery, scoping, the critic's Check 2). An epic may be typed
+Research only when bdlc-validate returned UNTESTABLE-NEEDS-FIELD-TEST for the assumption
+it targets; the designed test is the plan.
+
+- **Plan looks like:** the assumption id and the validate report that sent it here, the
+  field test as designed (the action, the script or the artifact, who does it, by when,
+  what is counted, the pass and fail thresholds, what each outcome changes), the sources
+  that are people or offices rather than pages, and the form of the output (a document in
+  `docs/` plus the register entry moved).
+- **Critic looks for:** every question tied to an assumption ID with a validate verdict of
+  UNTESTABLE behind it (a Research epic for something a desk could answer is the
+  "unresearched claim" smell wearing an epic's clothes); a pass/fail threshold that is a
+  number; sources that are people, not pages; a time-box (research expands to fill any
+  box); a stated use ("this sets the price" or "this is a kill-criteria input").
 - **Acceptance looks like:** the mentor reviews the document and each targeted assumption
   has moved to confirmed or refuted with evidence.
 - **Example criteria:**

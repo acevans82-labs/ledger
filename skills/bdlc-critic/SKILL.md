@@ -1,6 +1,6 @@
 ---
 name: bdlc-critic
-description: The adversarial review for any BDLC document that matters - the canon set, the investment thesis, a phase PRD, or an epic plan. Runs in-session by default; reads config, canon, the governance docs, the assumptions register, and the document under review; computes the cycle from the "## Critic Pass N" headings already in the file; runs the ordered BDLC ruleset (canon change, unconfirmed assumption, untracked pending action, PRD coverage, money, time, owner and decision tier, measurability, kill criteria and contingency, what the operator learns); appends a Critic Pass written for a learner; sets the epic or phase state in Notion (in-review to approved, planned, or escalated); escalates to the mentor at the cycle cap. Use when the user says "spar the PRD", "spar the Phase 0 PRD", "critique the thesis", "critique the canon", "run the critic on epic N.M", "attack the plan", "critic pass", "review the plan for epic N.M", "is this plan ready", or when bdlc-discovery, bdlc-scoping, bdlc-solo, or bdlc-acceptance (on a kick-back) invokes the mandatory spar. Never writes plan content. When torn between APPROVED and REVISE, it revises with specifics.
+description: The adversarial review for any BDLC document that matters - the canon set, the investment thesis, a phase PRD, or an epic plan. Runs in-session by default; reads config, canon, the governance docs, the assumptions register, and the document under review; computes the cycle from the "## Critic Pass N" headings already in the file; runs the ordered BDLC ruleset (canon change, unconfirmed assumption, untracked pending action, PRD coverage, money, time, owner and decision tier, measurability, kill criteria and contingency, what the operator learns); on the unconfirmed-assumption check it first dispatches bdlc-validate to research every assumption the document leans on in one batch, and escalates only what research could not settle; appends a Critic Pass written for a learner; sets the epic or phase state in Notion (in-review to approved, planned, or escalated); escalates to the mentor at the cycle cap. Use when the user says "spar the PRD", "spar the Phase 0 PRD", "critique the thesis", "critique the canon", "run the critic on epic N.M", "attack the plan", "critic pass", "review the plan for epic N.M", "is this plan ready", or when bdlc-discovery, bdlc-scoping, bdlc-solo, or bdlc-acceptance (on a kick-back) invokes the mandatory spar. Never writes plan content. When torn between APPROVED and REVISE, it revises with specifics.
 ---
 
 # BDLC-Critic Skill
@@ -63,25 +63,41 @@ CHECK 1: Does the document propose a canon change?
   IF YES -> ESCALATE, reason: canon-change
   IF NO -> continue
 
-CHECK 2: Does the document lean on an UNCONFIRMED ASSUMPTION?
-  Walk docs/canon/assumptions.md. For every entry with status unconfirmed or refuted,
-  ask whether the document's plan would be wrong if that entry were false. Also walk the
-  document for claims that belong in the register but are not there (a conversion rate,
-  a rent, a partner's willingness, a regulation's reading): an unregistered assumption is
-  an unconfirmed one.
+CHECK 2: Does the document lean on an UNCONFIRMED ASSUMPTION? (two steps)
+  STEP 2a, find them. Walk docs/canon/assumptions.md. For every entry with status
+  unconfirmed or refuted, ask whether the document's plan would be wrong if that entry
+  were false. Also walk the document for claims that belong in the register but are not
+  there (a conversion rate, a rent, a partner's willingness, a regulation's reading): an
+  unregistered assumption is an unconfirmed one; register it before step 2b.
   ALWAYS-FLAG OVERRIDE: any claim about what a third party WILL do (a contractor will
   refer, an adjuster will direct-bill, a landlord will lease) with no recorded evidence
   of that party saying so is unconfirmed, however plausible. A plausible default never
   downgrades it.
-  IF the plan leans on ANY unconfirmed assumption -> ESCALATE, reason: assumption-unconfirmed
-  BATCH THE ESCALATION: before escalating, sweep the ENTIRE document (every section, every
-  epic entry, every number) and enumerate EVERY unconfirmed assumption and every ambiguity
-  in one escalation, so the mentor clears them all in ONE sitting rather than being
-  dribbled back to across passes. Batching compresses the known; it never gags the
-  discovered: a genuinely NEW flag on a later pass still escalates immediately, and a
-  revised document that comes back wrong still fails its check.
-  IF NONE, or every one was confirmed (status + evidence in the register) in a prior cycle
-  -> continue
+  Sweep the ENTIRE document (every section, every epic entry, every number) so the list
+  is complete in one pass.
+  STEP 2b, research them. Dispatch bdlc-validate on the whole list in ONE batch call
+  (owner ruling 2026-08-22: agents challenge before humans decide). The critic never
+  escalates an assumption nobody has tried to research. Read the verdict table back:
+    CONFIRMED -> the claim clears; note the source and date in the pass.
+    NARROWED -> the document's number is wrong by the evidence; a REVISE finding quoting
+      the observed range and the source, so the author revises with the evidence.
+    REFUTED -> a REVISE finding if the fix stays inside this document; an ESCALATE if
+      the fix is a canon change, a gate metric, a kill criterion, or a deal term.
+    UNTESTABLE-NEEDS-FIELD-TEST -> ESCALATE, with the designed field test (owner, date,
+      pass/fail threshold) as option [1] for the mentor.
+  A validate run older than validation_refresh_days (default 90) on a pricing, demand,
+  or comparables claim counts as unconfirmed and is re-dispatched.
+  FOR investment-thesis and phase-prd kinds, one more item: the "Competitors and
+  comparables (refreshed by bdlc-validate)" section of docs/canon/market.md is present
+  and dated within the refresh interval. IF absent or stale -> REVISE, and bdlc-validate
+  fills it before the next pass.
+  IF any UNTESTABLE or escalating REFUTED remains -> ESCALATE, reason: assumption-unconfirmed
+  BATCH THE ESCALATION: one escalation lists every remaining flag with its verdict,
+  evidence, and field test, so the mentor clears them all in ONE sitting. Batching
+  compresses the known; it never gags the discovered: a genuinely NEW flag on a later
+  pass still runs 2b and escalates if research cannot settle it.
+  IF only NARROWED or in-document REFUTED remain -> REVISE (with the evidence)
+  IF every claim is CONFIRMED (status + evidence + date in the register) -> continue
 
 CHECK 3: Does the document leave any PENDING ACTION untracked?
   A PENDING ACTION is a concrete task someone still has to DO that this document is not
@@ -186,6 +202,7 @@ CHECK 11: Is cycle <= cycle_cap (from .bdlc/config.md, default 6)?
 
 - **Fake precision.** "$3,217/month" derived from nothing, a 12% conversion rate with no sample. A number with no derivation is a guess wearing a suit; Check 5 or 8 catches it, and the pass says "fake precision" so the operator learns the pattern.
 - **One anecdote as proof.** One realtor said yes, so realtors will refer. Belongs in the assumptions register as unconfirmed with n=1; Check 2.
+- **Unresearched claim.** A number or a comparison that could have been looked up and was not: "the going rate is about $8k", "nobody else does this here", "the city does not regulate stays over 30 days". The fix is not a guess with a better hedge; it is a bdlc-validate run with a dated source. Check 2 dispatches it; the pass names the smell so the operator learns to look before writing.
 - **Unowned work.** "Partnerships will be pursued." Passive voice hides the missing owner; Check 7.
 - **Dateless epics.** "Ongoing" is not a date; Check 6.
 - **"We'll figure out money later."** Any epic with a cost field blank or "TBD"; Check 5.
@@ -197,7 +214,7 @@ After running all checks, write this summary (every check listed, even when triv
 
 ```
 CHECK 1: Canon change - PASS / ESCALATE - [one-line note]
-CHECK 2: Unconfirmed assumptions - PASS / ESCALATE - [one-line note]
+CHECK 2: Unconfirmed assumptions - PASS / REVISE / ESCALATE - [one-line note: n validated, n confirmed, n narrowed, n refuted, n untestable; comparables section dated YYYY-MM-DD for thesis/PRD]
 CHECK 3: Pending actions tracked - PASS / REVISE - [one-line note]
 CHECK 4: PRD criterion coverage - PASS / REVISE - [one-line note]
 CHECK 5: Money - PASS / REVISE - [one-line note]
@@ -232,9 +249,11 @@ source (the PRD line, the decision-rights threshold, the assumption entry). Clos
 this pass."]
 
 [If ESCALATE: "ESCALATION: {{reason}}" + what happened in 1-3 sentences + the
-most-blocking finding + the full batched list (Check 2) + numbered options for the
-mentor, typically:
-[1] Confirm the assumptions listed (with evidence) and resume
+most-blocking finding + the full batched list (Check 2: each remaining claim with its
+validate verdict, the evidence found, and the field test designed) + numbered options
+for the mentor, typically:
+[1] Approve the field tests as Research epics, or confirm the claims from your own
+    evidence, and resume
 [2] Patch canon or the PRD (bdlc-replan / bdlc-scoping / bdlc-discovery)
 [3] Park or kill this epic / phase]
 
@@ -274,6 +293,7 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 5. **No em-dashes**, in passes or in turns.
 6. **The cycle count is sacred.** Derived from the file; never fudged, never reset, no pass ever deleted.
 7. **Escalations are batched and carry options.** One escalation lists every flag the full sweep found; never escalate without context or without numbered choices for the mentor.
+7a. **Research before escalating.** No assumption reaches the mentor until bdlc-validate has tried to settle it and the pass carries its verdict. An escalation that says only "unconfirmed" is incomplete.
 8. **Never write plan content.** If you catch yourself drafting the fix, stop and describe it as feedback. The author revises.
 9. **Never review an epic plan with no matching epic prompt** (Step 0), however polished.
 10. **Agents score, humans report.** Never accept a criterion tagged AUTOMATED that the agent cannot reach; never let a plan ask an agent to confirm what only a human saw (brief principle 3).
@@ -292,6 +312,6 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 
 - Does not write or revise plans, PRDs, canon, or the thesis. Authors revise; bdlc-discovery, bdlc-scoping, bdlc-solo, and bdlc-replan own those documents.
 - Does not accept epics. That is bdlc-acceptance, after the plan is approved and the work is done.
-- Does not confirm assumptions. Only a human with evidence moves a register entry to `confirmed`; the critic only finds the unconfirmed ones.
+- Does not research assumptions itself. It finds the unconfirmed ones and dispatches bdlc-validate, which writes the evidence; claims about behavior that research cannot settle stay `unconfirmed` until a human runs the field test.
 - Does not decide escalations. It presents options; the mentor (and investor, at tier `escalate`) decides.
 - Does not touch NDLC's code, PRs, or tests. A Build epic's NDLC plan is reviewed by NDLC's product-critic in that product's repo; this skill reviews only the BDLC brief that hands it over.
