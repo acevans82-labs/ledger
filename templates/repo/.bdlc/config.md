@@ -1,7 +1,7 @@
 # BDLC venture config
 
 Per-venture knobs. Set at setup (bdlc-setup interviews you), editable any time. This file is
-the source of truth: bdlc-doctor diffs it against the live Notion teamspace and connectors
+the source of truth: bdlc-doctor diffs it against the live Notion workspace and connectors
 and offers to push fixes. Nothing here is secret - credentials for connectors live in the
 connector itself (MCP) or in a cloud environment's env vars, never in this file.
 
@@ -82,7 +82,22 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 
 ## Notion (required; the state store and human surface - brief section 6)
 
-- teamspace_page_id: <id of the BDLC teamspace top-level page>
+- notion_mode: bridge
+  <!-- bridge (default for shared ventures): the venture lives in its OWN Notion
+       workspace and sessions reach it through the repo bridge, the .mcp.json written
+       from the plugin's templates/repo/mcp.json.md. connector (solo ventures): the
+       venture lives as a page tree in the owner's personal workspace and sessions use
+       the official Notion connector. Doctrine: the plugin's
+       references/information-architecture.md. -->
+- workspace_name: <the workspace holding this venture, e.g. Harbor Lane>
+  <!-- bridge mode: the venture's own workspace, owned by the backstop. connector mode:
+       the owner's personal workspace. -->
+- integration_env_var: <bridge mode only, e.g. NOTION_TOKEN_HARBOR_LANE>
+  <!-- the NAME of the environment variable each person sets locally with their copy of
+       the venture workspace's internal integration token (the robot key). The token
+       itself lives in each person's shell env or ~/.claude env config, NEVER in the
+       repo or this file; .mcp.json names this same variable. connector mode: none. -->
+- bdlc_page_id: <id of the BDLC top-level page inside the workspace above>
 - ventures_db: <database id>
 - phases_db: <database id>
 - epics_db: <database id>
@@ -95,9 +110,10 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - intake_db: <database id>
 - coaching_tracks_db: <database id>
 - venture_page_id: <id of this venture's row/page in ventures_db>
-  <!-- all filled by bdlc-setup from templates/notion/teamspace-setup.md; schema in the
-       plugin's references/notion-schema.md. One teamspace serves many ventures - every
-       row is tagged with this venture. -->
+  <!-- all filled by bdlc-setup from templates/notion/workspace-setup.md; schema in the
+       plugin's references/notion-schema.md. One BDLC page can serve many ventures (a
+       personal workspace's solo ventures share one); a shared venture's workspace holds
+       exactly that venture - every row is tagged with this venture either way. -->
 
 ## Connected systems (notion is required above; the rest are optional)
 

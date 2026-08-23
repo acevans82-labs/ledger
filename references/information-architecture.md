@@ -1,0 +1,154 @@
+# Information architecture: houses, not rooms
+
+How BDLC lays out Notion when there are multiple ventures, multiple people, and multiple
+accounts. This file is the doctrine every skill obeys when it decides WHERE something
+lives and WHO can see it. Owner rulings 2026-08-23.
+
+## The three words
+
+Notion has three nouns that sound alike and are not. Get these right and everything else
+in this file follows.
+
+| Word | What it is | The picture |
+|---|---|---|
+| **Account** | A person's Notion login: one email, one password, one person. An account can belong to many workspaces. | A person with a key ring |
+| **Workspace** | A whole separate Notion with its own owner, its own member list, its own billing. Two workspaces share nothing unless a person belongs to both. | A house |
+| **Teamspace** | A section inside one workspace. Everyone in it is already inside that workspace; a teamspace only organizes the rooms. | A room |
+
+**BDLC uses houses, not rooms.** Teamspaces are not part of the architecture, at all. A
+teamspace cannot hold a real boundary: its members are the workspace's members, its
+billing is the workspace's billing, and a guest fumbling in the sidebar can wander out of
+the room and into the rest of the house. When two humans share a venture, the venture
+gets its own house.
+
+## The one rule
+
+1. **One person = one personal workspace.** Their own Notion, their own stuff, nobody
+   else inside. Ever.
+2. **Two or more humans on a venture = the venture gets its own workspace**, owned by the
+   backstop (usually the mentor or the investor-side principal, the person who stays when
+   an operator changes), with everyone else a member.
+3. **A solo venture may live as a page tree inside the owner's personal workspace.** A
+   hobby mission like Open Harbor lives inside Avery's Recall workspace, isolated
+   by the one-link rule (the isolation rule in `references/notion-schema.md`). The moment
+   a second human joins, it moves to its own workspace.
+
+Two corollaries that hold without exception:
+
+- **Nothing about a venture is ever stored in anyone's personal workspace.** Not a draft,
+  not a copy of the plan, not a private notes page about the venture. The venture's house
+  holds all of it.
+- **Nothing personal is ever visible in a venture workspace.** A member of Harbor Lane
+  sees Harbor Lane and nothing else about anyone.
+
+## The worked portfolio (the owner's real one)
+
+Personal workspaces, one per person:
+
+| Person | Personal workspace holds |
+|---|---|
+| Avery | Recall (the second brain) and Open Harbor (a solo hobby mission, a page tree under the one-link rule) |
+| Kira | Her own life: wedding planning, personal goals |
+| Sam | His own Recall |
+| ANA | Her own |
+
+Shared venture workspaces, one per venture:
+
+| Venture workspace | Kind | Owner | Members |
+|---|---|---|---|
+| Harbor Lane | business | Avery | Kira (operator), Sam (investor) |
+| Project ASS | business | Avery | Sam (the supply-chain idea; Avery + Sam) |
+| The Phoenix Foundation | mission | Avery | ANA (Avery + ANA) |
+
+The who-sees-what matrix. A cell says what that person can see of that workspace:
+
+| | Avery personal | Kira personal | Sam personal | ANA personal | Harbor Lane | Project ASS | Phoenix Foundation |
+|---|---|---|---|---|---|---|---|
+| Avery | all | nothing | nothing | nothing | all (owner) | all (owner) | all (owner) |
+| Kira | nothing | all | nothing | nothing | all (member) | nothing | nothing |
+| Sam | nothing | nothing | all | nothing | all (member) | all (member) | nothing |
+| ANA | nothing | nothing | nothing | all | nothing | nothing | all (member) |
+
+Read the Kira row: she sees her own life and Harbor Lane, and has no idea Project ASS
+exists. Read the Harbor Lane column: exactly the three people on the venture. That is the
+whole point.
+
+## Where a coaching track lives
+
+Same rule, applied to tracks (design brief section 4e):
+
+- **Attached track** (Kira coached on Harbor Lane): lives in the venture's workspace.
+  The people are already there; the track is a lens on the venture.
+- **Standalone track** (a son through a football season; Kira on life goals): lives in
+  the MENTEE's personal workspace, with the mentor invited as a guest on the track's page
+  tree only. The mentee's life stays theirs; the mentor sees the track, not the house.
+
+## How Claude reaches each house
+
+Two mechanisms, and every person uses both.
+
+**Mechanism 1: the official Notion connector points at the personal workspace,
+permanently.** Each person authorizes the claude.ai Notion connector once, against their
+own personal workspace, and never re-points it. That connector serves Recall, personal
+pages, and any solo venture living in the personal workspace. It is assumed to be
+single-workspace (verify by test when it matters, but plan for the bridge either way).
+
+**Mechanism 2: each shared venture is reached via a bridge.** A bridge is a second,
+venture-specific connection that carries a robot key (an internal integration token)
+minted inside the venture workspace itself. The token can see exactly what the venture
+workspace shares with it and nothing else, so the bridge cannot leak a personal page even
+by accident.
+
+### The repo bridge (this release; Claude Code only)
+
+The venture repo declares the venture workspace's MCP server in `.mcp.json` (template:
+`templates/repo/mcp.json.md`), running Notion's official open-source MCP server keyed by
+an internal integration token. The token lives in each person's local environment under a
+per-venture name (for example `NOTION_TOKEN_HARBOR_LANE`), never in the repo; `.mcp.json`
+contains only the env var NAME. Open a session in the venture repo and that session
+speaks to the venture's house; open a session anywhere else and it cannot.
+
+- One token per venture workspace, minted by the workspace owner.
+- Each person holds their own copy of the token in their own shell env or `~/.claude`
+  env config; the owner shares it via a password manager or in person, never through
+  chat, the repo, or Notion.
+- `.bdlc/config.md` records `notion_mode: bridge`, the workspace name, and the env var
+  name; bdlc-doctor probes all three.
+
+### The hosted bridge (future; for claude.ai chat and Cowork)
+
+The repo bridge only works where a repo and a local environment exist. For claude.ai
+chat and Cowork, the plan is a small MCP server on the owner's Vercel that holds one
+integration token per venture workspace, with per-person auth in front, so access to each
+venture is individually grantable and revocable without re-sharing tokens.
+
+The hosted bridge is SOFTWARE. It will be built and hardened as its own NDLC project
+(`notion-bridge`) before BDLC leverages it (decided 2026-08-23). BDLC never builds it;
+BDLC depends on it the way it depends on the Notion connector itself. Until it exists,
+shared ventures are Claude Code only, and that is stated plainly at setup.
+
+### Mode summary
+
+| Venture shape | Workspace | `notion_mode` | Claude reaches it via |
+|---|---|---|---|
+| Solo venture | owner's personal workspace | connector | the official Notion connector |
+| Shared venture | its own workspace | bridge | the repo bridge now; the hosted bridge later |
+
+## Setup order: get the plumbing right first
+
+**The workspaces and access come BEFORE building the venture out** (owner ruling
+2026-08-23: "get the plumbing right first"). Databases, canon, and epics poured into the
+wrong house are a migration project; the same work in the right house is a morning.
+
+The 15-minute test, run before any venture content exists:
+
+1. Create the venture workspace (owner: the backstop).
+2. Invite every member from `.bdlc/config.md`, each with their role noted.
+3. Verify each person's Claude can reach it (the bridge probe, per person, on their own
+   machine).
+4. Run bdlc-setup to create the BDLC page and databases inside it.
+5. Verify NOTHING landed in any personal workspace.
+
+If step 5 fails, that is a BDLC bug: file it against the skill that wrote the page, and
+fix the placement before writing anything else. The test is cheap precisely because it
+runs while the house is still empty.

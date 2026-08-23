@@ -1,4 +1,4 @@
-# Notion schema: the BDLC teamspace
+# Notion schema: the BDLC databases
 
 Notion is BDLC's state store and the surface humans read. It plays the role Linear plays in
 NDLC, widened: Linear in NDLC holds pointers and status; Notion in BDLC holds status AND
@@ -22,12 +22,15 @@ repo files and every skill prints a loud warning that the human surface is missi
 
 ## Isolation rule
 
-BDLC gets its own teamspace (or one top-level page when teamspaces are unavailable). No
-BDLC database lives inside the owner's other systems; Avery's Recall databases are never
-touched. Exactly one bridge exists: a URL property on the owner's Ventures record (in
-Recall or wherever the owner tracks ventures) pointing at the venture's BDLC Ventures row.
-Nothing links outward from BDLC. Every BDLC database carries a `Venture` relation so one
-teamspace serves many ventures.
+Where these databases live is the information architecture's call
+(`references/information-architecture.md`, houses not rooms): a shared venture's
+databases live under the BDLC top-level page of the venture's OWN workspace; a solo
+venture's live under the BDLC page of the owner's personal workspace. No BDLC database
+lives inside the owner's other systems; Avery's Recall databases are never touched. Exactly
+one inbound link exists: a URL property on the owner's Ventures record (in Recall or
+wherever the owner tracks ventures) pointing at the venture's BDLC Ventures row. Nothing
+links outward from BDLC. Every BDLC database carries a `Venture` relation so one BDLC
+page can serve many ventures where several share a workspace (solo ventures).
 
 ## Databases
 

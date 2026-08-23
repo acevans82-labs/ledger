@@ -276,6 +276,48 @@ the CRM, QuickBooks, Calendar, Drive. Each person authorizes their own connector
 consent button on their own account; the agent never borrows another person's. The
 operator needs Notion and the CRM; an investor or funder needs only Notion.
 
+## A workspace
+
+A whole separate Notion: its own owner, its own member list, its own billing. Not a page,
+not a section. Think of it as a house: two workspaces share nothing unless a person has a
+key to both. You have one personal workspace for your own life, and each venture you
+share with someone has a workspace of its own.
+
+## A house
+
+Our word for a workspace, from the rule "houses, not rooms"
+(`references/information-architecture.md`). Your personal house is yours alone; a shared
+venture gets its own house, owned by the backstop (the person who stays), with everyone
+else a member. A section inside a workspace is just a room, and a room is never the
+boundary between people; `references/information-architecture.md` names the Notion words.
+
+## A bridge
+
+The way Claude reaches a venture's house. Your Claude account's official Notion connector
+points at your PERSONAL workspace, permanently; it cannot also be the venture's door. So
+the venture repo carries a bridge: a small file (`.mcp.json`) that tells Claude Code
+"when you work in this repo, talk to the venture's workspace, using the robot key in this
+person's environment". Open a session in the venture repo and you are in the venture's
+house; open one anywhere else and you are not.
+
+## A robot key (integration token)
+
+A password that belongs to a program instead of a person, minted inside the venture's
+workspace (Notion calls it an internal integration token). It opens only what the
+workspace explicitly shared with it, which for BDLC is the one BDLC page and everything
+under it. Each person keeps their copy in their own environment on their own machine. It
+travels by password manager or in person, never through chat, the repo, or Notion, and it
+never appears inside any file in the repo.
+
+## The hosted bridge
+
+The future version of the bridge for claude.ai chat and Cowork, where there is no repo to
+carry an `.mcp.json`: a small server the owner runs that holds one robot key per venture
+and checks who you are before using it, so access to each venture can be granted and
+revoked per person. It is software, so it will be built as its own NDLC project
+(`notion-bridge`) before BDLC relies on it. Until then, shared ventures run from Claude
+Code only.
+
 
 Same as NDLC: a borrowed computer in a data center does one job and is thrown away. In
 BDLC that job is almost always a scheduled critic pass or a readout draft: it reads the

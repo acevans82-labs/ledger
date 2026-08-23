@@ -92,6 +92,18 @@ portfolio report does not know about ventures; BDLC's does.
 | dev-server stewardship | nothing to boot |
 | on-call / SMS pager | readouts have a human cadence; the watchdog routine flags misses, it does not page |
 
+## The notion-bridge product
+
+The hosted bridge (`references/information-architecture.md`): a small MCP server on the
+owner's Vercel holding one integration token per venture workspace, with per-person auth,
+so claude.ai chat and Cowork can reach shared ventures the way Claude Code does through
+the repo bridge. It is SOFTWARE, so it is an NDLC project (`notion-bridge`) that the
+whole BDLC portfolio depends on: BDLC never builds it, NDLC does, with NDLC's own
+discovery, critic loop, hardening, and acceptance, and BDLC leverages it only after it
+ships (decided 2026-08-23). It is infrastructure for the methodology rather than a
+venture's Build epic, so it needs no venture above it; it is simply an NDLC project in
+its own repo.
+
 ## When in doubt
 
 If an epic's acceptance criterion can only be verified by reading code, running tests, or

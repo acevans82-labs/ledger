@@ -1,6 +1,6 @@
 ---
 name: bdlc-doctor
-description: Preflight and diagnosis for a BDLC venture, in quick and full modes. Verifies .bdlc/config.md is present and complete (people and roles, decision tiers, cycle cap), the docs/ tree is present, the Notion connector is healthy and the BDLC teamspace and databases exist with the expected properties (probed via the Notion MCP), optional connectors (Pipedrive, QuickBooks, Calendar, Drive) reported as connected or absent, the registry entry is present, and no state is stale (epics in-review with no critic pass, waiting-external past its time-box, readouts overdue). Auto-fixes plain state, names exactly what it cannot, routes setup gaps to bdlc-setup. Use when the user says "run the doctor", "check the venture", "is bdlc healthy", "why is Notion out of sync", "something is stuck", at the start of every discovery, scoping, and solo kickoff, and in quick mode at the start of any session that claims a venture.
+description: Preflight and diagnosis for a BDLC venture, in quick and full modes. Verifies .bdlc/config.md is present and complete (people and roles, decision tiers, cycle cap, notion_mode), the docs/ tree is present, the Notion path is healthy per mode (bridge: .mcp.json names the env var, the var is set, the bridge reaches the venture workspace; connector: the official connector answers) and the BDLC page and databases exist with the expected properties, optional connectors (Pipedrive, QuickBooks, Calendar, Drive) reported as connected or absent, the registry entry is present, and no state is stale (epics in-review with no critic pass, waiting-external past its time-box, readouts overdue). Auto-fixes plain state, names exactly what it cannot, routes setup gaps to bdlc-setup. Use when the user says "run the doctor", "check the venture", "is bdlc healthy", "why is Notion out of sync", "something is stuck", at the start of every discovery, scoping, and solo kickoff, and in quick mode at the start of any session that claims a venture.
 ---
 
 # BDLC-Doctor Skill
@@ -17,7 +17,7 @@ In the frontmatter. "Run the doctor" is the full checkup. Quick mode is invoked 
 
 - `.bdlc/config.md` in the venture repo (people and roles, tiers pointer, cycle cap, rate, connector list, time-box default)
 - The `docs/` tree per the brief's canon set, and `CLAUDE.md` for the BDLC block
-- Notion via the MCP connector: the teamspace, the eleven databases (the ten venture databases plus Coaching Tracks), and the venture's rows; `references/notion-schema.md` for the expected properties
+- Notion, per `notion_mode` in config (the repo bridge for a shared venture, the official connector for a solo one; doctrine in `references/information-architecture.md`): the venture's workspace, the BDLC page, the eleven databases (the ten venture databases plus Coaching Tracks), and the venture's rows; `references/notion-schema.md` for the expected properties
 - `~/.claude/bdlc/registry.md` (every venture on this machine) and `~/.claude/bdlc/update-snooze`
 - Optional connectors named in config: Pipedrive, QuickBooks, Calendar, Drive
 - The installed plugin's `.claude-plugin/plugin.json` version and its git origin
@@ -28,12 +28,12 @@ Each check: probe -> if broken, auto-fix when it is plain state -> re-probe -> r
 
 | # | Check | Probe | On failure |
 |---|---|---|---|
-| 1 | `.bdlc/config.md` present and complete | read it; `kind:` is business or mission (missing -> report the default, business, never add it silently); every role (operator, mentor, investor or funder) names a person; tiers reference `docs/governance/decision-rights.md`; `cycle_cap` is an integer 1-12; `rate` present; connector list present | missing file -> bdlc-setup; missing role -> flag by name ("no investor named; a solo founder lists themselves"); insane values -> flag, never rewrite |
+| 1 | `.bdlc/config.md` present and complete | read it; `kind:` is business or mission (missing -> report the default, business, never add it silently); `notion_mode:` is bridge or connector (missing with two or more people -> flag: shared ventures are bridge; missing solo -> report the default, connector); bridge mode names `workspace_name` and `integration_env_var`; every role (operator, mentor, investor or funder) names a person; tiers reference `docs/governance/decision-rights.md`; `cycle_cap` is an integer 1-12; `rate` present; connector list present | missing file -> bdlc-setup; missing role -> flag by name ("no investor named; a solo founder lists themselves"); insane values -> flag, never rewrite |
 | 2 | `docs/` tree present | the brief's canon set: `docs/canon/` (venture, goals, market, offer, economics, operations, legal-regulatory, the kind's thesis doc: investment-thesis for business or impact-thesis for mission, assumptions, kpis), `docs/governance/` (decision-rights, operating-rhythm, raci, decision-log), `docs/phase-plan.md` | missing whole tree -> bdlc-setup scaffold; missing individual canon files -> "discovery never finished; run bdlc-discovery" (never scaffold empty canon); missing `decision-log.md` alone -> create the empty file (auto-fix) |
 | 3 | Venture CLAUDE block | the venture repo's `CLAUDE.md` carries the BDLC block with a version stamp matching the installed plugin | absent: append from template (auto-fix); stale stamp: offer the sync (show the diff first) |
-| 4 | Notion connector alive | one cheap call (`notion-get-teams` or `notion-search` for the venture page) | re-auth via the connector prompt; absent connector -> loud warning "repo-only mode; every skill degrades" and bdlc-setup |
-| 5 | BDLC teamspace and databases | the teamspace (or top-level page) named in config exists; each of Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching Tracks exists with the properties in `references/notion-schema.md` (Ventures has `kind`; Epics has `coaching_track` and `references_epic`; every `## Coaching tracks` line in config has a Coaching Tracks row whose Mode and attached_to match, and every row pointing at this repo has a `docs/tracks/<slug>/` folder) (probe via `notion-fetch` on each data source and compare property names and types); the venture's row exists in Ventures | missing database -> bdlc-setup creates it (offer, not silent); missing property -> offer the `notion-update-data-source` fix, show it first; missing venture row -> bdlc-setup registers it |
-| 6 | Notion not polluting Recall | the BDLC databases are not inside any Recall database; the only bridge is one link from Recall's Ventures to the venture's BDLC page | flag; never move pages automatically |
+| 4 | Notion path alive, per mode | bridge mode, in order: `.mcp.json` exists in the repo root and names the `integration_env_var` from config; that env var is set in THIS session's environment; one cheap probe through the bridge (`notion-search` for the BDLC page) reaches the venture workspace. Connector mode: one cheap call on the official connector (`notion-search` for the venture page) | bridge: missing `.mcp.json` -> bdlc-setup writes it from `templates/repo/mcp.json.md`; env var unset -> report the exact line to add, `export {{integration_env_var}}=<token from the venture's password-manager entry>`, plus the restart note (the bridge loads at session start); probe fails with the var set -> the token was revoked, the BDLC page lost its integration connection, or the invocation drifted from Notion's docs: name all three with their fixes. Connector mode: re-auth via the connector prompt. Either mode absent -> loud warning "repo-only mode; every skill degrades" and bdlc-setup |
+| 5 | BDLC page and databases | the BDLC page (`bdlc_page_id`) named in config exists, in the workspace `workspace_name` names; each of Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching Tracks exists with the properties in `references/notion-schema.md` (Ventures has `kind`; Epics has `coaching_track` and `references_epic`; every `## Coaching tracks` line in config has a Coaching Tracks row whose Mode and attached_to match, and every row pointing at this repo has a `docs/tracks/<slug>/` folder) (probe via `notion-fetch` on each data source and compare property names and types); the venture's row exists in Ventures | missing database -> bdlc-setup creates it (offer, not silent); missing property -> offer the `notion-update-data-source` fix, show it first; missing venture row -> bdlc-setup registers it |
+| 6 | Workspace isolation | the BDLC databases are not inside any Recall database, and a shared venture's pages are not inside anyone's PERSONAL workspace (the houses rule, `references/information-architecture.md`); the only inbound link is one from Recall's Ventures to the venture's BDLC page | flag, naming the page and the workspace it should be in; never move pages automatically |
 | 7 | Optional connectors | Pipedrive, QuickBooks, Calendar, Drive: one cheap read each, only for those listed in config | report CONNECTED / ABSENT. Absent is never a failure; a metric in `kpis.md` tagged agent-observed with no connector to observe it is flagged ("contractor count is agent-observed but Pipedrive is absent; it will be operator-reported until connected") |
 | 8 | Registry entry and this machine | `~/.claude/bdlc/registry.md` lists this venture (slug, repo path, Notion page, people, status) and matches config; the `machines:` note under `## People` in config has a line naming this machine's person and role (the line written by bdlc-setup's "Onboarding another person (second machine)" path, or the mentor's own line from the first setup) | append the registry entry (auto-fix, show it); mismatched people or path -> flag; no `machines:` line for this machine -> ask with buttons who this is (from config's People) and append the line (auto-fix, plain state); a person on the line who is not in People -> flag |
 | 9 | Stale state: in-review with no critic | every Notion epic in `in-review`: its plan file has at least one `## Critic Pass N` heading newer than the state change; count vs `cycle_cap` | no pass: "the critic never ran or the session died before writing the verdict; run bdlc-critic on {{epic}}"; at cap: the mentor owns it, say so |
@@ -49,7 +49,7 @@ The doctor diagnoses; the owning skill acts. Every finding names its door:
 
 | Finding | Routes to | The phrase |
 |---|---|---|
-| Config, docs tree, CLAUDE block, teamspace, databases, registry missing | bdlc-setup | "set up bdlc" |
+| Config, docs tree, CLAUDE block, bridge, BDLC page, databases, registry missing | bdlc-setup | "set up bdlc" |
 | Canon files missing | bdlc-discovery | "start bdlc" / "begin business discovery" |
 | Epic in-review with no critic pass | bdlc-critic | "spar the plan for epic N.M" |
 | Epic at the cycle cap | the mentor, by name, reading the last verdict | none; a human reads |
@@ -83,9 +83,9 @@ BDLC-Doctor - {{venture}} - {{date}}
  1. config ................. GREEN (operator Kira, mentor Avery, investor Sam; cap 6)
  2. docs tree .............. GREEN
  3. CLAUDE block ........... GREEN
- 4. notion connector ....... GREEN
- 5. teamspace/databases .... YELLOW - Epics missing property "waiting-external since"; fix offered
- 6. recall separation ...... GREEN
+ 4. notion path (bridge) ... GREEN (NOTION_TOKEN_HARBOR_LANE set; bridge reached Harbor Lane)
+ 5. page/databases ......... YELLOW - Epics missing property "waiting-external since"; fix offered
+ 6. workspace isolation .... GREEN
  7. optional connectors .... Pipedrive CONNECTED / QuickBooks ABSENT / Calendar CONNECTED / Drive ABSENT
  8. registry ............... GREEN (this machine: Kira (operator))
  9. in-review stale ........ GREEN
@@ -116,7 +116,7 @@ On a standalone run the footer names only doctor-scoped actions: a fix just offe
 
 ## What this skill does NOT do
 
-- Does not create the teamspace, databases, repo scaffold, or registry from scratch (bdlc-setup; the doctor routes there and offers the individual fixes setup exposes).
+- Does not create the workspace contents, the bridge, databases, repo scaffold, or registry from scratch (bdlc-setup; the doctor routes there and offers the individual fixes setup exposes).
 - Does not run the critic, acceptance, readouts, or the gate; it names which one is owed.
 - Does not touch epic, phase, decision, or assumption state.
 - Does not write canon or governance docs.

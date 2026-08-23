@@ -129,7 +129,7 @@ the canon reflects the operator's thinking.
 
 | Skill | Purpose |
 |---|---|
-| `bdlc-setup` | Venture repo scaffold, `.bdlc/config.md`, the BDLC Notion teamspace and databases, registry |
+| `bdlc-setup` | Venture repo scaffold, `.bdlc/config.md`, the venture's Notion workspace and bridge (shared ventures), the BDLC page and databases, registry |
 | `bdlc-doctor` | Preflight: config, Notion, connectors, stale state; auto-fixes plain state |
 | `bdlc-intake` | Inventory, classify, keep/merge/archive pre-existing content; pre-answer the interview |
 | `bdlc-discovery` | Route, sniff test, deep interview, canon + governance docs, critic spar, phase plan, Phase 0 PRD + epics, kickoff |
@@ -149,10 +149,14 @@ the canon reflects the operator's thinking.
 - **Venture repo** - `docs/canon/*`, `docs/governance/*`, `docs/phase-plan.md`,
   `docs/phase-N/...`, `.bdlc/config.md`. Authoritative *content*. Critic passes append
   to the document they reviewed; the file is the cycle counter.
-- **Notion, a dedicated BDLC teamspace** - Ventures, Phases, Epics, Tasks, Decisions,
-  Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching Tracks. Authoritative *state* and the
-  human reading surface. Isolated from every other Notion system the owner runs; one link
-  in, nothing out. Schema: `references/notion-schema.md`.
+- **Notion, houses not rooms** - each person keeps one personal workspace (nobody else
+  inside); each shared venture gets its OWN workspace, owned by the backstop, everyone
+  else a member; a solo venture may live as a page tree in the owner's personal
+  workspace. Inside the venture's workspace: a BDLC page holding Ventures, Phases, Epics,
+  Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching
+  Tracks. Authoritative *state* and the human reading surface. Isolated from every other
+  Notion system the owner runs; one link in, nothing out. Architecture:
+  `references/information-architecture.md`. Schema: `references/notion-schema.md`.
 - **Product repos** - wherever a Build epic's software lives, under NDLC.
   `references/ndlc-integration.md` is the contract.
 
@@ -165,14 +169,17 @@ the canon reflects the operator's thinking.
 
 ## Requirements
 
-- Claude Code with the Notion connector authorized (required - state lives there)
+- Claude Code with the Notion connector authorized (required - state lives there); a
+  shared venture also needs the repo bridge: the venture workspace's integration token in
+  each person's local env, named by the venture repo's `.mcp.json` (written by
+  `bdlc-setup` from `templates/repo/mcp.json.md`)
 - Optional connectors that make agents able to *observe* more: Pipedrive (or your CRM),
   QuickBooks, Google Calendar, Google Drive
 - `gh` CLI if any Build epic will hand off to NDLC, and the `ndlc-v2` plugin for those repos
 
 ## Reference docs
 
-- `references/diagrams.md` - the whole methodology in twelve Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks
+- `references/diagrams.md` - the whole methodology in thirteen Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks, the houses
 - `references/kind-profiles.md` - business and mission: what swaps per role, the impact thesis, the mission ladder
 - `references/design-brief.md` - the spec every skill is written against
 - `references/ndlc-integration.md` - the BDLC/NDLC contract
@@ -180,7 +187,8 @@ the canon reflects the operator's thinking.
 - `references/governance.md` - decision rights, operating rhythm, RACI, registers, scored-vs-reported
 - `references/epic-types.md` - the six types and their acceptance shapes
 - `references/critic-ruleset.md` - the adversarial checks
-- `references/notion-schema.md` - the teamspace
+- `references/information-architecture.md` - houses not rooms: accounts, workspaces, the bridge, who sees what
+- `references/notion-schema.md` - the databases
 - `references/plain-english.md` - the operator's answer bank
 - `references/cite-and-define.md` - no bare IDs, ever
 - `templates/` - everything `bdlc-setup` installs into a venture

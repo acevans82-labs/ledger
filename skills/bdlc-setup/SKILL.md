@@ -1,13 +1,15 @@
 ---
 name: bdlc-setup
-description: Wire a venture into a working BDLC pipeline with zero human clicks beyond consent buttons. Creates or confirms the venture repo, scaffolds the docs tree and .bdlc/config.md from templates, creates the BDLC Notion teamspace and every database from the schema via the Notion MCP connector (idempotent, probe first), registers the venture in the account registry, appends the BDLC block to the repo's CLAUDE.md, wires optional connectors (Pipedrive, QuickBooks, Calendar, Drive), and reports exactly what it could not do as the user's to-do. Use when the user says "set up bdlc", "onboard this venture", "wire up the venture", "install bdlc on this business", "create the bdlc notion teamspace", "new venture setup", "onboard <name>'s machine for <venture>", "onboard <name>", "second machine for <venture>", "set up Kira's laptop", or when bdlc-doctor reports missing pieces. Setup runs once on the mentor's machine; every other person is onboarded onto their own machine as a second clone.
+description: Wire a venture into a working BDLC pipeline with zero human clicks beyond consent buttons and the workspace clicks Notion gates on a human. Creates or confirms the venture repo, scaffolds the docs tree and .bdlc/config.md from templates, walks the human through creating the venture's own Notion workspace and internal integration for shared ventures (the repo bridge, .mcp.json), creates the BDLC page and every database from the schema (idempotent, probe first), registers the venture in the account registry, appends the BDLC block to the repo's CLAUDE.md, wires optional connectors (Pipedrive, QuickBooks, Calendar, Drive), and reports exactly what it could not do as the user's to-do. Use when the user says "set up bdlc", "onboard this venture", "wire up the venture", "install bdlc on this business", "create the venture workspace", "set up the notion bridge", "new venture setup", "onboard <name>'s machine for <venture>", "onboard <name>", "second machine for <venture>", "set up Kira's laptop", or when bdlc-doctor reports missing pieces. Setup runs once on the mentor's machine; every other person is onboarded onto their own machine as a second clone.
 ---
 
 # BDLC-Setup Skill
 
 ## Purpose
 
-Setup turns "I have a business" into "BDLC can run on it": a venture repo with the `docs/` tree and the config, a Notion teamspace with the ten databases that hold state and the human reading surface, a registry row so reporting and doctor know the venture exists, and the CLAUDE block so any session opened in the repo knows the rules. The human's entire contribution is answering the config interview and pressing the consent buttons that platforms gate on a person (OAuth grants, a workspace invite). Everything else the session does itself, at the highest rung of the tool ladder:
+Setup turns "I have a business" into "BDLC can run on it": a venture repo with the `docs/` tree and the config, a Notion workspace holding the BDLC page and the ten databases that hold state and the human reading surface (the venture's OWN workspace for a shared venture, the owner's personal workspace for a solo one; doctrine in `references/information-architecture.md`), a registry row so reporting and doctor know the venture exists, and the CLAUDE block so any session opened in the repo knows the rules. The human's entire contribution is answering the config interview and pressing the buttons platforms gate on a person (OAuth grants, creating a workspace, a workspace invite). Everything else the session does itself, at the highest rung of the tool ladder:
+
+**Plumbing first (owner ruling 2026-08-23).** The workspaces and access come BEFORE building the venture out. For a shared venture, setup does not create a single database until the venture workspace exists, every member is invited, and each person's Claude can reach it through the bridge; the 15-minute test in `references/information-architecture.md` is this skill's items 6 to 8 plus a per-person probe.
 
 1. **MCP tool calls:** the Notion connector (`notion-create-database`, `notion-create-pages`, `notion-update-data-source`, `notion-search`, `notion-fetch`, `notion-get-teams`) does the whole Notion side. Optional connectors (Pipedrive, QuickBooks, Google Calendar, Google Drive) are probed with one cheap read each.
 2. **CLI:** `gh` and `git` for the repo.
@@ -32,17 +34,18 @@ fresh clone, and nothing on disk is the only copy of anything.
 
 | Scope | Items | Frequency |
 |---|---|---|
-| Per user | This plugin installed; Notion connector authorized on claude.ai with write access; `gh` authed; `~/.claude/bdlc/registry.md` exists; optional connectors authorized (Pipedrive, QuickBooks, Calendar, Drive) | once, ever |
-| Per Notion workspace | The BDLC teamspace (or top-level page) and the ten databases; one link from the owner's Ventures database (Recall) to the BDLC teamspace page, if the owner wants it | once per workspace |
+| Per user | This plugin installed; Notion connector authorized on claude.ai with write access (personal workspace, permanently); `gh` authed; `~/.claude/bdlc/registry.md` exists; optional connectors authorized (Pipedrive, QuickBooks, Calendar, Drive) | once, ever |
+| Per Notion workspace | The BDLC top-level page and the ten databases; one link from the owner's Ventures database (Recall) to the BDLC page, if the owner wants it | once per workspace |
+| Per shared venture | The venture workspace itself (owned by the backstop, every member invited), the internal integration and its token, `.mcp.json` (the repo bridge), each person's env var | once per shared venture |
 | Per venture | The venture repo, `docs/` scaffold, `.bdlc/config.md`, CLAUDE block, the Ventures row, the registry row, the venture tag on every database | once per venture |
 
-Never set up twice what one setup covers. On the second and later ventures the per-user and per-workspace rows are expected green: probe them cheaply and move on.
+Never set up twice what one setup covers. A shared venture's workspace is per-venture by design (one house per venture, `references/information-architecture.md`); only solo ventures in the owner's personal workspace share a BDLC page and its databases. On the second and later ventures the per-user rows are expected green: probe them cheaply and move on.
 
 ## Probe-what-exists doctrine
 
 Every item below is PROBE, then FIX, then VERIFY with a read-back. Re-running setup against a healthy venture changes nothing and says so in one line per item. Specifically:
 
-- A Notion database is "exists" when `notion-search` (filtered to the teamspace) returns a database whose title matches the schema name exactly; a near-match ("Epic" vs "Epics") is reported, never silently adopted or duplicated. Ask with buttons: "Use the existing one" / "Create the schema one".
+- A Notion database is "exists" when `notion-search` (filtered to the BDLC page, in the venture's workspace) returns a database whose title matches the schema name exactly; a near-match ("Epic" vs "Epics") is reported, never silently adopted or duplicated. Ask with buttons: "Use the existing one" / "Create the schema one".
 - A database with the right title but missing properties is fixed by `notion-update-data-source` adding the missing properties; existing properties and rows are never removed or renamed.
 - A repo file is "exists" when it is present and non-empty; a template file is never overwritten. The CLAUDE block is appended only when its version stamp is absent; a lagging stamp is reported and a sync offered.
 - A registry row is "exists" when the slug matches; a changed repo path or Notion id updates the row in place.
@@ -55,25 +58,30 @@ Work through this table top to bottom.
 | # | Item | Probe | Fix (rung) |
 |---|---|---|---|
 | 1 | `gh` authed | `gh auth status` | guide `gh auth login` (CLI) |
-| 2 | Notion MCP connected with write access | one cheap call (`notion-get-teams` or `notion-list-recent-pages`) | browser prompt to the claude.ai connector page (4); the human presses the OAuth consent. Setup cannot proceed to items 6 to 8 without this; everything else can |
+| 2 | Notion reachable | connector mode: one cheap call on the official connector (`notion-list-recent-pages`). Bridge mode: this probe is deferred to item 8, which builds the bridge; the official connector stays pointed at the personal workspace and is not used for the venture | connector mode: browser prompt to the claude.ai connector page (4); the human presses the OAuth consent. Setup cannot proceed to items 9 to 11 without a working Notion path (the connector in connector mode, the bridge in bridge mode); everything else can |
 | 3 | Venture repo | `gh repo view <owner>/<slug>`; local clone present at the path the user names | fresh: `gh repo create <owner>/<slug> --private --clone` into the parent folder the user names (ask with buttons: private is the default for a business); existing: confirm the path and the remote (2). The repo holds markdown only; no branch protection, no labels, no PR flow is required, because BDLC's state lives in Notion |
 | 4 | `docs/` scaffold | tree exists? | copy from `templates/canon/` (plugin root): `canon/`, `governance/`, `discovery/`, `intake/`, a `phase-plan.md` placeholder; commit straight to main (2) |
-| 5 | `.bdlc/config.md` filled in | file content | short interview, buttons where there are defaults (see "Config interview"); write from `templates/repo/.bdlc/config.md`; commit (2) |
-| 6 | BDLC teamspace or top-level page | `notion-get-teams` for a teamspace named "BDLC"; else `notion-search` for a top-level page titled "BDLC" | create the top-level page via `notion-create-pages` (teamspace creation is workspace-admin-only in most plans; if the human wants a true teamspace they create it by hand and setup adopts it). Never inside the owner's other systems (the Recall databases stay untouched) (1) |
-| 7 | The ten databases | `notion-search` within the BDLC page for each title in `references/notion-schema.md`: Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake | `notion-create-database` per missing database with the exact properties, options, and relations from the schema, created in dependency order (Ventures first, then Phases, Epics, then the rest, since relations need their targets to exist); `notion-update-data-source` for missing properties on existing ones (1). Record every database id in `.bdlc/config.md` |
-| 8 | Ventures row for this venture | query Ventures for the slug | `notion-create-pages` with name, slug, route (blank until discovery), roles, repo URL, status `setup` (1) |
-| 9 | Registry row | `~/.claude/bdlc/registry.md` has the slug | create the file from `templates/registry.md` if absent; append the row: slug, repo, local path, Notion Ventures row URL, status (2) |
-| 10 | CLAUDE block | `grep "BDLC v" CLAUDE.md` in the repo | append `templates/repo/CLAUDE-bdlc-block.md` to the repo's `CLAUDE.md` (create the file if absent; append, never overwrite); commit (2) |
-| 11 | Optional connectors | one cheap read each: Pipedrive (a deal count), QuickBooks (`company_info`), Calendar (`list_calendars`), Drive (`list_recent_files`) | whichever the config says the venture uses: if unauthorized, browser prompt to the connector page (4), human consent; record `connected` / `not connected` per system in `.bdlc/config.md`. Never block on an optional connector |
-| 12 | Recall bridge (optional, per workspace) | the owner's Ventures database (outside BDLC) has a row linking to the BDLC page | ask with buttons: "Add the link" / "Skip". If added, one URL property on the owner's existing row; no other write to the owner's databases (1) |
+| 5 | `.bdlc/config.md` filled in | file content | short interview, buttons where there are defaults (see "Config interview"); write from `templates/repo/.bdlc/config.md`; commit (2). Two or more people in People forces `notion_mode: bridge`; one person defaults to `connector` with a button to choose bridge anyway |
+| 6 | The venture workspace (bridge mode only) | the human confirms a workspace named `workspace_name` exists with every person from config a member | Notion cannot create workspaces via API, so this is the one item the human clicks through, guided click by click: in the Notion app, open the workspace switcher (click the current workspace name, top left), choose "Create or join workspace" then "Create workspace", name it after the venture (the `workspace_name` from config), owner = the backstop (the mentor or investor-side principal, per `references/information-architecture.md`); then Settings, People, "Add members": invite each person from config's People by email, with their role read aloud as they are invited (Kira, operator; Sam, investor). Confirm with buttons when done |
+| 7 | The internal integration (bridge mode only) | the human confirms the integration exists and the BDLC page is shared with it | guided click by click, in the VENTURE workspace: create a top-level page named `BDLC` (this is the page item 9 adopts); then Settings, Connections (or notion.so/profile/integrations), "Develop or manage integrations", "New integration", type Internal, associated workspace = the venture workspace, name it `bdlc-bridge`; copy the token (the robot key) once, into a password manager entry for the venture; then on the `BDLC` page: the ... menu, Connections, add `bdlc-bridge` so the integration can see the page and everything under it. The token is shared with other members via the password manager or in person, never through chat, the repo, or Notion |
+| 8 | The repo bridge (bridge mode only) | `.mcp.json` exists in the repo root and names `integration_env_var`; the env var is set in this environment; a probe through the bridge finds the `BDLC` page | write `.mcp.json` from `templates/repo/mcp.json.md` with the venture's env var name, verifying the exact package invocation against Notion's current MCP server docs first; commit (2). Tell the person the one line to add to their shell env or ~/.claude env config: `export {{integration_env_var}}=<the token from the password manager>`. Then the restart note: Claude Code reads `.mcp.json` at session start, so the bridge goes live in the NEXT session opened in this repo; verify there with a probe (search for the `BDLC` page through the bridge) before item 9 writes anything |
+| 9 | BDLC top-level page | `notion-search` for a top-level page titled "BDLC" in the target workspace (through the bridge in bridge mode; the personal workspace via the connector in connector mode) | bridge mode: adopt the page item 7 created (the integration can only see what was shared with it, so the page must exist; missing -> back to item 7). Connector mode: create the page via `notion-create-pages` at the personal workspace root. Never inside the owner's other systems (the Recall databases stay untouched) (1) |
+| 10 | The ten databases | `notion-search` within the BDLC page for each title in `references/notion-schema.md`: Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake | `notion-create-database` per missing database with the exact properties, options, and relations from the schema, created in dependency order (Ventures first, then Phases, Epics, then the rest, since relations need their targets to exist); `notion-update-data-source` for missing properties on existing ones (1). Record every database id in `.bdlc/config.md` |
+| 11 | Ventures row for this venture | query Ventures for the slug | `notion-create-pages` with name, slug, route (blank until discovery), roles, repo URL, status `setup` (1) |
+| 12 | Registry row | `~/.claude/bdlc/registry.md` has the slug | create the file from `templates/registry.md` if absent; append the row: slug, repo, local path, Notion Ventures row URL, status (2) |
+| 13 | CLAUDE block | `grep "BDLC v" CLAUDE.md` in the repo | append `templates/repo/CLAUDE-bdlc-block.md` to the repo's `CLAUDE.md` (create the file if absent; append, never overwrite); commit (2) |
+| 14 | Optional connectors | one cheap read each: Pipedrive (a deal count), QuickBooks (`company_info`), Calendar (`list_calendars`), Drive (`list_recent_files`) | whichever the config says the venture uses: if unauthorized, browser prompt to the connector page (4), human consent; record `connected` / `not connected` per system in `.bdlc/config.md`. Never block on an optional connector |
+| 15 | Recall link (optional, per owner) | the owner's Ventures database (outside BDLC) has a row linking to the BDLC page | ask with buttons: "Add the link" / "Skip". If added, one URL property on the owner's existing row; no other write to the owner's databases (1) |
 
-## Notion creation detail (item 7)
+After items 6 to 8, before item 9 creates anything: verify NOTHING has landed in any personal workspace, and repeat that verification in the final report. Venture content in a personal workspace is a BDLC bug (`references/information-architecture.md`, the 15-minute test).
+
+## Notion creation detail (item 10)
 
 The schema file is the source of truth; this section is the mechanics.
 
 1. **Order.** Create in dependency order so relation properties can point at a real target: Ventures -> Phases (relation to Ventures) -> Epics (relations to Phases, Ventures) -> Tasks (relation to Epics) -> Decisions, Assumptions, Metrics, Readouts (relations to Ventures, and to Epics or Phases where the schema says so) -> Partners/People (relation to Ventures, Epics) -> Intake (relation to Ventures).
-2. **Parent.** Every database is a child of the BDLC page (or teamspace root) from item 6. Nothing is created at workspace root.
-3. **The venture tag.** Every database carries a `Venture` relation (to Ventures) so one teamspace serves many ventures. Setup never creates a second teamspace for a second venture; it adds a Ventures row and the tag does the rest.
+2. **Parent.** Every database is a child of the BDLC page from item 9, in the venture's workspace. Nothing is created at workspace root.
+3. **The venture tag.** Every database carries a `Venture` relation (to Ventures). In a personal workspace one BDLC page serves every solo venture and the tag keeps them apart; a shared venture's workspace holds exactly one venture, and the tag stays for uniform queries. A second SHARED venture gets its own workspace (items 6 to 8 again), never a second page in an existing one.
 4. **Status options.** Epics carry exactly the brief's states (`scoped`, `planned`, `in-review`, `approved`, `in-progress`, `waiting-external`, `accepted`, `parked`, `killed`); Phases carry `scoped`, `active`, `gate-pending`, `closed`; Assumptions carry `unconfirmed`, `confirmed`, `refuted`; Metrics carry a `Source` select of `agent-observed`, `operator-reported`. An existing database missing an option gets it added; an option with a different spelling is reported, never renamed.
 5. **Views.** Create the default views the schema names (an Epics board by status, a Phases table by venture, an Assumptions table filtered to `unconfirmed`) via `notion-create-view`; skip any the workspace already has.
 6. **Verify.** After creation, `notion-fetch` each database and compare property names and types to the schema. Any drift is fixed in the same run or reported by name.
@@ -85,8 +93,9 @@ Async creation: `notion-create-database` may return a task id. Poll `notion-get-
 
 | Situation | What setup does |
 |---|---|
-| Notion connector not authorized | Items 3 to 5, 9, 10 complete; items 6 to 8 and 12 are listed in the to-do with the authorize link; config says `notion: not connected`; the final report opens with the warning |
-| Teamspace creation is admin-only | Create the top-level page instead and say so; offer the button "I made a teamspace, adopt it" which re-probes and moves nothing (the human moves the page if they want it inside) |
+| Notion unreachable (connector not authorized, or the bridge env var unset / server not answering) | Items 3 to 5, 12, 13 complete; items 9 to 11 and 15 are listed in the to-do with the authorize link or the export line; config says `notion: not connected`; the final report opens with the warning |
+| The human cannot create the workspace right now | Everything repo-side completes; items 6 to 8 are the to-do, written as the exact clicks; NOTHING is created in the personal workspace as a stopgap (plumbing first; a temporary house becomes a permanent migration) |
+| The token cannot be shared yet (a member unreachable) | The bridge works for whoever has the token; the to-do names the owner, the person, and the password-manager share |
 | `gh` cannot create the repo (org permission) | Ask for the local path of a repo the human created; adopt it; to-do carries "create the repo" only if nothing exists anywhere |
 | A database exists with a near-match name | Buttons: adopt or create; never both, never silent |
 | An optional connector probe fails | `not connected` in config; the venture runs; bdlc-reporting will show the metric source as unreachable until fixed |
@@ -95,16 +104,20 @@ Async creation: `notion-create-database` may return a task id. Poll `notion-get-
 ## Verify read-backs (what "green" means per item)
 
 - 1: `gh auth status` shows the expected account.
-- 2: `notion-get-teams` or `notion-list-recent-pages` returns without an auth error.
+- 2: the Notion path answers: `notion-list-recent-pages` without an auth error (connector mode), or deferred to 8 (bridge mode).
 - 3: `gh repo view` succeeds and `git -C <path> remote -v` shows it.
 - 4: every directory in the template tree exists in the repo.
-- 5: `.bdlc/config.md` parses, three roles non-blank, every threshold a number.
-- 6: `notion-fetch` on the recorded page id returns the BDLC page.
-- 7: every schema database id in config fetches and matches its property list.
-- 8: querying Ventures by slug returns exactly one row.
-- 9: the registry row's repo and local path match items 3 and 4.
-- 10: `grep "BDLC v" CLAUDE.md` finds the current stamp.
-- 11: each `connected` system answered its probe in this run.
+- 5: `.bdlc/config.md` parses, three roles non-blank, every threshold a number, `notion_mode` set.
+- 6: the human confirmed the workspace and every member, by button.
+- 7: the human confirmed the integration, the token in the password manager, and the share on the `BDLC` page, by button.
+- 8: `.mcp.json` parses and names `integration_env_var`; the env var is set; a probe through the bridge finds the `BDLC` page (in the next session when the bridge was just written).
+- 9: `notion-fetch` on the recorded page id returns the BDLC page, in the RIGHT workspace.
+- 10: every schema database id in config fetches and matches its property list.
+- 11: querying Ventures by slug returns exactly one row.
+- 12: the registry row's repo and local path match items 3 and 4.
+- 13: `grep "BDLC v" CLAUDE.md` finds the current stamp.
+- 14: each `connected` system answered its probe in this run.
+- 15: the owner pressed "Add the link" or "Skip"; nothing else in the owner's databases changed.
 
 ## Config interview
 
@@ -115,8 +128,9 @@ Ask only what the template cannot default. Buttons wherever a default exists.
 - **Cycle cap:** critic passes before escalation (default 6).
 - **Auto-kickoff:** discovery and scoping start the first epic themselves (default on).
 - **Operator hourly rate for burn:** a real number, or "not tracked" (written explicitly; never defaulted to a guess).
+- **Notion mode:** two or more people in People forces `notion_mode: bridge` (the venture gets its own workspace, reached through the repo bridge); a solo founder defaults to `connector` (the venture lives in their personal workspace) with a button to choose bridge anyway. Bridge mode also asks `workspace_name` (default: the display name) and derives `integration_env_var` (`NOTION_TOKEN_<SLUG>`).
 - **Connected systems:** Notion (required); Pipedrive, QuickBooks, Calendar, Drive (each `yes` / `no` / `later`).
-- **Notion ids:** filled by items 6 to 8, not asked.
+- **Notion ids:** filled by items 9 to 11, not asked.
 - **Venture slug and display name.**
 
 Write the result to `.bdlc/config.md` and commit to main.
@@ -160,13 +174,13 @@ db_phases: ...
 ventures_row_url: ...
 ```
 
-## The CLAUDE block (item 10)
+## The CLAUDE block (item 13)
 
 `templates/repo/CLAUDE-bdlc-block.md` is appended verbatim; it tells any session opened in the repo that canon and governance are read-only outside closeout and replan, that Notion ids come from `.bdlc/config.md`, that the three roles and their gates apply, that every metric carries a source, and which skill owns which phrase. Keep its version stamp; bdlc-doctor compares the stamp to the installed plugin and offers a sync when it lags.
 
 ## Second-and-later ventures: the fast path
 
-On any run after the first, items 1, 2, 6, 7, and 11 are expected green. The whole onboarding is then: repo (3) -> scaffold (4) -> config interview (5) -> Ventures row (8) -> registry row (9) -> CLAUDE block (10) -> optional Recall bridge (12). Under twenty minutes; the only human touches are the config answers.
+On any run after the first, items 1, 2, and 14 are expected green. A second SOLO venture in the personal workspace also skips 6 to 8 and finds 9 and 10 green: repo (3) -> scaffold (4) -> config interview (5) -> Ventures row (11) -> registry row (12) -> CLAUDE block (13) -> optional Recall link (15). Under twenty minutes. A second SHARED venture runs items 6 to 10 in full: a new venture means a new house, a new integration, a new token, a new `.mcp.json` (plumbing first); the clicks are familiar the second time and the whole thing is the 15-minute test from `references/information-architecture.md`.
 
 ## Onboarding another person (second machine)
 
@@ -184,7 +198,7 @@ clicks beyond consent buttons; if a clone already exists, pull instead of clonin
 | O1 | Who this is | fetch `.bdlc/config.md` from the venture repo (`gh api repos/<owner>/<slug>/contents/.bdlc/config.md` before the clone exists; the local file after) and read `## People` | ask with buttons listing every person in config ("I am Kira (operator)" / "I am Sam (investor)" / ...); the choice sets the role for the rest of the run. A person not in config stops here: the to-do names the mentor as the one who adds them to config and commits (2) |
 | O2 | Plugin clone | `~/.claude/plugins/marketplaces/local-desktop-app-uploads/bdlc` exists and `git -C <path> remote -v` points at `acevans82/bdlc` | absent: `mkdir -p` the marketplaces folder, `git clone https://github.com/acevans82/bdlc` into that exact path (the same local marketplace convention as the mentor's machine, so doctor check 13 freshness works unchanged); present: `git pull --ff-only`. Then `../.claude-plugin/marketplace.json`: create it from the mentor-side shape if absent, append the `bdlc` entry if missing, leave it alone if present. Tell the person the app may need a restart before the skills appear; the run continues regardless since the rest is git and MCP (2) |
 | O3 | Venture repo clone | `gh auth status`; `gh repo view <owner>/<slug>`; a local clone at the path the person names (default `~/Documents/Ventures/<slug>`) | `gh` not authed: guide `gh auth login` (CLI). No access: the to-do names the mentor as the one who adds this GitHub account as a collaborator on `<owner>/<slug>` (`gh api -X PUT repos/<owner>/<slug>/collaborators/<login>` from the mentor's machine), and the run continues with what it can. Access and no clone: `gh repo clone`. Clone present: `git pull --ff-only` (2) |
-| O4 | Notion on THIS account | one cheap call (`notion-get-teams` or `notion-list-recent-pages`), then `notion-fetch` on `teamspace_page_id` from config and on every `*_db` id config names | connector absent: browser prompt to the claude.ai connector page (4), the person presses the OAuth consent. Page or a database invisible: the to-do says exactly what to share and to whom: "<mentor> shares the BDLC page (<url>) with <this person's Notion email>, full access; the databases inherit." Nothing is created here; the teamspace already exists (1) |
+| O4 | Notion on THIS account and machine | read `notion_mode` from config. Bridge mode: `.mcp.json` present in the clone (it is committed, so yes after O3), the `integration_env_var` set in THIS person's environment, and a probe through the bridge fetches `bdlc_page_id` and every `*_db` id config names. Connector mode: one cheap call on the official connector, then `notion-fetch` on the same ids | bridge mode: env var unset -> the person adds THEIR copy of the token to their env, the exact line printed (`export {{integration_env_var}}=<token>`); the workspace owner shares the token via a password manager or in person, never through chat, the repo, or Notion; then the restart note (the bridge loads at session start) and the probe re-runs in the new session. Not a workspace member -> the to-do names the owner and the invite (Settings, People, Add members). Connector mode: connector absent -> browser prompt to the claude.ai connector page (4), the person presses the OAuth consent; a page invisible -> the to-do says exactly what to share and to whom. Nothing is created here; the workspace already exists (1) |
 | O5 | Optional connectors, by role | one cheap read each, only for what the role needs | operator: the CRM if config says one is on (Pipedrive or whichever), plus Calendar and Drive if on; investor or funder: nothing beyond Notion read; mentor: whatever the mentor's first machine had per config's `## Connected systems`. Unauthorized: browser prompt, consent button, `not connected` noted in the report; never block (4) |
 | O6 | Doctor | run bdlc-doctor quick mode in the venture clone | findings are fixed or carried to the to-do |
 | O7 | Registry on this machine | `~/.claude/bdlc/registry.md` has the slug | create from `templates/registry.md` if absent; append the venture row (2). Also append the person's line to `machines:` under `## People` in `.bdlc/config.md` (name, role, today's date) and commit to main, so config records who runs the venture from where |
@@ -192,13 +206,16 @@ clicks beyond consent buttons; if a clone already exists, pull instead of clonin
 
 Hard rules for this path, on top of the main list:
 
-- **Never copy tokens or credentials between machines.** Each account authorizes its own
-  connectors through its own consent buttons. No `gh auth` token, no Notion grant, no
-  connector secret ever leaves the machine it was granted on.
+- **Never copy tokens or credentials between machines, with one deliberate exception.**
+  Each account authorizes its own connectors through its own consent buttons; no `gh auth`
+  token, no Notion grant, no connector secret ever leaves the machine it was granted on.
+  The exception is the venture's bridge token, which is BY DESIGN one token per venture
+  workspace held by every member: it moves via a password manager or in person, typed by
+  the person into their own env, and never through chat, the repo, or Notion.
 - **The mentor owns the shares.** A missing collaborator grant or an invisible Notion page is
   never worked around; the to-do names the mentor and the exact grant.
-- **Nothing is created in Notion.** This path reads the teamspace; creating it is the main
-  run's job on the mentor's machine.
+- **Nothing is created in Notion.** This path reads the venture's workspace; creating its
+  contents is the main run's job on the mentor's machine.
 - **Pull, never re-clone.** An existing plugin clone or venture clone is pulled fast-forward.
   A dirty clone is reported, never reset.
 
@@ -221,7 +238,7 @@ The report's shape:
 
 1. Run **bdlc-doctor** end to end. Setup is not done until the doctor is green, or every yellow is explained and accepted with a button.
 2. Record the completed setup in `.bdlc/setup-state.md`: what was created, when, by whom, every Notion database id, every connector's status. This is the doctor's baseline.
-3. **Report exactly what it could not do as the user's to-do.** One list, each line the item, why the session could not do it (a connector not authorized, a teamspace needing an admin, a repo the account cannot create), and the precise action the human takes, delivered to the button where possible. An empty list is stated as empty.
+3. **Report exactly what it could not do as the user's to-do.** One list, each line the item, why the session could not do it (a connector not authorized, a workspace only a human can create, a repo the account cannot create), and the precise action the human takes, delivered to the button where possible. An empty list is stated as empty.
 4. Tell the human the one sentence that matters: "Venture is wired. Say 'run intake' if there are old documents to comb, or 'start bdlc' to begin discovery."
 
 The final report's shape:
@@ -243,7 +260,7 @@ The final report's shape:
 1. **Probe before create, verify after create.** Idempotent always; a re-run against a healthy venture changes nothing and says so.
 2. **Highest rung wins.** Never send the human to a browser for something `gh` or a Notion MCP call can do.
 3. **Consent buttons are the human's.** OAuth grants and workspace invites are delivered to the button with everything pre-filled; never worked around.
-4. **Never write into the owner's other Notion systems.** The only permitted write outside the BDLC page is the one optional link on the owner's Ventures row in item 12, and only after a button.
+4. **Never write into the owner's other Notion systems, and never venture content into a personal workspace.** The only permitted write outside the BDLC page is the one optional link on the owner's Ventures row in item 15, and only after a button. A shared venture's pages live in the venture workspace, full stop (`references/information-architecture.md`).
 5. **Never overwrite.** Templates land only where nothing exists; the CLAUDE block appends; config edits are surgical.
 6. **Notion is required, everything else optional.** A venture with Notion unreachable finishes setup in repo-only mode with a loud warning in the final report and `notion: not connected` in config; bdlc-doctor nags until it is fixed.
 7. **Human gates are buttons.** Private or public repo, adopt or create a near-match database, add or skip the Recall bridge: always clickable options, never "go click X in Notion."
@@ -253,8 +270,8 @@ The final report's shape:
 
 ## Outputs summary
 
-- Venture repo at the named path with `docs/` scaffold, `.bdlc/config.md`, `.bdlc/setup-state.md`, and the BDLC block in `CLAUDE.md`
-- Notion: the BDLC top-level page or teamspace, ten databases per `references/notion-schema.md`, one Ventures row
+- Venture repo at the named path with `docs/` scaffold, `.bdlc/config.md`, `.bdlc/setup-state.md`, the BDLC block in `CLAUDE.md`, and `.mcp.json` (bridge mode)
+- Notion: the venture workspace (bridge mode, human-created and adopted) or the personal workspace (connector mode), the BDLC top-level page, ten databases per `references/notion-schema.md`, one Ventures row
 - `~/.claude/bdlc/registry.md` with this venture's row
 - Connector status for Notion, Pipedrive, QuickBooks, Calendar, Drive recorded in config
 - The final report: what was created, what already existed, and the user's to-do list
@@ -265,5 +282,6 @@ The final report's shape:
 - Does not run intake or discovery (it ends where they begin).
 - Does not diagnose a previously working venture (bdlc-doctor).
 - Does not create Phases, Epics, Assumptions, or Metrics rows (discovery and scoping do, at their time).
-- Does not create the Notion teamspace itself when the workspace plan makes that admin-only; it adopts one the human creates or falls back to a top-level page.
+- Does not create the venture workspace or the integration itself (Notion has no API for either); it walks the human through the exact clicks and adopts the result.
+- Does not build the hosted bridge (a future NDLC project, `notion-bridge`; see `references/information-architecture.md`); until it exists, shared ventures are Claude Code only and setup says so.
 - Does not touch the owner's Recall or any other Notion database beyond the single optional bridge link.

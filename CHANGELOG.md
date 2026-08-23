@@ -2,6 +2,79 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.5.0 - 2026-08-23 - the information architecture: houses not rooms, and the repo bridge
+
+**What shipped.**
+
+- **`references/information-architecture.md`**, the new doctrine for multiple ventures,
+  multiple accesses, multiple partners. The three words (account = a person's login;
+  workspace = a whole separate Notion, a house; teamspace = a section inside one, a room)
+  and the ruling that BDLC uses houses, not rooms. The one rule: one person = one
+  personal workspace, nobody else inside, ever; two or more humans on a venture = the
+  venture gets its OWN workspace, owned by the backstop, everyone else a member; a solo
+  venture may live as a page tree in the owner's personal workspace under the one-link
+  rule. The owner's real portfolio as the worked example (Avery, Kira, Sam, ANA;
+  Harbor Lane, Project ASS, The Phoenix Foundation) with the who-sees-what matrix.
+  Coaching placement: attached tracks in the venture's workspace, standalone tracks in
+  the mentee's personal workspace with the mentor as guest. Nothing about a venture in
+  anyone's personal workspace; nothing personal visible in a venture workspace.
+- **The repo bridge (`notion_mode: bridge`).** Each person's official Notion connector
+  points at their personal workspace, permanently; a shared venture is reached through a
+  bridge instead. This release ships the repo bridge, Claude Code only: the venture repo
+  declares the venture workspace's MCP server in `.mcp.json` (new template
+  `templates/repo/mcp.json.md`, Notion's official open-source MCP server, invocation
+  verified against Notion's docs at setup time), keyed by an internal integration token
+  in each person's local environment. The token never enters the repo; `.mcp.json`
+  carries only the env var name (e.g. NOTION_TOKEN_HARBOR_LANE); the token travels by
+  password manager or in person, never through chat, the repo, or Notion.
+- **The hosted bridge, deferred on purpose (decided 2026-08-23).** For claude.ai chat and
+  Cowork: a small MCP server on the owner's Vercel, one token per venture workspace,
+  per-person auth so venture access is individually grantable and revocable. It is
+  software, so it will be built and hardened as its own NDLC project (`notion-bridge`)
+  before BDLC leverages it; BDLC never builds it. Noted in
+  `references/ndlc-integration.md`. The claude.ai official connector is assumed
+  single-workspace (verify by test, but plan for the bridge).
+- **config template:** the Notion section gains `notion_mode: bridge | connector` (bridge
+  is the default for shared ventures; connector for solo ventures in the personal
+  workspace), `workspace_name`, and `integration_env_var`, beside the existing database
+  ids; `teamspace_page_id` became `bdlc_page_id`.
+- **bdlc-setup:** new run items 6 to 8 for shared ventures. Notion cannot create
+  workspaces via API, so item 6 walks the human through the exact clicks (create
+  workspace, name it, invite each person from config with their role noted), item 7
+  through the internal integration (settings, integrations, new internal integration,
+  copy the token to a password manager) and sharing the BDLC top page with it, and item 8
+  writes `.mcp.json` from the template, prints the one export line for the env, and
+  verifies with the restart note plus a probe through the bridge. The onboarding path's
+  Notion item now handles bridge mode: the new person adds THEIR copy of the token to
+  their own env, shared by the owner via password manager or in person. The connector
+  path is unchanged. Run items renumbered 1 to 15.
+- **bdlc-doctor check 4** is now per-mode: bridge verifies `.mcp.json` exists and names
+  the env var, the var is set in this session's environment (unset reports the exact
+  export line to add), and a probe through the bridge reaches the venture workspace;
+  connector keeps the old probe. Check 6 widened from Recall separation to workspace
+  isolation (venture pages never in a personal workspace).
+- **Language sweep:** `templates/notion/teamspace-setup.md` renamed to
+  `templates/notion/workspace-setup.md` and rewritten (databases created under the BDLC
+  top page of the VENTURE workspace, or of the personal workspace for solo ventures);
+  every teamspace reference across the plugin replaced with workspace-accurate language
+  (README, design brief section 6, notion-schema's isolation rule now pointing at
+  information-architecture.md, diagrams, discovery, scoping, coach, the CLAUDE block).
+- **plain-english:** entries for a workspace, a house, a bridge, a robot key (integration
+  token), and the hosted bridge. **diagrams:** diagram 7 relabeled to the venture
+  workspace; new diagram 13, "The houses". **CLAUDE block** gains the bridge line; stamp
+  bumped to v0.5.0.
+
+**Why (owner rulings 2026-08-23).** The portfolio stopped being hypothetical: several
+ventures, several partners, and none of the partners should see each other's ventures or
+anyone's personal workspace. A teamspace is a room, and a room cannot hold that boundary;
+a workspace can, so every shared venture gets its own house owned by the backstop. The
+official connector is one-house-per-account, so shared houses need bridges: the repo
+bridge is shippable today with zero new software, and the hosted bridge is real software
+and therefore an NDLC project first (notion-bridge), never a BDLC side effect. And the
+plumbing comes before the building: workspaces and access are created and verified (the
+15-minute test) before any venture content exists, because content poured into the wrong
+house is a migration project.
+
 ## 0.4.1 - 2026-08-23 - onboarding a second person and machine
 
 **What shipped.**

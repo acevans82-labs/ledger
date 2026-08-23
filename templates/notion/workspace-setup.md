@@ -1,4 +1,4 @@
-# Notion teamspace setup: the calls bdlc-setup makes
+# Notion workspace setup: the calls bdlc-setup makes
 
 Step-by-step, executable, in an order that respects relations. The full property schema
 is `references/notion-schema.md` (by name: it is the authority when this file and it
@@ -6,34 +6,42 @@ disagree). Tool names below are the Notion MCP connector's (`notion-search`,
 `notion-fetch`, `notion-create-pages`, `notion-create-database`, `notion-update-data-source`,
 `notion-update-page`, `notion-create-view`, `notion-get-teams`, `notion-get-users`).
 
-Principles: one BDLC teamspace (or top-level page) serves MANY ventures; every row is
-tagged with its Venture relation. Never create anything inside the owner's other
-databases (Recall stays unpolluted; the only bridge is one link FROM Recall's Ventures
-database TO the venture's BDLC page, and that link is the owner's to add). Every step is
-idempotent: probe, then create only what is missing, then record ids in `.bdlc/config.md`.
+Principles: everything is created under one BDLC top-level page in the RIGHT workspace
+(the houses-not-rooms doctrine, `references/information-architecture.md`). A shared
+venture (`notion_mode: bridge`) gets its databases under the BDLC page of the VENTURE
+WORKSPACE, reached through the repo bridge; a solo venture (`notion_mode: connector`)
+gets them under the BDLC page of the owner's personal workspace, and that one page serves
+every solo venture, each row tagged with its Venture relation. Never create anything
+inside the owner's other databases (Recall stays unpolluted; the only bridge is one link
+FROM Recall's Ventures database TO the venture's BDLC page, and that link is the owner's
+to add). Every step is idempotent: probe, then create only what is missing, then record
+ids in `.bdlc/config.md`.
 
 ## Step 0: Idempotence probe
 
-1. If `.bdlc/config.md` already has `teamspace_page_id` and every `*_db` id: `notion-fetch`
+1. Confirm the target workspace first: `notion_mode` and `workspace_name` from
+   `.bdlc/config.md`. Bridge mode probes THROUGH the repo bridge (the `.mcp.json` server)
+   so every call below lands in the venture workspace; connector mode uses the official
+   connector and lands in the personal workspace. A bridge that does not answer stops the
+   run here (bdlc-setup's bridge items create it).
+2. If `.bdlc/config.md` already has `bdlc_page_id` and every `*_db` id: `notion-fetch`
    each id. All resolve -> skip to Step 5 (register the venture). Any missing -> continue,
    creating only the missing pieces.
-2. Otherwise `notion-search` for a page titled `BDLC` (and, as a fallback, data sources
+3. Otherwise `notion-search` for a page titled `BDLC` (and, as a fallback, data sources
    titled `BDLC Ventures`). Exactly one hit -> adopt it and fetch its child databases by
    title. Several hits -> stop and ask the human which one; never create a duplicate.
-3. `notion-get-teams` to list teamspaces; if one named `BDLC` exists, the top-level page
-   goes inside it; else the page is created at the workspace root (or under the parent the
-   human names) - a separate teamspace is preferred but not required.
 
 ## Step 1: The top-level page
 
-`notion-create-pages` with parent = the BDLC teamspace (or workspace root) and title `BDLC`.
-Body: one paragraph ("State store for BDLC ventures. Written by sessions, read by humans.
-Content lives in each venture repo."), then a heading per database (added as the databases
-are created). Record `teamspace_page_id`.
+`notion-create-pages` with parent = the workspace root (the venture workspace in bridge
+mode, the personal workspace in connector mode) and title `BDLC`. Body: one paragraph
+("State store for BDLC ventures. Written by sessions, read by humans. Content lives in
+each venture repo."), then a heading per database (added as the databases are created).
+Record `bdlc_page_id`.
 
 ## Step 2: Databases with NO relations first (order matters)
 
-Each: `notion-create-database` with parent = `teamspace_page_id`, the title below, and the
+Each: `notion-create-database` with parent = `bdlc_page_id`, the title below, and the
 properties listed. Title property is always `Name`. Record each id in `.bdlc/config.md`.
 
 | Order | Title | Config key | Properties (beyond Name) |
@@ -88,8 +96,10 @@ by separate databases.
 
 ## Failure handling
 
-- Notion connector absent: stop; the venture degrades to repo-only with a LOUD warning in
-  `.bdlc/config.md` (`teamspace_page_id: NOT-CONNECTED`) and every skill repeats it.
+- Notion unreachable (the connector absent in connector mode, or the bridge env var
+  unset or the bridge server not answering in bridge mode): stop; the venture degrades to
+  repo-only with a LOUD warning in `.bdlc/config.md` (`bdlc_page_id: NOT-CONNECTED`) and
+  every skill repeats it.
 - A create fails mid-way: re-run from Step 0; the probe adopts what exists.
 - Schema drift (a property missing on an adopted database): `notion-update-data-source`
   adds it; never rename or delete an existing property - humans may have views on it.

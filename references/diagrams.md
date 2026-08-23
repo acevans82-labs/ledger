@@ -7,7 +7,7 @@ then one phase, then one epic, then the seams (NDLC, Notion, the humans).
 
 ```mermaid
 flowchart TD
-    A([Idea, hobby, or inherited business]) --> B[bdlc-setup<br/>venture repo + .bdlc/config.md<br/>Notion teamspace + 10 databases]
+    A([Idea, hobby, or inherited business]) --> B[bdlc-setup<br/>venture repo + .bdlc/config.md<br/>venture workspace + 10 databases]
     B --> C{Prior material?}
     C -- yes --> D[bdlc-intake<br/>inventory, classify, keep/merge/archive<br/>pre-answer the interview]
     C -- no --> E
@@ -178,7 +178,7 @@ flowchart TB
         C4[docs/phase-N/prd, epic-M/prompt, plan + Critic Passes, acceptance]
         C5[.bdlc/config.md - people, roles, tiers, ids]
     end
-    subgraph Notion[BDLC teamspace - authoritative STATE + human surface]
+    subgraph Notion[Venture workspace, BDLC page - authoritative STATE + human surface]
         N1[(Ventures)] --- N2[(Phases)] --- N3[(Epics)] --- N4[(Tasks)]
         N3 --- N5[(Decisions)]
         N3 --- N6[(Assumptions)]
@@ -373,3 +373,56 @@ headline report. The standalone track has no venture behind it, so it carries a 
 thesis of its own. Attaching a standalone track keeps everything in its box and adds the
 reference arrows; detaching keeps the box and freezes the arrows into text notes. Nothing
 crosses between two tracks except the person.
+
+## 13. The houses
+
+Every person keeps one personal workspace; every shared venture gets its own workspace,
+owned by the backstop. Claude reaches a personal house through the official connector and
+a venture house through that venture's bridge. Full doctrine:
+`references/information-architecture.md`.
+
+```mermaid
+flowchart TB
+    subgraph People[The people]
+        Avery([Avery])
+        KE([Kira])
+        SH([Sam])
+        AN([ANA])
+    end
+    subgraph Personal[Personal houses - one per person, nobody else inside]
+        PAC[Avery's workspace<br/>Recall + Open Harbor<br/>a solo hobby mission, one-link rule]
+        PKE[Kira's workspace<br/>her life, wedding planning]
+        PSH[Sam's workspace<br/>his Recall]
+        PAN[ANA's workspace]
+    end
+    subgraph Shared[Venture houses - one per shared venture, owner = the backstop]
+        AH[Harbor Lane<br/>owner Avery<br/>Kira operator, Sam investor]
+        PA[Project ASS<br/>owner Avery<br/>Avery + Sam, supply chain]
+        PF[The Phoenix Foundation - mission<br/>owner Avery<br/>Avery + ANA]
+    end
+    Avery == connector ==> PAC
+    KE == connector ==> PKE
+    SH == connector ==> PSH
+    AN == connector ==> PAN
+    Avery -. bridge .-> AH
+    KE -. bridge .-> AH
+    SH -. bridge .-> AH
+    Avery -. bridge .-> PA
+    SH -. bridge .-> PA
+    Avery -. bridge .-> PF
+    AN -. bridge .-> PF
+    style PAC fill:#d1fae5,stroke:#047857
+    style PKE fill:#d1fae5,stroke:#047857
+    style PSH fill:#d1fae5,stroke:#047857
+    style PAN fill:#d1fae5,stroke:#047857
+    style AH fill:#fde68a,stroke:#b45309
+    style PA fill:#fde68a,stroke:#b45309
+    style PF fill:#fde68a,stroke:#b45309
+```
+
+Solid arrows are each person's official Notion connector, pointed at their personal house
+permanently. Dotted arrows are bridges: today the repo bridge (`.mcp.json` in the venture
+repo, token in each person's env; Claude Code only), later the hosted bridge (the
+`notion-bridge` NDLC project) for claude.ai chat and Cowork. No arrow crosses from a
+venture house into a personal house or between personal houses: Kira cannot see
+Project ASS, and nobody sees anyone's personal workspace.

@@ -181,8 +181,9 @@ canon patch that adds the other thesis doc; the old one is kept and marked super
 A **coaching track** is a first-class sibling of a venture, NOT a venture kind. It is a
 mentor-to-mentee relationship with its own canon (goals by horizon, decision rights, an
 operating rhythm, a decision log), its own epics, and its own graduation report, living in
-the same BDLC Notion teamspace (`Coaching Tracks` database) and in a `docs/tracks/<slug>/`
-folder. Skill: `bdlc-coach`. Roles: mentee (the operator seat), mentor, optional observer.
+the `Coaching Tracks` database (an attached track in the venture's workspace, a standalone
+track in the mentee's personal workspace with the mentor as guest; section 6) and in a
+`docs/tracks/<slug>/` folder. Skill: `bdlc-coach`. Roles: mentee (the operator seat), mentor, optional observer.
 Decision rights and graduation work exactly as for a venture and are the primary report
 for every track.
 
@@ -261,16 +262,40 @@ as NDLC does in plan.md. The file is the cycle counter.
 
 ## 6. Notion (the state store and human surface)
 
-A dedicated **BDLC teamspace** (or top-level page), never inside the owner's other
-databases (Avery's Recall system stays unpolluted; the only bridge is one link from
-Recall's Ventures database to the venture's BDLC page). Databases, all per-venture-tagged
-so one teamspace serves many ventures:
+**Houses, not rooms** (owner ruling 2026-08-23; the full doctrine is
+`references/information-architecture.md`). A shared venture (two or more humans) lives in
+its OWN Notion workspace, owned by the backstop, everyone else a member; the boundary is
+always a whole workspace, never a section inside one. A solo venture lives as a page tree in the owner's personal
+workspace, isolated by the one-link rule (Avery's Recall system stays unpolluted; the only
+inbound link is one from Recall's Ventures database to the venture's BDLC page). Nothing
+about a venture is ever stored in anyone's personal workspace, and nothing personal is
+ever visible in a venture workspace.
 
-Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People,
-Intake. Schema in `references/notion-schema.md`. Notion holds STATE and human-readable
-mirrors; the venture repo holds the authoritative markdown CONTENT (this is Linear's role
-in NDLC, widened to also be the reading surface). Skills write Notion via the Notion MCP
-connector; a venture with no Notion connected degrades to repo-only with a loud warning.
+Two Notion modes, recorded as `notion_mode` in `.bdlc/config.md`:
+
+- **bridge** (default for shared ventures): sessions reach the venture workspace through
+  the repo bridge, an `.mcp.json` in the venture repo declaring Notion's official MCP
+  server keyed by an internal integration token in each person's local environment
+  (template: `templates/repo/mcp.json.md`). Each person's official Notion connector stays
+  pointed at their personal workspace, permanently.
+- **connector** (solo ventures): sessions use the official Notion connector against the
+  personal workspace.
+
+The hosted bridge, for claude.ai chat and Cowork, comes later: a small MCP server on the
+owner's Vercel with one token per venture workspace and per-person auth, built and
+hardened as its own NDLC project (`notion-bridge`) before BDLC leverages it (decided
+2026-08-23). Until then, shared ventures are Claude Code only.
+
+**Plumbing first** (owner ruling 2026-08-23): the workspace and everyone's access are
+created and verified BEFORE any venture content is built; the 15-minute test is in
+`references/information-architecture.md`.
+
+Databases, all per-venture-tagged: Ventures, Phases, Epics, Tasks, Decisions, Assumptions,
+Metrics, Readouts, Partners/People, Intake. Schema in `references/notion-schema.md`.
+Notion holds STATE and human-readable mirrors; the venture repo holds the authoritative
+markdown CONTENT (this is Linear's role in NDLC, widened to also be the reading surface).
+Skills write Notion through the mode's path; a venture with no Notion reachable degrades
+to repo-only with a loud warning.
 
 Epic states: `scoped -> planned -> in-review -> approved -> in-progress -> waiting-external
 -> accepted | parked | killed`. Phase states: `scoped -> active -> gate-pending -> closed`.
@@ -309,7 +334,7 @@ one-anecdote-as-proof are named smells.
 
 | Skill | Role |
 |---|---|
-| bdlc-setup | Create the Notion teamspace + databases, scaffold the venture repo (`docs/`, `.bdlc/config.md`, CLAUDE block), register the venture, wire connectors |
+| bdlc-setup | Walk the human through the venture workspace and integration (shared ventures), write the repo bridge (`.mcp.json`), create the BDLC page + databases, scaffold the venture repo (`docs/`, `.bdlc/config.md`, CLAUDE block), register the venture, wire connectors |
 | bdlc-intake | Comb pre-existing folders/docs/spreadsheets: inventory -> classify -> keep/merge/archive -> land in repo + Notion, and pre-answer the interview |
 | bdlc-discovery | Once per venture: route (Fresh Idea / Existing Business / Takeover / Turnaround), Stage 0 thesis sniff test, Stage 1 deep interview (the checklist), Stage 2 canon + governance docs, critic spar on canon, Stage 3 phase plan + Phase 0 PRD + epic prompts (critic spar), Notion sync, kickoff |
 | bdlc-scoping | Once per phase N>0, and mid-phase gaps: PRD, typed epics with owners/dates, critic spar, Notion sync, NDLC handoff for Build epics |
@@ -320,7 +345,7 @@ one-anecdote-as-proof are named smells.
 | bdlc-reporting | Status, blocked, waiting-external, burn vs budget, missed readouts, portfolio across ventures; read-only |
 | bdlc-replan | Roadmap surgery with hard pushback, renumber-and-reconcile, Notion sync |
 | bdlc-solo | One epic outside a phase (a one-off deal, a quick setup task) through the same critic + acceptance gates |
-| bdlc-doctor | Preflight: config, Notion teamspace/databases, connectors (Notion, and optionally Pipedrive/QuickBooks/Calendar), repo scaffold |
+| bdlc-doctor | Preflight: config, the Notion path per mode (bridge or connector), workspace/databases, optional connectors (Pipedrive/QuickBooks/Calendar/Drive), repo scaffold |
 | bdlc-coach | Coaching tracks (section 4e): discovery, epics through the normal flow, readouts, the graduation report, closeout per phase, attach/detach |
 
 ## 10. Trigger vocabulary
