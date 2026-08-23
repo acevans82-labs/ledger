@@ -135,6 +135,7 @@ the canon reflects the operator's thinking.
 
 ## Reference docs
 
+- `references/diagrams.md` - the whole methodology in nine Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic
 - `references/design-brief.md` - the spec every skill is written against
 - `references/ndlc-integration.md` - the BDLC/NDLC contract
 - `references/business-plan-checklist.md` - everything the interview must pull out

@@ -1,0 +1,266 @@
+# BDLC in diagrams
+
+Every diagram is Mermaid, so GitHub renders them. Read top to bottom: the whole venture,
+then one phase, then one epic, then the seams (NDLC, Notion, the humans).
+
+## 1. The whole venture, start to finish
+
+```mermaid
+flowchart TD
+    A([Idea, hobby, or inherited business]) --> B[bdlc-setup<br/>venture repo + .bdlc/config.md<br/>Notion teamspace + 10 databases]
+    B --> C{Prior material?}
+    C -- yes --> D[bdlc-intake<br/>inventory, classify, keep/merge/archive<br/>pre-answer the interview]
+    C -- no --> E
+    D --> E[bdlc-discovery]
+    E --> F[Phase 0 runs<br/>epics in parallel, people execute, agents score]
+    F --> G[bdlc-closeout Phase 0<br/>gate metrics vs targets, investor brief,<br/>3-button go/no-go, canon patches, graduation]
+    G -- GO --> H[bdlc-scoping Phase 1<br/>PRD, typed epics, critic spar, kickoff]
+    H --> I[Phase 1 runs] --> J[closeout Phase 1] --> K[...Phase N]
+    G -- NO-GO / kill criteria hit --> L([Stop, or bdlc-replan])
+    J -- NO-GO --> L
+    F -.-> R[bdlc-readout<br/>weekly operator, monthly investor]
+    I -.-> R
+    F -.-> Q[bdlc-reporting<br/>status, blocked, burn, missed readouts]
+    I -.-> Q
+    style E fill:#fde68a,stroke:#b45309
+    style G fill:#bfdbfe,stroke:#1d4ed8
+```
+
+The yellow box is where most of the thinking happens (section 2). The blue box is the only
+place a phase can advance - and only on gate metrics, never on "we finished the epics."
+
+## 2. Discovery: four stages, two critic spars
+
+```mermaid
+stateDiagram-v2
+    [*] --> Route: "start business discovery"
+    Route --> Stage0: Fresh Idea | Existing Business | Takeover | Turnaround
+    Stage0: Stage 0 - thesis sniff test
+    Stage0 --> Stage1: worth a full discovery
+    Stage0 --> [*]: not worth it (say why)
+    Stage1: Stage 1 - deep interview<br/>(business-plan-checklist.md, operator answers by name,<br/>intake pre-answers confirmed not re-asked)
+    Stage1 --> Stage2: every checklist item answered or registered as an unconfirmed assumption
+    Stage2: Stage 2 - canon + governance docs<br/>venture, goals, market, offer, economics, operations,<br/>legal, investment thesis, assumptions, KPIs,<br/>decision rights, operating rhythm, RACI, decision log
+    Stage2 --> Spar1: bdlc-critic on canon + thesis
+    Spar1 --> Stage2: REVISE (cap 6)
+    Spar1 --> Mentor1: ESCALATE
+    Mentor1 --> Stage2
+    Spar1 --> Stage3: APPROVED
+    Stage3: Stage 3 - phase plan (gate metrics, kill criteria, dates)<br/>+ Phase 0 PRD + typed epic prompts, self-checked
+    Stage3 --> Spar2: bdlc-critic on the PRD
+    Spar2 --> Stage3: REVISE
+    Spar2 --> Mentor2: ESCALATE
+    Mentor2 --> Stage3
+    Spar2 --> Sync: APPROVED
+    Sync: Notion sync - Venture, Phases, Epics, Assumptions, Metrics
+    Sync --> Kickoff: first epics -> in-progress,<br/>operator told Monday's first actions + next readout date
+    Kickoff --> [*]
+```
+
+## 3. One epic, from prompt to accepted
+
+```mermaid
+stateDiagram-v2
+    [*] --> scoped: scoping writes epic-prompt.md<br/>(type, owner, tier, date, time-box, done-enough,<br/>gate contribution, what the operator learns)
+    scoped --> planned: operator + agent write plan.md
+    planned --> in_review: "spar epic N.M"
+    in_review --> approved: critic APPROVED
+    in_review --> planned: critic REVISE (cap 6)
+    in_review --> escalated: critic ESCALATE
+    escalated --> planned: mentor triages (buttons)
+    approved --> in_progress: kickoff
+    in_progress --> waiting_external: a stranger has the ball<br/>(contractor, lawyer, NDLC build)
+    waiting_external --> in_progress
+    in_progress --> acceptance: "accept epic N.M"
+    state acceptance {
+        [*] --> score: AUTOMATED criteria - agent observes, shows evidence
+        score --> ask: REPORTED criteria - operator answers one at a time
+        ask --> approver: tier check - with-review needs mentor, escalate needs investor
+    }
+    acceptance --> accepted: approver says yes, acceptance.md written,<br/>metrics + gate contribution updated
+    acceptance --> planned: kick back (structural problem)
+    in_progress --> parked: replan
+    in_progress --> killed: kill criteria / replan
+    accepted --> [*]
+```
+
+## 4. The three humans and their gates (one epic, one phase)
+
+```mermaid
+sequenceDiagram
+    participant O as Operator (Kira)
+    participant S as Session (Claude Code)
+    participant N as Notion (state)
+    participant M as Mentor (Avery)
+    participant I as Investor (Sam)
+
+    Note over O,S: epic N.M - Outreach type
+    O->>S: "plan epic N.M" (agent preps list + script, operator owns the calls)
+    S->>N: planned
+    O->>S: "spar epic N.M"
+    S->>S: critic pass 1..k (money, time, owner, measurability, kill criteria, learning)
+    S->>N: approved
+    S-->>M: ESCALATE only if canon change / unconfirmed assumption / cap hit
+    M->>S: picks an option (button) -> decision log
+    O->>O: does the work (calls, meetings, signatures)
+    loop weekly
+        O->>S: "draft the pipeline readout"
+        S->>N: reads epics, metrics (agent-observed)
+        S->>O: asks the operator-reported fields
+        O->>M: delivers the readout
+    end
+    O->>S: "accept epic N.M"
+    S->>N: scores AUTOMATED criteria (CRM counts, docs exist)
+    S->>O: asks REPORTED criteria (buttons)
+    alt tier = decide-with-review
+        S->>M: approve? (button)
+    else tier = escalate
+        S->>M: approve?
+        S->>I: approve?
+    end
+    S->>N: accepted + gate contribution
+    Note over O,I: phase gate
+    O->>S: "close out phase N"
+    S->>N: gate metrics vs targets, burn vs budget
+    S->>I: investor brief (one page)
+    S->>O: GO / NO-GO button
+    S->>M: GO / NO-GO button
+    S->>I: GO / NO-GO button
+    S->>N: phase closed, next phase scoped
+    S->>M: decision-rights graduation review
+```
+
+## 5. Who decides what (decision rights)
+
+```mermaid
+flowchart LR
+    D{A decision comes up} --> T1[decide-and-inform<br/>operator alone<br/>e.g. which contractors to call,<br/>listing copy, CRM stages, spend under tier-1 cap]
+    D --> T2[decide-with-review<br/>operator proposes, mentor approves before live<br/>e.g. pricing, lease terms, new tools,<br/>spend under tier-2 cap]
+    D --> T3[escalate<br/>mentor + investor<br/>e.g. capital, new property, legal structure,<br/>changing the thesis or a gate metric]
+    T1 --> L[(decision-log.md<br/>+ Notion Decisions)]
+    T2 --> L
+    T3 --> L
+    L -. closeout asks: what graduated T2 -> T1? .-> G[the mentorship progress bar]
+```
+
+## 6. The NDLC handoff (a Build epic)
+
+```mermaid
+sequenceDiagram
+    participant B as BDLC (venture repo + Notion)
+    participant O as Operator / Mentor
+    participant P as Product repo (NDLC)
+    participant R as NDLC routines (cloud)
+
+    B->>B: scoping writes a Build epic: the NDLC brief<br/>(problem, users, criteria, stack, domain, budget, date, which repo)
+    B->>B: critic spars the brief as a business plan (why, worth, when)
+    B->>O: kickoff: "run NDLC on this in <repo>"
+    O->>P: "start discovery" or "run a solo"
+    B->>B: epic -> waiting-external (external_ref = repo + phase/solo)
+    P->>R: NDLC's own loop: plan -> critic -> build -> test -> acceptance
+    R-->>O: needs-human (NDLC acceptance)
+    O->>P: "commit" (NDLC squash-merges)
+    O->>B: "accept epic N.M"
+    B->>B: AUTOMATED: merge happened (gh) - REPORTED: site live on the owned domain,<br/>CRM shows real leads, operator walked the result
+    B->>B: accepted
+    Note over B,P: two repos, never one. NDLC checks the software; BDLC checks the business got what it paid for.
+```
+
+## 7. Where everything lives
+
+```mermaid
+flowchart TB
+    subgraph Repo[Venture repo - authoritative CONTENT]
+        C1[docs/canon/*]
+        C2[docs/governance/*]
+        C3[docs/phase-plan.md]
+        C4[docs/phase-N/prd, epic-M/prompt, plan + Critic Passes, acceptance]
+        C5[.bdlc/config.md - people, roles, tiers, ids]
+    end
+    subgraph Notion[BDLC teamspace - authoritative STATE + human surface]
+        N1[(Ventures)] --- N2[(Phases)] --- N3[(Epics)] --- N4[(Tasks)]
+        N3 --- N5[(Decisions)]
+        N3 --- N6[(Assumptions)]
+        N2 --- N7[(Metrics)]
+        N1 --- N8[(Readouts)]
+        N1 --- N9[(Partners / People)]
+        N1 --- N10[(Intake)]
+    end
+    subgraph Obs[Observed sources - agents read, never write outcomes]
+        P[Pipedrive]:::opt
+        Q[QuickBooks]:::opt
+        K[Calendar]:::opt
+        G[Drive]:::opt
+        W[Live websites]:::opt
+    end
+    subgraph Prod[Product repos - NDLC]
+        X[harbor-lane-web]
+        Y[property sites]
+    end
+    S[Claude Code session<br/>the only writer] --> Repo
+    S --> Notion
+    Obs --> S
+    Prod -. Build epics .- N3
+    Recall[(Avery's Recall<br/>Ventures db)] -. one link in, nothing out .-> N1
+    classDef opt stroke-dasharray: 5 5
+```
+
+## 8. The operating rhythm
+
+```mermaid
+gantt
+    title One month of readouts (defaults from operating-rhythm.md)
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+    section Operator -> Mentor
+    Check-in (coaching, blockers, approvals)   :a1, 2026-11-02, 1d
+    Pipeline readout (numbers, agent-drafted)  :a2, 2026-11-02, 1d
+    Check-in                                   :a3, 2026-11-09, 1d
+    Pipeline readout                           :a4, 2026-11-09, 1d
+    Check-in                                   :a5, 2026-11-16, 1d
+    Pipeline readout                           :a6, 2026-11-16, 1d
+    Check-in                                   :a7, 2026-11-23, 1d
+    Pipeline readout                           :a8, 2026-11-23, 1d
+    section Operator -> Investor
+    Investor readout (burn, KPIs vs gate, decisions, asks) :b1, 2026-11-30, 1d
+    section All three
+    Phase gate (only when a phase closes)      :crit, c1, 2026-11-30, 1d
+```
+
+A readout that does not land by its slot plus the grace window is marked `missed` by the
+watchdog routine and shows up in `bdlc-reporting`. Two missed investor readouts escalate.
+
+## 9. The critic, in one picture
+
+```mermaid
+flowchart TD
+    IN[document: canon / thesis / PRD / epic plan] --> C0{origin check<br/>epic prompt exists and matches?}
+    C0 -- no --> ESC
+    C0 -- yes --> C1{1 canon change proposed?}
+    C1 -- yes --> ESC[ESCALATE to mentor<br/>batch every flag into one triage]
+    C1 -- no --> C2{2 leans on an unconfirmed assumption?}
+    C2 -- yes --> ESC
+    C2 -- no --> C3{3 untracked pending action?}
+    C3 -- yes --> REV[REVISE - findings written for a learner]
+    C3 -- no --> C4{4 every PRD criterion addressed?}
+    C4 -- no --> REV
+    C4 -- yes --> C5{5 money: cost, burn, who pays, if it fails?}
+    C5 -- no --> REV
+    C5 -- yes --> C6{6 time: date, critical path, external waits, time-box?}
+    C6 -- no --> REV
+    C6 -- yes --> C7{7 owner + decision tier named?}
+    C7 -- no --> REV
+    C7 -- yes --> C8{8 every criterion AUTOMATED or REPORTED,<br/>no agent measuring what it can't observe?}
+    C8 -- no --> REV
+    C8 -- yes --> C9{9 kill criteria + contingency?}
+    C9 -- no --> REV
+    C9 -- yes --> C10{10 what the operator learns?}
+    C10 -- no --> REV
+    C10 -- yes --> OK[APPROVED]
+    REV --> CAP{cycle = cap?}
+    CAP -- yes --> ESC
+    CAP -- no --> IN
+```
+
+Smells the critic names by name: fake precision, one-anecdote-as-proof, unowned work,
+dateless epics, "we'll figure out money later", optimism without a contingency.

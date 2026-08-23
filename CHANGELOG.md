@@ -2,6 +2,16 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.1.1 - 2026-08-22 - diagrams
+
+**What shipped.** `references/diagrams.md`: nine Mermaid diagrams covering the venture
+lifecycle, discovery's four stages and two spars, one epic's states through acceptance,
+the three humans and their gates as a sequence, decision rights, the NDLC handoff, where
+content/state/observed sources live, the operating rhythm, and the critic's checks.
+
+**Why.** Owner request: the methodology has to be diagnosable by eye before the first
+venture runs through it, so feedback lands on the shape, not the prose.
+
 ## 0.1.0 - 2026-08-22 - the scaffold
 
 **What shipped.** The whole plugin skeleton, derived from NDLC v2.46.0: twelve skills
