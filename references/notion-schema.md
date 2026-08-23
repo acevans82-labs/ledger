@@ -41,18 +41,20 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Name | title | |
 | Slug | rich text | Matches `.bdlc/config.md` and the repo name |
 | Repo | url | GitHub URL of the venture repo |
+| kind | select | business, mission. The vocabulary profile (brief section 4d; `references/kind-profiles.md`); written by bdlc-discovery before the route |
 | Route | select | Fresh Idea, Existing Business, Takeover, Turnaround |
 | Operator | person | |
 | Mentor | person | |
-| Investor | person | |
+| Investor | person | The third seat; labelled Funder in every human-facing turn when kind = mission |
 | Current phase | relation -> Phases | Single |
 | State | select | discovery, active, paused, closed |
-| stage | select | hobby, Hypothesis, Proof, Repeatable, Scalable, Investable. The maturity stage (brief section 4b); written only by bdlc-closeout (promote / demote) and by bdlc-discovery when it lands the venture at Hypothesis |
+| stage | select | hobby, Hypothesis, Proof, Repeatable, Scalable, Investable, Sustainable, Endowed. The maturity stage (business ladder ends Investable; mission ladder ends Sustainable with Endowed optional) (brief section 4b); written only by bdlc-closeout (promote / demote) and by bdlc-discovery when it lands the venture at Hypothesis |
 | Stage earned at | relation -> Phases | The phase whose closeout set the current stage; blank at hobby |
 | Budget (total) | number | Currency |
 | Burn to date | rollup | Sum of Phases.Burn |
 | Canon summary | rich text | Mirror of venture.md first section |
 | Phases | relation -> Phases | |
+| Coaching tracks | relation -> Coaching Tracks | Tracks attached to this venture |
 | Kickoff date | date | |
 
 ### Phases
@@ -84,6 +86,8 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Venture | relation -> Ventures | |
 | Phase | relation -> Phases | Blank for a solo |
 | Type | select | Build, Outreach, Research, Setup, Content, Finance/Legal |
+| coaching_track | relation -> Coaching Tracks | Set when this is a coaching epic; blank for a venture epic. A coaching epic never counts toward the venture's epic list, burn, or gate metrics |
+| references_epic | relation -> Epics (self) | Attached tracks only: the venture epic this coaching epic is a lens on. The venture epic is untouched |
 | State | status | scoped, planned, in-review, approved, in-progress, waiting-external, accepted, parked, killed |
 | Owner | person | From RACI |
 | Tier | select | decide-and-inform, decide-with-review, escalate |
@@ -210,6 +214,32 @@ reports; a row with Source = operator-reported and Observed by = agent is a bug.
 This database is a mirror for ventures with no CRM and a pointer table for ventures with
 one; the CRM is the system of record for pipeline counts when connected.
 
+### Coaching Tracks
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | "Kira on Harbor Lane", "Mason, fall season" |
+| Slug | rich text | Matches `docs/tracks/<slug>/` and the `## Coaching tracks` line in `.bdlc/config.md` |
+| Mentee | person | The operator seat |
+| Mentor | person | |
+| Observer | person | Standalone only, optional; holds no gate |
+| Mode | select | attached, standalone |
+| attached_to | relation -> Ventures | Required when Mode = attached; blank when standalone |
+| Repo | url | The venture repo (attached) or the mentee's coaching repo (standalone) |
+| Growth thesis | url | Repo path to `growth-thesis.md` (standalone); the venture's thesis path (attached) |
+| Rhythm | rich text | "weekly check-in, Monday" or "folded into the venture operator check-in" |
+| Status | select | discovery, active, paused, completed |
+| Current phase | rich text | The track's phase name ("season", "Phase 0") |
+| Epics | relation -> Epics | Coaching epics (the back-relation of `Epics.coaching_track`) |
+| Readouts | relation -> Readouts | |
+| Graduated categories | number | Written by the graduation report |
+| Last graduation report | url | Repo path |
+| Created | created time | |
+
+Goals, decision rights, and the decision log live in the track's repo folder, never in Notion
+page bodies. A person may appear as Mentee on several rows; nothing joins those rows except
+the person, and bdlc-reporting's per-mentee view is the only place they are shown together.
+
 ### Intake
 
 | Property | Type | Notes |
@@ -229,7 +259,9 @@ Ventures 1 -> n Phases 1 -> n Epics 1 -> n Tasks
 Epics n -> n Decisions, Assumptions, Metrics (gate contribution), Partners/People
 Phases n -> n Metrics (gate metrics), 1 -> n Readouts, 1 -> 1 Decisions (gate decision)
 Ventures 1 -> n Intake
-Every database -> Ventures (the per-venture tag)
+Ventures 1 -> n Coaching Tracks (attached only; standalone rows have no Venture)
+Coaching Tracks 1 -> n Epics (coaching_track); Epics n -> 1 Epics (references_epic, attached only)
+Every venture-scoped database -> Ventures (the per-venture tag); Coaching Tracks -> Ventures only when attached
 ```
 
 ## Views
@@ -243,6 +275,8 @@ Every database -> Ventures (the per-venture tag)
 | Missed readouts | Readouts | State = missed or (State != delivered and Due < today), sorted by Days overdue | Everyone; bdlc-reporting reads it |
 | Assumptions board | Assumptions | Board by Status | Mentor, before every critic spar |
 | Time-box watch | Epics | Time-box expires within 7 days and State != accepted | Operator |
+| Tracks by mentee | Coaching Tracks | Group by Mentee; shows Mode, attached_to, Status, Graduated categories | Mentor |
+| Coaching epics | Epics | coaching_track is not empty; group by coaching_track; shows references_epic | Mentor and mentee |
 
 bdlc-setup creates every database and view; bdlc-doctor verifies them by name and reports
 any missing property or view as a fix-it item.

@@ -19,7 +19,7 @@ Pull venture state from Notion and the venture repo and present it in plain Engl
 
 ## Trigger phrases
 
-In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / "waiting on" -> Section B; "burn" / "runway" / "spent" -> Section C; "due" / "missed" / "readouts" -> Section D; "decisions" / "what needs {{name}}" -> Section E; "assumptions" -> Section F; "ETA" / "critical path" / "dates" -> Section G; "portfolio" / "across my ventures" -> Section H.
+In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / "waiting on" -> Section B; "burn" / "runway" / "spent" -> Section C; "due" / "missed" / "readouts" -> Section D; "decisions" / "what needs {{name}}" -> Section E; "assumptions" -> Section F; "ETA" / "critical path" / "dates" -> Section G; "portfolio" / "across my ventures" -> Section H; "track status" / "coaching tracks" / "how is {{mentee}} doing" / "{{mentee}} across tracks" -> Section I.
 
 ## Process
 
@@ -32,10 +32,10 @@ In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / 
 5. Format, no more than ~12 lines:
 
 ```
-{{venture}} status as of {{timestamp}}
+{{venture}} ({{kind}}) status as of {{timestamp}}
 
 Phase {{N}}: {{name}}. Target {{date}} ({{days}} left). Health: green / yellow / red.
-Stage: {{stage}} (earned at {{phase N closeout | discovery}}); this phase earns {{stage | none}}.
+Stage: {{stage}} (earned at {{phase N closeout | discovery}}); this phase earns {{stage | none}}. Ladder top: {{Investable | Sustainable}}.
 Epics: {{accepted}}/{{total}} accepted; {{parked}} parked; {{killed}} killed.
 Active: {{epic}} ({{type}}, {{owner}}, {{state}}, {{days in state}}).
 Gate metrics: {{met}}/{{total}} met - {{metric}}: {{actual}} vs {{target}} ({{source}}) ...
@@ -44,8 +44,11 @@ Blocked / waiting: {{count}} (Section B, one line each)
 Cycle pressure: {{any epic at critic passes >= cap-2}}
 Readouts: {{due / missed}}
 Mirror check: {{mismatches, or "Notion matches the repo"}}
+Tracks: {{n attached; mentee, graduated categories, next check-in | none}}
 Next: {{next epic, or the gate}}
 ```
+
+The kind (brief section 4d) decides the words on every line: a mission venture reads "funder" for the third seat, "outcomes delivered / cost per outcome / funding coverage" in the gate metrics line, and "funder readout" in the readouts line; labels from `references/kind-profiles.md`. Coaching epics (Epics rows with `coaching_track` set) are excluded from every venture count in this section; they are Section I's.
 
 ### B. What's blocked and what's waiting
 
@@ -90,10 +93,19 @@ Cross `docs/canon/assumptions.md` (status, evidence) with each active epic's pro
 
 The venture list comes from `~/.claude/bdlc/registry.md` (slug, repo path, Notion venture page, people, status), cross-checked against Notion Ventures - a venture in one list and not the other is itself a finding.
 
-1. Group ventures by maturity stage, ladder order top-down (Investable, Scalable, Repeatable, Proof, Hypothesis, hobby; stage from Notion `Ventures.stage`, brief section 4b). Under each stage, per venture, one line: phase N/total, epics accepted/total, active epic and state, health, gate ETA, runway, and the stage the active phase earns. A venture whose repo phase plan and Notion stage disagree is a mirror finding.
+1. Group ventures by maturity stage, ladder order top-down (Endowed and Investable share the top row, then Sustainable, Scalable, Repeatable, Proof, Hypothesis, hobby; stage from Notion `Ventures.stage`, brief section 4b; the kind is shown after each venture name). Under each stage, per venture, one line: phase N/total, epics accepted/total, active epic and state, health, gate ETA, runway, and the stage the active phase earns. A venture whose repo phase plan and Notion stage disagree is a mirror finding.
 2. Attention: readouts delivered vs missed per venture in the window (default 30 days), decisions pending and their ages, epics in waiting-external.
 3. Money across ventures: burn and runway side by side; the operator's hours split across ventures when the same person operates more than one.
 4. Anomalies: a venture with no readout in two cadences, a kill criterion near in one venture only, a stale Notion mirror in exactly one venture.
+5. Tracks: one line per coaching track across every venture and every standalone coaching repo in the registry (Section I's first block), so the portfolio shows the people being coached beside the businesses being run.
+
+### I. Coaching tracks, and one mentee across tracks
+
+Tracks come from Notion `Coaching Tracks` cross-checked against every `## Coaching tracks` line in the registry's repos (a venture repo or a `<mentee>-coaching` repo); a track in one place and not the other is a finding. Schema: `references/notion-schema.md`; doctrine: brief section 4e and the bdlc-coach skill.
+
+1. **Tracks section** (for "track status" or as a block under Section A when the venture has attached tracks): per track, one line: mentee, mentor, mode (attached to {{venture}} | standalone), current phase and its date, coaching epics by state (these are Epics rows with `coaching_track` set; referenced venture epics are named, not counted), the graduation bar (categories at each tier now vs at the track's start; graduated this phase; regressed), last check-in delivered and next due, health. Health follows the same colors as ventures with one substitution: a missed check-in is the readout miss; there is no burn line unless the track has a budget.
+2. **Per-mentee view** ("how is Kira doing", "Kira across tracks"): every track where `Mentee` = the person, attached and standalone, each on its own lines as above, then one joined line: total categories graduated across tracks, the oldest open with-review category, the next check-in of any track. Nothing else is joined; a graduation in one track is never presented as evidence in another, and venture metrics never appear in this view.
+3. **Mismatches** are flagged as everywhere: a track whose folder exists with no Notion row, a coaching epic with `references_epic` pointing at a venture epic in a different venture, a standalone track with an `attached_to` set.
 
 ## Hard rules
 

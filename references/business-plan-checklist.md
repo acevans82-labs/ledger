@@ -146,6 +146,38 @@ Discovery cannot finish without this.
 | Who holds each decision tier? | Operator, mentor, investor named per tier | Use the config roles; record that no override was given |
 | Who is missing? Which role has no human? | A named gap | Record as a hiring or partnering assumption |
 
+## Kind: what changes for a mission
+
+The checklist is the same for `kind: mission` (brief section 4d); the words change in
+sections 5, 8, and 10. Revenue per unit reads outcome volume and cost per outcome; section
+8 is the impact thesis (`docs/canon/impact-thesis.md`): the theory of change, the outcome
+and for whom, cost per outcome, who pays and why they keep paying, funding terms instead of
+deal terms, sustainability instead of payback. The third person asked to confirm terms is
+the funder. `references/kind-profiles.md` has the full mapping.
+
+## Coaching track variant (standalone tracks; bdlc-coach)
+
+A standalone coaching track (brief section 4e) runs a short discovery, not this whole
+checklist. The items that apply, in the mentee's terms, with the mentee answering by name:
+
+| Checklist item | Applies | In a track it means |
+|---|---|---|
+| Section 1, venture in one sentence and the personal why | yes | the mentee's one-line "what I am working toward" and why it matters to them; feeds `growth-thesis.md` |
+| Section 2, goals by horizon, financial AND anecdotal | yes, in full | `docs/tracks/<slug>/goals.md`; horizons may be renamed (pre-season / season / off-season) |
+| Section 2, the real goal | yes | the one horizon the mentee would trade the others for |
+| Section 5, budget, who funds it, operator rate | yes, reduced | gear, fees, the mentor's time if a rate is agreed; who pays; `unconfirmed` if unknown |
+| Section 6, walk me through one cycle | yes | a week in the mentee's life for this goal: where the time comes from, what breaks first |
+| Section 9, assumptions | yes | every "I think I can" without evidence is a register row |
+| Section 10, KPIs with source | yes | who measures what: a stopwatch or a count is agent-observed when logged somewhere the agent reads; confidence and effort are mentee-reported |
+| Section 11, target dates, contingencies, kill criteria | yes | a real date per goal; the plan if injury, a lost job, or a schedule collapse; the result that ends the track (may be "none", said out loud) |
+| Section 12, roles | yes, reduced | mentee, mentor, observer (optional, no gate); no RACI domains |
+| Sections 3, 4, 7 (market, offer, legal) | no | a person is not a market; skip unless the track's goal is itself a business, in which case it is a venture and the track attaches to it |
+| Section 8 (investment thesis) | replaced | the growth thesis: where they are, where they are going, why this path |
+
+An attached track skips the checklist entirely: its goals sit beside the venture's, its
+thesis is the venture's, and its discovery is the bdlc-coach short path (referenced venture
+epics, watched decision categories, the folded check-in).
+
 ## Worked example: Harbor Lane (midterm rentals)
 
 Operator Kira, mentor Avery driving the session, investor Sam.

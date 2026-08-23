@@ -147,6 +147,74 @@ REPORTING job: bdlc-reporting stitches Notion, the venture repos, and - read-onl
 NDLC Linear projects that Build epics spawned. Linear appears in BDLC only where software
 exists, via NDLC, and BDLC never writes to it.
 
+## 4d. Venture kind (owner ruling 2026-08-23)
+
+Every venture has `kind: business | mission`. A kind is a vocabulary profile and nothing
+else: the machinery in every other section of this brief is identical for both. `business`
+(the default) sells something and keeps the margin. `mission` (a philanthropy, a
+non-profit, a cause: openharbor.example, an IVF foundation) delivers an outcome and
+must keep being funded to do it. Money stays first-class for a mission: budget, burn,
+runway, and SUSTAINABILITY (does funding cover operations) are canon and the critic
+attacks them. The full profiles, the token list skills substitute, and the mission
+ladder's rungs are in `references/kind-profiles.md`.
+
+What swaps, per role and per object:
+
+| Slot | business | mission |
+|---|---|---|
+| Third role | Investor | Funder (a donor, a grant, a board, or the founder's own money) |
+| What the third role gates | phases and capital | phases and funding |
+| Thesis doc | investment thesis (`docs/canon/investment-thesis.md`) | impact thesis (`docs/canon/impact-thesis.md`): theory of change, the outcome and for whom, cost per outcome, who pays and why they keep paying, sustainability |
+| Gate-metric vocabulary | revenue, volume, margin, payback | outcomes delivered, cost per outcome, funding coverage |
+| Stage ladder top | Scalable -> Investable | Scalable -> Sustainable (optional sixth rung: Endowed) |
+| Third readout | investor readout | funder readout |
+| Critic money check | cost, burn, who pays, what if it fails; deal terms | the same four questions; "who pays" adds "and why they keep paying"; funding terms |
+| Operator, mentor, tiers, graduation, critic checks 1-4 and 6-10, epic types, states | shared | shared |
+
+`kind` lives in `.bdlc/config.md` and Notion `Ventures.kind`. bdlc-discovery asks it
+first, before the route, and loads the profile; every other skill reads it and speaks the
+profile's words. Changing a venture's kind later is an `escalate` decision with a reviewed
+canon patch that adds the other thesis doc; the old one is kept and marked superseded.
+
+## 4e. Coaching tracks (owner ruling 2026-08-23)
+
+A **coaching track** is a first-class sibling of a venture, NOT a venture kind. It is a
+mentor-to-mentee relationship with its own canon (goals by horizon, decision rights, an
+operating rhythm, a decision log), its own epics, and its own graduation report, living in
+the same BDLC Notion teamspace (`Coaching Tracks` database) and in a `docs/tracks/<slug>/`
+folder. Skill: `bdlc-coach`. Roles: mentee (the operator seat), mentor, optional observer.
+Decision rights and graduation work exactly as for a venture and are the primary report
+for every track.
+
+Two modes:
+
+| | Attached (`attached_to: <venture>`) | Standalone |
+|---|---|---|
+| Example | Kira coached on Harbor Lane | a son through a football season; Kira on life goals |
+| What is canonical | the venture; the track is a lens | the track is the thing |
+| Thesis | none of its own; points at the venture's | a short growth thesis (where they are, where they are going, why this path) |
+| Goals | the mentee's, beside the venture's, never restating them | the mentee's goals by horizon, financial AND anecdotal |
+| Epics | coaching epics REFERENCE venture epics (Notion `references_epic`); the venture epic is untouched | the mentee's own, through the normal typed-epic flow |
+| Phases | mirror the venture's one-to-one | flexible (pre-season / season / off-season) |
+| Stage ladder | the venture's; the track has none | none by default; optional, defined per track |
+| Headline metric | the venture's decision-rights graduation at closeout | the track's own graduation report |
+| Readout | folded into the venture's operator check-in (no duplicate meeting) | the check-in cadence, plus an optional observer readout |
+| Third seat | the venture's investor or funder, unchanged | none, or an observer with no gate |
+| Where it lives | `docs/tracks/<slug>/` inside the venture repo | `docs/tracks/<slug>/` inside the mentee's own coaching repo (`<mentee>-coaching`) |
+| Closeout | run by the venture's bdlc-closeout, which writes the graduation review to the track | run by bdlc-coach per phase: CONTINUE / ADJUST / END THE TRACK |
+
+The attachment contract: attaching an existing standalone track keeps its goals, decision
+history, readouts, and graduation reports, and adds the venture lens (referenced epics,
+the folded check-in, the pointer to the venture's thesis; the growth thesis is marked
+superseded, not deleted). Detaching keeps history (referenced epics freeze with a text
+note naming the venture epic) and restores a growth thesis. A track attaches to at most
+one venture at a time; a venture may have many tracks; a person may be the mentee in
+several tracks at once, and tracks never pollute each other or the venture. A coaching
+epic never appears in the venture's epic list, burn, or gate metrics.
+
+The critic spars a plan for a person the way it spars a plan for a business: a real date,
+a contingency, who measures (a stopwatch time is agent-observed; "confidence" is reported).
+
 ## 5. Canon set (venture repo `docs/`)
 
 ```
@@ -178,7 +246,15 @@ docs/
     closeout.md
   intake/
     inventory.md          # what existed before BDLC, where it went
+  tracks/                 # coaching tracks (section 4e); same shape in a standalone coaching repo
+    <slug>/
+      track-config.md, goals.md, decision-rights.md, operating-rhythm.md, decision-log.md
+      growth-thesis.md    # standalone only; attached tracks point at ../../canon/<thesis doc>
+      phase-plan.md, phase-N/..., readouts/, graduation/
 ```
+
+A mission-kind venture (section 4d) writes `docs/canon/impact-thesis.md` in place of
+`investment-thesis.md`.
 
 Critic passes append to the document they review (`## Critic Pass N` headings), exactly
 as NDLC does in plan.md. The file is the cycle counter.
@@ -245,12 +321,14 @@ one-anecdote-as-proof are named smells.
 | bdlc-replan | Roadmap surgery with hard pushback, renumber-and-reconcile, Notion sync |
 | bdlc-solo | One epic outside a phase (a one-off deal, a quick setup task) through the same critic + acceptance gates |
 | bdlc-doctor | Preflight: config, Notion teamspace/databases, connectors (Notion, and optionally Pipedrive/QuickBooks/Calendar), repo scaffold |
+| bdlc-coach | Coaching tracks (section 4e): discovery, epics through the normal flow, readouts, the graduation report, closeout per phase, attach/detach |
 
 ## 10. Trigger vocabulary
 
 "start bdlc", "new venture", "begin business discovery", "run intake", "spar the PRD",
 "critique the thesis", "plan phase N", "accept epic N.M", "draft the investor readout",
-"close out phase N", "venture status", "replan", "run a solo".
+"close out phase N", "venture status", "replan", "run a solo", "coach <name> on <venture>",
+"coach <name>", "attach this track to <venture>", "graduation report".
 
 ## 11. Versioning
 

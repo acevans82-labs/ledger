@@ -61,12 +61,31 @@ hard cycle cap and escalation to a human.
    the three go/no-go buttons, canon patches, decision-rights graduation (what the
    operator now decides alone), look-back / look-forward into the next phase's scoping.
 
+Every venture has a **kind**: `business` (the default: sells something, keeps the margin,
+an investor in the third seat, an investment thesis) or `mission` (a philanthropy,
+non-profit, or cause: delivers an outcome, a funder in the third seat, an impact thesis
+with a theory of change, cost per outcome, and who pays and why they keep paying). A kind
+swaps vocabulary only; the machinery is identical, and money stays first-class for a
+mission (budget, burn, runway, sustainability). Profiles: `references/kind-profiles.md`.
+
 Across all of it the venture carries a **maturity stage**: hobby, Hypothesis, Proof,
-Repeatable, Scalable, Investable. The words are fixed for every venture (like alpha /
+Repeatable, Scalable, then Investable (business) or Sustainable (mission; Endowed is an
+optional rung above it). The words are fixed for every venture (like alpha /
 beta / GA); the phases are not. Each phase declares the stage it earns (or none), only a
 closeout promotes it, only on gate metrics, and a fired kill criterion or a refuted
 assumption can demote it. The investor confirms Scalable and Investable. Status lines
 and the portfolio view lead with it.
+
+Beside the ventures sit **coaching tracks**: a mentor coaching one person, run with the
+same machinery (goals by horizon, a decision-rights ladder, typed epics with the critic,
+check-ins, closeout) and measured by the graduation report: what the mentee now decides
+alone, since when, on what evidence. A track is not a venture kind. It either **attaches**
+to a venture (Kira coached on Harbor Lane: the venture stays canonical, coaching epics
+reference venture epics, the check-in folds into the operator check-in, the venture's
+graduation review is the track's headline) or stands **alone** (a son through a football
+season: the track is the thing, with its own goals, a short growth thesis, flexible
+phases, and an optional observer). One person can be the mentee in several tracks; tracks
+never pollute each other or a venture. Skill: `bdlc-coach`.
 
 ```mermaid
 stateDiagram-v2
@@ -100,6 +119,7 @@ stateDiagram-v2
 | Phase gate | all three | "close out phase 0" |
 | Status | anyone | "venture status", "what's blocked", "burn" |
 | Change the plan | mentor (investor for gate metrics) | "replan", "pull epic 0.4 forward" |
+| Coach someone | mentor | "coach Kira on Harbor Lane", "coach Mason", "graduation report" |
 
 **Driver ≠ operator.** The mentor can drive the session while the operator answers. The
 skills address questions to the operator by name and record who actually answered, so
@@ -122,6 +142,7 @@ the canon reflects the operator's thinking.
 | `bdlc-reporting` | Read-only status, blocked, waiting-external, burn, readouts due, portfolio |
 | `bdlc-replan` | Roadmap surgery with hard pushback and renumber-and-reconcile |
 | `bdlc-solo` | One epic outside a phase through the same gates |
+| `bdlc-coach` | Coaching tracks, attached or standalone: short discovery, epics through the normal flow, check-ins, the graduation report, closeout per phase, attach/detach |
 
 ## Where things live
 
@@ -129,7 +150,7 @@ the canon reflects the operator's thinking.
   `docs/phase-N/...`, `.bdlc/config.md`. Authoritative *content*. Critic passes append
   to the document they reviewed; the file is the cycle counter.
 - **Notion, a dedicated BDLC teamspace** - Ventures, Phases, Epics, Tasks, Decisions,
-  Assumptions, Metrics, Readouts, Partners/People, Intake. Authoritative *state* and the
+  Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching Tracks. Authoritative *state* and the
   human reading surface. Isolated from every other Notion system the owner runs; one link
   in, nothing out. Schema: `references/notion-schema.md`.
 - **Product repos** - wherever a Build epic's software lives, under NDLC.
@@ -150,7 +171,8 @@ the canon reflects the operator's thinking.
 
 ## Reference docs
 
-- `references/diagrams.md` - the whole methodology in ten Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation
+- `references/diagrams.md` - the whole methodology in twelve Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks
+- `references/kind-profiles.md` - business and mission: what swaps per role, the impact thesis, the mission ladder
 - `references/design-brief.md` - the spec every skill is written against
 - `references/ndlc-integration.md` - the BDLC/NDLC contract
 - `references/business-plan-checklist.md` - everything the interview must pull out

@@ -1,4 +1,4 @@
-<!-- BDLC block v0.1.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- BDLC block v0.4.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. bdlc-doctor compares this version stamp to the installed plugin and offers a
 sync PR when the block lags; keep the stamp when editing. -->
 
@@ -22,6 +22,8 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
   into a Notion page body as the source of truth, the copy-paste hop has been rebuilt.
 - Sessions write Notion; humans read it. Nobody hand-edits state (brief principle 1).
 - `.bdlc/config.md` - the venture knobs: people, tiers, cycle cap, burn rate, Notion ids.
+- `kind:` in config (business | mission) swaps words only: investor/funder, investment thesis/impact thesis, Investable/Sustainable; profiles in the plugin's `references/kind-profiles.md`.
+- Coaching tracks live at `docs/tracks/<slug>/` (attached to this venture, listed under `## Coaching tracks` in config); they reference venture epics and never write venture canon, epics, or gate metrics. Skill: bdlc-coach.
 
 ## Canon (read-only during planning)
 

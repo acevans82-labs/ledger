@@ -22,7 +22,7 @@ See the frontmatter. "Close out phase N" and its variants run the full flow. "Ar
 - Every `docs/phase-N/epic-M/` artifact: epic prompt, plan.md (with its `## Critic Pass N` history), acceptance.md, deviations.md.
 - `docs/canon/*.md` - the canon set, especially `kpis.md`, `economics.md`, `assumptions.md`, `investment-thesis.md`.
 - `docs/governance/decision-rights.md`, `raci.md`, `operating-rhythm.md`, `decision-log.md`.
-- `.bdlc/config.md` - people and roles by name, tiers, cycle cap.
+- `.bdlc/config.md` - `kind:` (the ladder and the third seat's label come from `references/kind-profiles.md`: business ends Scalable -> Investable with the investor confirming; mission ends Scalable -> Sustainable, Endowed optional, with the funder confirming), people and roles by name, tiers, cycle cap, and the `## Coaching tracks` lines (attached tracks this closeout writes to).
 - Notion via the Notion MCP connector: the Phases row, every Epics row in phase N, Metrics, Assumptions, Decisions, Readouts. Notion is ground truth for STATE; the repo is ground truth for CONTENT.
 - QuickBooks and Pipedrive if connected (actuals for money and pipeline metrics); Calendar if connected (the gate meeting date).
 
@@ -70,11 +70,11 @@ Every vote lands in `docs/governance/decision-log.md` and the Notion Decisions d
 
 ### Step 4b: The stage decision (promote / hold / demote)
 
-Right after the vote, the same gate holders decide the venture's maturity stage (brief section 4b; the ladder and each stage's "what must be true" are in `references/governance.md`, "Maturity stages"). State, in plain words: the stage the venture holds now and where it was earned; the stage this phase declared it earns (`earns_stage` from the phase plan and PRD, or `none`); and, line by line, the gate evidence from Step 2 against that stage's "what must be true" (for Proof: the repetition count and the share through the intended channel, with sources).
+Right after the vote, the same gate holders decide the venture's maturity stage (brief section 4b; the ladder and each stage's "what must be true" are in `references/governance.md`, "Maturity stages"; the kind's ladder top is in `references/kind-profiles.md`: Investable for a business, Sustainable then optionally Endowed for a mission, and this skill never offers a rung from the other kind's ladder). State, in plain words: the stage the venture holds now and where it was earned; the stage this phase declared it earns (`earns_stage` from the phase plan and PRD, or `none`); and, line by line, the gate evidence from Step 2 against that stage's "what must be true" (for Proof: the repetition count and the share through the intended channel, with sources).
 
 Then ask for one of three, with buttons:
 
-- **PROMOTE** to the declared stage. Allowed only on a GO or GO WITH CONDITIONS whose conditions do not touch the stage's "what must be true", and only when every metric that covers it was met. Scalable and Investable additionally require the **investor's** explicit button; the mentor's alone does not promote them.
+- **PROMOTE** to the declared stage. Allowed only on a GO or GO WITH CONDITIONS whose conditions do not touch the stage's "what must be true", and only when every metric that covers it was met. Scalable and the ladder top (Investable; Sustainable and Endowed for a mission) additionally require the **investor's** (funder's) explicit button; the mentor's alone does not promote them.
 - **HOLD** at the current stage. The default for a `none` phase, for a NO-GO, for GO WITH CONDITIONS where a condition is one of the stage's requirements, and for any gate that passed on the holders' judgement rather than on the metric that covers the stage.
 - **DEMOTE** to a named lower stage. Required as an option when a kill criterion fired or a refuted assumption (Step 5's register delta) invalidates an earlier gate: the "repeat" that turned out to be two referrals from one friend moves Proof back to Hypothesis. The holders choose the rung; the evidence is quoted.
 
@@ -97,6 +97,8 @@ If nothing drifted, say so. Do not manufacture patches.
 Read `docs/governance/decision-rights.md` and every decision-log entry from phase N tagged `decide-with-review`. For each category of with-review decision the operator made this phase, ask the mentor, one at a time, in plain words: "Kira made N decisions about {{category}} this phase; you approved all of them without changes. Graduate this category to decide-and-inform?" Buttons: Graduate / Keep with review / Tighten to escalate.
 
 Each graduation is a patch to `decision-rights.md` (Step 5's review rules apply; the mentor decides) and a decision-log entry at the mentor's tier. Report the progress bar: categories at each tier now vs at discovery, and what graduated this phase. This is the mentorship outcome made measurable; it is never skipped, even when the answer is "nothing graduates yet".
+
+**Attached coaching tracks (brief section 4e).** When `.bdlc/config.md` lists tracks attached to this venture, this review IS each track's headline metric. For every track whose mentee is the operator: write the graduation report to `docs/tracks/<slug>/graduation/YYYY-MM-DD.md` (what the mentee now decides alone, since when, the decision-log entries as evidence, regressions with reasons, the count line), update the track's `decision-rights.md` with the same patches, set Notion `Coaching Tracks.Graduated categories` and `Last graduation report`, and close the track's phase N (its coaching epics must already be terminal; a coaching epic still open is listed and the track's phase stays open while the venture's closes, flagged in the closeout doc). The track's `phase-N/closeout.md` is written by this step with the scored track goals and the graduation report; the venture's closeout doc links to it. Tracks never alter anything in this step's venture-side output.
 
 ### Step 7: Write the closeout document
 
@@ -147,6 +149,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 1. Set the Notion phase N row to `closed` (or `stopped`), with the outcome, gate date, and closeout doc path.
 2. Set phase N+1 to `scoped` if the roadmap holds or replan settled it; leave it untouched when NO-GO sent the phase back.
 3. Mark the phase-gate Readouts row delivered with the audience and date.
+3a. For each attached track: set the track's phase in Notion `Coaching Tracks.Current phase` to N+1 (or leave at N with the open-epic flag from Step 6), and keep `Status` active unless the mentor pressed END THE TRACK, which this skill offers per track as one button after the graduation report.
 4. End with the footer: "scope phase N+1" (bdlc-scoping), or the replan phrase when the look-forward demanded changes, or "Next: nothing" when the venture stopped.
 
 ## Hard rules
@@ -156,7 +159,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 2. **Agents score, humans report.** Every metric on the gate table carries its source; sources are never upgraded; unobservable metrics are asked for, never estimated.
 3. **Canon patches are human-reviewed and surgical.** Drafting is the skill's; accepting is the mentor's (investor for thesis and deal terms). Never rewrite a canon file.
 4. **Gate metrics change only at the investor's tier**, and only through bdlc-replan. This skill reports them as written.
-5. **Graduation review is mandatory**, even when nothing graduates.
+5. **Graduation review is mandatory**, even when nothing graduates, and it writes to every attached coaching track.
 6. **Look-back/look-forward is mandatory**, even when the roadmap holds. Roadmap edits go through bdlc-replan only.
 7. **Notion is written by the session, never hand-edited.** State flips and pointers here; content in the repo. No Notion: repo-only with a loud warning, and the vote still happens in session.
 8. **Plain English.** Gate metric, kill criterion, burn, runway, tier, graduation: defined from `references/plain-english.md` on first use and whenever asked.
@@ -172,6 +175,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 - The stage decision (promote / hold / demote) in the decision log, the closeout doc, and Notion `Ventures.stage`
 - Accepted canon and governance patches, with assumption status mirrored to Notion
 - `docs/governance/decision-rights.md` graduation patches and the progress bar
+- For each attached coaching track: `docs/tracks/<slug>/graduation/YYYY-MM-DD.md`, `docs/tracks/<slug>/phase-N/closeout.md`, and the Coaching Tracks row updated
 - `docs/phase-N/closeout.md` including the look-back/look-forward
 - Notion: phase N `closed` or `stopped`; phase N+1 `scoped` when decided
 - (If applicable) a change list handed to bdlc-replan

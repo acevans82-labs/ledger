@@ -11,6 +11,12 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
   <!-- the venture's short name everywhere a human sees it: thread titles
        ("{venture} · epic 0.2 home *"), the Ventures row in Notion, portfolio reports.
        Defaults to the repo name; set explicitly when that is long or multi-word. -->
+- kind: business
+  <!-- business (default) | mission. A vocabulary profile, not a different process (brief
+       section 4d; profiles in the plugin's references/kind-profiles.md). mission = a
+       philanthropy, non-profit, or cause: the third role is the funder, the thesis is an
+       impact thesis, gate metrics are outcomes / cost per outcome / funding coverage, and
+       the ladder ends at Sustainable. Asked first by bdlc-discovery. -->
 - route: <fresh-idea | existing-business | takeover | turnaround>
   <!-- chosen by bdlc-discovery; changes the emphasis of the interview, not the checklist. -->
 
@@ -28,6 +34,8 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        Example: "- Kira: operator, notify: notion, smsalert:15555550100" -->
 - <name>: mentor, notify: notion
 - <name>: investor, notify: notion
+  <!-- kind: mission uses the role word "funder" for this seat; "investor" is accepted as
+       an alias and the skills say "funder" back. -->
 
 ## Decision tiers (brief section 4; mirrors docs/governance/decision-rights.md)
 
@@ -76,6 +84,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - readouts_db: <database id>
 - partners_db: <database id>
 - intake_db: <database id>
+- coaching_tracks_db: <database id>
 - venture_page_id: <id of this venture's row/page in ventures_db>
   <!-- all filled by bdlc-setup from templates/notion/teamspace-setup.md; schema in the
        plugin's references/notion-schema.md. One teamspace serves many ventures - every
@@ -100,6 +109,14 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        to THAT repo ("start discovery" for a new product, "run a solo" for a change) and
        accepts the merged result here. ndlc_wired=no means the Build epic's first task is
        ndlc-setup in that repo. No entries = this venture has no software yet. -->
+
+## Coaching tracks (brief section 4e; skill bdlc-coach)
+
+- <slug>: mentee=<name>, mentor=<name>, observer=<name|none>, mode=<attached|standalone>, attached_to=<venture_slug|none>
+  <!-- one line per track whose folder lives in this repo at docs/tracks/<slug>/. In a
+       venture repo every track is mode=attached, attached_to=this venture. A standalone
+       coaching repo (<mentee>-coaching) has this section and no Venture section. The
+       track's own config is docs/tracks/<slug>/track-config.md. No lines = no tracks. -->
 
 ## Readout defaults (mirrors docs/governance/operating-rhythm.md)
 

@@ -21,6 +21,15 @@ Before route detection or any stage runs, run the bdlc-doctor preflight (see the
 
 If `docs/intake/inventory.md` exists, bdlc-intake has run. Read it and `docs/discovery/venture-config.md` before the interview: intake-derived facts are pre-answers, not answers (see Stage 1 step 5).
 
+## Kind first: business or mission
+
+Before the route, ask the kind (brief section 4d) as two buttons: **Business** (sells something and keeps the margin; the default) / **Mission** (a philanthropy, non-profit, or cause that delivers an outcome and must keep being funded: openharbor.example, an IVF foundation). Infer it when the description makes it obvious and confirm in one line; never guess silently. Write `kind:` to `.bdlc/config.md` and `docs/discovery/venture-config.md`, set Notion `Ventures.kind` at the first sync, and load the profile from `references/kind-profiles.md` (plugin root) for the rest of the run and every downstream skill:
+
+- business: third role Investor, thesis = `docs/canon/investment-thesis.md`, gate words revenue / volume / margin, ladder ends Investable, investor readout.
+- mission: third role Funder (a donor, a grant, a board, or the founder's own money), thesis = `docs/canon/impact-thesis.md` (theory of change, the outcome and for whom, cost per outcome, who pays and why they keep paying, sustainability), gate words outcomes delivered / cost per outcome / funding coverage, ladder ends Sustainable (Endowed optional), funder readout.
+
+The kind swaps words only. Every stage below runs identically; where this skill says investor, investment thesis, or Investable, read the profile's word. Checklist section 8 is asked in the profile's terms (for a mission: the outcome and the population instead of the proof point's revenue, "why do they keep paying" instead of the repayment trigger).
+
 ## Entry-point routing
 
 Before any stage begins, detect which route the venture enters through. Ask the user or infer from context:
@@ -139,7 +148,7 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 5. **Write the canon set** (every file in `references/design-brief.md` section 5):
    - `docs/canon/venture.md`, `goals.md`, `market.md`, `offer.md`, `economics.md`, `operations.md`, `legal-regulatory.md`
-   - `docs/canon/investment-thesis.md`: the proof point, the repeatability claim, unit economics, payback per phase, the investor's deal terms, what happens if Phase 0 fails, what later capital would buy
+   - The thesis doc per kind: `docs/canon/investment-thesis.md` (business: the proof point, the repeatability claim, unit economics, payback per phase, the investor's deal terms, what happens if Phase 0 fails, what later capital would buy) or `docs/canon/impact-thesis.md` (mission, from `templates/canon/impact-thesis.md`: theory of change, the outcome and for whom, cost per outcome, who pays and why they keep paying, sustainability, funding terms, what happens if Phase 0 fails, what later funding would buy)
    - `docs/canon/assumptions.md`: every claim the plan depends on, status `unconfirmed | confirmed | refuted`, evidence, who can confirm it
    - `docs/canon/kpis.md`: every metric with its `source: agent-observed | operator-reported` and, for agent-observed, which connected system observes it
 
@@ -151,9 +160,9 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 6a. **Validate the register before the spar.** Invoke bdlc-validate in batch mode over every `unconfirmed` entry in `docs/canon/assumptions.md`. It researches comparables, competitors, pricing, regulations, demand, and cost benchmarks, writes evidence and dates into the register, fills the "Competitors and comparables" section of `market.md`, and designs a field test for every claim a desk cannot settle. Apply its NARROWED ranges and REFUTED findings to the canon drafts now (canon is not locked yet; this is the author revising with evidence), and record each change in the decision log. The critic then attacks researched canon instead of escalating a list of homework to the mentor.
 
-7. **Mandatory critic spar on canon and the investment thesis.** Invoke bdlc-critic in-session against `docs/canon/investment-thesis.md` with the full canon and governance set as context. The critic appends `## Critic Pass N` to the thesis file; REVISE verdicts come back here for edits (the operator should read each verdict, it is written for a learner); the cycle cap from `.bdlc/config.md` (default 6) escalates to the mentor with buttons. Canon is not "real" until the thesis carries an APPROVED pass.
+7. **Mandatory critic spar on canon and the thesis.** Invoke bdlc-critic in-session against the kind's thesis doc (`docs/canon/investment-thesis.md` or `docs/canon/impact-thesis.md`) with the full canon and governance set as context. The critic appends `## Critic Pass N` to the thesis file; REVISE verdicts come back here for edits (the operator should read each verdict, it is written for a learner); the cycle cap from `.bdlc/config.md` (default 6) escalates to the mentor with buttons. Canon is not "real" until the thesis carries an APPROVED pass.
 
-8. **Notion sync (first write).** Create the Venture row (Ventures database) with route, roles, status `discovery`, and links to the repo paths; create one Assumptions row per register entry; create one Metrics row per KPI. Per `references/notion-schema.md`. Content stays in the repo; Notion holds state and pointers.
+8. **Notion sync (first write).** Create the Venture row (Ventures database) with kind, route, roles, status `discovery`, and links to the repo paths; create one Assumptions row per register entry; create one Metrics row per KPI. Per `references/notion-schema.md`. Content stays in the repo; Notion holds state and pointers.
 
 **Output:** 10 canon files, 4 governance files, thesis with an APPROVED critic pass, Notion Venture + Assumptions + Metrics rows.
 
@@ -166,7 +175,7 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 **Process:**
 
 1. Read all canon and governance files and the route.
-2. **Propose a phase decomposition.** Each phase = one funded stage gate = the smallest set of work that produces a gate-metric decision. For every phase: gate metrics (each with source), kill criteria (the result and the by-when), target date, budget, who decides the gate (from decision-rights), and **`earns_stage`**: which maturity stage the phase promotes to at closeout (brief section 4b: Hypothesis, Proof, Repeatable, Scalable, Investable) or `none` for a hardening phase. The phase plan opens with a "Stage ladder" block naming the current stage (discovery lands a venture at Hypothesis once a thesis and a proof point exist; before that it is hobby) and the target stage per phase. A phase that claims a stage must have gate metrics covering that stage's "what must be true" (Proof needs a repetition count and a channel metric, not "first customer happy"); the critic's Check 9 REVISEs otherwise. Default mapping for a Fresh Idea: Phase 0 earns Proof, Phase 1 Repeatable, Phase 2 Scalable, Phase 3 Investable; the operator may stretch one stage across two phases or insert a `none` phase. Route guidance for Phase 0: Fresh Idea proves the first unit; Existing Business makes the existing thing repeatable and measured; Takeover audits and stabilizes; Turnaround stops the bleeding. Iterate with the user until accepted; push back on dependency, money, or time grounds, then defer.
+2. **Propose a phase decomposition.** Each phase = one funded stage gate = the smallest set of work that produces a gate-metric decision. For every phase: gate metrics (each with source), kill criteria (the result and the by-when), target date, budget, who decides the gate (from decision-rights), and **`earns_stage`**: which maturity stage the phase promotes to at closeout (brief section 4b: Hypothesis, Proof, Repeatable, Scalable, then Investable for a business or Sustainable for a mission, with Endowed as an opt-in sixth rung; `references/kind-profiles.md`) or `none` for a hardening phase. The phase plan opens with a "Stage ladder" block naming the current stage (discovery lands a venture at Hypothesis once a thesis and a proof point exist; before that it is hobby) and the target stage per phase. A phase that claims a stage must have gate metrics covering that stage's "what must be true" (Proof needs a repetition count and a channel metric, not "first customer happy"); the critic's Check 9 REVISEs otherwise. Default mapping for a Fresh Idea: Phase 0 earns Proof, Phase 1 Repeatable, Phase 2 Scalable, Phase 3 Investable (Sustainable for a mission); the operator may stretch one stage across two phases or insert a `none` phase. Route guidance for Phase 0: Fresh Idea proves the first unit; Existing Business makes the existing thing repeatable and measured; Takeover audits and stabilizes; Turnaround stops the bleeding. Iterate with the user until accepted; push back on dependency, money, or time grounds, then defer.
 3. Write `docs/phase-plan.md`.
 4. **Generate the Phase 0 PRD** at `docs/phase-0/prd-phase-0.md`: phase summary, the stage the phase earns (`earns_stage: Proof`, or `none`) with the one-line "what must be true" it has to cover, gate metrics and kill criteria copied from the plan, the epic list (type per brief section 7, owner from RACI, decision tier, target date, time-box, done-enough rule, gate contribution), per-epic acceptance criteria each tagged AUTOMATED or REPORTED, budget for the phase, the phase's readout schedule, and a Definition of Done. Apply an aperture rule: as few epics as the gate allows, split only on a genuine seam (different owner, different external wait, different decision tier, independently valuable result).
 5. **Critic spar on the PRD.** Invoke bdlc-critic in-session against the PRD; passes append to the PRD file; same cap and escalation as Stage 2. Lock only on APPROVED. **No question cap** during revisions.
@@ -237,7 +246,7 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 
 - `docs/discovery/thesis-sketch.md` (Stage 0 routes)
 - `docs/discovery/interview-transcript.md`, `docs/discovery/venture-config.md`
-- `docs/canon/`: venture, goals, market, offer, economics, operations, legal-regulatory, investment-thesis (with critic passes), assumptions, kpis
+- `docs/canon/`: venture, goals, market, offer, economics, operations, legal-regulatory, investment-thesis or impact-thesis per kind (with critic passes), assumptions, kpis
 - `docs/governance/`: decision-rights, operating-rhythm, raci, decision-log (seeded)
 - `docs/phase-plan.md`
 - `docs/phase-0/prd-phase-0.md` (with critic passes)
@@ -247,6 +256,7 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 ## What this skill does NOT do
 
 - Does not scope phases beyond Phase 0 (bdlc-scoping).
+- Does not start coaching tracks (bdlc-coach). "Coach Kira on Harbor Lane" is a track, not a venture; a track attaches to a venture this skill has already taken through discovery.
 - Does not comb pre-existing documents (bdlc-intake; it reads intake's output).
 - Does not write epic plans or run any epic. The operator and the agent do that in the epic's own thread.
 - Does not accept epics (bdlc-acceptance) or close phases (bdlc-closeout).

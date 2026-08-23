@@ -305,12 +305,71 @@ flowchart LR
     H[hobby] -->|discovery: a thesis and<br/>one proof point exist| HY[Hypothesis]
     HY -->|closeout: core transaction repeated<br/>by the operator through the intended channel<br/>count + channel metrics| P[Proof]
     P -->|closeout: written playbook run by a non-founder;<br/>per-transaction economics positive| R[Repeatable]
-    R -->|closeout, investor confirms: growth constrained<br/>by capital, not process; playbook holds under volume| S[Scalable]
-    S -->|closeout, investor confirms: returns model<br/>an outsider would fund; deal terms + governance| I[Investable]
+    R -->|closeout, investor or funder confirms: growth constrained<br/>by capital, not process; playbook holds under volume| S[Scalable]
+    S -->|kind business - closeout, investor confirms: returns model<br/>an outsider would fund; deal terms + governance| I[Investable]
+    S -->|kind mission - closeout, funder confirms: recurring funding<br/>covers operations at volume; funding terms + governance| SU[Sustainable]
+    SU -.->|optional sixth rung, funder confirms:<br/>capital base or multi-year pledge, no annual ask| EN[Endowed]
     I -.->|demote at closeout: kill criterion fired<br/>or a refuted assumption invalidates an earlier gate| HY
+    SU -.->|demote, same rule| HY
+    style I fill:#bfdbfe,stroke:#1d4ed8
+    style SU fill:#bbf7d0,stroke:#15803d
 ```
 
 Phases are not on this picture on purpose: a phase earns a rung (`earns_stage`) or earns
 `none` (a hardening phase), and only its closeout moves the venture along an arrow. The
-dashed arrow is demotion; it can land on any lower rung, not only Hypothesis. Almost
-Home's plan: Phase 0 earns Proof, 1 Repeatable, 2 Scalable, 3 Investable.
+dashed arrows are demotion (any lower rung, not only Hypothesis) and the opt-in Endowed
+rung. The ladder has two tops, one per kind (section 4d): a business ends at Investable
+(blue), a mission at Sustainable (green); the five rungs below are shared. Harbor Lane's
+plan: Phase 0 earns Proof, 1 Repeatable, 2 Scalable, 3 Investable.
+
+## 12. Coaching tracks: attached and standalone
+
+```mermaid
+flowchart TB
+    subgraph V[Venture: Harbor Lane - canonical]
+        VC[canon + investment thesis]
+        VE3[epic 0.3 contractor outreach]
+        VE4[epic 0.4 pricing test]
+        VDR[decision-rights.md<br/>graduation at closeout]
+        VCI[operator check-in, weekly]
+    end
+    subgraph TA[Coaching track: kira - ATTACHED<br/>harbor-lane/docs/tracks/kira/]
+        TAG[goals.md - beside the venture's, never restating]
+        TAE1[coaching epic: runs the calls unprompted]
+        TAE2[coaching epic: proposes the rate with a basis]
+        TADR[decision-rights.md - points at the venture's,<br/>lists the watched categories]
+        TAR[graduation report]
+    end
+    TAE1 -- references_epic --> VE3
+    TAE2 -- references_epic --> VE4
+    TADR -. reads .-> VDR
+    VDR == closeout writes the graduation review ==> TAR
+    TA -- check-in folded into --> VCI
+    TA -- attached_to --> V
+    subgraph TS[Coaching track: fall-season - STANDALONE<br/>mason-coaching/docs/tracks/fall-season/]
+        TSG[goals.md - pre-season / season / off-season]
+        TST[growth-thesis.md - where, where to, why this path]
+        TSE[mentee's own epics: sprint ladder, own the Sunday plan]
+        TSDR[decision-rights.md - the mentee's categories]
+        TSR[graduation report - at each phase closeout]
+        TSO([observer: reads, decides nothing])
+    end
+    TST --> TSE --> TSDR --> TSR
+    TSR -.-> TSO
+    M([Mentor: Avery]) --- TA
+    M --- TS
+    K([Mentee: Kira]) --- TA
+    K -. may also be the mentee of .- TS2[another standalone track<br/>kira-coaching/docs/tracks/life-goals/]
+    N[(Notion: Coaching Tracks database<br/>Epics.coaching_track, Epics.references_epic)] --- TA
+    N --- TS
+    style V fill:#fde68a,stroke:#b45309
+    style TA fill:#ddd6fe,stroke:#6d28d9
+    style TS fill:#ddd6fe,stroke:#6d28d9
+```
+
+The yellow box is the only canonical thing in the top half: the attached track reads and
+references it, never writes it, and the venture's closeout is what writes the track's
+headline report. The standalone track has no venture behind it, so it carries a growth
+thesis of its own. Attaching a standalone track keeps everything in its box and adds the
+reference arrows; detaching keeps the box and freezes the arrows into text notes. Nothing
+crosses between two tracks except the person.

@@ -17,6 +17,36 @@ three different gates. The words below are just the parts of that loop.
 Your business, as BDLC tracks it. One venture has one repo (a folder of files with a full
 history, stored on GitHub) and one page in Notion. "Harbor Lane" is a venture.
 
+## Kind
+
+Whether your venture is a business or a mission. It changes the words, not the process.
+`business` (the default) sells something and keeps the margin; the third person at the
+table is your investor. `mission` delivers an outcome and has to keep being funded to do
+it; the third person is your funder. Every other word in this file means the same thing
+for both.
+
+## Mission
+
+A venture whose point is an outcome for someone (a translated recovery guide in a clinic,
+a funded IVF cycle for a family) rather than a profit. Money is still first-class: a
+mission has a budget, burns it, has a runway, and must answer "does the funding cover what
+it costs to run this" at every gate. That answer is called sustainability.
+
+## Funder
+
+The mission's version of the investor: whoever the venture answers to for money. A donor, a
+grant, a board, or you funding it yourself. Same seat, same gates, same button at a phase
+closeout.
+
+## Impact thesis
+
+The mission's version of the investment thesis: the one document a funder reads before
+committing. Five claims: if we do X for Y then Z happens (the theory of change); the
+outcome and who gets it, with a count; what each outcome costs, fully loaded; who pays and
+why they keep paying; and whether the funding covers operations (sustainability). The
+critic attacks all five. "We will fundraise" is the mission's "we will figure out money
+later", and the critic names it.
+
 ## Canon
 
 The documents that say what is true about the business: what it is, who it serves, what
@@ -76,7 +106,58 @@ goes up. The investor confirms this one.
 ## Investable
 
 There is a returns model with measured numbers an outsider would fund, plus deal terms and
-governance that exist on paper. The investor confirms this one too.
+governance that exist on paper. The investor confirms this one too. This is the top of the
+business ladder.
+
+## Sustainable
+
+The mission's top rung, in place of Investable: the funding that comes in, recurringly,
+covers what it costs to deliver the outcomes at the volume you now deliver, and you have
+runway across at least one funding cycle. The funder confirms it. A mission may add one
+optional rung above it, Endowed: a capital base or a multi-year pledge that covers
+operations without an annual ask.
+
+## Coaching track
+
+A mentor helping one person grow, run with the same machinery as a venture: goals by
+horizon, a decision-rights ladder, epics, check-ins, a closeout. It is not a kind of
+venture; it is its own object that sits beside the ventures in Notion. The thing it
+produces is the graduation report.
+
+## Attached
+
+A coaching track that wraps a venture: Kira coached on Harbor Lane. The venture stays
+the real thing; the track is a lens on it. Coaching epics point at venture epics instead of
+copying them, the track's check-in is a section of the venture's weekly check-in, and the
+venture's graduation review at closeout is the track's headline number.
+
+## Standalone
+
+A coaching track with no venture behind it: a son through a football season, Kira on
+life goals. The track is the thing. It has its own goals by horizon, a short growth thesis,
+flexible phases (pre-season, season, off-season), the mentee's own epics, and a check-in
+cadence. Optionally a third person, the observer, who reads the readouts and decides
+nothing.
+
+## Mentee
+
+The person being coached. In a track the mentee sits in the operator seat: they own the
+epics, accept them, report what only they know, and graduate. Questions go to the mentee by
+name even when the mentor is typing.
+
+## Growth thesis
+
+A standalone track's one-page thesis: where the mentee is, where they are going, why this
+path gets them there, and who measures what. The critic spars it like any thesis: it asks
+for a real date, a contingency, and an honest answer about what an agent can measure (a
+stopwatch time) versus what only a person can report (confidence).
+
+## Graduation report
+
+The track's primary report: what the mentee now decides alone, since when, on what
+evidence. Built from the decision log: every category that moved from decide-with-review
+to decide-and-inform, the dated entry that moved it, and the decisions the mentor approved
+without changes that earned it. Written at every closeout and whenever anyone asks.
 
 ## A PRD
 
@@ -220,3 +301,6 @@ no phase machinery.
 | See where things stand | "venture status" |
 | Change the plan | "replan" |
 | One-off task | "run a solo" |
+| Coach someone on a venture | "coach Kira on Harbor Lane" |
+| Coach someone on their own goals | "coach Mason" |
+| See what the mentee decides alone now | "graduation report" |

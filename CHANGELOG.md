@@ -2,6 +2,68 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.4.0 - 2026-08-23 - venture kinds and coaching tracks
+
+**What shipped.**
+
+- **Venture kind.** Every venture carries `kind: business | mission` (`.bdlc/config.md`,
+  Notion `Ventures.kind`, asked first by bdlc-discovery before the route). A kind is a
+  vocabulary profile, defined in the new `references/kind-profiles.md`: business (default)
+  keeps Investor, the investment thesis, revenue / volume / margin, and a ladder ending
+  Scalable -> Investable; mission (a philanthropy, non-profit, or cause) has a Funder (a
+  donor, a grant, a board, or the founder's own money) in the same seat, an IMPACT THESIS
+  (new template `templates/canon/impact-thesis.md`: theory of change, the outcome and for
+  whom, cost per outcome, who pays and why they keep paying, sustainability), gate metrics
+  of outcomes delivered / cost per outcome / funding coverage, and a ladder ending
+  Scalable -> Sustainable with Endowed as an optional sixth rung. Money stays first-class
+  for a mission. Brief section 4d; governance.md notes Funder = the investor seat and adds
+  the two mission rungs to the stage table; bdlc-readout labels the third readout "funder
+  readout" for a mission; bdlc-closeout uses the kind's ladder at the stage decision;
+  bdlc-reporting shows the kind on every status line and groups the portfolio with both
+  ladder tops; bdlc-doctor checks the knob and the kind's thesis doc; plain-english entries
+  for kind, mission, funder, impact thesis, Sustainable; diagram 11 now shows the two
+  ladder tops; the checklist says what changes for a mission.
+- **Coaching tracks.** A first-class sibling object beside ventures: a mentor-to-mentee
+  relationship with its own goals by horizon, decision-rights ladder, rhythm, decision log,
+  and epics, living in the same Notion teamspace in a new `Coaching Tracks` database
+  (mentee, mentor, observer, mode, `attached_to` -> Ventures, growth thesis, rhythm,
+  status). Epics gain `coaching_track` and a `references_epic` self-relation so a coaching
+  epic points at a venture epic instead of copying it. Two modes: ATTACHED (wraps a venture;
+  the venture stays canonical; coaching epics reference venture epics; the track's goals sit
+  beside the venture's; the venture's decision-rights graduation at closeout is the track's
+  headline metric; the check-in folds into the operator check-in; the third seat is the
+  venture's investor or funder; no thesis of its own) and STANDALONE (no venture; canon =
+  goals by horizon plus a short growth thesis, new template `templates/canon/growth-thesis.md`;
+  flexible phases; the mentee's own epics; the critic still spars for a real date, a
+  contingency, and who measures; readouts = the check-in cadence; no ladder by default;
+  optional observer with no gate). Where a track lives: `docs/tracks/<slug>/` inside the
+  venture repo when attached, the same path inside a `<mentee>-coaching` repo when
+  standalone. New skill `bdlc-coach` (short discovery, epics through the normal typed flow,
+  readouts, the graduation report, closeout per phase, attach/detach with history kept).
+  bdlc-closeout writes the graduation review to every attached track; bdlc-reporting gains
+  a tracks section and a per-mentee view across tracks; bdlc-doctor checks the database and
+  relations; teamspace-setup creates them; governance.md, plain-english.md (coaching track,
+  attached, standalone, mentee, growth thesis, graduation report), diagram 12, the README,
+  and the checklist's "coaching track variant" section cover the rest.
+- Brief sections 4d and 4e; `.bdlc/config.md` gains `kind:`, `coaching_tracks_db`, and a
+  `## Coaching tracks` section; the CLAUDE block gains one line each for kind and tracks
+  and its stamp moves to v0.4.0.
+
+**Why.** Two owner rulings 2026-08-23. First: a philanthropy (openharbor.example, an
+IVF foundation) asked whether BDLC needed a different process. Ruling: no. Kinds swap
+vocabulary only. The funder is the investor seat, the impact thesis is the investment
+thesis with outcomes where revenue sits, Sustainable is Investable with "does funding cover
+ops" where "would an outsider fund it" sits, and the critic's money check asks the same
+questions (who pays, what if it fails). One process, two word lists, so the portfolio view
+and the operator's habits do not fork. Second: coaching Kira on Harbor Lane, or a son
+through a football season, is not a venture and must not be forced into one. Ruling:
+coaching is a TRACK, a sibling object that attaches to a venture or stands alone, not a
+kind. Attached, it is a lens that references the venture and is measured by the
+graduation the venture's closeout already computes, so nothing is duplicated and no second
+meeting appears. Standalone, the track is the thing, with the smallest canon that still
+gives the critic something to attack. Tracks never pollute each other or a venture, and a
+person may be the mentee in several at once.
+
 ## 0.3.1 - 2026-08-23 - Linear ruled out, on the record
 
 **What shipped.** Design brief section 4c and a line in the NDLC integration table

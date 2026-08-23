@@ -15,6 +15,12 @@ attacks them.
 | `decide-with-review` | Operator proposes, mentor approves | Anything that changes how the business presents itself or commits money above the operator's threshold | Nothing goes live until the mentor says so; bdlc-acceptance routes the approval |
 | `escalate` | Mentor and investor together | Capital, deal terms, phase gates, kill criteria, canon changes | Decision recorded with both names; investor readout references it |
 
+The investor seat is the third seat, whatever the venture's kind (brief section 4d). For
+`kind: mission` that seat is the **Funder** (a donor, a grant, a board, or the founder's own
+money): same tier, same gates, same button at closeout; "deal terms" read "funding terms",
+"capital" reads "funding". Skills say the profile's word; `references/kind-profiles.md`
+holds the mapping.
+
 ### Spend thresholds (defaults, overridden in config)
 
 | Tier | Single spend | Monthly recurring | Commitments |
@@ -62,7 +68,9 @@ it earns (`earns_stage`, or `none` for a hardening phase) in the phase plan and 
 | Proof | The core transaction repeated by the operator through the intended channel | transaction count >= N; share sourced through the intended channel; no single source above X percent | gate holders (mentor + investor) at closeout |
 | Repeatable | A written playbook someone other than the founder runs; per-transaction unit economics positive | playbook exists and was run by a named non-founder at least once; contribution margin per transaction > 0 from the books | gate holders at closeout |
 | Scalable | Growth constrained by capital, not process; the playbook holds under volume | throughput at k times Proof volume with margin held; process bottleneck list empty or costed; capital ask named | investor tier (explicit button) |
-| Investable | A returns model and numbers an outsider would fund; deal terms and governance exist | returns model with measured inputs; deal terms signed or termsheet-ready; governance docs current | investor tier (explicit button) |
+| Investable | (business) A returns model and numbers an outsider would fund; deal terms and governance exist | returns model with measured inputs; deal terms signed or termsheet-ready; governance docs current | investor tier (explicit button) |
+| Sustainable | (mission, in place of Investable) Recurring funding covers operations at the delivered outcome volume with runway held across a funding cycle; funding terms and governance exist | funding coverage >= 1.0 for two consecutive periods; cost per outcome at or under target; a written recurring commitment | funder tier (explicit button) |
+| Endowed | (mission, optional sixth rung) A capital base or multi-year commitment covers operations without an annual ask | endowment or pledged years x annual cost >= the stated horizon | funder tier (explicit button) |
 
 Rules the critic and bdlc-closeout enforce:
 
@@ -74,6 +82,38 @@ Rules the critic and bdlc-closeout enforce:
   never edited by hand in Notion.
 - A phase may earn `none`: a hardening phase (books cleanup, a legal fix, a tooling pass)
   that leaves the stage where it was. This is normal, not a failure.
+- The ladder top is the kind's: a business ends at Investable, a mission at Sustainable
+  (Endowed opt-in, declared in the phase plan's stage ladder block). A phase that names the
+  other kind's top rung is a critic REVISE.
+
+## Coaching tracks (brief section 4e)
+
+A coaching track has its own small governance set in `docs/tracks/<slug>/`: `goals.md`
+(by horizon, financial and anecdotal), `decision-rights.md`, `operating-rhythm.md`,
+`decision-log.md`, and for a standalone track `growth-thesis.md`. The formats are the
+venture's, with the mentee in the operator seat and the mentor in the mentor seat.
+
+- **Decision rights.** The same three tiers. An attached track's file points at the
+  venture's decision-rights doc and lists only the categories the track watches; the
+  venture's doc stays canonical and the track never edits it. A standalone track's file is
+  its own: categories are the mentee's (a training plan, a schedule, spend from their own
+  money, who to ask for help).
+- **Graduation is the primary report.** The graduation review (above) runs for every
+  track: at the venture's closeout for an attached track (bdlc-closeout writes the report
+  to the track), at the track's own phase closeout for a standalone one. The report: what
+  the mentee now decides alone, since when (the dated entry), on what evidence (the
+  with-review decisions approved without changes, cited by id). Regressions are recorded
+  with the reason. A graduation in one track is never evidence in another.
+- **Operating rhythm.** Attached: one row, "folded into the venture's operator check-in";
+  no new meeting. Standalone: a check-in row (default weekly, mentee -> mentor) and an
+  optional observer row (monthly; the observer holds no gate).
+- **Decision log.** Append-only, the venture's format. Attach, detach, closeout buttons
+  (CONTINUE / ADJUST / END THE TRACK), and every graduation are entries at
+  `decide-with-review` with the mentor's name.
+- **Metric sources.** A stopwatch time, a count, a document's existence, a decision-log
+  entry: `agent-observed`. Confidence, effort, how it went, whether a decision came
+  unprompted: `mentee-reported` or `mentor-reported`, the track's spelling of
+  `operator-reported`. The same rule: the agent never fills a reported value.
 
 ## Operating Rhythm (`docs/governance/operating-rhythm.md`)
 

@@ -23,7 +23,7 @@ See the frontmatter. Routing:
 ## Inputs
 
 - `docs/governance/operating-rhythm.md` - the readout table. Each row: readout, audience, cadence, purpose, format. This is the only place a readout kind is defined; the skill does not invent kinds.
-- `.bdlc/config.md` - people and roles (who is operator, mentor, investor, by name), the operator's hourly rate for burn, connector list.
+- `.bdlc/config.md` - `kind:` (business | mission; the profile in `references/kind-profiles.md` decides the labels: for a mission the third seat is the funder, the third readout is the **funder readout**, and the KPI block leads with outcomes delivered, cost per outcome, and funding coverage), people and roles (who is operator, mentor, investor or funder, by name), the operator's hourly rate for burn, connector list, and the `## Coaching tracks` lines (an attached track adds a section to the operator check-in).
 - `docs/canon/kpis.md` and `docs/phase-plan.md` - each KPI with its `source` tag; the current phase's gate metrics, targets, and kill criteria.
 - `docs/canon/economics.md` and `docs/canon/investment-thesis.md` - budget per phase, runway, deal terms (for the investor readout only).
 - `docs/governance/decision-log.md` and `docs/canon/assumptions.md` - decisions pending by tier; assumptions changed since the last readout.
@@ -64,7 +64,9 @@ Write `docs/readouts/YYYY-MM-DD-<kind>.md` from the template for its kind, with 
 
 **Pipeline readout** (operator -> mentor, weekly, agent-drafted): counts by stage, movement since last week, stale deals, next actions per epic of type Outreach. Mostly agent-observed when Pipedrive is connected; the operator adds the story behind any number the agent cannot see (the verbal yes, the showing that went badly).
 
-**Investor readout** (operator -> investor with mentor present, monthly and at every phase gate): the one-page brief - see Step 5.
+**Investor readout** (operator -> investor with mentor present, monthly and at every phase gate): the one-page brief - see Step 5. For `kind: mission` this row is the **funder readout** (operator -> funder): same page, the profile's words (funding coverage beside burn vs budget; outcomes delivered and cost per outcome as the KPI block; "decisions needing the funder"; asks). The template `templates/canon/readout-investor.md` is reused with the labels swapped; no separate template.
+
+**Coaching track section** (attached tracks only): when a venture's `.bdlc/config.md` lists tracks, the operator check-in gains one section per track, "Coaching track: {{slug}}", with the track's epics touched and state, decision-log entries since last time with tier, the goals by horizon with current readings and sources, one thing learned, one ask of the mentor. The Readouts row stays the venture's; the track is named in the summary. A standalone track's **check-in** and optional **observer readout** are their own kinds (Notion `Readout` = coaching-check-in, observer), drafted from the track's `docs/tracks/<slug>/operating-rhythm.md` to `docs/tracks/<slug>/readouts/`; see the bdlc-coach skill for what they contain.
 
 **Phase gate** (all three, at closeout): the gate metrics vs targets, kill-criteria check, and the go/no-go. bdlc-closeout owns the decision; this skill only drafts the readout document that closeout presents.
 
@@ -79,9 +81,9 @@ One question at a time, addressed to the operator by name (driver may differ fro
 
 No question cap. When the operator says "that's everything", move on.
 
-### Step 5: Format (investor readout only)
+### Step 5: Format (investor readout, or funder readout for a mission)
 
-The investor readout is one page, in this order, nothing else:
+The investor readout is one page, in this order, nothing else (mission: the funder readout, same order, with funding coverage added to line 1 and outcomes delivered plus cost per outcome leading line 2):
 
 1. **Burn vs budget** - spend this period and phase-to-date against the phase budget, runway in months at current burn, with sources.
 2. **KPIs vs gate metrics** - each gate metric: target, current, trend, source; the kill criteria and whether any is near.
