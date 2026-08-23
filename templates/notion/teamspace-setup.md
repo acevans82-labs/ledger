@@ -38,7 +38,7 @@ properties listed. Title property is always `Name`. Record each id in `.bdlc/con
 
 | Order | Title | Config key | Properties (beyond Name) |
 |---|---|---|---|
-| 2.1 | BDLC Ventures | ventures_db | Slug (text), Repo (url), Route (select: fresh-idea, existing-business, takeover, turnaround), Operator (person), Mentor (person), Investor (person), Status (select: discovery, active, paused, closed), Current phase (number), Config path (text), Created (created_time) |
+| 2.1 | BDLC Ventures | ventures_db | Slug (text), Repo (url), Route (select: fresh-idea, existing-business, takeover, turnaround), Operator (person), Mentor (person), Investor (person), Status (select: discovery, active, paused, closed), stage (select: hobby, Hypothesis, Proof, Repeatable, Scalable, Investable), Stage earned at phase (number), Current phase (number), Config path (text), Created (created_time) |
 | 2.2 | BDLC Partners | partners_db | Type (select: contractor, adjuster, realtor, customer, vendor, advisor, other), Company (text), Status (select: none, warm, signed, churned), Email (email), Phone (phone), Source (select: agent-observed, operator-reported), CRM id (text), Notes (text) |
 | 2.3 | BDLC Intake | intake_db | Found at (text), Classified as (select: venture, goals, market, offer, economics, operations, legal, thesis, partners, procedure, unrelated), Decision (select: keep, merge, archive), Landed at (text), Confidence (select: high, medium, low) |
 
@@ -46,7 +46,7 @@ properties listed. Title property is always `Name`. Record each id in `.bdlc/con
 
 | Order | Title | Config key | Properties (beyond Name) |
 |---|---|---|---|
-| 3.1 | BDLC Phases | phases_db | Venture (relation -> Ventures, two-way), Number (number), State (select: scoped, active, gate-pending, closed), Target end (date), Budget (number), PRD path (text), Gate metrics (text), Kill criteria (text), Closed on (date) |
+| 3.1 | BDLC Phases | phases_db | Venture (relation -> Ventures, two-way), Number (number), State (select: scoped, active, gate-pending, closed), Target end (date), Budget (number), PRD path (text), Gate metrics (text), Kill criteria (text), earns_stage (select: Hypothesis, Proof, Repeatable, Scalable, Investable, none), Stage decision (select: promote, hold, demote), Closed on (date) |
 | 3.2 | BDLC Epics | epics_db | Venture (relation -> Ventures), Phase (relation -> Phases, two-way), Number (text e.g. 0.2), Type (select: Build, Outreach, Research, Setup, Content, Finance/Legal), State (select: scoped, planned, in-review, approved, in-progress, waiting-external, accepted, parked, killed), Owner (person), Tier (select: decide-and-inform, decide-with-review, escalate), Target date (date), Time-box end (date), Waiting since (date), Waiting on (text), Gate contribution (text), Mode (select: operator-does/agent-coaches, agent-drafts/operator-approves), Prompt path (text), Plan path (text), Critic passes (number), Last critic verdict (select: APPROVED, REVISE, ESCALATE), Last critic at (date), Needs human (checkbox), Escalation reason (text), NDLC repo (url), NDLC PR (url) |
 | 3.3 | BDLC Tasks | tasks_db | Venture (relation -> Ventures), Epic (relation -> Epics, two-way), Owner (person), Status (select: todo, doing, waiting, done), Due (date), Source (select: agent-observed, operator-reported) |
 | 3.4 | BDLC Decisions | decisions_db | Venture (relation -> Ventures), Epic (relation -> Epics), Id (text e.g. D-014), Tier (select, as Epics.Tier), Status (select: proposed, awaiting-review, decided, superseded), Proposed by (person), Decided by (person), Decided on (date), Cost (number), Reversible (select: yes-cheaply, yes-at-cost, no), Log path (text) |
@@ -72,7 +72,7 @@ venture's relation, never by separate databases.
 1. `notion-create-pages` in `ventures_db`: Name = venture name, Slug = `venture_slug`,
    Repo, Route, Operator/Mentor/Investor (resolve people via `notion-get-users` by email
    from the People lines; unresolvable -> leave blank and say so), Status = discovery,
-   Config path = `.bdlc/config.md`. Record `venture_page_id`.
+   Config path = `.bdlc/config.md`, stage = hobby (bdlc-discovery sets Hypothesis once a thesis and a proof point exist). Record `venture_page_id`.
 2. Write every id into `.bdlc/config.md` (the Notion section) and commit.
 3. Verify: `notion-fetch` each id once more; `notion-query-data-sources` on Epics with
    filter Venture = `venture_page_id` returns zero rows without error. Report one line per

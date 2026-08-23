@@ -92,6 +92,51 @@ Plus two registers the critic needs as targets:
 
 And **Kill Criteria** live in the phase plan: the result that makes you stop, and by when.
 
+## 4b. Maturity stages (owner ruling 2026-08-23)
+
+Every venture carries a named **maturity stage**: a fixed release-gate vocabulary, the way
+software says alpha / beta / GA, decoupled from phase numbers. Phases stay flexible per
+venture (a Turnaround's Phase 0 and a Fresh Idea's Phase 0 are different work); the stage
+names are the same for every venture, so "Harbor Lane is at Proof" means one thing to the
+operator, the mentor, the investor, and the portfolio view.
+
+The ladder, in order:
+
+| Stage | What must be true |
+|---|---|
+| hobby | Pre-Hypothesis. Something is happening, but no thesis and no proof point. The thing you graduate from. |
+| Hypothesis | A thesis and one proof point exist. Nothing has been repeated yet. |
+| Proof | The core transaction has been repeated by the operator through the intended channel (not luck, not a one-off). The count and the channel are the gate metrics. |
+| Repeatable | A written playbook that someone other than the founder runs; unit economics positive on a per-transaction basis. |
+| Scalable | Growth is constrained by capital, not process; the playbook holds under volume. |
+| Investable | A returns model and numbers an outsider would fund; deal terms and governance exist. |
+
+The rules:
+
+1. **Only a phase closeout moves the stage**, and only on the phase's gate metrics. Epics
+   accepted, documents written, and effort spent never promote a stage. The gate holders
+   (mentor + investor, tier escalate) record the stage decision with the gate vote.
+2. **Every phase declares `earns_stage`** in the phase plan and the PRD: the stage the phase
+   promotes to when its gate passes, or `none` for a hardening phase that leaves the stage
+   unchanged. The critic checks that the earned stage's "what must be true" is actually
+   covered by the phase's gate metrics (a phase cannot claim Proof with no repetition count
+   and no channel metric).
+3. **A stage can be demoted** at closeout when a kill criterion fires or a refuted assumption
+   invalidates the earlier gate (the "repeat" turned out to be two referrals from one
+   friend). Demotion is recorded like promotion: decision log, tier escalate, with the
+   evidence.
+4. **The investor tier confirms Scalable and Investable.** Proof and Repeatable are confirmed
+   by the gate holders as a normal phase gate; the two capital stages need the investor's
+   explicit button.
+5. Stage lives in Notion `Ventures.stage` and in the repo phase plan's stage ladder block;
+   bdlc-reporting shows "stage: X (earned at phase N closeout)" on every status line and
+   groups the portfolio by stage.
+
+Harbor Lane's expected mapping: discovery lands the venture at Hypothesis; Phase 0 (first
+placement, repeated) earns Proof; Phase 1 earns Repeatable; Phase 2 earns Scalable; Phase 3
+earns Investable. A venture may take two phases to earn one stage, or insert a hardening
+phase that earns none; the mapping is a plan, the closeouts are the record.
+
 ## 5. Canon set (venture repo `docs/`)
 
 ```

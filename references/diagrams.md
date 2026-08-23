@@ -297,3 +297,20 @@ flowchart LR
 
 The verdict table feeds the critic's second check (diagram 9) and discovery's sniff test
 and canon spar (diagram 2). A Research epic exists only for the field-test branch.
+
+## 11. The stage ladder
+
+```mermaid
+flowchart LR
+    H[hobby] -->|discovery: a thesis and<br/>one proof point exist| HY[Hypothesis]
+    HY -->|closeout: core transaction repeated<br/>by the operator through the intended channel<br/>count + channel metrics| P[Proof]
+    P -->|closeout: written playbook run by a non-founder;<br/>per-transaction economics positive| R[Repeatable]
+    R -->|closeout, investor confirms: growth constrained<br/>by capital, not process; playbook holds under volume| S[Scalable]
+    S -->|closeout, investor confirms: returns model<br/>an outsider would fund; deal terms + governance| I[Investable]
+    I -.->|demote at closeout: kill criterion fired<br/>or a refuted assumption invalidates an earlier gate| HY
+```
+
+Phases are not on this picture on purpose: a phase earns a rung (`earns_stage`) or earns
+`none` (a hardening phase), and only its closeout moves the venture along an arrow. The
+dashed arrow is demotion; it can land on any lower rung, not only Hypothesis. Almost
+Home's plan: Phase 0 earns Proof, 1 Repeatable, 2 Scalable, 3 Investable.

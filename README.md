@@ -61,6 +61,13 @@ hard cycle cap and escalation to a human.
    the three go/no-go buttons, canon patches, decision-rights graduation (what the
    operator now decides alone), look-back / look-forward into the next phase's scoping.
 
+Across all of it the venture carries a **maturity stage**: hobby, Hypothesis, Proof,
+Repeatable, Scalable, Investable. The words are fixed for every venture (like alpha /
+beta / GA); the phases are not. Each phase declares the stage it earns (or none), only a
+closeout promotes it, only on gate metrics, and a fired kill criterion or a refuted
+assumption can demote it. The investor confirms Scalable and Investable. Status lines
+and the portfolio view lead with it.
+
 ```mermaid
 stateDiagram-v2
     [*] --> scoped: scoping writes the epic prompt

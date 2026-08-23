@@ -48,6 +48,33 @@ bar; the count of graduated categories per phase appears in the investor readout
 Graduation can reverse: a with-review category that produced a refuted assumption or a
 kill-criteria miss returns to with-review at the next closeout.
 
+## Maturity stages (brief section 4b)
+
+A venture's maturity stage is a fixed vocabulary, the same for every venture, decoupled from
+phase numbers. It is promoted (or demoted) only at a phase closeout, only on gate metrics,
+by the tier named below. Stored in Notion `Ventures.stage`; each phase declares the stage
+it earns (`earns_stage`, or `none` for a hardening phase) in the phase plan and PRD.
+
+| Stage | What must be true | Typical gate metrics | Who confirms |
+|---|---|---|---|
+| hobby | Pre-Hypothesis: activity without a thesis or proof point | none; this is the starting state | nobody; discovery graduates out of it |
+| Hypothesis | A thesis and one proof point exist; nothing repeated | proof point observed once (agent-observed where possible) | discovery's Stage 0 sniff test, mentor |
+| Proof | The core transaction repeated by the operator through the intended channel | transaction count >= N; share sourced through the intended channel; no single source above X percent | gate holders (mentor + investor) at closeout |
+| Repeatable | A written playbook someone other than the founder runs; per-transaction unit economics positive | playbook exists and was run by a named non-founder at least once; contribution margin per transaction > 0 from the books | gate holders at closeout |
+| Scalable | Growth constrained by capital, not process; the playbook holds under volume | throughput at k times Proof volume with margin held; process bottleneck list empty or costed; capital ask named | investor tier (explicit button) |
+| Investable | A returns model and numbers an outsider would fund; deal terms and governance exist | returns model with measured inputs; deal terms signed or termsheet-ready; governance docs current | investor tier (explicit button) |
+
+Rules the critic and bdlc-closeout enforce:
+
+- A phase whose `earns_stage` names a stage must have gate metrics that cover that stage's
+  "what must be true" column. Otherwise the critic's Check 9 returns REVISE.
+- Demotion: a fired kill criterion or a refuted assumption that invalidates the earlier gate
+  moves the stage down one or more rungs at closeout, with a decision-log entry at
+  `escalate` citing the evidence. Promotion and demotion are both recorded; a stage is
+  never edited by hand in Notion.
+- A phase may earn `none`: a hardening phase (books cleanup, a legal fix, a tooling pass)
+  that leaves the stage where it was. This is normal, not a failure.
+
 ## Operating Rhythm (`docs/governance/operating-rhythm.md`)
 
 ### Default readout table

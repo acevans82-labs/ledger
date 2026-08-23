@@ -24,6 +24,22 @@ Kill criteria checked: {{none triggered | TRIGGERED: ...}}
 {{advance | extend | kill}} - because {{reasoning written for a learner}}. Dissent, if
 any: {{name}}: "{{quote}}".
 
+## Stage decision
+
+<!-- Brief section 4b. Decided right after the go/no-go, by the same gate holders, on
+the gate evidence above. promote = the phase's earns_stage is now the venture's stage;
+hold = stage unchanged (a hardening phase, or the gate passed on conditions that do not
+yet cover the stage's "what must be true"); demote = a fired kill criterion or a refuted
+assumption invalidated an earlier gate. Scalable and Investable need the investor's
+explicit button. Recorded in the decision log at escalate and in Notion Ventures.stage. -->
+
+- Phase declared earns_stage: {{stage | none}}
+- Stage before: {{stage}} (earned at {{phase N closeout | discovery}})
+- Decision: {{promote to {{stage}} | hold at {{stage}} | demote to {{stage}}}}
+- Gate evidence for the stage's "what must be true": {{metric: value vs target (source)}}, ...
+- Confirmed by: {{mentor}} + {{investor}} (investor's button required for Scalable / Investable) on {{date}} | Decision: D-{{nnn}}
+- Stage after: {{stage}}
+
 ## Money
 
 | Line | Budget | Actual | Source |

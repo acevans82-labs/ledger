@@ -30,12 +30,13 @@ Trigger phrases are in the frontmatter description. Two routes: the "scope phase
 
 0. **Doctor preflight.** Run bdlc-doctor before reading or writing anything: the working directory is the venture repo (not a scratch folder), `.bdlc/config.md` parses and names all three roles, the Notion teamspace and the Phases / Epics / Metrics / Assumptions / Tasks databases answer, and any optional connectors the phase will lean on (Pipedrive, QuickBooks, Calendar) are reachable. Writing a PRD to the wrong folder is silent and surfaces weeks later. A venture with no Notion degrades to repo-only with a loud warning in every turn of this session.
 
-1. **Read the canon, config, and the Phase N entry** in `docs/phase-plan.md`. Note the gate metrics and their sources, the kill criteria, the budget envelope, and the target date. If the phase plan has no Phase N entry, stop: that is bdlc-replan's job (the phase plan is canon), not an improvisation here.
+1. **Read the canon, config, and the Phase N entry** in `docs/phase-plan.md`. Note the gate metrics and their sources, the kill criteria, the budget envelope, the target date, and the stage the phase earns (`earns_stage` from the plan's stage ladder block, or `none`; brief section 4b). Read the venture's current stage from Notion `Ventures.stage` and say it in plain words in the first turn ("Harbor Lane is at Proof, earned at the Phase 0 closeout; this phase is planned to earn Repeatable"). If the phase plan has no Phase N entry, stop: that is bdlc-replan's job (the phase plan is canon), not an improvisation here.
 
 2. **Read the prior closeout's look-forward.** `docs/phase-(N-1)/closeout.md` names what the last phase deferred, what its gate metrics said about the assumptions, which decisions graduated to `decide-and-inform`, and what it recommends Phase N attack first. Treat its look-forward as the opening draft of this phase's epic list. Re-read `docs/canon/assumptions.md` with it: every assumption the prior phase refuted changes what this phase can lean on.
 
 3. **Driver check, then the gap-closure interview with the operator.** Driver and operator may be different people (brief section 3: the mentor may drive while the operator answers). Ask once who is in the room; from then on address every question to the operator by name and record in the PRD's header who answered each section. **No question cap.** The interview locks, in this order so later answers build on earlier ones:
    - What the phase must prove (the gate metrics, restated by the operator in their own words; if they cannot, the metric is not understood and the PRD will say what it means per `references/plain-english.md`).
+   - Which stage the phase earns, and whether the gate metrics cover that stage's "what must be true" (`references/governance.md`, "Maturity stages"). A Repeatable phase with no metric for "someone other than the founder ran the playbook" is not a Repeatable phase; either add the metric (at the investor's tier, via bdlc-replan if the phase plan is locked) or set `earns_stage: none` and say so.
    - What the phase must NOT do (out of scope, named).
    - The money: the envelope from the phase plan, what is already committed, the operator's hours per week and rate, and who pays each line (investor tranche, revenue, operator).
    - The time: the target date, the external waits the operator already knows about (permits, partners' calendars, the bank), and the operator's own availability.
@@ -63,7 +64,7 @@ Trigger phrases are in the frontmatter description. Two routes: the "scope phase
 
 8. **Canon patches are allowed here.** If scoping reveals a needed change to the offer, pricing, a RACI owner, or a tier threshold, patch the canon or governance file directly and record the change in `docs/governance/decision-log.md` with its tier. Keep patches lean: current truth only, no history in canon; the reasoning lives in the PRD and the decision log. The critic's Check 1 (a canon change proposed inside a PRD escalates) exists to catch changes that were NOT made this way.
 
-9. **Write the Phase PRD** to `docs/phase-N/prd-phase-N.md`. Lead with the plain-English phase overview. Then: who answered; gate metrics with sources (agent-observed | operator-reported) and targets; kill criteria with the judgement date and who judges (the investor, per brief principle 5); budget, burn, runway after the phase; target dates; the epic table with every field from Step 5; the dependency and critical path section; the assumptions this phase tests; the readouts from `operating-rhythm.md` that fall inside the phase and their dates; out of scope; the graduation candidates (with-review decisions that could become decide-and-inform by closeout); "Why these epics."
+9. **Write the Phase PRD** to `docs/phase-N/prd-phase-N.md`. Lead with the plain-English phase overview. Then: who answered; the stage line (`earns_stage: {{stage | none}}`, the current stage, and the "what must be true" the gate metrics cover; mandatory, `none` is a valid answer); gate metrics with sources (agent-observed | operator-reported) and targets; kill criteria with the judgement date and who judges (the investor, per brief principle 5); budget, burn, runway after the phase; target dates; the epic table with every field from Step 5; the dependency and critical path section; the assumptions this phase tests; the readouts from `operating-rhythm.md` that fall inside the phase and their dates; out of scope; the graduation candidates (with-review decisions that could become decide-and-inform by closeout); "Why these epics."
 
 ### Step 10: Generate the epic prompt for EVERY epic
 
@@ -109,7 +110,7 @@ Invoke bdlc-critic on `docs/phase-N/prd-phase-N.md` (document kind `phase-prd`).
 
 Per `references/notion-schema.md`, tagged with the venture:
 
-- **Phases:** the Phase N record, state `scoped`, gate metrics and targets, budget, target date, kill criteria summary, the repo path of the PRD, and the plain-English overview verbatim.
+- **Phases:** the Phase N record, state `scoped`, gate metrics and targets, budget, target date, kill criteria summary, `earns_stage`, the repo path of the PRD, and the plain-English overview verbatim.
 - **Epics:** one record per epic: number, name, type, owner, tier, mode, target date, time-box, gate contribution, state `scoped`, the repo path of the prompt, the one-line plain-English summary. Dependencies as relations.
 - **Metrics:** one record per gate metric and per epic-level metric with source (agent-observed | operator-reported), target, current value (blank until observed or reported).
 - **Assumptions:** mirror every register entry this phase tests, with status and the epic that tests it.
@@ -177,6 +178,7 @@ Read each record back after writing. Never report a sync you did not verify. No 
 
 1. **No question cap.** Scoping rigor is what makes the phase cheap to run.
 2. **Driver is not operator.** Address the operator by name; record who answered. A mentor answering for the operator is a finding, not a convenience.
+3a. **Every phase names the stage it earns** (or `none`). A PRD with no `earns_stage` line is a scoping bug; a PRD whose earned stage is not covered by its gate metrics gets a REVISE from the critic's Check 9.
 3. **Every epic has every field** from Step 5. A blank cost, a missing owner, "ongoing" as a date, or an untagged criterion is a scoping bug, not a detail for later. The critic will catch it; fix it first.
 4. **Owners come from the RACI.** If nobody in `raci.md` owns the domain, scoping stops until governance is patched.
 5. **Tiers match the thresholds.** Every epic's tier is checked against `decision-rights.md` for its spend and category.

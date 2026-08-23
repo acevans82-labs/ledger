@@ -68,6 +68,18 @@ Rules for the vote:
 
 Every vote lands in `docs/governance/decision-log.md` and the Notion Decisions database as one entry: "Phase N gate", tier `escalate`, who decided (all three), outcome, date, the metrics line that justified it.
 
+### Step 4b: The stage decision (promote / hold / demote)
+
+Right after the vote, the same gate holders decide the venture's maturity stage (brief section 4b; the ladder and each stage's "what must be true" are in `references/governance.md`, "Maturity stages"). State, in plain words: the stage the venture holds now and where it was earned; the stage this phase declared it earns (`earns_stage` from the phase plan and PRD, or `none`); and, line by line, the gate evidence from Step 2 against that stage's "what must be true" (for Proof: the repetition count and the share through the intended channel, with sources).
+
+Then ask for one of three, with buttons:
+
+- **PROMOTE** to the declared stage. Allowed only on a GO or GO WITH CONDITIONS whose conditions do not touch the stage's "what must be true", and only when every metric that covers it was met. Scalable and Investable additionally require the **investor's** explicit button; the mentor's alone does not promote them.
+- **HOLD** at the current stage. The default for a `none` phase, for a NO-GO, for GO WITH CONDITIONS where a condition is one of the stage's requirements, and for any gate that passed on the holders' judgement rather than on the metric that covers the stage.
+- **DEMOTE** to a named lower stage. Required as an option when a kill criterion fired or a refuted assumption (Step 5's register delta) invalidates an earlier gate: the "repeat" that turned out to be two referrals from one friend moves Proof back to Hypothesis. The holders choose the rung; the evidence is quoted.
+
+Record the decision in `docs/governance/decision-log.md` and Notion Decisions as its own entry ("Phase N stage decision", tier `escalate`, who decided, promote/hold/demote, from and to stage, the evidence line), write it to the closeout document's "Stage decision" section, and set Notion `Ventures.stage` (and `Stage earned at`) plus `Phases.Stage decision`. Read both back. A stage is never changed anywhere else in BDLC.
+
 ### Step 5: Canon and governance patches (human-reviewed)
 
 Canon is read-only everywhere else in BDLC; here it is patched, surgically, with the human's click on each patch.
@@ -110,6 +122,9 @@ Budget, spend, burn, runway, payback vs thesis - with sources.
 ## The vote
 Operator / Mentor / Investor - each vote, conditions, date. Decision-log pointer.
 
+## Stage decision
+earns_stage declared / stage before / promote, hold, or demote / gate evidence for the stage's "what must be true" / confirmed by (investor's button for Scalable and Investable) / stage after. Decision-log pointer.
+
 ## Canon and governance patches applied
 ## Decision-rights graduation
 ## What the operator learned (rolled up from every epic's "what the operator learns here")
@@ -137,6 +152,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 ## Hard rules
 
 1. **The gate is real.** No phase closes without the three votes recorded. A missing person is PENDING, not assumed.
+1a. **The stage moves only here, only on gate metrics.** Promote, hold, or demote is decided at Step 4b on the scored metrics, recorded in the decision log at `escalate`, and written to Notion `Ventures.stage`. Scalable and Investable need the investor's own button. No other skill writes the stage.
 2. **Agents score, humans report.** Every metric on the gate table carries its source; sources are never upgraded; unobservable metrics are asked for, never estimated.
 3. **Canon patches are human-reviewed and surgical.** Drafting is the skill's; accepting is the mentor's (investor for thesis and deal terms). Never rewrite a canon file.
 4. **Gate metrics change only at the investor's tier**, and only through bdlc-replan. This skill reports them as written.
@@ -153,6 +169,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 - Scored gate-metric table with sources; kill-criteria result; money line
 - Phase-gate readout and investor brief via bdlc-readout (`docs/readouts/`)
 - Three recorded votes in `docs/governance/decision-log.md` and Notion Decisions
+- The stage decision (promote / hold / demote) in the decision log, the closeout doc, and Notion `Ventures.stage`
 - Accepted canon and governance patches, with assumption status mirrored to Notion
 - `docs/governance/decision-rights.md` graduation patches and the progress bar
 - `docs/phase-N/closeout.md` including the look-back/look-forward

@@ -164,14 +164,21 @@ CHECK 8: Measurability. Is every criterion and metric honestly observable?
   pretence -> REVISE (name each, and say which tag is honest)
   IF ALL HONEST -> continue
 
-CHECK 9: Kill criteria and contingency. Does the document say what result makes you
-  stop, by when, and what you do instead?
+CHECK 9: Kill criteria, contingency, and the earned stage. Does the document say what
+  result makes you stop, by when, what you do instead, and what stage it earns?
   Phase PRD: the kill criteria from docs/phase-plan.md, restated with the date they are
-  judged on and who judges (the investor, per brief principle 5). Epic plan: the
+  judged on and who judges (the investor, per brief principle 5); and the `earns_stage`
+  line (a stage name or `none`, brief section 4b). When it names a stage, walk that
+  stage's "what must be true" (references/governance.md, "Maturity stages") against the
+  PRD's gate metrics: Proof needs a repetition count and a channel metric; Repeatable a
+  non-founder playbook run and per-transaction margin; Scalable volume with margin held
+  and a capital ask; Investable a returns model and deal terms. A stage the metrics
+  cannot prove is the smell "stage without a gate." Epic plan: the
   done-enough rule, plus what happens if the epic misses its time-box - park, kill,
   re-scope, or accept-as-done-enough with the gap logged. Every plan names at least one
   contingency for its riskiest assumption (from Check 2's sweep).
-  IF kill criteria, a judgement date, or a contingency is missing -> REVISE
+  IF kill criteria, a judgement date, a contingency, or the earns_stage line is
+  missing, or the earned stage is not covered by the gate metrics -> REVISE
   IF PRESENT -> continue
 
 CHECK 10: What does the operator learn here?
@@ -207,6 +214,7 @@ CHECK 11: Is cycle <= cycle_cap (from .bdlc/config.md, default 6)?
 - **Dateless epics.** "Ongoing" is not a date; Check 6.
 - **"We'll figure out money later."** Any epic with a cost field blank or "TBD"; Check 5.
 - **Optimism without a contingency.** A plan whose every branch succeeds; Check 9.
+- **Stage without a gate.** A PRD that declares it earns Proof (or higher) while no gate metric measures what that stage requires; the promotion would rest on a feeling. Check 9.
 
 ## Required output format
 

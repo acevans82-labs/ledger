@@ -105,11 +105,16 @@ CHECK 8: Measurability.
   agent cannot observe (a verbal yes, how a meeting went, a partner's intent).
   IF ANY untagged, or any agent-measured outcome it cannot observe -> REVISE
 
-CHECK 9: Kill criteria and contingency.
-  Phase PRD: kill criteria with a result and a date; one contingency per major bet. Epic
-  plan: what happens if the done-enough rule is not met (park, kill, or replan, and who
+CHECK 9: Kill criteria, contingency, and the earned stage.
+  Phase PRD: kill criteria with a result and a date; one contingency per major bet; an
+  `earns_stage` line (a stage name or `none`), and when it names a stage, gate metrics
+  that cover that stage's "what must be true" (references/governance.md, "Maturity
+  stages": Proof needs a repetition count and a channel metric; Repeatable needs a
+  non-founder playbook run and per-transaction margin; Scalable needs volume with margin
+  held and a capital ask; Investable needs a returns model and deal terms). Epic plan:
+  what happens if the done-enough rule is not met (park, kill, or replan, and who
   decides). Thesis: what happens if Phase 0 fails.
-  IF missing -> REVISE
+  IF missing, or the earned stage is not covered by the gate metrics -> REVISE
 
 CHECK 10: What the operator learns.
   The plan names a skill the operator owns after this, and the mode supports it
@@ -123,6 +128,10 @@ CHECK 11: Is cycle <= cycle_cap?
 ```
 
 ## Named smells
+
+- **Stage without a gate.** A phase declares `earns_stage: Proof` (or higher) and no gate
+  metric measures what that stage requires; the stage would be promoted on a feeling.
+  Check 9.
 
 Name the smell in the finding; the operator is learning what bad plans look like.
 
@@ -228,7 +237,10 @@ is an operator who may be running their first business. So every finding explain
   with a stated gate contribution, and the contributions must add up to the target.
 - Check 6 includes the phase critical path across epics and the parallelism (which epics
   share an owner and therefore cannot overlap).
-- Check 9 requires kill criteria with a date and a contingency per major bet.
+- Check 9 requires kill criteria with a date and a contingency per major bet, plus an
+  `earns_stage` line whose "what must be true" the gate metrics cover (or `none`). A PRD
+  that claims a stage its metrics cannot prove is a REVISE, named "stage without a gate."
+
 - Check 7 requires every epic's owner and tier at the PRD level, so scoping cannot produce
   an unowned epic.
 

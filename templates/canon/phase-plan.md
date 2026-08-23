@@ -10,19 +10,37 @@ Notion Phases database. Renumbering is bdlc-replan's job only. -->
 - Phase gate holders: {{mentor}} + {{investor}} (tier escalate)
 - Phase states: `scoped -> active -> gate-pending -> closed`
 
+## Stage ladder
+
+<!-- Brief section 4b. The maturity stage is a fixed vocabulary (hobby -> Hypothesis ->
+Proof -> Repeatable -> Scalable -> Investable), decoupled from phase numbers. Only a
+closeout moves it, only on gate metrics. Each phase below declares the stage it earns,
+or `none` for a hardening phase. The investor tier confirms Scalable and Investable. -->
+
+- Current stage: {{hobby | Hypothesis | Proof | Repeatable | Scalable | Investable}} (earned at {{discovery | phase N closeout}}, {{date}})
+- Target per phase:
+
+| Phase | earns_stage | The "what must be true" the gate metrics must cover |
+|---|---|---|
+| 0 | {{Proof}} | {{core transaction repeated by the operator through the intended channel: count + channel}} |
+| 1 | {{Repeatable}} | {{playbook run by a non-founder; per-transaction economics positive}} |
+| 2 | {{Scalable | none}} | {{...}} |
+
 ## Phases
 
-| Phase | Name | Purpose (one line) | Target end | Budget | State |
-|---|---|---|---|---|---|
-| 0 | {{e.g. Proof point}} | {{produce the thesis proof point}} | {{date}} | {{amount}} | {{scoped}} |
-| 1 | {{e.g. Repeat}} | {{...}} | {{date}} | {{...}} | {{scoped}} |
-| 2 | {{...}} | {{...}} | {{...}} | {{...}} | {{...}} |
+| Phase | Name | Purpose (one line) | earns_stage | Target end | Budget | State |
+|---|---|---|---|---|---|---|
+| 0 | {{e.g. Proof point}} | {{produce the thesis proof point, repeated}} | {{Proof}} | {{date}} | {{amount}} | {{scoped}} |
+| 1 | {{e.g. Repeat}} | {{...}} | {{Repeatable}} | {{date}} | {{...}} | {{scoped}} |
+| 2 | {{...}} | {{...}} | {{Scalable | none}} | {{...}} | {{...}} | {{...}} |
 
 ## Gate metrics per phase
 
 <!-- Each gate metric is a KPI from kpis.md (with its source) and traces to a goal in
 goals.md. The gate PASSES when every metric meets target by the target date, or the
-gate holders decide to advance anyway and log why (decision log, tier escalate). -->
+gate holders decide to advance anyway and log why (decision log, tier escalate). If the
+phase earns a stage, these metrics together must cover that stage's "what must be true"
+(the critic's Check 9 REVISEs a Proof phase with no repetition count or channel metric). -->
 
 | Phase | Gate metric (KPI id) | Target | Source | Traces to goal |
 |---|---|---|---|---|

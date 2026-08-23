@@ -35,6 +35,7 @@ In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / 
 {{venture}} status as of {{timestamp}}
 
 Phase {{N}}: {{name}}. Target {{date}} ({{days}} left). Health: green / yellow / red.
+Stage: {{stage}} (earned at {{phase N closeout | discovery}}); this phase earns {{stage | none}}.
 Epics: {{accepted}}/{{total}} accepted; {{parked}} parked; {{killed}} killed.
 Active: {{epic}} ({{type}}, {{owner}}, {{state}}, {{days in state}}).
 Gate metrics: {{met}}/{{total}} met - {{metric}}: {{actual}} vs {{target}} ({{source}}) ...
@@ -89,7 +90,7 @@ Cross `docs/canon/assumptions.md` (status, evidence) with each active epic's pro
 
 The venture list comes from `~/.claude/bdlc/registry.md` (slug, repo path, Notion venture page, people, status), cross-checked against Notion Ventures - a venture in one list and not the other is itself a finding.
 
-1. Per venture, one line: phase N/total, epics accepted/total, active epic and state, health, gate ETA, runway.
+1. Group ventures by maturity stage, ladder order top-down (Investable, Scalable, Repeatable, Proof, Hypothesis, hobby; stage from Notion `Ventures.stage`, brief section 4b). Under each stage, per venture, one line: phase N/total, epics accepted/total, active epic and state, health, gate ETA, runway, and the stage the active phase earns. A venture whose repo phase plan and Notion stage disagree is a mirror finding.
 2. Attention: readouts delivered vs missed per venture in the window (default 30 days), decisions pending and their ages, epics in waiting-external.
 3. Money across ventures: burn and runway side by side; the operator's hours split across ventures when the same person operates more than one.
 4. Anomalies: a venture with no readout in two cadences, a kill criterion near in one venture only, a stale Notion mirror in exactly one venture.

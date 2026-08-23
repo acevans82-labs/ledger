@@ -39,6 +39,45 @@ A chunk of the plan with a goal you can measure and a date. Phase 0 is "prove th
 thing works." A phase does not end when its work is done; it ends when its gate metrics
 hit their targets and the people who hold that decision say so.
 
+## Maturity stage
+
+A one-word answer to "how real is this business", using the same words for every venture,
+the way software says alpha, beta, GA. Six rungs: hobby, Hypothesis, Proof, Repeatable,
+Scalable, Investable. Phases are flexible (each venture cuts its own); the stage names are
+fixed. Only a phase closeout moves the stage, only on gate metrics, and it can move down
+as well as up.
+
+## Hobby
+
+The rung before the ladder. Something is happening (a unit rented, a friend paid) but there
+is no written thesis and no proof point anyone would bet on. Discovery is how you leave it.
+
+## Hypothesis
+
+You have a thesis (who pays, for what, through which channel, at what margin) and one proof
+point that it can happen. Nothing has been repeated yet. Discovery lands you here.
+
+## Proof
+
+The core transaction has happened again, done by the operator, through the channel the
+thesis named, and not by luck. The number of repeats and where they came from are the gate
+metrics that earn it.
+
+## Repeatable
+
+There is a written playbook and someone other than the founder has run it. Each transaction
+makes money on its own (unit economics positive per transaction).
+
+## Scalable
+
+The only thing holding growth back is money, not process. The playbook holds when volume
+goes up. The investor confirms this one.
+
+## Investable
+
+There is a returns model with measured numbers an outsider would fund, plus deal terms and
+governance that exist on paper. The investor confirms this one too.
+
 ## A PRD
 
 Product Requirements Document, borrowed from software. For a phase it is the one file that

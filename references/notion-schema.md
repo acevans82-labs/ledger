@@ -47,6 +47,8 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Investor | person | |
 | Current phase | relation -> Phases | Single |
 | State | select | discovery, active, paused, closed |
+| stage | select | hobby, Hypothesis, Proof, Repeatable, Scalable, Investable. The maturity stage (brief section 4b); written only by bdlc-closeout (promote / demote) and by bdlc-discovery when it lands the venture at Hypothesis |
+| Stage earned at | relation -> Phases | The phase whose closeout set the current stage; blank at hobby |
 | Budget (total) | number | Currency |
 | Burn to date | rollup | Sum of Phases.Burn |
 | Canon summary | rich text | Mirror of venture.md first section |
@@ -66,6 +68,8 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Burn | number | Operator hours x rate plus spend; written by bdlc-readout |
 | Gate metrics | relation -> Metrics | The metrics this phase advances on |
 | Kill criteria | rich text | Mirror from phase-plan.md, with date |
+| earns_stage | select | Optional: Hypothesis, Proof, Repeatable, Scalable, Investable, none. The stage this phase promotes to when its gate passes; `none` is a hardening phase |
+| Stage decision | select | promote, hold, demote. Written by bdlc-closeout with the gate decision |
 | Gate decision | relation -> Decisions | The escalate-tier entry that closed the phase |
 | PRD | url | Repo path to prd-phase-N.md |
 | Epics | relation -> Epics | |

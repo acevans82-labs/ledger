@@ -2,6 +2,41 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.3.0 - 2026-08-23 - named maturity stages, flexible phases
+
+**What shipped.**
+
+- Every venture carries a maturity stage from a fixed ladder: hobby (pre-Hypothesis, the
+  thing you graduate from), Hypothesis (a thesis and one proof point), Proof (the core
+  transaction repeated by the operator through the intended channel; count and channel are
+  the gate metrics), Repeatable (a written playbook a non-founder runs; per-transaction
+  economics positive), Scalable (growth constrained by capital, not process), Investable
+  (a returns model an outsider would fund; deal terms and governance exist). Brief section
+  4b and a "Maturity stages" table in `references/governance.md` (what must be true,
+  typical gate metrics, who confirms; the investor tier confirms Scalable and Investable).
+- Phases stay flexible per venture. Each phase declares `earns_stage` (a stage or `none`
+  for a hardening phase) in the phase plan's new "Stage ladder" block and in the PRD;
+  bdlc-discovery Stage 3 and bdlc-scoping require it. Only a closeout moves the stage,
+  only on gate metrics: bdlc-closeout gains Step 4b, the stage decision (promote / hold /
+  demote) right after the go/no-go, recorded in the decision log at escalate, in the
+  closeout doc's new "Stage decision" section, and in Notion `Ventures.stage`. Demotion
+  happens when a kill criterion fires or a refuted assumption invalidates an earlier gate.
+- The critic's Check 9 now also checks that the earned stage's "what must be true" is
+  covered by the phase's gate metrics; new named smell "stage without a gate" (REVISE).
+- Notion: Ventures gets `stage` and `Stage earned at`; Phases get `earns_stage` and
+  `Stage decision`; teamspace-setup creates them. bdlc-reporting's status line shows
+  "stage: X (earned at phase N closeout)" and the portfolio view groups ventures by stage.
+  Plain-English entries for "maturity stage" and each rung; diagram 11, the stage ladder.
+- Harbor Lane's expected mapping: Phase 0 earns Proof, 1 Repeatable, 2 Scalable, 3
+  Investable.
+
+**Why.** Owner question 2026-08-23: should ventures carry release-style names like alpha /
+beta / GA, or stay squishy? Ruling: both. The stage vocabulary is fixed so "at Proof" means
+one thing across every venture and on the portfolio view; the phases stay squishy because a
+Turnaround's first phase and a Fresh Idea's first phase are different work. Decoupling them
+keeps phase numbers from pretending to be maturity, and putting the promotion only at
+closeout, only on gate metrics, keeps the stage from being earned by effort.
+
 ## 0.2.1 - 2026-08-22 - the release ritual, written down
 
 **What shipped.** `RELEASING.md`, ported from NDLC: the same-commit bump + changelog rule,
