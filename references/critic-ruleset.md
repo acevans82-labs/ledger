@@ -159,25 +159,64 @@ panel lives INSIDE the critic, it is not a fourth voice in the pipeline). Knob:
 the document kind's subset below, `off` runs the bare ruleset, `custom` names the exact
 lenses.
 
-The six personas:
+The six personas, in their fixed sitting order:
 
-| Persona | What it hunts |
-|---|---|
-| Skeptical Investor | returns, opportunity cost: why this and not the next-best use of the same money and hours |
-| The Customer | would the target customer actually choose this, over what they do today |
-| The Competitor | how the incumbents eat this: their response, their price move, their existing relationships |
-| The Regulator | legal and compliance exposure: licenses, worker status, contracts, local rules |
-| The CFO | cash, burn, and fake precision: numbers with no derivation, costs left for later |
-| The Operator's Advocate | is the workload humanly doable by the NAMED operator, at their hours, alongside everything else assigned to them |
+| Seat | Persona | What it hunts |
+|---|---|---|
+| 1 | The Customer | would the target customer actually choose this, over what they do today |
+| 2 | The Competitor | how the incumbents eat this: their response, their price move, their existing relationships |
+| 3 | The Regulator | legal and compliance exposure: licenses, worker status, contracts, local rules |
+| 4 | The CFO | cash, burn, and fake precision: numbers with no derivation, costs left for later |
+| 5 | The Skeptical Investor | returns, opportunity cost: why this and not the next-best use of the same money and hours |
+| 6 | The Operator's Advocate | is the workload humanly doable by the NAMED operator, at their hours, alongside everything else assigned to them |
 
-Which document kind convenes whom (`standard`):
+### The order is fixed, outside-in (owner ruling 2026-08-24, second feedback sitting)
 
-| Document kind | Panel |
-|---|---|
-| Investment / impact thesis | all six |
-| Phase PRD | Skeptical Investor, The CFO, The Operator's Advocate, The Customer |
-| Epic plan | The Operator's Advocate, The CFO, plus the type-relevant lenses (Outreach and Content add The Customer; Finance/Legal adds The Regulator and Skeptical Investor; Build adds The Competitor; Research adds whichever lens the assumption under test belongs to) |
-| Canon set | The Customer, The Competitor, The Regulator |
+Every sitting runs its convened personas in seat order, skipping the seats not convened,
+never reordering. The order is outside-in: market reality first (does anyone want this,
+and who eats it), then constraints (is it legal), then money (can we afford it), then
+returns (is it worth it), and ALWAYS LAST The Operator's Advocate (is this workload
+humanly doable by the named operator), so every pass ends grounded in the operator's
+actual week. A later seat prices what an earlier seat found; the reverse is impossible,
+which is why the order never varies.
+
+### One pass = one panel sitting
+
+The panel is a chain, not a mesh. In one critic pass the convened personas sit exactly
+once each, in order. Each persona reads the document under review PLUS the accumulated
+findings of the personas before it (so The CFO can price The Competitor's threat, and
+The Skeptical Investor can discount the returns by what The Regulator flagged). No
+persona invokes another, and personas never loop among themselves. A synthesizer then
+dedups and merges the findings (two personas flagging the same number become one finding
+with two voices), the ruleset checks run over the merged set, and ONE verdict comes out.
+That whole chain - submit, seats in order, synthesize, checks, verdict - is one critic
+pass, and the verdict goes back to the planner (REVISE), forward (APPROVED), or to the
+mentor (ESCALATE), exactly as always.
+
+### Rounds are bounded by the cycle cap, nothing else
+
+The panel sits once per critic pass. Passes are already capped by `cycle_cap` (default 6)
+before forced human escalation, so the worst case is cycle_cap sittings on one document,
+then a human. There is no separate panel limit, and none is needed: the `## Critic Pass`
+headings in the file bound the panel for free.
+
+### The convening matrix (`standard`)
+
+Multiple personas get involved because each document kind commits the business on more
+than one axis, and each axis has a persona whose whole job is that axis. Who sits:
+
+| Document kind | Panel (runs in seat order) | Why these |
+|---|---|---|
+| Investment / impact thesis | all six | the thesis commits on every axis at once |
+| Phase PRD | The Customer, The CFO, The Skeptical Investor, The Operator's Advocate | a PRD commits money, returns, and the operator's calendar against a market claim; legal and competitive exposure were the thesis and canon's fights |
+| Epic plan | The CFO and The Operator's Advocate always, plus type-relevant: Outreach adds The Customer; Finance/Legal adds The Regulator; Content adds The Customer; Research adds The Competitor; Setup adds none; Build adds none | every epic spends money and operator hours; the type decides what else is at stake |
+| Canon set | The Customer, The Competitor, The Regulator | canon states the market, competitive, and legal claims; money and workload are the PRDs' fights |
+
+Build adds no extra persona on purpose: the plan under review is an NDLC brief, the
+software's own review is NDLC's critic's job in the product repo, and design taste
+(does the site look right) is HUMAN REVIEW at the design-direction gate, never a critic
+verdict (`references/ndlc-integration.md`, "The design flow: BRD, design system, then
+NDLC").
 
 The rules of the panel:
 
@@ -193,6 +232,35 @@ The rules of the panel:
 - **The verdict stays single.** One APPROVED / REVISE / ESCALATE per pass, from the
   checks, exactly as below. The panel never votes.
 - A persona with nothing to add stays silent; silence is not recorded.
+
+### A worked example: one sitting on an Harbor Lane Phase 0 PRD
+
+Abbreviated to show the chain; the numbers are placeholders, not the venture's. This
+sitting convened five seats (the venture ran `critic_panel: custom`, adding The
+Competitor to the PRD's standard four):
+
+1. **The Customer (seat 1):** "An adjuster placing a family tonight calls whoever
+   answers first; the PRD's 48-hour response target loses the placement to a same-day
+   competitor. Sharpens check 4."
+2. **The Competitor (seat 2), reading seat 1:** "The two established corporate-housing
+   firms in the metro already answer same-day and hold master leases; if response time
+   is the wedge, they close it with one hire. Sharpens check 2: the differentiation
+   claim is unconfirmed."
+3. **The CFO (seat 4), reading seats 1-2:** "Matching same-day response means an on-call
+   phone; that is roughly $200/month plus 5 operator hours/week nobody has costed, and
+   the PRD's $1,500 phase budget does not carry it. Sharpens check 5."
+4. **The Skeptical Investor (seat 5), reading seats 1-3:** "With the CFO's added cost,
+   the phase's payback slips from 3 placements to 5; the gate metric still says 3. Either
+   the gate moves or the returns story is wrong. Sharpens check 9."
+5. **The Operator's Advocate (seat 6), reading everything:** "Kira already owns two
+   Outreach epics in these same weeks; an on-call phone on top puts her at roughly 30
+   hours/week beside her day job. Name what she drops, or this plan fails on contact.
+   Sharpens check 6."
+
+The synthesizer merges these into four findings (the CFO's and the Investor's share the
+uncosted on-call number), the checks run over the merged set, checks 2, 4, 5, 6, and 9
+carry the findings, and the verdict is REVISE. One sitting, one pass, back to the
+planner.
 
 ## Verdicts
 

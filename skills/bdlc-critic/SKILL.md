@@ -219,7 +219,40 @@ CHECK 11: Is cycle <= cycle_cap (from .bdlc/config.md, default 6)?
 
 ### The persona panel
 
-On top of the ruleset, convene the panel of persona lenses per `critic_panel` in `.bdlc/config.md` (`standard` is the default; `off` runs the bare ruleset; `custom(<list>)` names the lenses). The roster, the per-kind subsets, and the rules are in `references/critic-ruleset.md`, "The persona panel"; the shape in one paragraph: six personas exist (Skeptical Investor: returns and opportunity cost; The Customer: would the target customer actually choose this; The Competitor: how incumbents eat this; The Regulator: legal and compliance exposure; The CFO: cash, burn, fake precision; The Operator's Advocate: is the workload humanly doable by the named operator), each document kind convenes a subset (the thesis gets all six; a phase PRD gets Investor, CFO, Operator's Advocate, Customer; an epic plan gets Operator's Advocate, CFO, plus the type-relevant lenses; the canon set gets Customer, Competitor, Regulator), and each persona's findings are written AS the persona ("The Competitor says:") while naming the check they sharpen. The checks stay the spine, a persona can neither fail what the checks pass nor save what they fail, the verdict stays single, and a persona with nothing to add stays silent. The panel exists because a first-time operator learns hats, not checklists: the ruling (2026-08-24) added parts to play, not routines - critic, readout, and watchdog remain the only three.
+On top of the ruleset, convene the panel of persona lenses per `critic_panel` in
+`.bdlc/config.md` (`standard` is the default; `off` runs the bare ruleset;
+`custom(<list>)` names the lenses). The roster, the sitting order, the convening matrix,
+and the worked example are in `references/critic-ruleset.md`, "The persona panel"; the
+mechanics in one breath:
+
+- **Six personas, fixed order, outside-in** (owner ruling 2026-08-24, second feedback
+  sitting): 1 The Customer, 2 The Competitor, 3 The Regulator, 4 The CFO, 5 The
+  Skeptical Investor, 6 The Operator's Advocate. Market reality first, then constraints,
+  then money, then returns, and ALWAYS LAST the Advocate, so every pass ends grounded in
+  the named operator's actual week. Convened seats run in this order; the order never
+  varies.
+- **One pass = one panel sitting, a chain, not a mesh.** Each persona reads the document
+  plus the accumulated findings of the seats before it (The CFO prices The Competitor's
+  threat); no persona invokes another; personas never loop among themselves. A
+  synthesizer dedups and merges the findings, the ruleset checks run over the merged
+  set, and one verdict comes out.
+- **Rounds:** the panel sits once per critic pass; `cycle_cap` (default 6) already
+  bounds the passes, so the worst case is cycle_cap sittings on one document, then a
+  human. No separate panel limit exists.
+- **Who is convened** (`standard`): thesis, all six; phase PRD, The Customer, The CFO,
+  The Skeptical Investor, The Operator's Advocate; epic plan, The CFO and The Operator's
+  Advocate always plus type-relevant (Outreach adds The Customer, Finance/Legal adds The
+  Regulator, Content adds The Customer, Research adds The Competitor, Setup and Build
+  add none; Build's design taste is HUMAN REVIEW at the design-direction gate, never a
+  critic verdict); canon set, The Customer, The Competitor, The Regulator.
+- **The checks stay the spine.** Findings are written AS the persona ("The Competitor
+  says:") and name the check they sharpen; a persona can neither fail what the checks
+  pass nor save what they fail; the verdict stays single; a persona with nothing to add
+  stays silent.
+
+The panel exists because a first-time operator learns hats, not checklists: the ruling
+(2026-08-24) added parts to play, not routines - critic, readout, and watchdog remain
+the only three.
 
 ## Required output format
 

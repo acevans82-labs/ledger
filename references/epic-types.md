@@ -71,6 +71,15 @@ Software. The epic does not build anything; it hands a brief to NDLC.
   solo` for a change in an existing one): the user, the outcome, the constraints, the
   acceptance criteria NDLC's scoping will turn into its own PRD. The plan names the target
   repo and whether this is a discovery or a solo.
+- **Websites and apps get a design lane first** (owner ruling 2026-08-24): the epic
+  produces a BRD from `templates/canon/brd.md` (audience, brand voice, conversion goals,
+  content inventory, the owned domain, budget, target date), critic-sparred as business
+  questions (panel: The Customer, The CFO, The Operator's Advocate); Claude Design then
+  produces the design system as its own artifact; a human picks the direction (HUMAN
+  REVIEW with its own acceptance line, "we picked direction B" - taste is never a critic
+  verdict); and the NDLC brief carries BOTH the BRD and the chosen design system, which
+  becomes canon in the product repo. Full flow: `references/ndlc-integration.md`, "The
+  design flow: BRD, design system, then NDLC".
 - **Critic looks for:** a brief NDLC could scope without asking the operator a question;
   no attempt to specify implementation; a stated metric the software moves; who pays for
   hosting and tools; what the operator learns (usually: how to write a brief and accept

@@ -234,6 +234,12 @@ goals, decision log, and graduation report, and nothing rolls up. "The mentee no
 mentors someone" is a legitimate top rung of a track's ladder, and the strongest
 graduation evidence there is.
 
+**And pairs are directional** (owner ruling 2026-08-24, second feedback sitting): a
+track runs one way, so two people can hold two opposite-direction tracks simultaneously,
+each with its own canon, rhythm, and graduation ladder, and roles in one track have zero
+bearing on the other. Avery mentors Sam on Claude mastery in one track. Sam mentors Avery
+on buying and selling cars in the other.
+
 The critic spars a plan for a person the way it spars a plan for a business: a real date,
 a contingency, who measures (a stopwatch time is agent-observed; "confidence" is reported).
 

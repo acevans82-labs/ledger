@@ -2,6 +2,74 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.7.0 - 2026-08-24 - panel mechanics, the design flow, bidirectional tracks
+
+The second feedback sitting, same day as the first: three owner rulings, 2026-08-24,
+each cited below.
+
+**Panel mechanics (owner asked to see the personas showcased: why several get involved,
+who gets priority, in what order, how the agents pass work around before it returns to
+the planner, and whether rounds are limited).** Codified in
+`references/critic-ruleset.md` ("The persona panel") and the bdlc-critic skill:
+
+- The sitting ORDER is fixed, outside-in: 1 The Customer, 2 The Competitor, 3 The
+  Regulator, 4 The CFO, 5 The Skeptical Investor, 6 The Operator's Advocate. Market
+  reality first (does anyone want this, who eats it), then constraints (is it legal),
+  then money (can we afford it), then returns (is it worth it), and ALWAYS LAST the
+  Advocate (is the workload humanly doable by the named operator), so every pass ends
+  grounded in the operator's actual week.
+- ONE PASS = ONE PANEL SITTING, a chain, not a mesh: each persona reads the document
+  plus the findings of the personas before it (the CFO prices the Competitor's threat),
+  no persona invokes another, a synthesizer dedups and merges, the ruleset checks run
+  over the merged set, one verdict comes out. Personas never loop among themselves.
+- ROUNDS: the panel sits once per critic pass, and cycle_cap (default 6) already bounds
+  the passes, so the worst case is cycle_cap sittings on one document, then a human. No
+  separate panel limit exists or is needed.
+- The convening matrix is now an explicit table, and the epic-plan row changed with the
+  ruling: Outreach and Content add The Customer, Finance/Legal adds The Regulator (the
+  Skeptical Investor no longer rides along), Research adds The Competitor (previously
+  "whichever lens fits"), Setup adds none, and Build now adds NONE (previously The
+  Competitor): a Build plan is an NDLC brief, the software's review is NDLC's critic's
+  job, and design taste is HUMAN REVIEW at the design-direction gate, never a critic
+  verdict.
+- A worked example landed in the ruleset: one abbreviated sitting on an Harbor Lane
+  Phase 0 PRD, placeholder numbers only, showing the chain (Customer finding feeds
+  Competitor comparison feeds CFO pricing note feeds Investor verdict feeds Advocate
+  workload flag).
+- `references/diagrams.md` gained diagram 15, "One panel sitting": the sequence from
+  submitted document through the six-seat chain, synthesizer, and checks to the single
+  verdict, with the cycle_cap note.
+
+**The website design flow (owner ruling: BDLC -> BRD -> Claude Design -> NDLC).** Logged
+in `references/ndlc-integration.md` (new section "The design flow: BRD, design system,
+then NDLC") and the Build type in `references/epic-types.md`. For website and app Build
+epics, BDLC first produces the business brief and a BRD (audience, brand voice,
+conversion goals, content inventory, the owned domain, budget, target date), all
+critic-sparred as business questions (panel: The Customer, The CFO, The Operator's
+Advocate). Then Claude Design produces the visual direction and design system as its own
+artifact, and CHOOSING it is HUMAN REVIEW with its own small acceptance line ("we picked
+direction B"), because taste is a human judgment and NDLC never kicks off on an unchosen
+design. Then the NDLC brief carries BOTH the BRD and the chosen design system, the
+design system becomes canon in the product repo, and NDLC builds against them. New
+template `templates/canon/brd.md` carries the BRD shape including the design-direction
+acceptance line and the handoff line. Diagram 6 gained the design lane as a small second
+flowchart under the same heading.
+
+**Bidirectional mentoring (owner asked: Avery mentors Sam on Claude mastery while Sam
+mentors Avery on buying and selling cars; ruling: tracks are pairwise AND directional).**
+Two people can hold two opposite-direction tracks simultaneously; each track has its own
+canon, rhythm, and graduation ladder; roles in one track have zero bearing on the other.
+Added to the pairwise section of the bdlc-coach skill and brief section 4e, with the
+worked pair, one sentence each; diagram 12 shows the two-way pair.
+
+**Diagram repair, found while verifying.** Diagram 6's closing note carried a semicolon,
+and Mermaid sequenceDiagram treats `;` as a statement separator, so the note truncated
+and the block failed to parse; the semicolon became a period, and the rule is now: no
+semicolons inside any sequenceDiagram message or note text. Every Mermaid block in
+`references/diagrams.md` (all 16, including the two new ones) was extracted and rendered
+with mermaid-cli as part of this release; all pass, and no raw angle bracket remains in
+any label except `<br/>`.
+
 ## 0.6.0 - 2026-08-24 - the first feedback batch: DIC, panel critics, pairwise mentoring, the belongs gate
 
 The first owner feedback batch, from the owner and operator reviewing the diagrams

@@ -172,7 +172,20 @@ sequenceDiagram
     O->>B: "accept epic N.M"
     B->>B: AUTOMATED: merge happened (gh) - REPORTED: site live on the owned domain,<br/>CRM shows real leads, operator walked the result
     B->>B: accepted
-    Note over B,P: two repos, never one. NDLC checks the software; BDLC checks the business got what it paid for.
+    Note over B,P: two repos, never one. NDLC checks the software. BDLC checks the business got what it paid for.
+```
+
+For a website or app Build epic the brief gets a design lane in front of it (owner
+ruling 2026-08-24; doctrine in `references/ndlc-integration.md`, "The design flow: BRD,
+design system, then NDLC"): BDLC writes the BRD, Claude Design produces the design
+system, a human picks the direction, and only then does the NDLC brief exist.
+
+```mermaid
+flowchart LR
+    BRD[BRD: audience, brand voice,<br/>conversion goals, content inventory,<br/>owned domain, budget, target date<br/>critic-sparred as business questions] --> CD[Claude Design:<br/>the design system,<br/>its own artifact]
+    CD --> HR{HUMAN REVIEW:<br/>the owner picks a direction.<br/>Taste is never a critic verdict}
+    HR -- "we picked direction B" --> NB[NDLC brief carries the BRD<br/>AND the chosen design system]
+    NB --> N[NDLC builds against both.<br/>The design system becomes canon<br/>in the product repo]
 ```
 
 ## 7. Where everything lives
@@ -373,6 +386,10 @@ flowchart TB
     K -. may also be the mentee of .- TS2[another standalone track<br/>kira-coaching/docs/tracks/life-goals/]
     K == and the MENTOR of ==> TS3[a standalone track of her own<br/>atlas-coaching/docs/tracks/atlas/]
     AT([Mentee: Atlas]) --- TS3
+    SH([Sam]) --- TS4
+    M == mentors Sam on Claude mastery ==> TS4[standalone track<br/>sam-coaching/docs/tracks/claude-mastery/]
+    SH == mentors Avery on buying and selling cars ==> TS5[standalone track<br/>ac-coaching/docs/tracks/cars/]
+    M --- TS5
     N[(Notion: Coaching Tracks database<br/>Epics.coaching_track, Epics.references_epic)] --- TA
     N --- TS
     style V fill:#fde68a,stroke:#b45309
@@ -392,6 +409,12 @@ Avery mentors Kira on Harbor Lane while Kira mentors Atlas in a standalone track
 her own, and neither track knows about the other. Each keeps its own goals, decision log,
 and graduation report. "The mentee now mentors someone" is a legitimate top rung of a
 track's ladder, and the strongest graduation evidence there is (brief section 4e).
+
+Tracks are also directional (owner ruling 2026-08-24, second feedback sitting): two
+people can hold two opposite-direction tracks at the same time. Avery mentors Sam on
+Claude mastery in one track. Sam mentors Avery on buying and selling cars in the other.
+Each track has its own canon, rhythm, and graduation ladder, and a role in one track has
+zero bearing on the other.
 
 ## 13. The houses
 
@@ -471,3 +494,29 @@ A no at the gate is not a demotion; it is the right lifecycle. An NDLC product g
 only when it shows a spark someone decides to invest in, and then it onboards WITH the
 proof point that was the spark, through the Existing Business route. The graduation path:
 `references/ndlc-integration.md`, "The graduation path: product to venture".
+
+## 15. One panel sitting
+
+The critic's persona panel, mechanically: a chain, not a mesh. The convened seats run in
+the fixed outside-in order, each reading the document plus every finding before it, a
+synthesizer merges, the ruleset checks decide, one verdict comes out. The whole sitting
+is one critic pass. Full doctrine: `references/critic-ruleset.md`, "The persona panel".
+
+```mermaid
+sequenceDiagram
+    participant A as Planner (author of the doc)
+    participant P as Panel chain (seats in fixed order)
+    participant S as Synthesizer
+    participant R as Ruleset checks
+    participant M as Mentor
+
+    A->>P: submits the document
+    Note over P: seat 1 The Customer reads the doc, writes findings.<br/>seat 2 The Competitor reads doc + seat 1's findings.<br/>seat 3 The Regulator, seat 4 The CFO, seat 5 The Skeptical Investor,<br/>seat 6 The Operator's Advocate, always last - each seat reads<br/>the doc plus the accumulated pile and passes it forward.<br/>No seat invokes another. No loops among seats.
+    P->>S: the accumulated findings
+    S->>R: deduped and merged findings
+    Note over R: the ordered checks run over the merged set.<br/>The checks stay the spine - one verdict, never a vote.
+    R-->>A: REVISE - back to the planner, who revises and resubmits
+    R-->>A: APPROVED - the document proceeds
+    R-->>M: ESCALATE - the mentor triages
+    Note over A,M: the whole sitting is ONE critic pass.<br/>cycle_cap (default 6) bounds the passes, so the worst case is<br/>cycle_cap sittings on one document, then a human. No separate panel limit.
+```

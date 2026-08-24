@@ -45,6 +45,31 @@ Then:
 A Build epic's `waiting-external` state is legitimate while NDLC's loop runs; the BDLC
 time-box still applies and the reporting skill shows how long it has waited.
 
+## The design flow: BRD, design system, then NDLC (owner ruling 2026-08-24)
+
+For a website or app Build epic, "write the brief and hand it to NDLC" skips the step
+where the thing gets a look. The flow is BDLC -> BRD -> Claude Design -> NDLC: three
+artifacts in order, each gated before the next exists.
+
+1. **The BRD (business requirements document).** BDLC first produces the business brief
+   and a BRD for the site (template: `templates/canon/brd.md`, landing at
+   `docs/phase-N/epic-M/brd.md` beside the epic prompt): audience, brand voice,
+   conversion goals, content inventory, the owned domain, budget, target date. Every
+   line is critic-sparred as a BUSINESS question (panel: The Customer, The CFO, The
+   Operator's Advocate), never as an implementation one.
+2. **The design system.** Claude Design (or Claude Code's design tooling) produces the
+   visual direction and design system as its own artifact, from the BRD. CHOOSING it is
+   HUMAN REVIEW: taste is a human judgment, never a critic verdict, so the choice gets
+   its own small acceptance line in the BRD ("we picked direction B", with the name and
+   date). NDLC never kicks off on an unchosen design.
+3. **The NDLC brief.** Carries BOTH the BRD and the chosen design system as inputs. The
+   design system becomes canon in the product repo (NDLC commits it beside its own
+   canon), and NDLC builds against them: its critic holds the build to the chosen
+   direction the way it holds it to any canon.
+
+The division of labor holds throughout: the BRD's claims are BDLC's to spar, the design
+choice is the human's to make, and everything after the NDLC brief is NDLC's.
+
 ## Two repos, never one
 
 A venture repo (BDLC: `docs/canon`, `docs/phase-N`, `.bdlc/config.md`) and a product repo
