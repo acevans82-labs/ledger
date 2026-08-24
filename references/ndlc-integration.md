@@ -104,6 +104,24 @@ ships (decided 2026-08-23). It is infrastructure for the methodology rather than
 venture's Build epic, so it needs no venture above it; it is simply an NDLC project in
 its own repo.
 
+## The graduation path: product to venture
+
+Most NDLC products never become ventures, and that is the design, not a failure. Things
+built for yourself or a friendly (DeeperCut, ANA, Inbox-for-Miller) live and die as NDLC
+projects: no thesis, no operator, no Notion venture house, no BDLC paperwork. The
+belongs-in-BDLC gate (`references/belongs-in-bdlc.md`) enforces this at bdlc-discovery's
+front door, before Stage 0.
+
+A product graduates only when two things are true at once: it shows a **spark** (a
+stranger asking to use it, someone offering money, a workflow a real customer would pay
+for) AND the owner **decides to invest** in that spark with money, a second person, or
+committed time. Then the product onboards as a venture through the Existing Business
+route, carrying the spark as its proof point; the proof point is the first thing
+discovery's Stage 0 interrogates, because one spark is one anecdote and the critic names
+that smell. The NDLC repo stays exactly where it is and becomes the new venture's first
+entry under `## NDLC` in `.bdlc/config.md`: the product keeps its own lifecycle, the
+venture now owns the why and when above it.
+
 ## When in doubt
 
 If an epic's acceptance criterion can only be verified by reading code, running tests, or

@@ -43,6 +43,12 @@ Two corollaries that hold without exception:
 
 ## The worked portfolio (the owner's real one)
 
+Corrected 2026-08-24: an earlier version of this file listed ANA as a person and a
+Phoenix Foundation venture built around that premise. ANA is a PRODUCT Avery built - an app
+run under NDLC, a proof of concept, likely never a business (the belongs-in-BDLC gate:
+`references/belongs-in-bdlc.md`). Reid is a person who works on it with Avery. Neither gets
+a house here unless ANA graduates into a venture.
+
 Personal workspaces, one per person:
 
 | Person | Personal workspace holds |
@@ -50,24 +56,22 @@ Personal workspaces, one per person:
 | Avery | Recall (the second brain) and Open Harbor (a solo hobby mission, a page tree under the one-link rule) |
 | Kira | Her own life: wedding planning, personal goals |
 | Sam | His own Recall |
-| ANA | Her own |
 
-Shared venture workspaces, one per venture:
+Shared venture workspaces, one per venture; a new house appears exactly when a new
+shared venture does, never sooner:
 
 | Venture workspace | Kind | Owner | Members |
 |---|---|---|---|
 | Harbor Lane | business | Avery | Kira (operator), Sam (investor) |
 | Project ASS | business | Avery | Sam (the supply-chain idea; Avery + Sam) |
-| The Phoenix Foundation | mission | Avery | ANA (Avery + ANA) |
 
 The who-sees-what matrix. A cell says what that person can see of that workspace:
 
-| | Avery personal | Kira personal | Sam personal | ANA personal | Harbor Lane | Project ASS | Phoenix Foundation |
-|---|---|---|---|---|---|---|---|
-| Avery | all | nothing | nothing | nothing | all (owner) | all (owner) | all (owner) |
-| Kira | nothing | all | nothing | nothing | all (member) | nothing | nothing |
-| Sam | nothing | nothing | all | nothing | all (member) | all (member) | nothing |
-| ANA | nothing | nothing | nothing | all | nothing | nothing | all (member) |
+| | Avery personal | Kira personal | Sam personal | Harbor Lane | Project ASS |
+|---|---|---|---|---|---|
+| Avery | all | nothing | nothing | all (owner) | all (owner) |
+| Kira | nothing | all | nothing | all (member) | nothing |
+| Sam | nothing | nothing | all | all (member) | all (member) |
 
 Read the Kira row: she sees her own life and Harbor Lane, and has no idea Project ASS
 exists. Read the Harbor Lane column: exactly the three people on the venture. That is the
@@ -133,6 +137,15 @@ shared ventures are Claude Code only, and that is stated plainly at setup.
 |---|---|---|---|
 | Solo venture | owner's personal workspace | connector | the official Notion connector |
 | Shared venture | its own workspace | bridge | the repo bridge now; the hosted bridge later |
+
+### Reconcile on claim
+
+Whichever path a session takes into a house, its first act on claiming a venture is to
+read the Notion deltas since the last session of record (task states, epic states, dates,
+operator notes) and flag anything that looks like a replan trigger before doing its own
+work (brief principle 11). Notion is authoritative for state, the repo for content; no
+standing listener watches the workspace, because sessions and routines are the only
+writers of record and the watchdog routine covers the in-between.
 
 ## Setup order: get the plumbing right first
 

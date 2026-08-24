@@ -1,6 +1,6 @@
 {
   "name": "bdlc",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "BDLC: the Business Development Life Cycle. NDLC's sibling for building a business instead of software: deep discovery interview, canon + governance docs (investment thesis, decision rights, operating rhythm, RACI), adversarial critic loop on every document, typed epics executed by people and scored by agents, readouts to mentor and investor, funded phase gates. Notion is the state store and human surface; Build epics hand off to NDLC.",
   "author": {
     "name": "Avery Evans"

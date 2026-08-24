@@ -26,6 +26,10 @@ See the frontmatter. "Close out phase N" and its variants run the full flow. "Ar
 - Notion via the Notion MCP connector: the Phases row, every Epics row in phase N, Metrics, Assumptions, Decisions, Readouts. Notion is ground truth for STATE; the repo is ground truth for CONTENT.
 - QuickBooks and Pipedrive if connected (actuals for money and pipeline metrics); Calendar if connected (the gate meeting date).
 
+## Reconcile on claim
+
+On claiming the venture, before any step below, read the Notion deltas since the last session of record: task states, epic states, dates, and operator notes that changed while no session was watching. Fold them into the working picture, and flag anything that looks like a replan trigger before doing this skill's own work: a gate metric that moved, a time-box that blew while nobody was looking, an epic killed by hand. Notion stays authoritative for state and the repo for content; there is no standing listener because sessions and routines are the only writers of record, and the watchdog covers the in-between (brief principle 11).
+
 ## Process
 
 ### Step 1: Confirm phase state

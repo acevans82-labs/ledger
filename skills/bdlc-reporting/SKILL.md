@@ -17,6 +17,10 @@ Pull venture state from Notion and the venture repo and present it in plain Engl
 
 **Where Notion and the repo disagree about state, Notion wins; about content, the repo wins.** An epic the repo's plan shows with six critic passes but Notion shows `planned` is a stale mirror: report the Notion state AND flag the mismatch ("Notion says Epic 1.2 is planned; its plan file carries 6 critic passes, which is the cycle cap. The mirror is stale - the session that ran the critic did not write Notion."). Never pick one side silently.
 
+## Reconcile on claim
+
+On claiming the venture, before any step below, read the Notion deltas since the last session of record: task states, epic states, dates, and operator notes that changed while no session was watching. Fold them into the working picture, and flag anything that looks like a replan trigger before doing this skill's own work: a gate metric that moved, a time-box that blew while nobody was looking, an epic killed by hand. Notion stays authoritative for state and the repo for content; there is no standing listener because sessions and routines are the only writers of record, and the watchdog covers the in-between (brief principle 11).
+
 ## Trigger phrases
 
 In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / "waiting on" -> Section B; "burn" / "runway" / "spent" -> Section C; "due" / "missed" / "readouts" -> Section D; "decisions" / "what needs {{name}}" -> Section E; "assumptions" -> Section F; "ETA" / "critical path" / "dates" -> Section G; "portfolio" / "across my ventures" -> Section H; "track status" / "coaching tracks" / "how is {{mentee}} doing" / "{{mentee}} across tracks" -> Section I.

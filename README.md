@@ -87,6 +87,15 @@ season: the track is the thing, with its own goals, a short growth thesis, flexi
 phases, and an optional observer). One person can be the mentee in several tracks; tracks
 never pollute each other or a venture. Skill: `bdlc-coach`.
 
+Not everything built belongs here. **The belongs-in-BDLC gate**
+(`references/belongs-in-bdlc.md`) runs before discovery's Stage 0: software built for
+yourself or a friendly, with no intent to make it a business or mission, is an NDLC
+project and is politely declined ("this is an NDLC project, not a venture"). A venture
+needs someone besides you depending on it AND your decision to invest in growing it;
+then the intent (profit or outcome) picks the kind, and an existing proof point picks
+the Existing Business route with the proof point riding along. An NDLC product graduates
+into BDLC only when it shows a spark the owner decides to invest in.
+
 ```mermaid
 stateDiagram-v2
     [*] --> scoped: scoping writes the epic prompt
@@ -179,7 +188,8 @@ the canon reflects the operator's thinking.
 
 ## Reference docs
 
-- `references/diagrams.md` - the whole methodology in thirteen Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks, the houses
+- `references/diagrams.md` - the whole methodology in fourteen Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks, the houses, the belongs-in-BDLC gate
+- `references/belongs-in-bdlc.md` - the front-door decision tree: NDLC only, or a venture, and how a product graduates
 - `references/kind-profiles.md` - business and mission: what swaps per role, the impact thesis, the mission ladder
 - `references/design-brief.md` - the spec every skill is written against
 - `references/ndlc-integration.md` - the BDLC/NDLC contract

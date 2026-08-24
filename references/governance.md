@@ -147,9 +147,38 @@ every missed readout by name and days overdue on every status query, and the wee
 operator check-in agenda opens with the list. Two consecutive missed investor readouts
 escalate to the mentor as a decision-log entry; the operator is told this rule exists.
 
-## Roles and Responsibilities (`docs/governance/raci.md`)
+## Roles and decisions (`docs/governance/raci.md`)
 
-### Domains
+### The decision model: DIC by default, RACI for real teams
+
+The roles doc has two shapes, chosen by `decision_model` in `.bdlc/config.md` (owner
+ruling 2026-08-24: a full RACI is overkill when the accountable person and the
+responsible person are the same person, which is the common case). The filename stays
+`raci.md` either way so nothing that cites it breaks; the doc is titled "Roles and
+decisions (DIC or RACI)".
+
+**`dic` (the default).** DIC = Decide / Inform / Consult. Per decision area, three
+columns answer three questions: who **Decides**, who is **Consulted** before it goes
+live, who is **Informed** after. The three decision tiers map onto DIC directly:
+
+| Tier | In DIC terms |
+|---|---|
+| `decide-and-inform` | the operator Decides; the mentor is Informed (reads the decision log) |
+| `decide-with-review` | the operator Decides; the mentor is Consulted before it goes live, with a veto |
+| `escalate` | the mentor and the investor Decide together; the operator is Consulted and executes |
+
+**`raci`.** The full Responsible / Accountable / Consulted / Informed table. Pick it
+only when the doer and the owner are different people - a real team, where "who does it"
+and "who answers for it" genuinely diverge. Switching a venture's model later is a
+governance patch at `decide-with-review` with the doc regenerated in the new shape;
+history stays in the revision log.
+
+bdlc-discovery and bdlc-scoping generate and patch the doc in the configured shape.
+Epic-owner derivation is shape-neutral: in DIC the epic's owner is the domain's Decides
+name (and the acceptance approver is the tier's approver); in RACI the owner is the
+domain's R and the approver its A, as below.
+
+### Domains (raci mode; dic mode collapses R and A into Decides)
 
 | Domain | R (does it) | A (answers for it) | C (asked first) | I (told after) |
 |---|---|---|---|---|

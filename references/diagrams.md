@@ -45,12 +45,14 @@ stateDiagram-v2
     Validate --> Spar1: bdlc-critic on researched canon + thesis
     Spar1 --> Stage2: REVISE (cap 6)
     Spar1 --> Mentor1: ESCALATE
+    Mentor1: Mentor triage
     Mentor1 --> Stage2
     Spar1 --> Stage3: APPROVED
     Stage3: Stage 3 - phase plan (gate metrics, kill criteria, dates)<br/>+ Phase 0 PRD + typed epic prompts, self-checked
     Stage3 --> Spar2: bdlc-critic on the PRD
     Spar2 --> Stage3: REVISE
     Spar2 --> Mentor2: ESCALATE
+    Mentor2: Mentor triage
     Mentor2 --> Stage3
     Spar2 --> Sync: APPROVED
     Sync: Notion sync - Venture, Phases, Epics, Assumptions, Metrics
@@ -144,6 +146,12 @@ flowchart LR
     L -. closeout asks: what graduated T2 -> T1? .-> G[the mentorship progress bar]
 ```
 
+The three tiers are fixed; the paperwork shape is not. `.bdlc/config.md`'s
+`decision_model` knob renders the roles doc as a DIC table (Decide / Inform / Consult,
+the default for the common case where the doer and the owner are the same person) or as
+a full RACI (real teams only). How the tiers map onto DIC:
+`references/governance.md`, "The decision model".
+
 ## 6. The NDLC handoff (a Build epic)
 
 ```mermaid
@@ -155,7 +163,7 @@ sequenceDiagram
 
     B->>B: scoping writes a Build epic: the NDLC brief<br/>(problem, users, criteria, stack, domain, budget, date, which repo)
     B->>B: critic spars the brief as a business plan (why, worth, when)
-    B->>O: kickoff: "run NDLC on this in <repo>"
+    B->>O: kickoff: "run NDLC on this in the product repo"
     O->>P: "start discovery" or "run a solo"
     B->>B: epic -> waiting-external (external_ref = repo + phase/solo)
     P->>R: NDLC's own loop: plan -> critic -> build -> test -> acceptance
@@ -208,24 +216,20 @@ flowchart TB
 
 ## 8. The operating rhythm
 
+One month of readouts, defaults from `operating-rhythm.md`. The weekly pair goes operator
+to mentor; the month closes with the investor readout, and the gate row only exists in a
+month where a phase closes.
+
+| Week | Check-in (operator to mentor) | Pipeline readout (operator to mentor, agent-drafted) | Investor readout (operator to investor) | Phase gate (all three) |
+|---|---|---|---|---|
+| Week 1 | x | x | | |
+| Week 2 | x | x | | |
+| Week 3 | x | x | | |
+| Week 4 | x | x | x | only when a phase closes |
+
 ```mermaid
-gantt
-    title One month of readouts (defaults from operating-rhythm.md)
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %d
-    section Operator -> Mentor
-    Check-in (coaching, blockers, approvals)   :a1, 2026-11-02, 1d
-    Pipeline readout (numbers, agent-drafted)  :a2, 2026-11-02, 1d
-    Check-in                                   :a3, 2026-11-09, 1d
-    Pipeline readout                           :a4, 2026-11-09, 1d
-    Check-in                                   :a5, 2026-11-16, 1d
-    Pipeline readout                           :a6, 2026-11-16, 1d
-    Check-in                                   :a7, 2026-11-23, 1d
-    Pipeline readout                           :a8, 2026-11-23, 1d
-    section Operator -> Investor
-    Investor readout (burn, KPIs vs gate, decisions, asks) :b1, 2026-11-30, 1d
-    section All three
-    Phase gate (only when a phase closes)      :crit, c1, 2026-11-30, 1d
+flowchart LR
+    A[Weekly: operator check-in + pipeline readout] --> B[Monthly: investor readout] --> C[Per phase closeout: the gate]
 ```
 
 A readout that does not land by its slot plus the grace window is marked `missed` by the
@@ -235,6 +239,7 @@ watchdog routine and shows up in `bdlc-reporting`. Two missed investor readouts 
 
 ```mermaid
 flowchart TD
+    PANEL[/Persona panel per document kind:<br/>Skeptical Investor, The Customer, The Competitor,<br/>The Regulator, The CFO, The Operator's Advocate/] -. voices findings through the checks .-> IN
     IN[document: canon / thesis / PRD / epic plan] --> C0{origin check<br/>epic prompt exists and matches?}
     C0 -- no --> ESC
     C0 -- yes --> C1{1 canon change proposed?}
@@ -269,6 +274,12 @@ flowchart TD
 Smells the critic names by name: fake precision, one-anecdote-as-proof, unresearched
 claim, unowned work, dateless epics, "we'll figure out money later", optimism without a
 contingency.
+
+The panel is a set of lenses, not a fourth routine: each document kind convenes a subset
+(the thesis gets all six), findings are written as the persona ("The Competitor says:"),
+the ordered checks stay the spine, and the verdict stays single. Knob:
+`critic_panel: standard | off | custom` in `.bdlc/config.md`; the roster is in
+`references/critic-ruleset.md`, "The persona panel".
 
 ## 10. Validation: agents challenge before humans decide
 
@@ -360,6 +371,8 @@ flowchart TB
     M --- TS
     K([Mentee: Kira]) --- TA
     K -. may also be the mentee of .- TS2[another standalone track<br/>kira-coaching/docs/tracks/life-goals/]
+    K == and the MENTOR of ==> TS3[a standalone track of her own<br/>atlas-coaching/docs/tracks/atlas/]
+    AT([Mentee: Atlas]) --- TS3
     N[(Notion: Coaching Tracks database<br/>Epics.coaching_track, Epics.references_epic)] --- TA
     N --- TS
     style V fill:#fde68a,stroke:#b45309
@@ -374,6 +387,12 @@ thesis of its own. Attaching a standalone track keeps everything in its box and 
 reference arrows; detaching keeps the box and freezes the arrows into text notes. Nothing
 crosses between two tracks except the person.
 
+Tracks are pairwise, and the pairs compose into chains with no hierarchy object anywhere:
+Avery mentors Kira on Harbor Lane while Kira mentors Atlas in a standalone track of
+her own, and neither track knows about the other. Each keeps its own goals, decision log,
+and graduation report. "The mentee now mentors someone" is a legitimate top rung of a
+track's ladder, and the strongest graduation evidence there is (brief section 4e).
+
 ## 13. The houses
 
 Every person keeps one personal workspace; every shared venture gets its own workspace,
@@ -387,37 +406,31 @@ flowchart TB
         Avery([Avery])
         KE([Kira])
         SH([Sam])
-        AN([ANA])
     end
     subgraph Personal[Personal houses - one per person, nobody else inside]
         PAC[Avery's workspace<br/>Recall + Open Harbor<br/>a solo hobby mission, one-link rule]
         PKE[Kira's workspace<br/>her life, wedding planning]
         PSH[Sam's workspace<br/>his Recall]
-        PAN[ANA's workspace]
     end
     subgraph Shared[Venture houses - one per shared venture, owner = the backstop]
         AH[Harbor Lane<br/>owner Avery<br/>Kira operator, Sam investor]
         PA[Project ASS<br/>owner Avery<br/>Avery + Sam, supply chain]
-        PF[The Phoenix Foundation - mission<br/>owner Avery<br/>Avery + ANA]
+        MORE([one more house appears per<br/>shared venture, never sooner])
     end
     Avery == connector ==> PAC
     KE == connector ==> PKE
     SH == connector ==> PSH
-    AN == connector ==> PAN
     Avery -. bridge .-> AH
     KE -. bridge .-> AH
     SH -. bridge .-> AH
     Avery -. bridge .-> PA
     SH -. bridge .-> PA
-    Avery -. bridge .-> PF
-    AN -. bridge .-> PF
     style PAC fill:#d1fae5,stroke:#047857
     style PKE fill:#d1fae5,stroke:#047857
     style PSH fill:#d1fae5,stroke:#047857
-    style PAN fill:#d1fae5,stroke:#047857
     style AH fill:#fde68a,stroke:#b45309
     style PA fill:#fde68a,stroke:#b45309
-    style PF fill:#fde68a,stroke:#b45309
+    style MORE stroke-dasharray: 5 5
 ```
 
 Solid arrows are each person's official Notion connector, pointed at their personal house
@@ -425,4 +438,36 @@ permanently. Dotted arrows are bridges: today the repo bridge (`.mcp.json` in th
 repo, token in each person's env; Claude Code only), later the hosted bridge (the
 `notion-bridge` NDLC project) for claude.ai chat and Cowork. No arrow crosses from a
 venture house into a personal house or between personal houses: Kira cannot see
-Project ASS, and nobody sees anyone's personal workspace.
+Project ASS, and nobody sees anyone's personal workspace. The shared row grows one house
+per shared venture and no other way; a product like ANA (an app Avery built, run under NDLC)
+gets no house unless it graduates into a venture (diagram 14).
+
+## 14. The belongs-in-BDLC gate
+
+Not every piece of software Avery builds is a venture, and most should never become one.
+bdlc-discovery runs this gate before Stage 0; a thing that fails it is politely declined
+("this is an NDLC project, not a venture"). Full doctrine and the worked examples:
+`references/belongs-in-bdlc.md`.
+
+```mermaid
+flowchart TD
+    Q1{Software you are building for yourself<br/>or a friendly, with no intent to make it<br/>a business or a mission?} -- yes --> N1([NDLC only. Stop.<br/>DeeperCut, ANA, Inbox-for-Miller today])
+    Q1 -- no --> Q2{Does someone other than you depend on it,<br/>AND do you intend to invest in growing it -<br/>money, a second person, or your committed time?}
+    Q2 -- no --> N2([NDLC only, or nothing])
+    Q2 -- yes --> Q3{Is the intent profit or outcome?}
+    Q3 -- profit --> B[BDLC, kind business<br/>e.g. Harbor Lane]
+    Q3 -- outcome --> M[BDLC, kind mission<br/>e.g. openharbor, solo]
+    B --> Q4{Does it already have a proof point?}
+    M --> Q4
+    Q4 -- yes --> R1[Existing Business route,<br/>the proof point rides along]
+    Q4 -- no --> R2[Fresh Idea route]
+    style N1 fill:#e5e7eb,stroke:#6b7280
+    style N2 fill:#e5e7eb,stroke:#6b7280
+    style B fill:#fde68a,stroke:#b45309
+    style M fill:#bbf7d0,stroke:#15803d
+```
+
+A no at the gate is not a demotion; it is the right lifecycle. An NDLC product graduates
+only when it shows a spark someone decides to invest in, and then it onboards WITH the
+proof point that was the spark, through the Existing Business route. The graduation path:
+`references/ndlc-integration.md`, "The graduation path: product to venture".

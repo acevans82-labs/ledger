@@ -40,6 +40,10 @@ Solo epics (bdlc-solo: one epic outside a phase) go through this exact gate with
 - `docs/governance/decision-rights.md` and `decision-log.md` for the tier check.
 - The Notion Epic record and its related Metrics, Tasks, and Assumptions.
 
+## Reconcile on claim
+
+On claiming the venture, before any step below, read the Notion deltas since the last session of record: task states, epic states, dates, and operator notes that changed while no session was watching. Fold them into the working picture, and flag anything that looks like a replan trigger before doing this skill's own work: a gate metric that moved, a time-box that blew while nobody was looking, an epic killed by hand. Notion stays authoritative for state and the repo for content; there is no standing listener because sessions and routines are the only writers of record, and the watchdog covers the in-between (brief principle 11).
+
 ## Setup (before involving the operator)
 
 1. **Find the epic and confirm it is acceptable.** Read the Notion Epic record; state must be `in-progress` or `waiting-external`. If it is `planned` or `in-review`, the plan has not passed the critic; say so and route to bdlc-critic. If `escalated`, route to the mentor's triage. Confirm the plan's last critic VERDICT is APPROVED; an epic executed against an unapproved plan is a finding in its own right (record it in `deviations.md`) and acceptance continues only if the mentor says so.

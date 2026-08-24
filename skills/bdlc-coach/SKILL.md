@@ -58,6 +58,10 @@ Every skill addresses a track by `docs/tracks/<slug>/` and never needs to know w
 
 For an attached track the third seat is the venture's investor or funder, unchanged, and the track adds nothing to it. Driver ≠ operator applies as driver ≠ mentee: questions go to the mentee by name; who answered is recorded.
 
+## Tracks are pairwise; chains compose
+
+A track is one mentor and one mentee, and that is the whole object (owner ruling 2026-08-24, answering "Avery mentors Kira AND Kira mentors Atlas?"). A person may be the mentee in one track and the mentor in another; multi-tier mentoring already composes out of pairs, so there is no hierarchy object, no chain record, and no roll-up anywhere. The worked chain: Avery mentors Kira on Harbor Lane (attached, `harbor-lane/docs/tracks/kira/`) while Kira mentors Atlas in a standalone track of her own (`atlas-coaching/docs/tracks/atlas/`). Neither track knows about the other: separate goals, separate decision logs, separate graduation reports, and nothing crosses between them except Kira. Keep them separate tracks even when someone asks for "the mentoring tree"; the tree is a reporting view (bdlc-reporting's per-mentee view shows a person's tracks side by side), never a stored thing. And "the mentee now mentors someone" is a legitimate top rung of a track's ladder: when Kira starts coaching Atlas well, that is graduation evidence in Avery's track with Kira, recorded like any other graduation.
+
 ## Discovery (the short path)
 
 Run bdlc-doctor quick mode first (it includes the Coaching Tracks database check). Then, in order, no question cap:
@@ -69,7 +73,7 @@ Run bdlc-doctor quick mode first (it includes the Coaching Tracks database check
 5. **Decision rights, the starting ladder.** Walk the categories the mentee will decide in this track (attached: the venture's with-review categories that touch the mentee; standalone: the mentee's own, e.g. training plan, schedule, spend, who to ask for help). For each: the tier today and the tier the mentee should reach by the end of the horizon. Write `decision-rights.md` from `templates/canon/decision-rights.md`. Attached: this file points at the venture's decision-rights doc and lists only the categories the track is watching; the venture's doc stays canonical.
 6. **Growth thesis (standalone only).** One page from `templates/canon/growth-thesis.md`: where they are, where they are going, why this path, who measures what. Attached tracks have no thesis; `track-config.md` carries `thesis: ../../canon/{{thesis_doc}}` pointing at the venture's.
 7. **Which venture epics the track references (attached only).** List the venture's scoped and active epics from Notion; the mentor picks the ones the track is coaching through. Each becomes a coaching epic that REFERENCES the venture epic (Notion `references_epic`); the venture epic is untouched.
-8. **Phases.** Standalone: flexible, named by the mentee's calendar (pre-season / season / off-season; Q1 / Q2; "until the move"). Each phase has a goal the mentee can measure, a date, and `earns_stage: none` unless the track defines its own ladder (optional, per track, written in the phase plan's stage ladder block; no default ladder exists for tracks). Attached: phases mirror the venture's phases one-to-one; the track's phase N closes when the venture's does.
+8. **Phases.** Standalone: flexible, named by the mentee's calendar (pre-season / season / off-season; Q1 / Q2; "until the move"). Each phase has a goal the mentee can measure, a date, and `earns_stage: none` unless the track defines its own ladder (optional, per track, written in the phase plan's stage ladder block; no default ladder exists for tracks; "the mentee now mentors someone" is a legitimate top rung when a ladder is defined). Attached: phases mirror the venture's phases one-to-one; the track's phase N closes when the venture's does.
 9. **Critic spar.** Standalone: invoke bdlc-critic on `growth-thesis.md` with goals and decision rights as context; attached: on `goals.md` plus the referenced-epic list. The critic spars a plan for a person exactly as for a business: a real date, a contingency, who measures. A stopwatch time is agent-observed; "confidence" is mentee-reported; the critic refuses a plan where the agent pretends to measure either the wrong way.
 10. **Notion sync.** Create the Coaching Tracks row (name, mentee, mentor, observer, mode, `attached_to`, growth thesis link, rhythm, status `active`); for attached, create one Epics row per coaching epic with `coaching_track` set and `references_epic` pointing at the venture epic. Create the first Readouts row for the check-in.
 11. **Kickoff.** The first Monday-morning brief to the mentee by name: the first epic, the first three actions, what the mentor will do alongside them, which goal moves, the check-in date.
@@ -224,6 +228,10 @@ Attach and detach do not change the state; they change `mode` and `attached_to`.
 
 Kira is the mentee in `harbor-lane/docs/tracks/kira/` (attached) and in `kira-coaching/docs/tracks/life-goals/` (standalone). Separate goals, separate decision logs, separate Notion rows. bdlc-reporting's per-mentee view shows both on one screen; nothing else joins them. A graduation in one is not evidence in the other.
 
+### The chain: mentee in one track, mentor in another
+
+Avery mentors Kira on Harbor Lane (attached). Kira mentors Atlas in a standalone track (`atlas-coaching/docs/tracks/atlas/`, Kira in the mentor seat, Atlas the mentee). Two ordinary pairwise tracks; the chain Avery -> Kira -> Atlas exists only as a fact about who sits where, with no object behind it. If Avery's track with Kira has a ladder, "Kira now mentors someone and runs the check-ins without Avery" is a top rung it can graduate on, evidenced by the Atlas track's own decision log, cited, not copied.
+
 ## Hard rules
 
 1. **A track is not a venture kind.** It has no thesis of its own when attached, no stage ladder by default, no capital gate. Anyone who asks for "a coaching venture" gets a track.
@@ -232,7 +240,7 @@ Kira is the mentee in `harbor-lane/docs/tracks/kira/` (attached) and in `kira-co
 4. **Agents score, humans report.** A stopwatch time, a count, a document's existence, a decision-log entry: agent-observed. Confidence, effort, how it felt, what the coach said: mentee-reported or mentor-reported, never filled by the agent.
 5. **The mentee is the operator seat.** Questions go to the mentee by name; the mentor may drive; who answered is recorded.
 6. **Canon discipline.** The track's goals, decision rights, rhythm, and (standalone) growth thesis are locked after their critic pass; patches only at closeout or through replan.
-7. **Tracks never pollute.** One mentee, several tracks: separate folders, separate Notion rows, separate decision logs. The only shared object is the person.
+7. **Tracks never pollute.** One mentee, several tracks: separate folders, separate Notion rows, separate decision logs. The only shared object is the person. Pairwise always: a person may be mentee in one track and mentor in another; chains compose from pairs with no hierarchy object.
 8. **Notion is written by the session, read by humans.** No Notion: repo-only with a loud warning, and the check-in still happens.
 9. **Plain English.** Track, attached, standalone, mentee, growth thesis, graduation report: defined from `references/plain-english.md` on first use.
 10. **No em-dashes.**

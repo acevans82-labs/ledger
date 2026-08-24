@@ -27,7 +27,7 @@ Disambiguation: "spar the PRD" with no phase number means the most recent phase 
   - investment thesis: `docs/canon/investment-thesis.md`
   - phase PRD: `docs/phase-N/prd-phase-N.md`
   - epic plan: `docs/phase-N/epic-M/plan.md` (solo: `docs/solos/<slug>/plan.md`)
-- `.bdlc/config.md`: cycle cap (default 6), the three people and their roles, the Notion page and database IDs, the connectors present.
+- `.bdlc/config.md`: cycle cap (default 6), the three people and their roles, the Notion page and database IDs, the connectors present, and `critic_panel` (standard | off | custom; which persona lenses this venture convenes).
 
 ## Context establishment (every run)
 
@@ -142,8 +142,9 @@ CHECK 6: Time. Does the document say when, what it waits on, and when to stop wa
   IF PRESENT -> continue
 
 CHECK 7: Is every piece of work owned, and is the decision tier named?
-  Every epic names an owner who appears in docs/governance/raci.md as Responsible or
-  Accountable for that domain. Every epic and every decision the document commits to
+  Every epic names an owner who appears in docs/governance/raci.md as the domain's
+  Decides name (dic mode, the default) or as Responsible or Accountable (raci mode),
+  per decision_model in .bdlc/config.md. Every epic and every decision the document commits to
   carries a tier from docs/governance/decision-rights.md: decide-and-inform,
   decide-with-review, or escalate - and the tier matches that doc's spend thresholds
   and categories (a $4,000 spend tagged decide-and-inform when the threshold is $500
@@ -200,7 +201,7 @@ CHECK 11: Is cycle <= cycle_cap (from .bdlc/config.md, default 6)?
 
 ### Per-document-kind variations
 
-- **Canon set.** Check 4 reads against the discovery intake. Checks 5 and 6 read `economics.md` and `goals.md` as the document: the budget, burn, and runway must reconcile with each other and with the 30/90-day goals' dates. Check 7 asks whether every RACI domain has exactly one Accountable person and whether `decision-rights.md` covers every spend category `economics.md` names. The pass is appended to `docs/canon/venture.md` and it governs the whole set.
+- **Canon set.** Check 4 reads against the discovery intake. Checks 5 and 6 read `economics.md` and `goals.md` as the document: the budget, burn, and runway must reconcile with each other and with the 30/90-day goals' dates. Check 7 asks whether every roles-doc domain has exactly one Decides name (dic mode) or exactly one Accountable person (raci mode), and whether `decision-rights.md` covers every spend category `economics.md` names. The pass is appended to `docs/canon/venture.md` and it governs the whole set.
 - **Investment thesis.** Checks 5 and 9 dominate. The proof point must be a number a phase gate can hit; the repeatability claim must name what would have to be true a second time; the deal terms must answer "what happens if Phase 0 fails" in the investor's own words, not the operator's hope.
 - **Phase PRD.** Checks 6 and 7 run per epic and then across the whole phase for the critical path and for double-booked owners. Check 8 runs against the gate metrics: every gate metric has a source, and at least one epic moves each one (an orphan gate metric is a REVISE). Build epics are checked for a complete NDLC brief (problem, users, acceptance criteria, constraints, stack, target repo), never for implementation detail - that is NDLC's critic's job.
 - **Epic plan.** All checks run against the epic's type (brief section 7). Outreach: targets are counts with a date, not "reach out to contractors." Research: the questions are listed and each names its sources. Setup: the checklist is the plan. Content: the artifact and its metric are both named. Finance/Legal: the document and its terms are both present, and the tier is `escalate` unless `decision-rights.md` says otherwise.
@@ -215,6 +216,10 @@ CHECK 11: Is cycle <= cycle_cap (from .bdlc/config.md, default 6)?
 - **"We'll figure out money later."** Any epic with a cost field blank or "TBD"; Check 5.
 - **Optimism without a contingency.** A plan whose every branch succeeds; Check 9.
 - **Stage without a gate.** A PRD that declares it earns Proof (or higher) while no gate metric measures what that stage requires; the promotion would rest on a feeling. Check 9.
+
+### The persona panel
+
+On top of the ruleset, convene the panel of persona lenses per `critic_panel` in `.bdlc/config.md` (`standard` is the default; `off` runs the bare ruleset; `custom(<list>)` names the lenses). The roster, the per-kind subsets, and the rules are in `references/critic-ruleset.md`, "The persona panel"; the shape in one paragraph: six personas exist (Skeptical Investor: returns and opportunity cost; The Customer: would the target customer actually choose this; The Competitor: how incumbents eat this; The Regulator: legal and compliance exposure; The CFO: cash, burn, fake precision; The Operator's Advocate: is the workload humanly doable by the named operator), each document kind convenes a subset (the thesis gets all six; a phase PRD gets Investor, CFO, Operator's Advocate, Customer; an epic plan gets Operator's Advocate, CFO, plus the type-relevant lenses; the canon set gets Customer, Competitor, Regulator), and each persona's findings are written AS the persona ("The Competitor says:") while naming the check they sharpen. The checks stay the spine, a persona can neither fail what the checks pass nor save what they fail, the verdict stays single, and a persona with nothing to add stays silent. The panel exists because a first-time operator learns hats, not checklists: the ruling (2026-08-24) added parts to play, not routines - critic, readout, and watchdog remain the only three.
 
 ## Required output format
 
@@ -247,7 +252,8 @@ Append to the END of the reviewed file (never edit or delete earlier passes or t
 
 [the check summary block above]
 
-[If REVISE: a numbered list of findings. For each: WHAT is wrong (specific: the line,
+[If REVISE: a numbered list of findings, panel findings voiced as their persona ("The
+CFO says:") and naming the check they sharpen. For each: WHAT is wrong (specific: the line,
 the number, the epic); WHY it matters, written for a learner in plain English, one
 short paragraph that a first-time founder could read cold and come away knowing the
 principle (define any term per references/plain-english.md); WHAT the document should

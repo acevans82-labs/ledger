@@ -94,8 +94,9 @@ CHECK 6: Time.
   IF ANY blank -> REVISE. A dateless epic fails (a) on its own.
 
 CHECK 7: Owner and decision tier.
-  The owner is a named human (or NDLC for Build) matching the RACI's R for the domain; the
-  tier matches decision-rights.md for the spend and category. An agent as owner of a
+  The owner is a named human (or NDLC for Build) matching the roles doc's owner for the
+  domain (the Decides name in dic mode, R in raci mode; references/governance.md, "The
+  decision model"); the tier matches decision-rights.md for the spend and category. An agent as owner of a
   non-Build epic fails. A tier below what the spend threshold requires fails.
   IF EITHER wrong or blank -> REVISE
 
@@ -149,6 +150,50 @@ Name the smell in the finding; the operator is learning what bad plans look like
 | Hidden canon change | A plan that quietly uses a different price than offer.md | 1 |
 | Split spend | Two $2,000 spends to stay under the $2,500 escalate threshold | 7 |
 
+## The persona panel
+
+The critic convenes a panel of persona lenses on every review (owner ruling 2026-08-24:
+more nuanced parts played, but still only three routines - critic, readout, watchdog; the
+panel lives INSIDE the critic, it is not a fourth voice in the pipeline). Knob:
+`critic_panel: standard | off | custom(<list>)` in `.bdlc/config.md`; `standard` convenes
+the document kind's subset below, `off` runs the bare ruleset, `custom` names the exact
+lenses.
+
+The six personas:
+
+| Persona | What it hunts |
+|---|---|
+| Skeptical Investor | returns, opportunity cost: why this and not the next-best use of the same money and hours |
+| The Customer | would the target customer actually choose this, over what they do today |
+| The Competitor | how the incumbents eat this: their response, their price move, their existing relationships |
+| The Regulator | legal and compliance exposure: licenses, worker status, contracts, local rules |
+| The CFO | cash, burn, and fake precision: numbers with no derivation, costs left for later |
+| The Operator's Advocate | is the workload humanly doable by the NAMED operator, at their hours, alongside everything else assigned to them |
+
+Which document kind convenes whom (`standard`):
+
+| Document kind | Panel |
+|---|---|
+| Investment / impact thesis | all six |
+| Phase PRD | Skeptical Investor, The CFO, The Operator's Advocate, The Customer |
+| Epic plan | The Operator's Advocate, The CFO, plus the type-relevant lenses (Outreach and Content add The Customer; Finance/Legal adds The Regulator and Skeptical Investor; Build adds The Competitor; Research adds whichever lens the assumption under test belongs to) |
+| Canon set | The Customer, The Competitor, The Regulator |
+
+The rules of the panel:
+
+- **The checks stay the spine.** A persona speaks only through the ruleset: its finding
+  names the check it sharpens (The CFO's findings land under checks 2, 5; The Regulator's
+  under 2, 9; The Operator's Advocate's under 6, 7) and counts toward that check's
+  result. A persona cannot fail a document a check would pass, and cannot save one a
+  check fails.
+- **Findings are written AS the persona.** "The Competitor says: the three property
+  managers already on the adjusters' speed dial will match this price in a week; the plan
+  has no answer." The attribution is part of the teaching: the operator learns which hat
+  to wear next time.
+- **The verdict stays single.** One APPROVED / REVISE / ESCALATE per pass, from the
+  checks, exactly as below. The panel never votes.
+- A persona with nothing to add stays silent; silence is not recorded.
+
 ## Verdicts
 
 | Verdict | Meaning | What happens next |
@@ -179,7 +224,8 @@ CHECK 11: Cycle count (current: {{cycle}} of {{cycle_cap}}) - PASS / ESCALATE - 
 
 [If REVISE: numbered findings. Each: what is wrong, why it matters to the business in one
 or two plain sentences, what the plan should change, the smell's name if one applies, and
-a quote of the canon or PRD line it conflicts with. Close with: "Action: revise the
+a quote of the canon or PRD line it conflicts with. Panel findings open with the persona
+("The Competitor says:") and still name their check. Close with: "Action: revise the
 sections above and address every numbered item. Do not remove this pass."]
 
 [If ESCALATE: "ESCALATION: {{reason}}", what happened in 1-3 sentences, the most-blocking

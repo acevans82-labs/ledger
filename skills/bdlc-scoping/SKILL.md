@@ -21,10 +21,14 @@ Trigger phrases are in the frontmatter description. Two routes: the "scope phase
 
 - `.bdlc/config.md`: the three people and their roles, cycle cap, Notion IDs, connectors present, operator hourly rate if not in `economics.md`.
 - The canon set, `docs/canon/*.md`, especially `goals.md`, `economics.md`, `kpis.md`, `assumptions.md`.
-- The governance docs, `docs/governance/*.md`, especially `raci.md` (owners) and `decision-rights.md` (tiers and spend thresholds).
+- The governance docs, `docs/governance/*.md`, especially `raci.md` (owners; the doc is in the shape `decision_model` in `.bdlc/config.md` picks, a DIC table by default or a full RACI, and any patch this skill makes keeps that shape) and `decision-rights.md` (tiers and spend thresholds).
 - `docs/phase-plan.md`: the Phase N entry (gate metrics, kill criteria, target date, budget envelope).
 - `docs/phase-(N-1)/closeout.md`: what the prior phase hit and missed, its look-forward, and what graduated.
 - Every prior phase PRD, for what was built, signed, and learned.
+
+## Reconcile on claim
+
+On claiming the venture, before any step below, read the Notion deltas since the last session of record: task states, epic states, dates, and operator notes that changed while no session was watching. Fold them into the working picture, and flag anything that looks like a replan trigger before doing this skill's own work: a gate metric that moved, a time-box that blew while nobody was looking, an epic killed by hand. Notion stays authoritative for state and the repo for content; there is no standing listener because sessions and routines are the only writers of record, and the watchdog covers the in-between (brief principle 11).
 
 ## Process
 
@@ -40,7 +44,7 @@ Trigger phrases are in the frontmatter description. Two routes: the "scope phase
    - What the phase must NOT do (out of scope, named).
    - The money: the envelope from the phase plan, what is already committed, the operator's hours per week and rate, and who pays each line (investor tranche, revenue, operator).
    - The time: the target date, the external waits the operator already knows about (permits, partners' calendars, the bank), and the operator's own availability.
-   - The candidate epics, one at a time, each typed (brief section 7) and each answering: what done looks like, who owns it (must be Responsible or Accountable in `raci.md` for that domain; if nobody is, the RACI has a hole and scoping stops until bdlc-replan or a governance patch fills it), what it costs, when it is due, what it waits on, what makes it "done enough" when the time-box expires, which gate metric it moves, and what the operator learns doing it.
+   - The candidate epics, one at a time, each typed (brief section 7) and each answering: what done looks like, who owns it (must be the domain's Decides name in dic mode, or Responsible or Accountable in raci mode, per `raci.md`; if nobody is, the roles doc has a hole and scoping stops until bdlc-replan or a governance patch fills it), what it costs, when it is due, what it waits on, what makes it "done enough" when the time-box expires, which gate metric it moves, and what the operator learns doing it.
    - Prefer multiple choice with a recommendation over open questions wherever an answer is a pick, not a story.
 
 4. **Chunk the epics.** An epic is the largest unit one owner can hold as one thread of work and one acceptance sitting. Split only on a named criterion: a genuine risk seam (an unconfirmed assumption the rest depends on, a partner's yes that gates everything after it), independently valuable increments (each epic pays off alone), high plan uncertainty (later work's shape depends on what earlier work reveals), or acceptance fatigue (the sitting would exceed one focused session). Different owners are a natural seam: work two people do in parallel is two epics. Present the chunking with one line of rationale per epic; the operator and mentor may collapse or combine at will; push back only on dependency or risk grounds, then defer and record it. The PRD carries a "Why these epics" section either way.
@@ -180,7 +184,7 @@ Read each record back after writing. Never report a sync you did not verify. No 
 2. **Driver is not operator.** Address the operator by name; record who answered. A mentor answering for the operator is a finding, not a convenience.
 3a. **Every phase names the stage it earns** (or `none`). A PRD with no `earns_stage` line is a scoping bug; a PRD whose earned stage is not covered by its gate metrics gets a REVISE from the critic's Check 9.
 3. **Every epic has every field** from Step 5. A blank cost, a missing owner, "ongoing" as a date, or an untagged criterion is a scoping bug, not a detail for later. The critic will catch it; fix it first.
-4. **Owners come from the RACI.** If nobody in `raci.md` owns the domain, scoping stops until governance is patched.
+4. **Owners come from the roles doc.** dic mode: the domain's Decides name; raci mode: R or A. If nobody in `raci.md` owns the domain, scoping stops until governance is patched.
 5. **Tiers match the thresholds.** Every epic's tier is checked against `decision-rights.md` for its spend and category.
 6. **Agents score, humans report.** Never tag AUTOMATED what the agent cannot observe; never plan for an agent to confirm a human-witnessed outcome.
 7. **Build epics hand off; they never build.** The plan is an NDLC brief; the work happens in that product's repo under NDLC. No code, no PRs, no tests in the venture repo.

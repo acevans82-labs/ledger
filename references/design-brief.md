@@ -46,6 +46,14 @@ BDLC never duplicates NDLC's git/PR/test machinery. See `references/ndlc-integra
    or rule names in human-facing turns.
 10. **Plain English.** The operator may be a non-engineer and new to business. Every
     skill answers "what does this word mean" from `references/plain-english.md`.
+11. **Reconcile on claim** (owner ruling 2026-08-24). Notion is where operators execute
+    between sessions, so every skill, on claiming a venture, FIRST reads the Notion
+    deltas since the last session (task states, epic states, dates, operator notes),
+    folds them into its picture, and flags anything that looks like a replan trigger (a
+    gate metric moved, a time-box blown, an epic killed by hand) before doing its own
+    work. Notion stays authoritative for state, the repo for content. No standing
+    listener exists or is needed: sessions and routines are the only writers of record,
+    and the watchdog covers the in-between.
 
 ## 3. People and roles (config)
 
@@ -76,9 +84,13 @@ Produced by discovery, patched at closeout, attacked by the critic:
   mentor, weekly), pipeline readout (operator -> mentor, weekly, agent-drafted), investor
   readout (operator -> investor with mentor present, monthly + every phase gate), phase
   gate (all three, per closeout). Missed readouts are flagged by bdlc-reporting.
-- **Roles & Responsibilities** (`docs/governance/raci.md`): RACI per domain (lead gen,
-  partner relationships, property/product ops, finance & books, websites/tech, legal,
-  investor relations, ...). Epic owners come from here; discovery cannot finish without it.
+- **Roles & Decisions** (`docs/governance/raci.md`; the filename never changes): per
+  domain (lead gen, partner relationships, property/product ops, finance & books,
+  websites/tech, legal, investor relations, ...), in the shape `decision_model` in
+  `.bdlc/config.md` picks: a DIC table (Decide / Inform / Consult, the default, for the
+  common case where the doer and the owner are the same person) or a full RACI (real
+  teams only). Mapping and doctrine: `references/governance.md`, "The decision model".
+  Epic owners come from here; discovery cannot finish without it.
 - **Investment Thesis** (`docs/canon/investment-thesis.md`): the proof point, the
   repeatability claim, unit economics, payback per phase, the investor's deal terms
   (loan vs equity, rate, repayment trigger, what happens if Phase 0 fails), what later
@@ -213,6 +225,15 @@ one venture at a time; a venture may have many tracks; a person may be the mente
 several tracks at once, and tracks never pollute each other or the venture. A coaching
 epic never appears in the venture's epic list, burn, or gate metrics.
 
+**Tracks are pairwise, and pairs compose** (owner ruling 2026-08-24). A track is one
+mentor and one mentee; a person may be the mentee in one track and the mentor in
+another, and chains emerge from the pairs with no hierarchy object anywhere. The worked
+chain: Avery mentors Kira on Harbor Lane (attached) while Kira mentors Atlas in a
+standalone track of her own; neither track knows about the other, each keeps its own
+goals, decision log, and graduation report, and nothing rolls up. "The mentee now
+mentors someone" is a legitimate top rung of a track's ladder, and the strongest
+graduation evidence there is.
+
 The critic spars a plan for a person the way it spars a plan for a business: a real date,
 a contingency, who measures (a stopwatch time is agent-observed; "confidence" is reported).
 
@@ -322,7 +343,11 @@ AUTOMATED (agent-observable) or REPORTED (operator reports, mentor reads).
 Runs in-session by default ("spar the Phase 0 PRD") and optionally as a scheduled cloud
 routine. Reviews canon, the investment thesis, each phase PRD, each epic plan. Ruleset in
 `references/critic-ruleset.md`; verdicts APPROVED / REVISE / ESCALATE; cycle cap from
-config; passes appended to the reviewed file; verdicts written for a learner. Checks, in
+config; passes appended to the reviewed file; verdicts written for a learner. On top of
+the ruleset it convenes a panel of persona lenses per document kind (Skeptical Investor,
+The Customer, The Competitor, The Regulator, The CFO, The Operator's Advocate; knob
+`critic_panel` in config; roster and subsets in `references/critic-ruleset.md`): findings
+are voiced as the persona, the checks stay the spine, the verdict stays single. Checks, in
 order: canon change proposed? unconfirmed assumption the plan leans on? untracked pending
 action? every PRD criterion addressed? money (cost, burn, who pays, what if it fails)?
 time (date, critical path, external waits, time-box)? owner and decision tier named?

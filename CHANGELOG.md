@@ -2,6 +2,92 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.6.0 - 2026-08-24 - the first feedback batch: DIC, panel critics, pairwise mentoring, the belongs gate
+
+The first owner feedback batch, from the owner and operator reviewing the diagrams
+together on 2026-08-24. Seven rulings, each cited below.
+
+**Diagram fixes (`references/diagrams.md`).**
+
+- Diagram 2: both mentor-triage states now display "Mentor triage" (same human, two
+  moments; the Mermaid ids stay unique, the labels identical).
+- Diagram 6 and a sweep of every diagram: raw angle-bracket placeholders inside Mermaid
+  labels break the renderer; `<repo>` became "the product repo", and the sweep verified
+  no unescaped `<` remains in any label except `<br/>`.
+- Diagram 8: the gantt rendered scrunched and unreadable. Replaced with a plain markdown
+  month-grid table (weeks as rows, readouts as columns, x marks) plus a one-line
+  flowchart for the cadence. The miss and escalation prose kept.
+- Diagram 13: ANA and The Phoenix Foundation removed (see the ANA correction below);
+  the shared houses shown are Harbor Lane and Project ASS, with the note that one more
+  house appears per shared venture, never sooner.
+- Diagram 14 added: the belongs-in-BDLC gate as a decision tree.
+
+**The decision model knob (owner: a full RACI is overkill when the accountable and the
+responsible person are the same person).** `.bdlc/config.md` gains
+`decision_model: dic | raci`, default dic. DIC = Decide / Inform / Consult: per decision
+area, who Decides, who is Consulted before it goes live, who is Informed after.
+`references/governance.md` gains "The decision model": how the three tiers map onto DIC
+(decide-and-inform = operator Decides + mentor Informed; decide-with-review = mentor
+Consulted with a veto; escalate = mentor + investor Decide) and when to pick raci (only
+when the doer and the owner are different people - real teams). The template
+`templates/canon/raci.md` now offers both shapes (the DIC table as the default, the full
+RACI as the raci-mode variant), retitled "Roles and decisions (DIC or RACI)"; the
+FILENAME stays raci.md so no citation breaks. bdlc-discovery and bdlc-scoping generate
+and patch the doc in the configured shape; the critic's owner check (Check 7) reads
+either shape; diagram 5's caption notes the model is configurable.
+
+**Reconcile on claim (owner confirmed Notion is where operators execute; BDLC must
+always have current intel and detect drift).** New brief principle 11: every skill, on
+claiming a venture, FIRST reads the Notion deltas since the last session (task states,
+epic states, dates, operator notes), folds them into its picture, and flags anything
+that looks like a replan trigger (a gate metric moved, a time-box blown, an epic killed
+by hand) before doing its own work. Notion stays authoritative for state, the repo for
+content; no standing listener is needed because sessions and routines are the only
+writers of record and the watchdog covers the in-between. One consistent "Reconcile on
+claim" paragraph added to bdlc-reporting, bdlc-acceptance, bdlc-scoping, and
+bdlc-closeout; noted in `references/information-architecture.md`.
+
+**The critic persona panel (owner wanted more nuanced parts played; ruling: still only
+three routines - critic, readout, watchdog - but the critic convenes a PANEL of persona
+lenses).** `references/critic-ruleset.md` and the bdlc-critic skill gain the panel:
+Skeptical Investor (returns, opportunity cost), The Customer (would the target customer
+actually choose this), The Competitor (how incumbents eat this), The Regulator (legal
+and compliance exposure), The CFO (cash, burn, fake precision), The Operator's Advocate
+(is the workload humanly doable by the named operator). Each document kind convenes a
+subset (thesis: all six; phase PRD: Investor, CFO, Operator's Advocate, Customer; epic
+plan: Operator's Advocate, CFO, plus type-relevant lenses; canon: Customer, Competitor,
+Regulator). Findings are written AS the persona ("The Competitor says:"), the ruleset
+checks stay the spine, the verdict stays single. `.bdlc/config.md` gains
+`critic_panel: standard | off | custom(<list>)`; diagram 9 gains the panel annotation.
+
+**Multi-tier mentoring (owner asked: Avery mentors Kira AND Kira mentors Atlas?).**
+Ruling: tracks are PAIRWISE and this already composes. A person may be mentee in one
+track and mentor in another; chains emerge from the pairs with no hierarchy object, and
+the tracks stay separate. bdlc-coach and brief section 4e gain the pairwise rule, the
+worked chain (Avery mentors Kira on Harbor Lane; Kira mentors Atlas standalone), and
+the graduation rung "the mentee now mentors someone" as a legitimate top rung of a
+track's ladder. Diagram 12 gains the chain.
+
+**The ANA correction (owner: ANA is a PRODUCT Avery built - an app in NDLC, a proof of
+concept, likely never a business; Reid is a person who works on it with Avery; The Phoenix
+Foundation example was built on the wrong premise).**
+`references/information-architecture.md` and diagram 13 swept: the worked portfolio is
+now Avery, Kira, Sam (personal houses) plus Harbor Lane and Project ASS (shared
+houses). Mission-kind examples elsewhere stay generic (openharbor.example, an IVF
+foundation) without naming partners; the mission kind itself is fully intact.
+
+**The belongs-in-BDLC gate (owner: DeeperCut, ANA, and Inbox-for-Miller are things
+built for himself or a friend, not businesses; they should not be in BDLC unless they
+show a spark he wants to invest in, and then they onboard WITH the proof point).** New
+`references/belongs-in-bdlc.md`: the four-question decision tree (built for yourself or
+a friendly with no intent? NDLC only, stop; does someone else depend on it AND will you
+invest? no means NDLC only or nothing; profit or outcome picks the kind; an existing
+proof point picks the Existing Business route with the proof point riding along), the
+worked examples, and the graduation rule. Wired in: bdlc-discovery runs the gate BEFORE
+Stage 0 and politely declines what fails it ("this is an NDLC project, not a venture");
+`references/ndlc-integration.md` gains "The graduation path: product to venture"; the
+README gains a paragraph; diagram 14 draws the tree.
+
 ## 0.5.0 - 2026-08-23 - the information architecture: houses not rooms, and the repo bridge
 
 **What shipped.**

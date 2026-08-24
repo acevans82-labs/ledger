@@ -48,6 +48,15 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 
 ## Decision tiers (brief section 4; mirrors docs/governance/decision-rights.md)
 
+- decision_model: dic
+  <!-- dic (default) | raci. The shape of docs/governance/raci.md (the filename never
+       changes; the doc is titled "Roles and decisions (DIC or RACI)"). dic = Decide /
+       Inform / Consult: per decision area, one named person Decides, named people are
+       Consulted before it goes live, named people are Informed after. The right shape
+       when the doer and the owner are the same person, which is the common case. raci =
+       the full Responsible / Accountable / Consulted / Informed table; pick it only when
+       the doer and the owner are different people (a real team). Doctrine:
+       references/governance.md, "The decision model". -->
 - tier_decide_and_inform: spend_max=<amount>, categories=<list>
   <!-- operator decides alone, logs it in the decision log, moves on.
        Example: spend_max=250, categories=supplies,software-under-50-per-month,listing-copy -->
@@ -69,6 +78,13 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
   <!-- session (default) | routine. session = "spar the PRD" runs the critic in the open
        thread. routine = the optional scheduled cloud critic (templates/routines/
        routine-critic.md) also sweeps epics in state in-review. Both append to the file. -->
+- critic_panel: standard
+  <!-- standard (default) | off | custom(<comma list of persona names>). The panel of
+       persona lenses the critic convenes on top of its ruleset (references/
+       critic-ruleset.md, "The persona panel"): Skeptical Investor, The Customer, The
+       Competitor, The Regulator, The CFO, The Operator's Advocate. standard convenes
+       the document kind's default subset; off runs the bare ruleset; custom(...) names
+       the exact lenses. The checks stay the spine and the verdict stays single. -->
 
 ## Burn (brief principle 6: money is first-class)
 
