@@ -181,8 +181,21 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 1. Read all canon and governance files and the route.
 2. **Propose a phase decomposition.** Each phase = one funded stage gate = the smallest set of work that produces a gate-metric decision. For every phase: gate metrics (each with source), kill criteria (the result and the by-when), target date, budget, who decides the gate (from decision-rights), and **`earns_stage`**: which maturity stage the phase promotes to at closeout (brief section 4b: Hypothesis, Proof, Repeatable, Scalable, then Investable for a business or Sustainable for a mission, with Endowed as an opt-in sixth rung; `references/kind-profiles.md`) or `none` for a hardening phase. The phase plan opens with a "Stage ladder" block naming the current stage (discovery lands a venture at Hypothesis once a thesis and a proof point exist; before that it is hobby) and the target stage per phase. A phase that claims a stage must have gate metrics covering that stage's "what must be true" (Proof needs a repetition count and a channel metric, not "first customer happy"); the critic's Check 9 REVISEs otherwise. Default mapping for a Fresh Idea: Phase 0 earns Proof, Phase 1 Repeatable, Phase 2 Scalable, Phase 3 Investable (Sustainable for a mission); the operator may stretch one stage across two phases or insert a `none` phase. Route guidance for Phase 0: Fresh Idea proves the first unit; Existing Business makes the existing thing repeatable and measured; Takeover audits and stabilizes; Turnaround stops the bleeding. Iterate with the user until accepted; push back on dependency, money, or time grounds, then defer.
 3. Write `docs/phase-plan.md`.
+3b. **The consultation (optional, but the default).** Before drafting the Phase 0 PRD,
+   run the Board's pre-draft questioning ("run the consultation on phase 0"; skipping
+   is allowed, said out loud). The phase-PRD convening row attends (June (Customer),
+   Marge (CFO), Sterling (Skeptical Investor), Dee (Operator's Advocate); names from
+   the `board:` section of `.bdlc/config.md`, written name plus seat on every mention).
+   Each member, in seat order, asks its questions colloquially; the operator answers
+   freestyle, by name; rounds are unbounded (consult mode: non-binding, not
+   cycle-capped, no state change); each member closes with a WATCHLIST of 2 to 4 items
+   ("official feedback when I see the plan; here is what I am still concerned about and
+   will push on"), signed with the name. Write `docs/phase-0/consultation.md` from
+   `templates/canon/consultation.md`; copy the watchlist into the PRD's header in step
+   4, where every item must be addressed or explicitly flagged why not. The critic's
+   pass 1 starts from this watchlist.
 4. **Generate the Phase 0 PRD** at `docs/phase-0/prd-phase-0.md`: phase summary, the stage the phase earns (`earns_stage: Proof`, or `none`) with the one-line "what must be true" it has to cover, gate metrics and kill criteria copied from the plan, the epic list (type per brief section 7, owner from RACI, decision tier, target date, time-box, done-enough rule, gate contribution), per-epic acceptance criteria each tagged AUTOMATED or REPORTED, budget for the phase, the phase's readout schedule, and a Definition of Done. Apply an aperture rule: as few epics as the gate allows, split only on a genuine seam (different owner, different external wait, different decision tier, independently valuable result).
-5. **Critic spar on the PRD.** Invoke bdlc-critic in-session against the PRD; passes append to the PRD file; same cap and escalation as Stage 2. Lock only on APPROVED. **No question cap** during revisions.
+5. **Critic spar on the PRD (the board review).** Invoke bdlc-critic in-session against the PRD; the Board convenes, pass 1 starts from step 3b's watchlist when it ran, and every later pass opens with the prior-findings disposition ledger (`references/critic-ruleset.md`, "The Board"); passes append to the PRD file; same cap and escalation as Stage 2. Lock only on APPROVED (spoken plainly: the Board approved it). **No question cap** during revisions.
 
 6. **Generate ALL Phase 0 epic prompts** at `docs/phase-0/epic-M/epic-prompt.md`. Every prompt carries every field from brief section 7:
    1. **Role header.** "You are coaching {{operator}} through this epic" (mode `operator-does/agent-coaches`) or "You are drafting this for {{operator}} to approve" (mode `agent-drafts/operator-approves`). Plan only; no outreach, spend, or signature happens at plan time.
@@ -253,7 +266,8 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 - `docs/canon/`: venture, goals, market, offer, economics, operations, legal-regulatory, investment-thesis or impact-thesis per kind (with critic passes), assumptions, kpis
 - `docs/governance/`: decision-rights, operating-rhythm, raci, decision-log (seeded)
 - `docs/phase-plan.md`
-- `docs/phase-0/prd-phase-0.md` (with critic passes)
+- `docs/phase-0/consultation.md` when the consultation ran (the default)
+- `docs/phase-0/prd-phase-0.md` (with the watchlist in its header and critic passes)
 - `docs/phase-0/epic-M/epic-prompt.md` for every Phase 0 epic
 - Notion: Venture, Phases, Epics (Phase 0), Assumptions, Metrics, first Readouts row
 

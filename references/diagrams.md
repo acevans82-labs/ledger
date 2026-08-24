@@ -252,7 +252,7 @@ watchdog routine and shows up in `bdlc-reporting`. Two missed investor readouts 
 
 ```mermaid
 flowchart TD
-    PANEL[/Persona panel per document kind:<br/>Skeptical Investor, The Customer, The Competitor,<br/>The Regulator, The CFO, The Operator's Advocate/] -. voices findings through the checks .-> IN
+    PANEL[/"The Board, convened per document kind:<br/>June (Customer), Marcus (Competitor), Priya (Regulator),<br/>Marge (CFO), Sterling (Skeptical Investor), Dee (Operator's Advocate)"/] -. voices findings through the checks .-> IN
     IN[document: canon / thesis / PRD / epic plan] --> C0{origin check<br/>epic prompt exists and matches?}
     C0 -- no --> ESC
     C0 -- yes --> C1{1 canon change proposed?}
@@ -288,11 +288,13 @@ Smells the critic names by name: fake precision, one-anecdote-as-proof, unresear
 claim, unowned work, dateless epics, "we'll figure out money later", optimism without a
 contingency.
 
-The panel is a set of lenses, not a fourth routine: each document kind convenes a subset
-(the thesis gets all six), findings are written as the persona ("The Competitor says:"),
-the ordered checks stay the spine, and the verdict stays single. Knob:
-`critic_panel: standard | off | custom` in `.bdlc/config.md`; the roster is in
-`references/critic-ruleset.md`, "The persona panel".
+The Board is a set of lenses, not a fourth routine: each document kind convenes a subset
+(the thesis gets all six), findings are written as the member with the name and seat on
+every mention ("Marcus (Competitor) says:") and signed with the name, the ordered checks
+stay the spine, and the verdict stays single ("the Board approved it / sent it back /
+escalated"). Knob: `critic_panel: standard | off | custom` in `.bdlc/config.md`; names
+in config's `board:` section; the roster is in `references/critic-ruleset.md`,
+"The Board".
 
 ## 10. Validation: agents challenge before humans decide
 
@@ -495,28 +497,65 @@ only when it shows a spark someone decides to invest in, and then it onboards WI
 proof point that was the spark, through the Existing Business route. The graduation path:
 `references/ndlc-integration.md`, "The graduation path: product to venture".
 
-## 15. One panel sitting
+## 15. One board review
 
-The critic's persona panel, mechanically: a chain, not a mesh. The convened seats run in
-the fixed outside-in order, each reading the document plus every finding before it, a
-synthesizer merges, the ruleset checks decide, one verdict comes out. The whole sitting
-is one critic pass. Full doctrine: `references/critic-ruleset.md`, "The persona panel".
+The Board, mechanically: a chain, not a mesh. The convened members sit in the fixed
+outside-in order, each reading the document plus every finding before it, a synthesizer
+merges, the ruleset checks decide, one verdict comes out. On every pass after the first
+the review OPENS with the prior-findings disposition ledger, and on pass 1 each member
+starts from its own consultation watchlist. The whole review is one critic pass. Full
+doctrine: `references/critic-ruleset.md`, "The Board". (Earlier releases called this a
+panel sitting.)
 
 ```mermaid
 sequenceDiagram
     participant A as Planner (author of the doc)
-    participant P as Panel chain (seats in fixed order)
+    participant P as Board chain (seats in fixed order)
     participant S as Synthesizer
     participant R as Ruleset checks
     participant M as Mentor
 
     A->>P: submits the document
-    Note over P: seat 1 The Customer reads the doc, writes findings.<br/>seat 2 The Competitor reads doc + seat 1's findings.<br/>seat 3 The Regulator, seat 4 The CFO, seat 5 The Skeptical Investor,<br/>seat 6 The Operator's Advocate, always last - each seat reads<br/>the doc plus the accumulated pile and passes it forward.<br/>No seat invokes another. No loops among seats.
+    Note over P: FIRST, the ledger. Pass 2+ opens with the Prior findings<br/>disposition table - each member dispositions ITS OWN prior findings<br/>and watchlist items in voice, resolved / partial / unaddressed /<br/>overruled-standing, crediting what was fixed, before anything new.<br/>Pass 1 starts from the consultation watchlist instead - each member<br/>checks its own items were addressed in the draft or flagged.
+    Note over P: THEN the chain. Seat 1 June (Customer) reads the doc, writes findings.<br/>Seat 2 Marcus (Competitor) reads doc + seat 1's findings.<br/>Seat 3 Priya (Regulator), seat 4 Marge (CFO), seat 5 Sterling<br/>(Skeptical Investor), seat 6 Dee (Operator's Advocate), always last -<br/>each seat reads the doc plus the accumulated pile and passes it<br/>forward. No seat invokes another. No loops among seats.
     P->>S: the accumulated findings
     S->>R: deduped and merged findings
     Note over R: the ordered checks run over the merged set.<br/>The checks stay the spine - one verdict, never a vote.
-    R-->>A: REVISE - back to the planner, who revises and resubmits
-    R-->>A: APPROVED - the document proceeds
-    R-->>M: ESCALATE - the mentor triages
-    Note over A,M: the whole sitting is ONE critic pass.<br/>cycle_cap (default 6) bounds the passes, so the worst case is<br/>cycle_cap sittings on one document, then a human. No separate panel limit.
+    R-->>A: REVISE - the Board sent it back, the planner revises and resubmits
+    R-->>A: APPROVED - the Board approved it, the document proceeds
+    R-->>M: ESCALATE - the Board escalated, the mentor triages
+    Note over A,M: the whole review is ONE critic pass.<br/>cycle_cap (default 6) bounds the passes, so the worst case is<br/>cycle_cap board reviews on one document, then a human. No separate Board limit.
+```
+
+## 16. A concern's life
+
+One concern, followed from the first question to its final rest: nothing a board member
+raises can be lost. It is answered in the draft, resolved in review, or overruled by a
+human WITH a revisit trigger - and every trigger is heard at a closeout docket, where the
+overrule is re-affirmed (new trigger) or conceded (the concern reopens into the next
+phase's planning). Doctrine: `references/critic-ruleset.md`, "The Board";
+bdlc-closeout, "The overrule docket".
+
+```mermaid
+flowchart TD
+    Q[consultation question<br/>a board member asks, the humans answer freestyle] --> W[watchlist item<br/>2 to 4 per member, signed by name:<br/>what I will push on when I see the plan]
+    W --> D{addressed in the draft?}
+    D -- yes, in the plan --> OK1[carried in the draft's header as addressed]
+    D -- no, with a stated reason --> FL[flagged in the header: why not]
+    D -- neither --> F
+    OK1 --> P1[board review pass 1<br/>the member checks its own items first]
+    FL --> P1
+    P1 -- the answer holds --> RES[resolved]
+    P1 -- the answer does not hold --> F[pass 1 finding, in voice, signed]
+    F --> LOOP{revisions and later passes<br/>ledger: resolved, partial, unaddressed}
+    LOOP -- fixed --> RES
+    LOOP -- human overrules<br/>mentor or investor tier, logged --> OV[overruled-standing<br/>ALWAYS with a revisit trigger:<br/>next closeout, a date, or a metric]
+    OV -- trigger arrives --> DK[overrule docket at closeout<br/>the member re-raises once, with new evidence]
+    DK -- re-affirmed --> OV2[stands, with a NEW trigger, logged]
+    OV2 -- next trigger arrives --> DK
+    DK -- conceded --> RE[finding reopens into the<br/>next phase's planning]
+    RES --> END([at rest, on the record])
+    RE --> END
+    style OV fill:#fde68a,stroke:#b45309
+    style DK fill:#bfdbfe,stroke:#1d4ed8
 ```

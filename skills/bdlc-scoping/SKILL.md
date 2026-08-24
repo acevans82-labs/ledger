@@ -1,6 +1,6 @@
 ---
 name: bdlc-scoping
-description: Scope a non-zero Phase of a BDLC venture (Phase 1, Phase 2, ...) and patch mid-phase gaps. Preflights bdlc-doctor, reads the prior phase's closeout look-forward, canon, and the phase plan, runs a gap-closure interview with the operator, writes the Phase PRD (gate metrics with sources, kill criteria, budget, target dates, typed epics with owners from the RACI, decision tiers, time-boxes, done-enough rules, gate contributions, what-the-operator-learns, mode, and the dependency / critical path), generates and self-checks every epic prompt (Build epics produce an NDLC brief, never code), runs the mandatory bdlc-critic spar on the PRD until APPROVED, syncs Phase, Epics, Metrics, and Assumptions to Notion, and kicks off the first epic(s). Use when the user says "plan phase N", "scope phase N", "start phase N", "set up phase N", "scope the next phase", "write the PRD for phase N", "create epics for phase N", or wants to define the work of an upcoming phase after the prior phase's closeout. Also handles mid-phase gaps: "add an epic to phase N", "we found a gap in phase N", "phase N is missing something", "patch phase N with a new epic", "we need one more epic before phase N is done". Phase 0 is bdlc-discovery's job.
+description: Scope a non-zero Phase of a BDLC venture (Phase 1, Phase 2, ...) and patch mid-phase gaps. Preflights bdlc-doctor, reads the prior phase's closeout look-forward, canon, and the phase plan, runs a gap-closure interview with the operator, writes the Phase PRD (gate metrics with sources, kill criteria, budget, target dates, typed epics with owners from the RACI, decision tiers, time-boxes, done-enough rules, gate contributions, what-the-operator-learns, mode, and the dependency / critical path), generates and self-checks every epic prompt (Build epics produce an NDLC brief, never code), runs the consultation (the Board's pre-draft questioning; optional but the default, "run the consultation on phase N") before drafting and the mandatory bdlc-critic board review on the PRD until APPROVED, syncs Phase, Epics, Metrics, and Assumptions to Notion, and kicks off the first epic(s). Use when the user says "plan phase N", "scope phase N", "start phase N", "set up phase N", "scope the next phase", "write the PRD for phase N", "create epics for phase N", or wants to define the work of an upcoming phase after the prior phase's closeout. Also trigger on "run the consultation on phase N" or "run the consultation on epic N.M" (the pre-draft Board consultation this skill hosts). Also handles mid-phase gaps: "add an epic to phase N", "we found a gap in phase N", "phase N is missing something", "patch phase N with a new epic", "we need one more epic before phase N is done". Phase 0 is bdlc-discovery's job.
 ---
 
 # BDLC-Scoping Skill
@@ -68,7 +68,40 @@ On claiming the venture, before any step below, read the Notion deltas since the
 
 8. **Canon patches are allowed here.** If scoping reveals a needed change to the offer, pricing, a RACI owner, or a tier threshold, patch the canon or governance file directly and record the change in `docs/governance/decision-log.md` with its tier. Keep patches lean: current truth only, no history in canon; the reasoning lives in the PRD and the decision log. The critic's Check 1 (a canon change proposed inside a PRD escalates) exists to catch changes that were NOT made this way.
 
-9. **Write the Phase PRD** to `docs/phase-N/prd-phase-N.md`. Lead with the plain-English phase overview. Then: who answered; the stage line (`earns_stage: {{stage | none}}`, the current stage, and the "what must be true" the gate metrics cover; mandatory, `none` is a valid answer); gate metrics with sources (agent-observed | operator-reported) and targets; kill criteria with the judgement date and who judges (the investor, per brief principle 5); budget, burn, runway after the phase; target dates; the epic table with every field from Step 5; the dependency and critical path section; the assumptions this phase tests; the readouts from `operating-rhythm.md` that fall inside the phase and their dates; out of scope; the graduation candidates (with-review decisions that could become decide-and-inform by closeout); "Why these epics."
+### Step 8b: The consultation (optional, but the default)
+
+Before drafting the PRD, run THE CONSULTATION: the Board's pre-draft questioning phase
+("run the consultation on phase N"; skipping is allowed but skipping is the exception,
+and the skip is said out loud). The convening matrix (`references/critic-ruleset.md`,
+"The Board") decides who attends; for a phase PRD that is June (Customer), Marge (CFO),
+Sterling (Skeptical Investor), and Dee (Operator's Advocate), names per the `board:`
+section of `.bdlc/config.md`, written name plus seat on every mention.
+
+Mechanics:
+
+1. Each attending board member, in seat order, asks its questions colloquially, in
+   voice: what it would need to believe before this phase's plan could survive its
+   review. The humans (operator and driver, addressed by name) answer freestyle.
+2. Rounds are unbounded. This is consult mode: non-binding, not cycle-capped, no
+   verdict, no state change. Members may follow up on each other's ground, in seat
+   order per round.
+3. Each member closes with a **WATCHLIST** of 2 to 4 items, in voice: "You will get my
+   official feedback when I see the plan; here is what I am still concerned about and
+   will push on." Signed with the name.
+
+Output: write `docs/phase-N/consultation.md` from `templates/canon/consultation.md`
+(attendees, a summary of the exchange, the per-member watchlist), and copy the
+watchlist section into the draft PRD's header when Step 9 writes it. The drafter must
+address every watchlist item in the PRD or explicitly flag, in the header, why not.
+Board review pass 1 then STARTS from the watchlist: each member checks its own items
+first, then reads with new eyes; an item neither addressed nor flagged is a pass 1
+finding.
+
+The same step runs at epic scale ("run the consultation on epic N.M") before an epic
+plan is drafted, with the epic-plan convening row deciding attendance and the output at
+`docs/phase-N/epic-M/consultation.md`, watchlist copied into the plan's header.
+
+9. **Write the Phase PRD** to `docs/phase-N/prd-phase-N.md`. Lead with the plain-English phase overview. Then: who answered; the consultation watchlist copied from `docs/phase-N/consultation.md` when Step 8b ran, each item marked addressed (where) or flagged (why not); the stage line (`earns_stage: {{stage | none}}`, the current stage, and the "what must be true" the gate metrics cover; mandatory, `none` is a valid answer); gate metrics with sources (agent-observed | operator-reported) and targets; kill criteria with the judgement date and who judges (the investor, per brief principle 5); budget, burn, runway after the phase; target dates; the epic table with every field from Step 5; the dependency and critical path section; the assumptions this phase tests; the readouts from `operating-rhythm.md` that fall inside the phase and their dates; out of scope; the graduation candidates (with-review decisions that could become decide-and-inform by closeout); "Why these epics."
 
 ### Step 10: Generate the epic prompt for EVERY epic
 
@@ -102,9 +135,9 @@ Write `docs/phase-N/epic-M/epic-prompt.md` for each epic. The audience is whoeve
 
 Before the spar, the Notion sync, or any kickoff, verify for EACH prompt: every PRD acceptance criterion for this epic is present with its tag; owner, tier, cost, dates, time-box, done-enough rule, and learning line match the PRD exactly; no silent scope expansion; the reading list includes the PRD path; Build epics carry the full NDLC brief skeleton; the scope guardrail is verbatim. Fix and re-check until every prompt passes. This is the gate; there is no separate human review of prompts.
 
-### Step 11: The mandatory critic spar
+### Step 11: The mandatory critic spar (the board review)
 
-Invoke bdlc-critic on `docs/phase-N/prd-phase-N.md` (document kind `phase-prd`). The critic appends `## Critic Pass N` to the PRD and returns a verdict:
+Invoke bdlc-critic on `docs/phase-N/prd-phase-N.md` (document kind `phase-prd`). The critic convenes the Board; pass 1 starts from the consultation's watchlist when Step 8b ran, and every later pass opens with the prior-findings disposition ledger (`references/critic-ruleset.md`, "The Board"). The critic appends `## Critic Pass N` to the PRD and returns a verdict (spoken plainly: the Board approved it, sent it back, or escalated):
 
 - **REVISE:** revise the PRD with the operator and mentor, addressing every numbered finding; regenerate and re-self-check any prompt the revision touched; invoke the critic again. The cycle is counted from the file.
 - **APPROVED:** continue to Step 12.
@@ -132,7 +165,8 @@ Read each record back after writing. Never report a sync you did not verify. No 
 
 ## Output
 
-- `docs/phase-N/prd-phase-N.md` with at least one `## Critic Pass` and a final VERDICT: APPROVED
+- `docs/phase-N/consultation.md` when the consultation ran (the default), per-member watchlists signed by name
+- `docs/phase-N/prd-phase-N.md` with the watchlist in its header (each item addressed or flagged), at least one `## Critic Pass`, and a final VERDICT: APPROVED
 - `docs/phase-N/epic-M/epic-prompt.md` for every epic, self-checked
 - Canon or governance patches, if any, with decision-log entries
 - `docs/canon/assumptions.md` updated with every assumption this phase tests

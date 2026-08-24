@@ -1,6 +1,6 @@
 ---
 name: bdlc-closeout
-description: The phase gate for a BDLC venture. Confirms every epic in the phase is accepted, parked, or killed; computes every gate metric against its target with its source (agent-observed or operator-reported); runs the kill-criteria check; drafts the investor brief via bdlc-readout; runs the go/no-go with the three gates (operator, mentor, investor - buttons in session, one per person, recorded in the decision log at the escalate tier); drafts canon and governance patches for human review (canon is read-only otherwise); runs the decision-rights graduation review (what moves from decide-with-review to decide-and-inform); writes docs/phase-N/closeout.md; runs the look-back/look-forward that feeds the next phase's scoping; flips the Notion phase to closed and the next phase to scoped. Use when the user says "close out phase N", "phase gate", "run the gate for phase N", "finish phase N", "wrap up phase N", "phase N is done", "are we through the gate", "go/no-go on phase N", or when every epic in a phase has left the active states.
+description: The phase gate for a BDLC venture. Confirms every epic in the phase is accepted, parked, or killed; computes every gate metric against its target with its source (agent-observed or operator-reported); runs the kill-criteria check; drafts the investor brief via bdlc-readout; runs the go/no-go with the three gates (operator, mentor, investor - buttons in session, one per person, recorded in the decision log at the escalate tier); runs the overrule docket (every overruled board finding whose revisit trigger has arrived comes back once for re-affirm or concede); drafts canon and governance patches for human review (canon is read-only otherwise); runs the decision-rights graduation review (what moves from decide-with-review to decide-and-inform); writes docs/phase-N/closeout.md; runs the look-back/look-forward that feeds the next phase's scoping; flips the Notion phase to closed and the next phase to scoped. Use when the user says "close out phase N", "phase gate", "run the gate for phase N", "finish phase N", "wrap up phase N", "phase N is done", "are we through the gate", "go/no-go on phase N", or when every epic in a phase has left the active states.
 ---
 
 # BDLC-Closeout Skill
@@ -84,6 +84,41 @@ Then ask for one of three, with buttons:
 
 Record the decision in `docs/governance/decision-log.md` and Notion Decisions as its own entry ("Phase N stage decision", tier `escalate`, who decided, promote/hold/demote, from and to stage, the evidence line), write it to the closeout document's "Stage decision" section, and set Notion `Ventures.stage` (and `Stage earned at`) plus `Phases.Stage decision`. Read both back. A stage is never changed anywhere else in BDLC.
 
+### Step 4c: The overrule docket
+
+Overrules sunset; this step is where they resurface (owner ruling 2026-08-24, third
+feedback sitting: never buried forever). An overrule is a human decision (mentor or
+investor tier) to proceed despite a board member's standing finding, logged in
+`docs/governance/decision-log.md` with a revisit trigger: the next phase closeout by
+default, or an explicit date or metric condition ("when 3 months of occupancy data
+exists").
+
+1. Sweep the decision log for every overrule whose revisit trigger has arrived: the
+   default trigger arrives at THIS closeout; a date trigger arrives when the date has
+   passed; a metric trigger arrives when the condition reads true from its source
+   (agent-observed where it can be, operator-reported otherwise, source stated).
+2. Each arrived overrule comes back exactly once. The board member who owned the
+   finding re-raises it IN VOICE, name plus seat on every mention ("Sterling
+   (Skeptical Investor) says: I was overruled on the payback gate in June. Three months
+   later the occupancy data says..."), with any new evidence from this phase's gate
+   metrics, acceptance records, and the assumptions register. New evidence is quoted
+   with its source; no new evidence is said plainly too.
+3. The human who holds the tier answers, per overrule, with buttons:
+   - **RE-AFFIRM**: the overrule stands, with a NEW revisit trigger (never "forever";
+     default the next closeout), logged as a fresh decision-log entry citing the old one.
+   - **CONCEDE**: the member was right. The finding reopens into the next phase's
+     planning: it is handed to bdlc-scoping as a named input (and to bdlc-replan if it
+     invalidates the roadmap), logged, and its assumption rows updated.
+4. Write the docket's outcomes to the closeout document's "Overrule docket" section:
+   each overrule, the member (name plus seat), the re-raise summary, the decision, the
+   new trigger or the reopened destination. Overrules whose triggers have NOT arrived
+   are listed in one line each as standing, with their triggers, so nothing is
+   invisible.
+
+An empty docket is stated as empty. This step never re-litigates an overrule whose
+trigger has not arrived and never lets a member re-raise the same overrule twice in one
+docket.
+
 ### Step 5: Canon and governance patches (human-reviewed)
 
 Canon is read-only everywhere else in BDLC; here it is patched, surgically, with the human's click on each patch.
@@ -131,6 +166,9 @@ Operator / Mentor / Investor - each vote, conditions, date. Decision-log pointer
 ## Stage decision
 earns_stage declared / stage before / promote, hold, or demote / gate evidence for the stage's "what must be true" / confirmed by (investor's button for Scalable and Investable) / stage after. Decision-log pointer.
 
+## Overrule docket
+Each arrived overrule: the finding, the member (name plus seat), the in-voice re-raise, re-affirmed (new revisit trigger) or conceded (reopened into phase N+1 planning). Standing overrules listed with their triggers. "None" when empty.
+
 ## Canon and governance patches applied
 ## Decision-rights graduation
 ## What the operator learned (rolled up from every epic's "what the operator learns here")
@@ -146,7 +184,7 @@ Walk three questions with the operator and mentor, grounded in the artifacts:
 2. **Do the goals still hold?** Reread `docs/canon/goals.md` by horizon and the investment thesis against what the phase measured. Name any goal weakened, strengthened, or obsolete.
 3. **Do the remaining phases and their gate metrics still make sense, in content and order?** Phase N+1 epic by epic; later phases in outline.
 
-Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of proposed changes handed to bdlc-replan with the why (closeout never edits the roadmap itself). Either way the section is written into the closeout doc; it is a declared input to bdlc-scoping for phase N+1.
+Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of proposed changes handed to bdlc-replan with the why (closeout never edits the roadmap itself). Conceded overrules from the docket (Step 4c) ride along as named inputs to the next phase's scoping. Either way the section is written into the closeout doc; it is a declared input to bdlc-scoping for phase N+1.
 
 ### Step 9: Notion and handoff
 
@@ -164,6 +202,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 3. **Canon patches are human-reviewed and surgical.** Drafting is the skill's; accepting is the mentor's (investor for thesis and deal terms). Never rewrite a canon file.
 4. **Gate metrics change only at the investor's tier**, and only through bdlc-replan. This skill reports them as written.
 5. **Graduation review is mandatory**, even when nothing graduates, and it writes to every attached coaching track.
+5a. **The overrule docket is mandatory**, even when empty. Every arrived revisit trigger is heard once, in the member's voice; every re-affirm carries a new trigger; every concession reopens the finding into the next phase's planning. No overrule is ever buried by silence.
 6. **Look-back/look-forward is mandatory**, even when the roadmap holds. Roadmap edits go through bdlc-replan only.
 7. **Notion is written by the session, never hand-edited.** State flips and pointers here; content in the repo. No Notion: repo-only with a loud warning, and the vote still happens in session.
 8. **Plain English.** Gate metric, kill criterion, burn, runway, tier, graduation: defined from `references/plain-english.md` on first use and whenever asked.
@@ -177,6 +216,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 - Phase-gate readout and investor brief via bdlc-readout (`docs/readouts/`)
 - Three recorded votes in `docs/governance/decision-log.md` and Notion Decisions
 - The stage decision (promote / hold / demote) in the decision log, the closeout doc, and Notion `Ventures.stage`
+- The overrule docket outcomes in the decision log and the closeout doc (re-affirms with new triggers; concessions handed to bdlc-scoping or bdlc-replan)
 - Accepted canon and governance patches, with assumption status mirrored to Notion
 - `docs/governance/decision-rights.md` graduation patches and the progress bar
 - For each attached coaching track: `docs/tracks/<slug>/graduation/YYYY-MM-DD.md`, `docs/tracks/<slug>/phase-N/closeout.md`, and the Coaching Tracks row updated

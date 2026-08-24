@@ -174,15 +174,89 @@ are six kinds: Build (software, handed to NDLC), Outreach (partners and sales), 
 
 ## A critic pass
 
-The agent reading your plan as a skeptical investor would, in a fixed order: did you change
+The agent reading your plan the way a tough board would, in a fixed order: did you change
 canon without saying so, are you betting on something unproven, is there a task nobody
 owns, did you cover what the PRD asked, what does it cost, when is it done, who owns it,
 can anyone actually measure it, what makes you stop, what do you learn. It writes its
 findings at the bottom of your plan under a heading "Critic Pass 1" (then 2, then 3). The
-verdict is APPROVED (go), REVISE (fix the numbered items and re-spar), or ESCALATE (a human
-has to decide something first). After six passes it stops and asks a human.
+verdict is APPROVED (the Board approved it), REVISE (the Board sent it back: fix the
+numbered items and re-spar), or ESCALATE (the Board escalated: a human has to decide
+something first). After six passes it stops and asks a human.
 
-"Spar" is the word for asking for a pass: "spar the Phase 0 PRD."
+"Spar" is the word for asking for a pass: "spar the Phase 0 PRD." One critic pass and one
+board review are the same event.
+
+## The Board
+
+The six named reviewers who attack your plans, each from one angle: June (Customer) asks
+whether anyone would actually buy it, Marcus (Competitor) asks who eats it, Priya
+(Regulator) asks whether it is legal, Marge (CFO) asks what it costs, Sterling (Skeptical
+Investor) asks why this and not something better, and Dee (Operator's Advocate) asks
+whether you can humanly do the work. They are played by the agent, not people; the three
+humans (operator, mentor, investor) stay the only deciders. You can rename all six at
+setup ("name your board"). A board member is always written as the name with the seat in
+parentheses, every time: "Marge (CFO)".
+
+## The consultation
+
+The Board's questioning session BEFORE a plan is drafted: "run the consultation on phase
+1". Each attending member asks what it would need to believe, you answer freestyle, for
+as long as it takes (no cap, no verdict, nothing binding). Each member closes with a
+watchlist: the 2 to 4 things it is still worried about and will push on when it sees the
+plan. The exchange and the watchlists are written to the phase's consultation.md, and the
+plan you then draft must answer every watchlist item or say why not.
+
+## A board review
+
+The formal sitting where the Board reads a finished draft and the critic issues one
+verdict: the Board approved it, sent it back, or escalated. One board review is one
+critic pass; the checks stay the spine and the Board never votes. (Earlier BDLC releases
+called this a "panel sitting"; same thing, renamed.)
+
+## A watchlist
+
+A board member's short list, 2 to 4 items, left at the end of a consultation: "official
+feedback when I see the plan; here is what I am still concerned about and will push on."
+The draft must address each item or flag why not, and that member checks its own
+watchlist first at the first board review.
+
+## A disposition
+
+What happened to a previous finding, stated before any new complaint is allowed. Every
+board review after the first opens with a table of the prior findings and their fates:
+resolved (fixed), partial (moved, not finished), unaddressed (nothing changed), or
+overruled-standing (a human overruled it and the revisit has not come due). Each member
+reports on its own findings, in its own voice, and says so when you did the work: credit
+is part of the record.
+
+## An overrule
+
+A human's decision to proceed despite a board member's standing finding. Only the mentor
+or investor tier can make one, it goes in the decision log, and it always carries a
+revisit trigger, because no overrule is permanent by silence. Until the revisit arrives,
+the member notes it and moves on; nobody re-argues a standing overrule.
+
+## A revisit trigger
+
+The condition that brings an overrule back for one more hearing: the next phase closeout
+(the default), a date, or a metric ("when 3 months of occupancy data exists"). At the
+closeout's overrule docket, the member re-raises the finding once, with any new evidence,
+and the human either re-affirms (with a new trigger) or concedes (the finding reopens
+into the next phase's planning).
+
+## Consult mode
+
+Talking to a board member outside any review, any time: "talk to the CFO", "ask Marge
+about pricing", "@Sterling would you fund this". Free-form, as many rounds as you want,
+and non-binding: nothing is appended to any plan, no state changes, no cycle is used. An
+optional note is written only if you ask for one. Only a minuted board review moves
+state.
+
+## @name
+
+The shortcut for consult mode: @ plus a board member's configured name, anywhere in a
+session. "@Dee does this week survive contact with the calendar" summons Dee (Operator's
+Advocate) in consult mode. The names come from the board section of the venture's config.
 
 ## A gate metric
 
@@ -363,7 +437,9 @@ no phase machinery.
 | Start a venture | "start bdlc" or "new venture" |
 | Run the interview | "begin business discovery" |
 | Pull in old files | "run intake" |
-| Get a critic pass | "spar the Phase 0 PRD" or "critique the thesis" |
+| Get a critic pass | "spar the Phase 0 PRD", "critique the thesis", or "run the board review" |
+| Question the Board before drafting | "run the consultation on phase 1" |
+| Talk to one board member, no strings | "@Marge is this budget real" or "talk to the CFO" |
 | Plan the next phase | "plan phase 1" |
 | Close an epic | "accept epic 0.3" |
 | Get a report drafted | "draft the investor readout" |

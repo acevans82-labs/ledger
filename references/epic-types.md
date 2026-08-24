@@ -74,7 +74,7 @@ Software. The epic does not build anything; it hands a brief to NDLC.
 - **Websites and apps get a design lane first** (owner ruling 2026-08-24): the epic
   produces a BRD from `templates/canon/brd.md` (audience, brand voice, conversion goals,
   content inventory, the owned domain, budget, target date), critic-sparred as business
-  questions (panel: The Customer, The CFO, The Operator's Advocate); Claude Design then
+  questions (Board: the Customer, CFO, and Operator's Advocate seats); Claude Design then
   produces the design system as its own artifact; a human picks the direction (HUMAN
   REVIEW with its own acceptance line, "we picked direction B" - taste is never a critic
   verdict); and the NDLC brief carries BOTH the BRD and the chosen design system, which

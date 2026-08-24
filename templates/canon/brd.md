@@ -3,8 +3,8 @@
 <!-- templates/canon/brd.md. The business requirements document for a website or app
 Build epic (references/ndlc-integration.md, "The design flow: BRD, design system, then
 NDLC"). Lands at docs/phase-N/epic-M/brd.md beside the epic prompt. Every line is a
-BUSINESS claim and is critic-sparred as one (panel: The Customer, The CFO, The
-Operator's Advocate). The design direction is chosen by a human at the acceptance line
+BUSINESS claim and is critic-sparred as one (Board: the Customer, CFO, and
+Operator's Advocate seats). The design direction is chosen by a human at the acceptance line
 below, never by the critic. -->
 
 - Status: {{draft | sparred | direction-chosen | handed-to-ndlc}}

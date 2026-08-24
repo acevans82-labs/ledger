@@ -126,6 +126,7 @@ Ask only what the template cannot default. Buttons wherever a default exists.
 - **People and roles:** operator, mentor, investor, each a name and a Notion user if resolvable via `notion-get-users`. One person may hold several; say so in the file. Three names are required; setup does not finish with a blank role.
 - **Decision-tier thresholds:** spend ceilings for `decide-and-inform` (default $250), `decide-with-review` (default $2,500), `escalate` (above, plus any signature, any new partner, any capital). Categories per tier from the template; the operator can adjust at discovery.
 - **Cycle cap:** critic passes before escalation (default 6).
+- **Name your board:** the six board members' display names for the `board:` section (skippable; the shipped defaults stand: June (Customer), Marcus (Competitor), Priya (Regulator), Marge (CFO), Sterling (Skeptical Investor), Dee (Operator's Advocate)). One button per seat with the default pre-filled, or one "keep the defaults" button. Names are how the Board is addressed everywhere, including @<name> consult summons.
 - **Auto-kickoff:** discovery and scoping start the first epic themselves (default on).
 - **Operator hourly rate for burn:** a real number, or "not tracked" (written explicitly; never defaulted to a guess).
 - **Notion mode:** two or more people in People forces `notion_mode: bridge` (the venture gets its own workspace, reached through the repo bridge); a solo founder defaults to `connector` (the venture lives in their personal workspace) with a button to choose bridge anyway. Bridge mode also asks `workspace_name` (default: the display name) and derives `integration_env_var` (`NOTION_TOKEN_<SLUG>`).
@@ -158,6 +159,15 @@ escalate: above, plus any signature, new partner, or capital
 cycle_cap: 6
 auto_kickoff: on
 operator_hourly_rate: 45   # or "not tracked"
+
+## Board
+board:
+  Customer: June
+  Competitor: Marcus
+  Regulator: Priya
+  CFO: Marge
+  Skeptical Investor: Sterling
+  Operator's Advocate: Dee
 
 ## Connected systems
 notion: connected

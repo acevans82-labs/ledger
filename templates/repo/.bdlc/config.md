@@ -79,12 +79,31 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        thread. routine = the optional scheduled cloud critic (templates/routines/
        routine-critic.md) also sweeps epics in state in-review. Both append to the file. -->
 - critic_panel: standard
-  <!-- standard (default) | off | custom(<comma list of persona names>). The panel of
-       persona lenses the critic convenes on top of its ruleset (references/
-       critic-ruleset.md, "The persona panel"): Skeptical Investor, The Customer, The
-       Competitor, The Regulator, The CFO, The Operator's Advocate. standard convenes
-       the document kind's default subset; off runs the bare ruleset; custom(...) names
-       the exact lenses. The checks stay the spine and the verdict stays single. -->
+  <!-- standard (default) | off | custom(<comma list of seat names>). Which Board seats
+       the critic convenes for a board review on top of its ruleset (references/
+       critic-ruleset.md, "The Board"): Customer, Competitor, Regulator, CFO, Skeptical
+       Investor, Operator's Advocate. standard convenes the document kind's default
+       subset; off runs the bare ruleset; custom(...) names the exact seats. The checks
+       stay the spine and the verdict stays single. ("persona" survives as the technical
+       term in internals; the humans meet "the Board".) -->
+
+## Board (display names for the six seats)
+
+- board:
+  - Customer: June
+  - Competitor: Marcus
+  - Regulator: Priya
+  - CFO: Marge
+  - Skeptical Investor: Sterling
+  - Operator's Advocate: Dee
+  <!-- The six board members' display names. bdlc-setup's interview asks "name your
+       board" (skippable; these shipped defaults stand). Every skill that voices a
+       member writes the name with the seat in parentheses on EVERY mention (owner
+       ruling 2026-08-24, matching references/cite-and-define.md's every-mention rule):
+       "Marge (CFO)", never bare "Marge" and never a bare seat title once a name exists.
+       Findings sign with the name. Saying @<name> in any session ("@Marge does this
+       budget hold") summons that member in consult mode: free-form, non-binding, no
+       state change (references/critic-ruleset.md, "Consult mode"). -->
 
 ## Burn (brief principle 6: money is first-class)
 

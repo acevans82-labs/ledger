@@ -2,6 +2,87 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.8.0 - 2026-08-24 - the consultation, the Board, and sunset overrules
+
+The third feedback sitting, same day as the first two: owner rulings 2026-08-24, cited
+per item below. The theme: the persona group became a named Board with a life before,
+during, and after every review, and no concern it raises can ever be buried.
+
+**Vocabulary (owner ruling 2026-08-24, third sitting: consultation naming).** The
+pre-plan questioning phase is THE CONSULTATION; the formal adversarial sitting is THE
+BOARD REVIEW (the persona group is "the Board", its members "board members"; "persona"
+survives only as the technical term in internals such as the `critic_panel` knob).
+Verdicts are spoken plainly: "the Board approved it / sent it back / escalated". Swept
+through `references/critic-ruleset.md`, bdlc-critic, `references/plain-english.md`
+(which carries the one line noting the old "panel sitting" name), and the diagram
+captions.
+
+**The consultation (same ruling).** New optional-but-default step before drafting a PRD
+or epic plan, in bdlc-scoping (Step 8b, "run the consultation on phase N" or epic N.M)
+and bdlc-discovery Stage 3 (Phase 0). The convening matrix decides who attends; each
+board member, in seat order, asks its questions colloquially; the humans answer
+freestyle in unbounded rounds (consult mode: non-binding, not cycle-capped); each
+member closes with a WATCHLIST of 2 to 4 items ("official feedback when I see the plan;
+here is what I am still concerned about and will push on"). Output:
+`docs/phase-N/consultation.md` (new template `templates/canon/consultation.md`) plus
+the watchlist copied into the draft's header, where the drafter must address every item
+or explicitly flag why not. Board review pass 1 STARTS from the watchlist: each member
+checks its own items first, then reads with new eyes.
+
+**Disposition ledger and voice continuity (owner ruling 2026-08-24, third sitting:
+voice continuity across passes).** Every board review after the first opens with a
+Prior findings disposition table (finding id, member, disposition: resolved | partial |
+unaddressed | overruled-standing). Each member dispositions ITS OWN prior findings and
+watchlist items IN VOICE before raising anything new, and explicitly acknowledges what
+was addressed ("You followed up on my concern about N - this looks solid now, good
+work") as well as what was not; fresh eyes for new problems; no re-litigating a
+standing overrule. In `references/critic-ruleset.md` and bdlc-critic, including the
+pass output format.
+
+**Sunset overrules (owner ruling 2026-08-24, third sitting: overrules must resurface,
+never buried forever).** An overrule is a human decision at the mentor or investor
+tier, logged in the decision log, and EVERY overrule carries a revisit trigger: the
+next phase closeout by default, or an explicit date or metric condition ("when 3 months
+of occupancy data exists"). bdlc-closeout gained the OVERRULE DOCKET step (4c, after
+the stage decision): each overrule whose revisit has arrived comes back exactly once,
+the member re-raises it in voice with any new evidence, and the human re-affirms (new
+trigger, logged) or concedes (the finding reopens into the next phase's planning,
+handed to bdlc-scoping or bdlc-replan). Standing overrules are listed with their
+triggers so nothing is invisible; an empty docket is stated as empty.
+
+**Named board members and @name (owner ruling 2026-08-24, third sitting: named members
+with @name summons).** `templates/repo/.bdlc/config.md` gained a `board:` section
+mapping the six seats to display names, shipped defaults June (Customer), Marcus
+(Competitor), Priya (Regulator), Marge (CFO), Sterling (Skeptical Investor), Dee
+(Operator's Advocate); bdlc-setup's interview asks "name your board" (skippable, the
+defaults stand). Findings sign with the name, and @<name> in any session summons that
+member in consult mode: free-form, non-binding, nothing appended to any plan (an
+optional note only if asked); only a minuted board review moves state. Consult mode is
+documented in bdlc-critic ("Consult mode") and `references/plain-english.md`.
+
+**Name plus seat on EVERY mention (owner ruling 2026-08-24, third sitting).** A board
+member is always written as the name with the seat in parentheses on every single
+mention, not just the first per document: "Marge (CFO)" in board review passes,
+consultation documents, watchlists, disposition ledgers, escalations, and chat turns
+alike. This matches the existing every-mention doctrine in
+`references/cite-and-define.md` (owner ruling 2026-07-27, chosen explicitly over
+first-mention-per-reply). Stated in `references/critic-ruleset.md`, bdlc-critic, and
+the config template; modeled in the worked example.
+
+**Docs and diagrams.** `references/governance.md` gained "The Board" (seats, names,
+consultation vs board review, overrule sunsets); `references/design-brief.md` section 8
+now describes the full flow (consultation -> watchlist -> draft -> board review passes
+with the ledger -> verdict; overrule docket at closeout); diagram 15 was retitled "One
+board review" and gained the ledger and watchlist opening; new diagram 16 "A concern's
+life" follows one concern from consultation question through watchlist, draft, pass 1
+finding, resolution or overrule-with-revisit, the closeout docket, and re-affirm or
+concede-reopens. New plain-english entries: the Board, the consultation, a board
+review, a watchlist, a disposition, an overrule, a revisit trigger, consult mode,
+@name. `templates/repo/CLAUDE-bdlc-block.md` gained the Board paragraph and its stamp
+moved to 0.8.0. Every Mermaid block in `references/diagrams.md` (all 17) was extracted
+and rendered with mermaid-cli as part of this release; all pass; no semicolons in
+sequenceDiagram text, no raw angle brackets in labels beyond `<br/>`.
+
 ## 0.7.0 - 2026-08-24 - panel mechanics, the design flow, bidirectional tracks
 
 The second feedback sitting, same day as the first: three owner rulings, 2026-08-24,

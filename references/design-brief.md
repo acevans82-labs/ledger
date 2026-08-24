@@ -344,22 +344,37 @@ mode (`operator-does/agent-coaches` default for skills the operator must own;
 `agent-drafts/operator-approves` for grunt work), and acceptance criteria each tagged
 AUTOMATED (agent-observable) or REPORTED (operator reports, mentor reads).
 
-## 8. The critic (bdlc-critic)
+## 8. The critic (bdlc-critic) and the Board
 
 Runs in-session by default ("spar the Phase 0 PRD") and optionally as a scheduled cloud
 routine. Reviews canon, the investment thesis, each phase PRD, each epic plan. Ruleset in
-`references/critic-ruleset.md`; verdicts APPROVED / REVISE / ESCALATE; cycle cap from
-config; passes appended to the reviewed file; verdicts written for a learner. On top of
-the ruleset it convenes a panel of persona lenses per document kind (Skeptical Investor,
-The Customer, The Competitor, The Regulator, The CFO, The Operator's Advocate; knob
-`critic_panel` in config; roster and subsets in `references/critic-ruleset.md`): findings
-are voiced as the persona, the checks stay the spine, the verdict stays single. Checks, in
-order: canon change proposed? unconfirmed assumption the plan leans on? untracked pending
-action? every PRD criterion addressed? money (cost, burn, who pays, what if it fails)?
-time (date, critical path, external waits, time-box)? owner and decision tier named?
-measurability (every criterion AUTOMATED or REPORTED, no agent pretending to measure)?
-kill criteria and contingency? what the operator learns? Fake-precision and
-one-anecdote-as-proof are named smells.
+`references/critic-ruleset.md`; verdicts APPROVED / REVISE / ESCALATE (spoken: the Board
+approved it, sent it back, escalated); cycle cap from config; passes appended to the
+reviewed file; verdicts written for a learner. On top of the ruleset it convenes the
+Board per document kind: six named members in fixed seats (defaults June (Customer),
+Marcus (Competitor), Priya (Regulator), Marge (CFO), Sterling (Skeptical Investor), Dee
+(Operator's Advocate); names in config's `board:` section, knob `critic_panel`, roster
+and subsets in `references/critic-ruleset.md`, "The Board"). Findings are voiced as the
+member, written name plus seat on every mention and signed with the name; the checks
+stay the spine, the verdict stays single.
+
+The flow around a plan: the CONSULTATION first (the convened members question the humans
+before anything is drafted, unbounded and non-binding, each closing with a 2-to-4-item
+WATCHLIST) -> the watchlist rides in the draft's header, every item addressed or flagged
+-> the BOARD REVIEW passes (pass 1 starts from the watchlist; every later pass opens
+with the prior-findings disposition ledger: resolved / partial / unaddressed /
+overruled-standing, each member dispositioning its own findings in voice) -> one
+verdict per pass. An overruled finding (human decision, mentor or investor tier, logged)
+always carries a revisit trigger and returns once at the closeout's overrule docket:
+re-affirmed with a new trigger, or conceded and reopened into the next phase's planning.
+Consult mode (@<name>) is available any time and binds nothing.
+
+Checks, in order: canon change proposed? unconfirmed assumption the plan leans on?
+untracked pending action? every PRD criterion addressed? money (cost, burn, who pays,
+what if it fails)? time (date, critical path, external waits, time-box)? owner and
+decision tier named? measurability (every criterion AUTOMATED or REPORTED, no agent
+pretending to measure)? kill criteria and contingency? what the operator learns?
+Fake-precision and one-anecdote-as-proof are named smells.
 
 ## 9. Skills (v0.1)
 

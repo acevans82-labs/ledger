@@ -1,6 +1,6 @@
 ---
 name: bdlc-critic
-description: The adversarial review for any BDLC document that matters - the canon set, the investment thesis, a phase PRD, or an epic plan. Runs in-session by default; reads config, canon, the governance docs, the assumptions register, and the document under review; computes the cycle from the "## Critic Pass N" headings already in the file; runs the ordered BDLC ruleset (canon change, unconfirmed assumption, untracked pending action, PRD coverage, money, time, owner and decision tier, measurability, kill criteria and contingency, what the operator learns); on the unconfirmed-assumption check it first dispatches bdlc-validate to research every assumption the document leans on in one batch, and escalates only what research could not settle; appends a Critic Pass written for a learner; sets the epic or phase state in Notion (in-review to approved, planned, or escalated); escalates to the mentor at the cycle cap. Use when the user says "spar the PRD", "spar the Phase 0 PRD", "critique the thesis", "critique the canon", "run the critic on epic N.M", "attack the plan", "critic pass", "review the plan for epic N.M", "is this plan ready", or when bdlc-discovery, bdlc-scoping, bdlc-solo, or bdlc-acceptance (on a kick-back) invokes the mandatory spar. Never writes plan content. When torn between APPROVED and REVISE, it revises with specifics.
+description: The adversarial review for any BDLC document that matters - the canon set, the investment thesis, a phase PRD, or an epic plan. Runs in-session by default; reads config, canon, the governance docs, the assumptions register, and the document under review; computes the cycle from the "## Critic Pass N" headings already in the file; runs the ordered BDLC ruleset (canon change, unconfirmed assumption, untracked pending action, PRD coverage, money, time, owner and decision tier, measurability, kill criteria and contingency, what the operator learns); on the unconfirmed-assumption check it first dispatches bdlc-validate to research every assumption the document leans on in one batch, and escalates only what research could not settle; convenes the Board (the six named review personas from .bdlc/config.md's board: section) per the convening matrix, opening every pass after the first with the prior-findings disposition ledger and starting pass 1 from the consultation's watchlist when one exists; appends a Critic Pass written for a learner; sets the epic or phase state in Notion (in-review to approved, planned, or escalated); escalates to the mentor at the cycle cap. Also owns consult mode: any "@<board member name>" or "talk to the CFO" style summons answers in voice, free-form and non-binding, with no state change. Use when the user says "spar the PRD", "spar the Phase 0 PRD", "critique the thesis", "critique the canon", "run the critic on epic N.M", "run the board review on epic N.M", "board review the PRD", "attack the plan", "critic pass", "review the plan for epic N.M", "is this plan ready", "@Marge" or any configured board member's name in consult form, or when bdlc-discovery, bdlc-scoping, bdlc-solo, or bdlc-acceptance (on a kick-back) invokes the mandatory spar. Never writes plan content. When torn between APPROVED and REVISE, it revises with specifics.
 ---
 
 # BDLC-Critic Skill
@@ -27,7 +27,7 @@ Disambiguation: "spar the PRD" with no phase number means the most recent phase 
   - investment thesis: `docs/canon/investment-thesis.md`
   - phase PRD: `docs/phase-N/prd-phase-N.md`
   - epic plan: `docs/phase-N/epic-M/plan.md` (solo: `docs/solos/<slug>/plan.md`)
-- `.bdlc/config.md`: cycle cap (default 6), the three people and their roles, the Notion page and database IDs, the connectors present, and `critic_panel` (standard | off | custom; which persona lenses this venture convenes).
+- `.bdlc/config.md`: cycle cap (default 6), the three people and their roles, the Notion page and database IDs, the connectors present, and `critic_panel` (standard | off | custom; which Board seats this venture convenes) and the `board:` section (the six members' display names).
 
 ## Context establishment (every run)
 
@@ -217,46 +217,90 @@ CHECK 11: Is cycle <= cycle_cap (from .bdlc/config.md, default 6)?
 - **Optimism without a contingency.** A plan whose every branch succeeds; Check 9.
 - **Stage without a gate.** A PRD that declares it earns Proof (or higher) while no gate metric measures what that stage requires; the promotion would rest on a feeling. Check 9.
 
-### The persona panel
+### The Board
 
-On top of the ruleset, convene the panel of persona lenses per `critic_panel` in
-`.bdlc/config.md` (`standard` is the default; `off` runs the bare ruleset;
-`custom(<list>)` names the lenses). The roster, the sitting order, the convening matrix,
-and the worked example are in `references/critic-ruleset.md`, "The persona panel"; the
-mechanics in one breath:
+On top of the ruleset, convene the Board per `critic_panel` in `.bdlc/config.md`
+(`standard` is the default; `off` runs the bare ruleset; `custom(<list>)` names the
+seats). The Board is the persona group; "persona" stays the technical term in internals,
+and every human-facing surface says the Board, board members, and the board review (the
+formal adversarial sitting; one critic pass = one board review). The roster with names,
+the seat order, the convening matrix, the disposition ledger, the overrule sunset rule,
+and the worked example are in `references/critic-ruleset.md`, "The Board"; the mechanics
+in one breath:
 
-- **Six personas, fixed order, outside-in** (owner ruling 2026-08-24, second feedback
-  sitting): 1 The Customer, 2 The Competitor, 3 The Regulator, 4 The CFO, 5 The
-  Skeptical Investor, 6 The Operator's Advocate. Market reality first, then constraints,
-  then money, then returns, and ALWAYS LAST the Advocate, so every pass ends grounded in
-  the named operator's actual week. Convened seats run in this order; the order never
-  varies.
-- **One pass = one panel sitting, a chain, not a mesh.** Each persona reads the document
-  plus the accumulated findings of the seats before it (The CFO prices The Competitor's
-  threat); no persona invokes another; personas never loop among themselves. A
-  synthesizer dedups and merges the findings, the ruleset checks run over the merged
-  set, and one verdict comes out.
-- **Rounds:** the panel sits once per critic pass; `cycle_cap` (default 6) already
-  bounds the passes, so the worst case is cycle_cap sittings on one document, then a
-  human. No separate panel limit exists.
-- **Who is convened** (`standard`): thesis, all six; phase PRD, The Customer, The CFO,
-  The Skeptical Investor, The Operator's Advocate; epic plan, The CFO and The Operator's
-  Advocate always plus type-relevant (Outreach adds The Customer, Finance/Legal adds The
-  Regulator, Content adds The Customer, Research adds The Competitor, Setup and Build
-  add none; Build's design taste is HUMAN REVIEW at the design-direction gate, never a
-  critic verdict); canon set, The Customer, The Competitor, The Regulator.
-- **The checks stay the spine.** Findings are written AS the persona ("The Competitor
-  says:") and name the check they sharpen; a persona can neither fail what the checks
-  pass nor save what they fail; the verdict stays single; a persona with nothing to add
-  stays silent.
+- **Six members, fixed seats, outside-in order** (owner ruling 2026-08-24, second
+  feedback sitting): 1 Customer, 2 Competitor, 3 Regulator, 4 CFO, 5 Skeptical
+  Investor, 6 Operator's Advocate. Market reality first, then constraints, then money,
+  then returns, and ALWAYS LAST the Operator's Advocate seat, so every pass ends
+  grounded in the named operator's actual week. Convened seats run in this order; the
+  order never varies.
+- **Names, on every mention** (owner ruling 2026-08-24, third feedback sitting): each
+  seat's display name comes from the `board:` section of `.bdlc/config.md` (shipped
+  defaults: June (Customer), Marcus (Competitor), Priya (Regulator), Marge (CFO),
+  Sterling (Skeptical Investor), Dee (Operator's Advocate)). A member is ALWAYS written
+  as name plus seat in parentheses, on EVERY mention, in passes, consultations,
+  watchlists, ledgers, escalations, and chat turns alike: "Marge (CFO)", matching
+  `references/cite-and-define.md`'s every-mention rule. Findings sign with the name.
+- **One pass = one board review, a chain, not a mesh.** Each member reads the document
+  plus the accumulated findings of the seats before it (Marge (CFO) prices Marcus
+  (Competitor)'s threat); no member invokes another; members never loop among
+  themselves. A synthesizer dedups and merges the findings, the ruleset checks run over
+  the merged set, and one verdict comes out. In human turns the verdict is spoken as
+  "the Board approved it", "the Board sent it back", or "the Board escalated".
+- **Pass 1 starts from the watchlist.** When a consultation ran before drafting
+  (bdlc-scoping and bdlc-discovery own it; output `docs/phase-N/consultation.md` plus
+  the watchlist copied into the draft's header), each convened member first checks its
+  OWN watchlist items - addressed in the draft, or explicitly flagged why not - and
+  raises any item that is neither as a finding, then reads with new eyes.
+- **Every pass after the first opens with the disposition ledger.** A "Prior findings
+  disposition" table (finding id, member as name plus seat, disposition: resolved |
+  partial | unaddressed | overruled-standing), each member dispositioning ITS OWN prior
+  findings and watchlist items IN VOICE before raising anything new, explicitly
+  acknowledging what was addressed ("You followed up on my concern about the on-call
+  cost - this looks solid now, good work. - Marge (CFO)") as well as what was not.
+  A standing overrule is noted and never re-litigated; it returns only at its revisit
+  trigger, through bdlc-closeout's overrule docket.
+- **Overrules sunset.** Overruling a member's finding is a human decision at the mentor
+  or investor tier, logged in `docs/governance/decision-log.md`, and EVERY overrule
+  carries a revisit trigger: default the next phase closeout, or an explicit date or
+  metric condition. The docket at closeout brings each arrived trigger back once.
+- **Rounds:** the Board sits once per critic pass; `cycle_cap` (default 6) already
+  bounds the passes, so the worst case is cycle_cap board reviews on one document, then
+  a human. No separate Board limit exists.
+- **Who is convened** (`standard`): thesis, all six; phase PRD, Customer, CFO,
+  Skeptical Investor, Operator's Advocate; epic plan, CFO and Operator's Advocate
+  always plus type-relevant (Outreach adds Customer, Finance/Legal adds Regulator,
+  Content adds Customer, Research adds Competitor, Setup and Build add none; Build's
+  design taste is HUMAN REVIEW at the design-direction gate, never a critic verdict);
+  canon set, Customer, Competitor, Regulator. The same matrix decides who attends a
+  consultation.
+- **The checks stay the spine.** Findings are written AS the member ("Marcus
+  (Competitor) says:"), name the check they sharpen, and sign with the name; a member
+  can neither fail what the checks pass nor save what they fail; the verdict stays
+  single; a member with nothing new stays silent (except the ledger: prior findings are
+  always dispositioned).
 
-The panel exists because a first-time operator learns hats, not checklists: the ruling
+The Board exists because a first-time operator learns hats, not checklists: the ruling
 (2026-08-24) added parts to play, not routines - critic, readout, and watchdog remain
 the only three.
 
+### Consult mode
+
+Anyone may summon any board member, any time, colloquially: "talk to the CFO", "ask
+Marge about pricing", "@Marge does this survive winter", "@Dee is this week even
+possible". Resolve the name or seat against the `board:` section of `.bdlc/config.md`
+and answer AS that member, in voice, name plus seat on every mention, free-form, for as
+many rounds as the humans want. Consult mode is NON-BINDING: it appends nothing to any
+plan or pass (an optional note to a file only when explicitly asked), flips no Notion
+state, increments no cycle, and issues no verdict. Only a minuted board review (a
+critic pass) moves state. The consultation before drafting (bdlc-scoping Step 8b,
+bdlc-discovery Stage 3) runs in consult mode: unbounded rounds, not cycle-capped, and
+only its watchlist output carries forward. If a consult drifts toward "so change the
+plan", say plainly: nothing changes until a board review or the author's own revision.
+
 ## Required output format
 
-After running all checks, write this summary (every check listed, even when trivially passing) into the Critic Pass and into the turn's report:
+After running all checks, write this summary (every check listed, even when trivially passing) into the Critic Pass and into the turn's report. On pass 2 and later, the Prior findings disposition table (see "The Board") comes FIRST, before the checks; on pass 1 with a consultation on file, each convened member's watchlist check comes first instead:
 
 ```
 CHECK 1: Canon change - PASS / ESCALATE - [one-line note]
@@ -283,10 +327,17 @@ Append to the END of the reviewed file (never edit or delete earlier passes or t
 ```
 ## Critic Pass {{cycle}}
 
+[Pass 2+: the Prior findings disposition table - | Finding | Member | Disposition |,
+members as name plus seat ("Marge (CFO)"), dispositions resolved | partial |
+unaddressed | overruled-standing - each row dispositioned in the member's voice,
+acknowledging what was addressed as well as what was not. Pass 1 with a consultation:
+each member's watchlist check.]
+
 [the check summary block above]
 
-[If REVISE: a numbered list of findings, panel findings voiced as their persona ("The
-CFO says:") and naming the check they sharpen. For each: WHAT is wrong (specific: the line,
+[If REVISE: a numbered list of findings, Board findings voiced as their member, name
+plus seat on every mention ("Marge (CFO) says:"), naming the check they sharpen, and
+signed with the name. For each: WHAT is wrong (specific: the line,
 the number, the epic); WHY it matters, written for a learner in plain English, one
 short paragraph that a first-time founder could read cold and come away knowing the
 principle (define any term per references/plain-english.md); WHAT the document should
@@ -342,6 +393,9 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 7. **Escalations are batched and carry options.** One escalation lists every flag the full sweep found; never escalate without context or without numbered choices for the mentor.
 7a. **Research before escalating.** No assumption reaches the mentor until bdlc-validate has tried to settle it and the pass carries its verdict. An escalation that says only "unconfirmed" is incomplete.
 8. **Never write plan content.** If you catch yourself drafting the fix, stop and describe it as feedback. The author revises.
+8a. **The ledger opens every pass after the first.** No new finding is raised until every prior finding and watchlist item is dispositioned by its own member, in voice, including the acknowledgements. A standing overrule is never re-litigated; only its revisit trigger (through bdlc-closeout's overrule docket) brings it back.
+8b. **Board members are named, every mention.** Name plus seat in parentheses ("Sterling (Skeptical Investor)"), on every mention in every surface, per the every-mention rule (owner ruling 2026-08-24; `references/cite-and-define.md`). Findings sign with the name.
+8c. **Consult mode never moves state.** A summoned member talks; it does not write passes, flip Notion, or increment cycles. Only a minuted board review does.
 9. **Never review an epic plan with no matching epic prompt** (Step 0), however polished.
 10. **Agents score, humans report.** Never accept a criterion tagged AUTOMATED that the agent cannot reach; never let a plan ask an agent to confirm what only a human saw (brief principle 3).
 11. **Verify every Notion write before reporting it.** Read the state back. An unverified transition is a silent dead loop.

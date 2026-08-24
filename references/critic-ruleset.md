@@ -150,117 +150,205 @@ Name the smell in the finding; the operator is learning what bad plans look like
 | Hidden canon change | A plan that quietly uses a different price than offer.md | 1 |
 | Split spend | Two $2,000 spends to stay under the $2,500 escalate threshold | 7 |
 
-## The persona panel
+## The Board
 
-The critic convenes a panel of persona lenses on every review (owner ruling 2026-08-24:
-more nuanced parts played, but still only three routines - critic, readout, watchdog; the
-panel lives INSIDE the critic, it is not a fourth voice in the pipeline). Knob:
-`critic_panel: standard | off | custom(<list>)` in `.bdlc/config.md`; `standard` convenes
-the document kind's subset below, `off` runs the bare ruleset, `custom` names the exact
-lenses.
+The critic convenes the Board on every review (owner ruling 2026-08-24: more nuanced
+parts played, but still only three routines - critic, readout, watchdog; the Board lives
+INSIDE the critic, it is not a fourth voice in the pipeline). The Board is the persona
+group: six named review personas, each holding one seat. "Persona" survives as the
+technical term in internals (the `critic_panel` knob, the mechanics below); every
+human-facing surface says **the Board**, **board members**, and **the board review**.
+The formal adversarial sitting is THE BOARD REVIEW (the old name, "panel sitting", is
+retired; `references/plain-english.md` notes the rename). The pre-plan questioning
+phase, before a PRD or epic plan is drafted, is THE CONSULTATION (below). Knob:
+`critic_panel: standard | off | custom(<list>)` in `.bdlc/config.md`; `standard`
+convenes the document kind's subset below, `off` runs the bare ruleset, `custom` names
+the exact seats.
 
-The six personas, in their fixed sitting order:
+### Names, and the every-mention rule (owner ruling 2026-08-24, third feedback sitting)
 
-| Seat | Persona | What it hunts |
+Every seat carries a display name from the `board:` section of `.bdlc/config.md`
+(bdlc-setup asks "name your board"; skippable, the shipped defaults below stand). A
+board member is ALWAYS written as the name with the seat in parentheses, on EVERY
+mention, not just the first, in every surface: board review passes, consultation
+documents, watchlists, disposition ledgers, escalations, and chat turns alike. "Marge
+(CFO)", never bare "Marge", and never a bare seat title once a name exists. This is the
+cite-and-define doctrine applied to the Board (`references/cite-and-define.md`: every
+mention, never first-mention-only). Findings sign with the member's name. Saying
+@<name> in any session summons that member in consult mode (below).
+
+The six board members, in their fixed seat order (names are the shipped defaults):
+
+| Seat | Member | What they hunt |
 |---|---|---|
-| 1 | The Customer | would the target customer actually choose this, over what they do today |
-| 2 | The Competitor | how the incumbents eat this: their response, their price move, their existing relationships |
-| 3 | The Regulator | legal and compliance exposure: licenses, worker status, contracts, local rules |
-| 4 | The CFO | cash, burn, and fake precision: numbers with no derivation, costs left for later |
-| 5 | The Skeptical Investor | returns, opportunity cost: why this and not the next-best use of the same money and hours |
-| 6 | The Operator's Advocate | is the workload humanly doable by the NAMED operator, at their hours, alongside everything else assigned to them |
+| 1 | June (Customer) | would the target customer actually choose this, over what they do today |
+| 2 | Marcus (Competitor) | how the incumbents eat this: their response, their price move, their existing relationships |
+| 3 | Priya (Regulator) | legal and compliance exposure: licenses, worker status, contracts, local rules |
+| 4 | Marge (CFO) | cash, burn, and fake precision: numbers with no derivation, costs left for later |
+| 5 | Sterling (Skeptical Investor) | returns, opportunity cost: why this and not the next-best use of the same money and hours |
+| 6 | Dee (Operator's Advocate) | is the workload humanly doable by the NAMED operator, at their hours, alongside everything else assigned to them |
 
 ### The order is fixed, outside-in (owner ruling 2026-08-24, second feedback sitting)
 
-Every sitting runs its convened personas in seat order, skipping the seats not convened,
-never reordering. The order is outside-in: market reality first (does anyone want this,
-and who eats it), then constraints (is it legal), then money (can we afford it), then
-returns (is it worth it), and ALWAYS LAST The Operator's Advocate (is this workload
-humanly doable by the named operator), so every pass ends grounded in the operator's
-actual week. A later seat prices what an earlier seat found; the reverse is impossible,
-which is why the order never varies.
+Every board review runs its convened members in seat order, skipping the seats not
+convened, never reordering. The order is outside-in: market reality first (does anyone
+want this, and who eats it), then constraints (is it legal), then money (can we afford
+it), then returns (is it worth it), and ALWAYS LAST Dee (Operator's Advocate) (is this
+workload humanly doable by the named operator), so every pass ends grounded in the
+operator's actual week. A later seat prices what an earlier seat found; the reverse is
+impossible, which is why the order never varies.
 
-### One pass = one panel sitting
+### One pass = one board review
 
-The panel is a chain, not a mesh. In one critic pass the convened personas sit exactly
-once each, in order. Each persona reads the document under review PLUS the accumulated
-findings of the personas before it (so The CFO can price The Competitor's threat, and
-The Skeptical Investor can discount the returns by what The Regulator flagged). No
-persona invokes another, and personas never loop among themselves. A synthesizer then
-dedups and merges the findings (two personas flagging the same number become one finding
-with two voices), the ruleset checks run over the merged set, and ONE verdict comes out.
-That whole chain - submit, seats in order, synthesize, checks, verdict - is one critic
-pass, and the verdict goes back to the planner (REVISE), forward (APPROVED), or to the
-mentor (ESCALATE), exactly as always.
+The Board is a chain, not a mesh. In one critic pass the convened members sit exactly
+once each, in order. Each member reads the document under review PLUS the accumulated
+findings of the members before it (so Marge (CFO) can price Marcus (Competitor)'s
+threat, and Sterling (Skeptical Investor) can discount the returns by what Priya
+(Regulator) flagged). No member invokes another, and members never loop among
+themselves. A synthesizer then dedups and merges the findings (two members flagging the
+same number become one finding with two voices), the ruleset checks run over the merged
+set, and ONE verdict comes out. That whole chain - submit, seats in order, synthesize,
+checks, verdict - is one critic pass, one board review, and the verdict goes back to
+the planner (REVISE: the Board sent it back), forward (APPROVED: the Board approved
+it), or to the mentor (ESCALATE: the Board escalated), exactly as always.
 
 ### Rounds are bounded by the cycle cap, nothing else
 
-The panel sits once per critic pass. Passes are already capped by `cycle_cap` (default 6)
-before forced human escalation, so the worst case is cycle_cap sittings on one document,
-then a human. There is no separate panel limit, and none is needed: the `## Critic Pass`
-headings in the file bound the panel for free.
+The Board sits once per critic pass. Passes are already capped by `cycle_cap` (default
+6) before forced human escalation, so the worst case is cycle_cap board reviews on one
+document, then a human. There is no separate Board limit, and none is needed: the
+`## Critic Pass` headings in the file bound the Board for free.
+
+### The consultation feeds pass 1
+
+When the document's drafting was preceded by a consultation (the pre-plan questioning
+phase; mechanics in bdlc-scoping and bdlc-discovery, template
+`templates/canon/consultation.md`), each convened member left a WATCHLIST of 2 to 4
+items in `docs/phase-N/consultation.md` (or the epic's folder for an epic-level
+consultation), and the draft's header carries the watchlist copied in. Board review
+pass 1 then STARTS from the watchlist: each member checks its OWN watchlist items
+first - was each addressed in the draft, or explicitly flagged with a reason it was
+not - and only then looks at the document with new eyes. A watchlist item the draft
+neither addressed nor flagged is a finding on pass 1, voiced by the member who wrote
+it. No consultation, no watchlist step; pass 1 runs as a plain first read.
+
+### The disposition ledger (every pass after the first)
+
+Every board review after pass 1 OPENS with a **Prior findings disposition** table,
+before any new finding is raised:
+
+```
+### Prior findings disposition
+
+| Finding | Member | Disposition |
+|---|---|---|
+| P1-3 (the uncosted on-call phone) | Marge (CFO) | resolved |
+| P1-4 (payback slips to 5 placements) | Sterling (Skeptical Investor) | partial |
+| P1-5 (operator at 30 hours/week) | Dee (Operator's Advocate) | unaddressed |
+| P1-1 (48-hour response loses placements) | June (Customer) | overruled-standing |
+```
+
+Dispositions: `resolved` (the revision fixed it), `partial` (moved, not finished),
+`unaddressed` (nothing changed), `overruled-standing` (a human overruled it and the
+revisit trigger has not arrived). Each member dispositions ITS OWN prior findings, and
+its watchlist items, IN VOICE, before raising anything new - and the voice explicitly
+acknowledges what was addressed, not only what was not: "You followed up on my concern
+about the on-call cost - the $200/month line and the 5 hours are in the budget now.
+This looks solid, good work. - Marge (CFO)". Fresh eyes then hunt new problems.
+A standing overrule is never re-litigated: the member notes it in the ledger and moves
+on; it returns only at its revisit trigger, through the overrule docket.
+
+### Overrules, and every overrule sunsets
+
+An OVERRULE is a human decision to proceed despite a board member's standing finding.
+Only a human at the mentor or investor tier can overrule, the overrule is logged in
+`docs/governance/decision-log.md` (what was overruled, whose finding, why, who
+decided), and EVERY overrule carries a **revisit trigger**: the default is the next
+phase closeout, or an explicit date, or a metric condition ("when 3 months of occupancy
+data exists"). No overrule is ever permanent by silence. At bdlc-closeout's OVERRULE
+DOCKET step, each overrule whose trigger has arrived comes back exactly once: the
+member re-raises it in voice with any new evidence, and the human either re-affirms
+(with a NEW revisit trigger, logged) or concedes (the finding reopens into the next
+phase's planning). Never buried forever.
+
+### Consult mode (non-binding, any time)
+
+Anyone may summon any board member at any moment, colloquially: "talk to the CFO",
+"ask Marge about pricing", "@Marge does this survive winter", "@Dee is this week even
+possible". The member answers in voice, free-form, for as many rounds as the humans
+want. Consult mode is NON-BINDING: nothing is appended to any plan or pass (an
+optional note to a file only if explicitly asked), no state changes, no cycle
+increments, no verdict. Only a minuted board review (a critic pass) moves state. The
+consultation before drafting runs in consult mode too - unbounded rounds, not
+cycle-capped - and only its watchlist output is carried forward.
 
 ### The convening matrix (`standard`)
 
-Multiple personas get involved because each document kind commits the business on more
-than one axis, and each axis has a persona whose whole job is that axis. Who sits:
+Multiple members get involved because each document kind commits the business on more
+than one axis, and each axis has a seat whose whole job is that axis. The matrix
+decides who attends BOTH the consultation and the board review for a given document.
+Who sits:
 
-| Document kind | Panel (runs in seat order) | Why these |
+| Document kind | Board (runs in seat order) | Why these |
 |---|---|---|
 | Investment / impact thesis | all six | the thesis commits on every axis at once |
-| Phase PRD | The Customer, The CFO, The Skeptical Investor, The Operator's Advocate | a PRD commits money, returns, and the operator's calendar against a market claim; legal and competitive exposure were the thesis and canon's fights |
-| Epic plan | The CFO and The Operator's Advocate always, plus type-relevant: Outreach adds The Customer; Finance/Legal adds The Regulator; Content adds The Customer; Research adds The Competitor; Setup adds none; Build adds none | every epic spends money and operator hours; the type decides what else is at stake |
-| Canon set | The Customer, The Competitor, The Regulator | canon states the market, competitive, and legal claims; money and workload are the PRDs' fights |
+| Phase PRD | Customer, CFO, Skeptical Investor, Operator's Advocate | a PRD commits money, returns, and the operator's calendar against a market claim; legal and competitive exposure were the thesis and canon's fights |
+| Epic plan | CFO and Operator's Advocate always, plus type-relevant: Outreach adds Customer; Finance/Legal adds Regulator; Content adds Customer; Research adds Competitor; Setup adds none; Build adds none | every epic spends money and operator hours; the type decides what else is at stake |
+| Canon set | Customer, Competitor, Regulator | canon states the market, competitive, and legal claims; money and workload are the PRDs' fights |
 
-Build adds no extra persona on purpose: the plan under review is an NDLC brief, the
+Build adds no extra seat on purpose: the plan under review is an NDLC brief, the
 software's own review is NDLC's critic's job in the product repo, and design taste
 (does the site look right) is HUMAN REVIEW at the design-direction gate, never a critic
 verdict (`references/ndlc-integration.md`, "The design flow: BRD, design system, then
 NDLC").
 
-The rules of the panel:
+The rules of the Board:
 
-- **The checks stay the spine.** A persona speaks only through the ruleset: its finding
-  names the check it sharpens (The CFO's findings land under checks 2, 5; The Regulator's
-  under 2, 9; The Operator's Advocate's under 6, 7) and counts toward that check's
-  result. A persona cannot fail a document a check would pass, and cannot save one a
-  check fails.
-- **Findings are written AS the persona.** "The Competitor says: the three property
-  managers already on the adjusters' speed dial will match this price in a week; the plan
-  has no answer." The attribution is part of the teaching: the operator learns which hat
-  to wear next time.
+- **The checks stay the spine.** A board member speaks only through the ruleset: its
+  finding names the check it sharpens (Marge (CFO)'s findings land under checks 2, 5;
+  Priya (Regulator)'s under 2, 9; Dee (Operator's Advocate)'s under 6, 7) and counts
+  toward that check's result. A member cannot fail a document a check would pass, and
+  cannot save one a check fails.
+- **Findings are written AS the member, and sign with the name.** "Marcus (Competitor)
+  says: the three property managers already on the adjusters' speed dial will match
+  this price in a week; the plan has no answer." The attribution is part of the
+  teaching: the operator learns which hat to wear next time. The name plus seat
+  appears on every mention, per the every-mention rule above.
 - **The verdict stays single.** One APPROVED / REVISE / ESCALATE per pass, from the
-  checks, exactly as below. The panel never votes.
-- A persona with nothing to add stays silent; silence is not recorded.
+  checks, exactly as below. The Board never votes.
+- A member with nothing to add stays silent; silence is not recorded (the disposition
+  ledger is the one exception: a member with prior findings always dispositions them).
 
-### A worked example: one sitting on an Harbor Lane Phase 0 PRD
+### A worked example: one board review on an Harbor Lane Phase 0 PRD
 
 Abbreviated to show the chain; the numbers are placeholders, not the venture's. This
-sitting convened five seats (the venture ran `critic_panel: custom`, adding The
-Competitor to the PRD's standard four):
+review convened five seats (the venture ran `critic_panel: custom`, adding the
+Competitor seat to the PRD's standard four):
 
-1. **The Customer (seat 1):** "An adjuster placing a family tonight calls whoever
+1. **June (Customer), seat 1:** "An adjuster placing a family tonight calls whoever
    answers first; the PRD's 48-hour response target loses the placement to a same-day
-   competitor. Sharpens check 4."
-2. **The Competitor (seat 2), reading seat 1:** "The two established corporate-housing
-   firms in the metro already answer same-day and hold master leases; if response time
-   is the wedge, they close it with one hire. Sharpens check 2: the differentiation
-   claim is unconfirmed."
-3. **The CFO (seat 4), reading seats 1-2:** "Matching same-day response means an on-call
-   phone; that is roughly $200/month plus 5 operator hours/week nobody has costed, and
-   the PRD's $1,500 phase budget does not carry it. Sharpens check 5."
-4. **The Skeptical Investor (seat 5), reading seats 1-3:** "With the CFO's added cost,
-   the phase's payback slips from 3 placements to 5; the gate metric still says 3. Either
-   the gate moves or the returns story is wrong. Sharpens check 9."
-5. **The Operator's Advocate (seat 6), reading everything:** "Kira already owns two
+   competitor. Sharpens check 4. - June (Customer)"
+2. **Marcus (Competitor), seat 2, reading seat 1:** "The two established
+   corporate-housing firms in the metro already answer same-day and hold master leases;
+   if response time is the wedge, they close it with one hire. Sharpens check 2: the
+   differentiation claim is unconfirmed. - Marcus (Competitor)"
+3. **Marge (CFO), seat 4, reading seats 1-2:** "Matching same-day response means an
+   on-call phone; that is roughly $200/month plus 5 operator hours/week nobody has
+   costed, and the PRD's $1,500 phase budget does not carry it. Sharpens check 5.
+   - Marge (CFO)"
+4. **Sterling (Skeptical Investor), seat 5, reading seats 1-3:** "With Marge (CFO)'s
+   added cost, the phase's payback slips from 3 placements to 5; the gate metric still
+   says 3. Either the gate moves or the returns story is wrong. Sharpens check 9.
+   - Sterling (Skeptical Investor)"
+5. **Dee (Operator's Advocate), seat 6, reading everything:** "Kira already owns two
    Outreach epics in these same weeks; an on-call phone on top puts her at roughly 30
    hours/week beside her day job. Name what she drops, or this plan fails on contact.
-   Sharpens check 6."
+   Sharpens check 6. - Dee (Operator's Advocate)"
 
-The synthesizer merges these into four findings (the CFO's and the Investor's share the
-uncosted on-call number), the checks run over the merged set, checks 2, 4, 5, 6, and 9
-carry the findings, and the verdict is REVISE. One sitting, one pass, back to the
-planner.
+The synthesizer merges these into four findings (Marge (CFO)'s and Sterling (Skeptical
+Investor)'s share the uncosted on-call number), the checks run over the merged set,
+checks 2, 4, 5, 6, and 9 carry the findings, and the verdict is REVISE: the Board sent
+it back. One board review, one pass, back to the planner.
 
 ## Verdicts
 
@@ -270,6 +358,10 @@ planner.
 | REVISE | One or more REVISE findings | Owner revises the listed sections; re-spar; cycle increments |
 | ESCALATE | A canon change, an assumption research could not settle (untestable, or refuted into canon), a cycle cap, or no prompt | Human at the tier clears it in one sitting; the critic re-runs after |
 
+Say it plainly in every human-facing turn: "the Board approved it", "the Board sent it
+back", "the Board escalated". The uppercase verdict stays in the file; the sentence is
+how the humans hear it.
+
 ## Output format
 
 Appended to the END of the reviewed file. Earlier passes and the author's sections are never
@@ -277,6 +369,16 @@ edited or deleted.
 
 ```
 ## Critic Pass {{cycle}}
+
+[Pass 2 and later ONLY: the Prior findings disposition table first (see "The disposition
+ledger"): every prior finding and watchlist item, its member (name plus seat), and its
+disposition (resolved | partial | unaddressed | overruled-standing), each dispositioned
+in the member's voice, acknowledging what was addressed as well as what was not, before
+any new finding below.]
+
+[Pass 1 with a consultation on file: each convened member opens with its watchlist
+check - each of its watchlist items addressed in the draft, or explicitly flagged, or
+raised as a finding.]
 
 CHECK 1: Canon change - PASS / ESCALATE - [one line]
 CHECK 2: Unconfirmed assumptions - PASS / REVISE / ESCALATE - [one line: validated n, confirmed n, narrowed n, refuted n, untestable n; comparables dated YYYY-MM-DD for thesis/PRD]
@@ -292,9 +394,10 @@ CHECK 11: Cycle count (current: {{cycle}} of {{cycle_cap}}) - PASS / ESCALATE - 
 
 [If REVISE: numbered findings. Each: what is wrong, why it matters to the business in one
 or two plain sentences, what the plan should change, the smell's name if one applies, and
-a quote of the canon or PRD line it conflicts with. Panel findings open with the persona
-("The Competitor says:") and still name their check. Close with: "Action: revise the
-sections above and address every numbered item. Do not remove this pass."]
+a quote of the canon or PRD line it conflicts with. Board findings open with the member,
+name plus seat on every mention ("Marcus (Competitor) says:"), still name their check,
+and sign with the name. Close with: "Action: revise the sections above and address every
+numbered item. Do not remove this pass."]
 
 [If ESCALATE: "ESCALATION: {{reason}}", what happened in 1-3 sentences, the most-blocking
 issue, the full batched list, and numbered options for the human, typically:

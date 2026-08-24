@@ -55,8 +55,8 @@ artifacts in order, each gated before the next exists.
    and a BRD for the site (template: `templates/canon/brd.md`, landing at
    `docs/phase-N/epic-M/brd.md` beside the epic prompt): audience, brand voice,
    conversion goals, content inventory, the owned domain, budget, target date. Every
-   line is critic-sparred as a BUSINESS question (panel: The Customer, The CFO, The
-   Operator's Advocate), never as an implementation one.
+   line is critic-sparred as a BUSINESS question (Board: the Customer, CFO, and
+   Operator's Advocate seats), never as an implementation one.
 2. **The design system.** Claude Design (or Claude Code's design tooling) produces the
    visual direction and design system as its own artifact, from the BRD. CHOOSING it is
    HUMAN REVIEW: taste is a human judgment, never a critic verdict, so the choice gets

@@ -54,6 +54,38 @@ bar; the count of graduated categories per phase appears in the investor readout
 Graduation can reverse: a with-review category that produced a refuted assumption or a
 kill-criteria miss returns to with-review at the next closeout.
 
+## The Board
+
+The six named review personas the critic convenes (full doctrine:
+`references/critic-ruleset.md`, "The Board"). Six seats in a fixed outside-in order,
+each with a display name from the `board:` section of `.bdlc/config.md` (shipped
+defaults; renameable at setup with "name your board"): June (Customer), Marcus
+(Competitor), Priya (Regulator), Marge (CFO), Sterling (Skeptical Investor), Dee
+(Operator's Advocate). A member is always written name plus seat, on every mention
+(owner ruling 2026-08-24, matching `references/cite-and-define.md`). The Board is
+played by the agent; it advises and attacks, and the three humans remain the only
+deciders.
+
+Two sittings, one boundary:
+
+- **The consultation** happens BEFORE a plan is drafted: the convened members question
+  the humans colloquially, unbounded rounds, non-binding, and each closes with a
+  watchlist of 2 to 4 concerns the draft must address or flag. Output:
+  `docs/phase-N/consultation.md` plus the watchlist in the draft's header.
+- **The board review** is the formal adversarial sitting on the finished draft: one
+  critic pass, the ordered checks as the spine, one verdict ("the Board approved it /
+  sent it back / escalated"). Pass 1 starts from the watchlist; every later pass opens
+  with the prior-findings disposition ledger. Consult mode (@<name>, "talk to the CFO")
+  is available any time and moves nothing; only a minuted board review moves state.
+
+**Overrule sunsets.** A human (mentor or investor tier) may overrule a member's
+standing finding; the overrule is a decision-log entry and ALWAYS carries a revisit
+trigger (default the next phase closeout, or a date or metric condition). At
+bdlc-closeout's overrule docket, each arrived trigger brings the finding back once, in
+the member's voice with new evidence; the human re-affirms with a new trigger or
+concedes, and a concession reopens the finding into the next phase's planning. No
+overrule is ever buried by silence.
+
 ## Maturity stages (brief section 4b)
 
 A venture's maturity stage is a fixed vocabulary, the same for every venture, decoupled from

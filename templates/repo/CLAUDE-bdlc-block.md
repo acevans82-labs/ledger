@@ -1,4 +1,4 @@
-<!-- BDLC block v0.5.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- BDLC block v0.8.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. bdlc-doctor compares this version stamp to the installed plugin and offers a
 sync PR when the block lags; keep the stamp when editing. -->
 
@@ -59,8 +59,21 @@ recorded answer carries `answered by:`.
 Nothing is "real" until it has a critic pass: canon, the investment thesis, every phase PRD,
 every epic plan. Passes append to the reviewed file under `## Critic Pass N`; the count IS
 the cycle counter; at `cycle_cap` (config, default 6) the critic ESCALATEs to the mentor.
-Verdicts are APPROVED / REVISE / ESCALATE, written to be read by a learner. Ruleset: the
-plugin's `references/critic-ruleset.md`. Never delete or edit an earlier pass.
+Verdicts are APPROVED / REVISE / ESCALATE (spoken: the Board approved it / sent it back /
+escalated), written to be read by a learner. Ruleset: the plugin's
+`references/critic-ruleset.md`. Never delete or edit an earlier pass.
+
+The critic convenes **the Board**: six named review personas (names in `.bdlc/config.md`
+under `board:`; defaults June (Customer), Marcus (Competitor), Priya (Regulator), Marge
+(CFO), Sterling (Skeptical Investor), Dee (Operator's Advocate)). Board members are
+written name plus seat on EVERY mention and sign their findings. Before drafting a PRD or
+epic plan, the CONSULTATION (default, skippable out loud) lets the convened members
+question the humans, each closing with a 2-to-4-item watchlist the draft must address or
+flag; board review pass 1 starts from that watchlist, and every later pass opens with the
+prior-findings disposition ledger. Overruling a finding is a mentor- or investor-tier
+decision, logged, ALWAYS with a revisit trigger; arrived triggers are heard once at the
+closeout's overrule docket. @<name> anywhere summons a member in consult mode: free-form,
+non-binding, no state change; only a minuted board review moves state.
 
 ## Agents score, humans report (brief principle 3)
 
