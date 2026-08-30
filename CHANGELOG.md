@@ -2,6 +2,21 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.8.1 - 2026-08-29 - stamp/probe agreement
+
+Bug fix. bdlc-setup verified a venture repo's CLAUDE block with `grep "BDLC v"
+CLAUDE.md` (item 13's probe and read-back 13), but the block that gets appended
+(`templates/repo/CLAUDE-bdlc-block.md`) stamps itself `BDLC block v0.8.0`. The word
+"block" in the stamp meant the grep never matched, so setup always reported the CLAUDE
+block as missing even when it was present, and a re-run would have appended a duplicate.
+
+The fix changes the two probes to `grep "BDLC block v"` rather than changing the stamp,
+because shipped venture repos (total-recall) already carry the `BDLC block v0.8.0` stamp
+in their committed CLAUDE.md; changing the probes makes every existing install pass
+without touching any venture repo. bdlc-doctor check 3 needed no change: it describes
+the check in prose and already says "BDLC block". The template and its stamp are
+untouched in this release (the stamp marks the block's own revision, per RELEASING.md).
+
 ## 0.8.0 - 2026-08-24 - the consultation, the Board, and sunset overrules
 
 The third feedback sitting, same day as the first two: owner rulings 2026-08-24, cited

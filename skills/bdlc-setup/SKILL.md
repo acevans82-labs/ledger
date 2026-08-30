@@ -69,7 +69,7 @@ Work through this table top to bottom.
 | 10 | The ten databases | `notion-search` within the BDLC page for each title in `references/notion-schema.md`: Ventures, Phases, Epics, Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake | `notion-create-database` per missing database with the exact properties, options, and relations from the schema, created in dependency order (Ventures first, then Phases, Epics, then the rest, since relations need their targets to exist); `notion-update-data-source` for missing properties on existing ones (1). Record every database id in `.bdlc/config.md` |
 | 11 | Ventures row for this venture | query Ventures for the slug | `notion-create-pages` with name, slug, route (blank until discovery), roles, repo URL, status `setup` (1) |
 | 12 | Registry row | `~/.claude/bdlc/registry.md` has the slug | create the file from `templates/registry.md` if absent; append the row: slug, repo, local path, Notion Ventures row URL, status (2) |
-| 13 | CLAUDE block | `grep "BDLC v" CLAUDE.md` in the repo | append `templates/repo/CLAUDE-bdlc-block.md` to the repo's `CLAUDE.md` (create the file if absent; append, never overwrite); commit (2) |
+| 13 | CLAUDE block | `grep "BDLC block v" CLAUDE.md` in the repo | append `templates/repo/CLAUDE-bdlc-block.md` to the repo's `CLAUDE.md` (create the file if absent; append, never overwrite); commit (2) |
 | 14 | Optional connectors | one cheap read each: Pipedrive (a deal count), QuickBooks (`company_info`), Calendar (`list_calendars`), Drive (`list_recent_files`) | whichever the config says the venture uses: if unauthorized, browser prompt to the connector page (4), human consent; record `connected` / `not connected` per system in `.bdlc/config.md`. Never block on an optional connector |
 | 15 | Recall link (optional, per owner) | the owner's Ventures database (outside BDLC) has a row linking to the BDLC page | ask with buttons: "Add the link" / "Skip". If added, one URL property on the owner's existing row; no other write to the owner's databases (1) |
 
@@ -115,7 +115,7 @@ Async creation: `notion-create-database` may return a task id. Poll `notion-get-
 - 10: every schema database id in config fetches and matches its property list.
 - 11: querying Ventures by slug returns exactly one row.
 - 12: the registry row's repo and local path match items 3 and 4.
-- 13: `grep "BDLC v" CLAUDE.md` finds the current stamp.
+- 13: `grep "BDLC block v" CLAUDE.md` finds the current stamp.
 - 14: each `connected` system answered its probe in this run.
 - 15: the owner pressed "Add the link" or "Skip"; nothing else in the owner's databases changed.
 
