@@ -37,26 +37,32 @@ them and roughly when, so "nothing" is load-bearing rather than vague:
 within the hour.
 ```
 
-**4. A handoff to a NEW thread - a chip, not a phrase (2.20.0).** When the next step is
+**4. A handoff to a NEW thread - a chip, not a phrase (0.10.0).** When the next step is
 "work continues in a new thread," an interactive skill emits a `spawn_task` chip whose
-title is the next thread's `{proj} · <role>` name (the chip also sets the ` *` star when
-that thread carries the baton - the human never types either). The footer points at the
-chip and names the launch mode in bold (thread-naming doctrine is inherited from NDLC's `references/thread-naming.md`; a BDLC copy lands when the first venture needs it):
+title is the next thread's `{venture} · <role>` name, whose `cwd` is the venture's local
+checkout, and whose title carries the ` *` star when that thread rides the lifecycle
+baton - the human never types any of it. Doctrine, title table, and chip anatomy:
+`references/thread-naming.md` (this repo). The footer points at the chip and names the
+launch mode in bold:
 
 ```
-**Next:** click the new **epic 2.1 acceptance** chip below and choose **Start locally**.
+**Next:** click the new **totalrecall · discovery** chip below and choose **Start locally**.
 ```
 
-Scoping's ending is form 4 since 2.46.0: full Phase scoping, discovery, and solo kick off
-their first epic themselves and end pointing at the **epic N.1 home** (or **solo slug**)
-chip. Form 2 with `kick off epic 1` / `ready` in the fence appears at that ending ONLY
-when the infra-check gate blocked the epic or `auto_kickoff: off` is set in
-`.bdlc/config.md`.
+BDLC's form-4 endings (0.10.0): bdlc-setup's bridge handoff (the `{venture} · setup
+finish` chip - the finishing run MUST be a new session because `.mcp.json` loads at
+session start); setup's finishing (the intake or discovery chip); intake into discovery;
+closeout into the next phase's scoping; scoping's and discovery's kickoff (one unstarred
+`{venture} · epic {N}.{M}` chip per epic starting now whose owner is the person in the
+session); and a Build epic's handoff into its NDLC product repo (the chip wears the
+DESTINATION's convention title and cwd, per `references/ndlc-integration.md`).
 
-Form 2 (a phrase to paste into a thread you open by hand) is now ONLY for where a chip
-cannot reach: a cloud routine's Linear/PR comment, and a human opening a thread cold from
-a notification when no session is live. Never send a human to hand-open-and-name a thread
-when the skill running the handoff can spawn the chip instead.
+Form 2 (a phrase to paste into a thread you open by hand) is ONLY for where a chip
+cannot reach: another person's machine (a chip lands only in the sidebar of the machine
+that spawned it - second-machine onboarding, an epic whose owner is not present), a
+human opening a thread cold from a notification when no session is live, and headless or
+cloud sessions with no chip tool. Never send a human to hand-open-and-name a thread when
+the skill running the handoff can spawn the chip instead.
 
 ## The rules
 

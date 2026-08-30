@@ -221,7 +221,7 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
           or defer to a future epic or solo."
        4. Resume the approved plan only.
        ```
-   11. **Build epics only:** the deliverable is `docs/phase-0/epic-M/ndlc-brief.md` per `references/ndlc-integration.md`, handed to that product's own repo via "start discovery" or "run a solo". This epic does not build anything.
+   11. **Build epics only:** the deliverable is `docs/phase-0/epic-M/ndlc-brief.md` per `references/ndlc-integration.md`, handed to that product's own repo - a chip wearing the NDLC destination's title and cwd when the runner is present and the checkout is on this machine, else the form-2 phrase ("start discovery" or "run a solo" in that repo). This epic does not build anything.
 
 7. **Self-check every epic prompt against the PRD.** Before anything syncs: every PRD criterion is in the prompt; owner, tier, date, time-box, done-enough, gate contribution, learning paragraph, and mode are all present; no criterion, spend, or partner not in the PRD; Build epics name an NDLC brief, not a build; every AUTOMATED criterion names a system the agent can actually read. Fix and re-check. This is the load-bearing step; there is no human review of the prompts.
 
@@ -236,13 +236,14 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 1. Set epic 0.1 to `in-progress` in Notion and in the Decision Log (a decide-and-inform entry: "Phase 0 started").
 2. Write the first Monday-morning brief to the operator, by name, in plain English: the epic's goal in one line, the first three concrete actions in order (who to call, what to open, what to write), what the agent will do alongside them, which metric moves when it works, the time-box, and the done-enough rule.
 3. Note the first readout date from the Operating Rhythm and create it as a Readouts row.
+4. **Spawn the epic thread(s) (0.10.0; next-step form 4, doctrine in `references/thread-naming.md`).** One `spawn_task` chip per epic starting now whose owner is the person in this session: `title` EXACTLY `{venture} · epic 0.{M}` (no star - epic threads never carry it), `cwd` = the venture checkout, `tldr` the epic's goal, a lean prompt (the role claim, the birth title as a fact, the epic-prompt path, owner, target date, time-box, "the predecessor owns your title - do not set one"). An absent owner gets the form-2 phrase in the final message instead; a Build epic wears the NDLC destination's title and cwd per `references/ndlc-integration.md`, chip only when the runner is present and the product checkout exists on this machine. Arm the repair pass, then deliver the final message.
 
 **Final message to user:**
 > Discovery complete. Canon and governance locked (thesis approved by the critic on pass {{n}}), phase plan with {{K}} phases, Phase 0 PRD locked (approved on pass {{m}}), {{J}} epic prompts generated and self-checked, Notion mirroring all of it.
 >
-> Epic 0.1 ({{name}}) is in progress, owner {{operator}}. {{operator}}, Monday morning: {{three actions}}. Say "accept epic 0.1" when the done-enough rule is met, or "venture status" any time.
+> Epic 0.1 ({{name}}) is in progress, owner {{operator}}; its thread is the **{venture} · epic 0.1** chip below. {{operator}}, Monday morning: {{three actions}}. Say "accept epic 0.1" in that thread when the done-enough rule is met, or "venture status" any time.
 >
-> **Next:** {{operator}} starts the first action above; the first check-in with {{mentor}} is {{date}}.
+> **Next:** click the new **{venture} · epic 0.1** chip below and choose **Start locally**; the first check-in with {{mentor}} is {{date}}.
 
 ## Hard rules
 
@@ -256,7 +257,7 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 8. Local files carry the content; Notion carries state and pointers. Never paste a document into a Notion page body.
 9. No em-dashes in any artifact.
 10. **Driver ≠ operator:** questions go to the operator by name; who-answered is recorded; a mentor's answer for the operator is unconfirmed until the operator confirms.
-11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per NDLC's `references/next-step.md` doctrine. Turns ending in buttons are exempt.
+11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per `references/next-step.md` (plugin root). Turns ending in buttons are exempt.
 12. **Cite and define (every turn).** No bare criterion numbers, rule names, or IDs in prose for the human; every mention carries its text or gist, per `references/cite-and-define.md` (plugin root). Every business term gets its plain-English gloss from `references/plain-english.md` on first use in a turn.
 
 ## Outputs summary
@@ -276,7 +277,7 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 - Does not scope phases beyond Phase 0 (bdlc-scoping).
 - Does not start coaching tracks (bdlc-coach). "Coach Kira on Harbor Lane" is a track, not a venture; a track attaches to a venture this skill has already taken through discovery.
 - Does not comb pre-existing documents (bdlc-intake; it reads intake's output).
-- Does not write epic plans or run any epic. The operator and the agent do that in the epic's own thread.
+- Does not write epic plans or run any epic. The operator and the agent do that in the epic's own thread - born from the kickoff chip, titled `{venture} · epic {N}.{M}` per `references/thread-naming.md`.
 - Does not accept epics (bdlc-acceptance) or close phases (bdlc-closeout).
 - Does not build software. Build epics hand an NDLC brief to the product's own repo.
 - Does not write to Notion outside the databases named in `references/notion-schema.md`, and never into the owner's other Notion systems.

@@ -9,8 +9,15 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 
 - venture_slug: <one word, under 15 chars>
   <!-- the venture's short name everywhere a human sees it: thread titles
-       ("{venture} · epic 0.2 home *"), the Ventures row in Notion, portfolio reports.
-       Defaults to the repo name; set explicitly when that is long or multi-word. -->
+       ("{venture} · epic 0.2", "{venture} · discovery *"; the convention and title
+       table live in the plugin's references/thread-naming.md), the Ventures row in
+       Notion, portfolio reports. Defaults to the repo name; set explicitly when that
+       is long or multi-word. -->
+- local_path: <absolute path of the venture clone on the machine that ran setup>
+  <!-- written by bdlc-setup after THE JUMP (item 3). Chips born on this machine carry
+       it as cwd (references/thread-naming.md, "Chips carry the folder"). Paths are
+       per-machine: on any other machine the clone may live elsewhere, and that
+       machine's ~/.claude/bdlc/registry.md row is the authority, not this value. -->
 - kind: business
   <!-- business (default) | mission. A vocabulary profile, not a different process (brief
        section 4d; profiles in the plugin's references/kind-profiles.md). mission = a

@@ -95,7 +95,7 @@ Self-check against the mini-PRD: every criterion, dependency, money line, and le
 1. Create the Notion Epics row: title, venture, **phase = none**, type, owner, tier, target date, time-box, state `scoped`, prompt path. State and pointers only; no prompt text in Notion.
 2. Hand the plan to whoever the mode says writes it: `operator-does/agent-coaches` means the operator drafts `plan.md` with coaching questions from the session; `agent-drafts/operator-approves` means the session drafts it and the operator approves each section. Either way the plan lands at `docs/solos/<slug>/plan.md` and Notion flips to `planned`.
 3. Spar: invoke bdlc-critic on the plan (Notion `in-review`). APPROVED -> `approved`; REVISE -> revise and re-spar within the cap; ESCALATE or cap hit -> the mentor, by name, with the verdict written for a learner.
-4. On approval, flip Notion to `in-progress`, confirm to the operator what they do next, and state the time-box date. A Build solo hands its NDLC brief over now (`start discovery` or `run a solo` in the product repo) and sits in `waiting-external` on NDLC.
+4. On approval, flip Notion to `in-progress`, confirm to the operator what they do next, and state the time-box date. A Build solo hands its NDLC brief over now and sits in `waiting-external` on NDLC: a `spawn_task` chip wearing the DESTINATION's convention (`references/ndlc-integration.md`; title per NDLC's thread-naming for the route, `cwd` = the product repo's local checkout) when the person who will run it is present and the checkout exists on this machine, else the form-2 phrase (`start discovery` or `run a solo` in the product repo, addressed to the runner by name).
 
 ### Step 5: Acceptance (delegated to bdlc-acceptance)
 

@@ -32,9 +32,17 @@ section):
 
 Then:
 
-- The operator (or mentor) opens a product thread in that repo and says the phrase. NDLC
-  runs its own discovery or solo, its own critic loop, its own build, its own acceptance.
-  BDLC's epic sits in `in-progress` with `external_ref` = the NDLC repo + phase/solo.
+- The BDLC session hands the product thread over chip-first (0.10.0): a `spawn_task`
+  chip wearing the DESTINATION's convention - title per NDLC's
+  `references/thread-naming.md` for the route (`{prod} · discovery` for a new product
+  repo, `{prod} · solo {slug}` for an existing one), `cwd` = the product repo's local
+  checkout, launch mode **Start locally** - whenever the person who will run it is in
+  the session and the checkout exists on this machine. Where a chip cannot reach
+  (another person's machine, no local checkout), the operator (or mentor) opens a
+  product thread in that repo and says the phrase (form 2, addressed to them by name;
+  never told to name the thread). NDLC runs its own discovery or solo, its own critic
+  loop, its own build, its own acceptance. BDLC's epic sits in `in-progress` with
+  `external_ref` = the NDLC repo + phase/solo.
 - When NDLC's "commit" merges the work, the BDLC epic moves to acceptance:
   bdlc-acceptance confirms the merge happened (AUTOMATED, via `gh` if available, else the
   operator reports it), then walks the operator through the business-facing result

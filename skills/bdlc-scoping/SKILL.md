@@ -160,8 +160,9 @@ Read each record back after writing. Never report a sync you did not verify. No 
 1. **Doctor preflight again** (quick mode). Do not kick off through a red preflight.
 2. **Pick the first epic(s).** Every epic with no unaccepted dependency and no unresolved external wait starts now; because owners differ, that is usually more than one. An epic whose plan needs its own critic pass (any `agent-drafts` epic, and every Build epic's NDLC brief) moves to `planned`; it goes `in-review` when its plan exists and `in-progress` after the critic approves. An `operator-does` epic whose prompt is its plan moves straight to `in-progress`.
 3. **Set Notion states** and read them back.
-4. **Tell the operator the concrete first actions,** by name, per epic now in progress: the first call to make, the first document to open, the first list to build, with the target date and the time-box restated. For a Build epic: the repo and the exact phrase to say there (`start ndlc` or `run a solo`).
-5. **Name the next readout date** from `operating-rhythm.md` (the operator check-in or pipeline readout that falls first) and what the operator will be asked to report at it.
+4. **Spawn the epic threads (0.10.0; next-step form 4, doctrine in `references/thread-naming.md`).** One `spawn_task` chip per epic now `in-progress` whose OWNER is the person in this session: `title` EXACTLY `{venture} · epic {N}.{M}` (no star - epic threads run in parallel and never carry it; the star stays on the lifecycle chain), `cwd` = the venture checkout, `tldr` the epic's goal as one imperative sentence, and a lean prompt (you are epic N.M's thread, born titled `{venture} · epic {N}.{M}`; the epic prompt is at `docs/phase-N/epic-M/epic-prompt.md`; owner, target date, time-box; check-ins, coaching, and acceptance for this epic run in you; the predecessor owns your title - do not set one). An epic whose owner is NOT present gets no chip: a chip lands only on the machine that spawned it, so that person is named in the final message with the form-2 phrase for their own machine. A Build epic's handoff wears the DESTINATION's convention instead (`references/ndlc-integration.md`): `title` per NDLC's thread-naming for the brief's route (`{prod} · discovery` new product repo, `{prod} · solo {slug}` existing one), `cwd` = the product repo's local checkout (from `## ndlc` in `.bdlc/config.md`; ask once if unknown) - chip only when the person who will run it is present and the checkout exists on this machine, else the form-2 phrase. Arm the repair pass once for the batch (each chip's exact title checked on wake).
+5. **Tell the operator the concrete first actions,** by name, per epic now in progress: the first call to make, the first document to open, the first list to build, with the target date and the time-box restated - and which chip below is that epic's thread. For a Build epic without a chip: the repo and the exact phrase to say there (`start ndlc` or `run a solo`).
+6. **Name the next readout date** from `operating-rhythm.md` (the operator check-in or pipeline readout that falls first) and what the operator will be asked to report at it.
 
 ## Output
 
@@ -179,9 +180,9 @@ Read each record back after writing. Never report a sync you did not verify. No 
 >
 > {{Operator}}, your first actions: {{numbered, concrete, per epic}}. Your next readout is the {{readout name}} on {{date}}, where you will report {{the REPORTED criteria due by then}}.
 >
-> {{Build epics: "Epic N.M is a Build epic. Open the {{repo}} repo in its own session and say `start ndlc` / `run a solo`; BDLC accepts the merged result."}}
+> {{Build epics with a chip: "Epic N.M is a Build epic; its **{{prod}} · discovery** chip below opens the {{repo}} repo. BDLC accepts the merged result." Without one: "Epic N.M is a Build epic. {{Owner}}, on your machine, open the {{repo}} repo and say `start ndlc` / `run a solo`; BDLC accepts the merged result."}}
 >
-> **Next:** {{the operator's single first action, in footer form per references/next-step.md}}
+> **Next:** {{the operator's single first action, in footer form per references/next-step.md - form 4 pointing at the right epic chip and **Start locally** when that action lives in a spawned thread}}
 
 ## Mid-Phase Gap: adding an unplanned epic
 

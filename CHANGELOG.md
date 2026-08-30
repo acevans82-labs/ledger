@@ -2,6 +2,58 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.10.0 - 2026-08-29 - the handoff chips, the jump, and BDLC's own thread-naming doctrine
+
+Every "work continues in a new thread" handoff is now a spawn_task chip, bdlc-setup
+jumps the session into the venture checkout the moment it exists, and the thread-naming
+doctrine lands as a local copy at references/thread-naming.md instead of being inherited
+from NDLC.
+
+Why. next-step.md form 4 has mandated chips since it was written, and its inheritance
+clause said a BDLC copy of thread-naming lands "when the first venture needs it". The
+first venture (total-recall, acevans82/total-recall) now exists, and an audit found the
+mandate implemented nowhere: spawn_task appeared exactly once in the repo (form 4
+itself), no skill emitted a chip, and bdlc-setup had no equivalent of NDLC's THE JUMP.
+Worst was bridge mode's ending: .mcp.json loads at session start, so the finishing run
+(probe the bridge, adopt the page, create the databases, the Ventures row, ids into
+config, doctor) structurally cannot run in the session that wrote the bridge, yet the
+skill's only trace of that boundary was a trailing clause in item 8 and a Finishing
+section written as if the same session continued. Owner rulings this session
+(2026-08-29): convert the FULL role chain, not just the literal "open a new session"
+endings, so the imported doctrine and the skills agree from day one; and BDLC epics get
+PARALLEL threads with kickoff chips, deliberately diverging from NDLC's single baton
+chain, because business epics are human-executed, independently owned, and genuinely
+concurrent (scoping starts several at once because owners differ), while the star rides
+only the sequential lifecycle chain (setup, intake, discovery, scoping, closeout) and
+epic threads are born unstarred.
+
+What changed. NEW references/thread-naming.md: the {venture} · <role> convention and
+title table, the star adapted for parallel epics, a role is a birth fact, the four laws
+(chips name at birth with the spawn_task tool-description override, humans never
+hand-type a title, the successor offers the predecessor's archive and no thread ever
+archives itself, a spent thread is replaced by a same-role chip), the baton lives in the
+venture checkout (the jump, chips carry cwd, self-heal at claim), chip anatomy, the
+condensed sweep and armed-repair-pass machinery, and the form-2 survivors (another
+person's machine, cold opens, headless); NDLC's field incidents are cited as the
+inherited evidence. next-step.md form 4 rewritten: points at the local doctrine, drops
+the NDLC version stamps and the never-true "scoping ends form 4 since 2.46.0" paragraph,
+and lists BDLC's actual form-4 endings. bdlc-setup: THE JUMP in item 3; item 8 ends the
+session's Notion work and the new "Bridge mode ends twice" section makes the finishing
+run a {venture} · setup finish chip, with the precise restart reality (a full app
+relaunch when the token was exported after the app launched) and the idempotent form-2
+fallback when a restart eats the chip; Finishing hands off with an intake or discovery
+chip and the skill picks one, fixing the footer's old "or"; read-back 8 and O4 updated;
+the config interview writes local_path. Kickoff chips: bdlc-scoping step 13 and
+bdlc-discovery's kickoff spawn one unstarred {venture} · epic {N}.{M} chip per starting
+epic whose owner is present; absent owners get the form-2 phrase by name. Build epic
+handoffs (scoping, discovery, solo, ndlc-integration.md) go chip-first wearing the NDLC
+destination's title and cwd. bdlc-closeout spawns the next phase's scoping chip;
+bdlc-intake spawns the discovery chip. Templates: .bdlc/config.md gains local_path (per
+machine; another machine's registry row is the authority there) and its thread-title
+example loses the NDLC-style star; registry.md gains the local path column item 12
+always promised. Three skills that credited references/next-step.md to NDLC now cite
+the local file.
+
 ## 0.9.0 - 2026-08-29 - the owner-hosted bridge
 
 A third Notion layout: a shared venture living in the OPERATOR-OWNER's personal

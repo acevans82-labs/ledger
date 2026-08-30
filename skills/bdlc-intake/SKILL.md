@@ -154,7 +154,7 @@ When a blocked item is also important (a lease with the landlord's SSN on page 9
 
 ### Step 8: Report
 
-End with a short report: items found, kept, merged, archived, skipped; every item the agent could not open; every source it could not reach and which connector would fix that; every PII or credential flag raised in Step 7; and the count of interview items pre-answered. Then the next-step footer: usually "start bdlc" or "ready for the interview".
+End with a short report: items found, kept, merged, archived, skipped; every item the agent could not open; every source it could not reach and which connector would fix that; every PII or credential flag raised in Step 7; and the count of interview items pre-answered. Then the ending (0.10.0): when discovery has not run yet, the next role is a HANDOFF - spawn the chip via `spawn_task` (`title` EXACTLY `{venture} · discovery *`, `cwd` = the venture checkout, `tldr` the imperative phrase, a lean prompt naming this thread's exact title as the predecessor and telling the successor its birth title and that the predecessor owns it), arm the repair pass, and end with the form-4 footer pointing at the chip (`references/thread-naming.md`). When intake was dispatched mid-discovery, the footer stays a form-2 phrase ("ready for the interview") back to the discovery thread that dispatched it.
 
 The report's shape:
 
@@ -170,7 +170,7 @@ The report's shape:
 >
 > Pre-answered 14 interview items in docs/discovery/venture-config.md, all marked "confirm in Stage 1". Two conflicts flagged (monthly revenue: statement says $6,100, plan doc says $8,000).
 >
-> **Next:** say `start bdlc` to begin discovery; Stage 1 will confirm the 14 pre-answers with Kira.
+> **Next:** click the new **harbor-lane · discovery** chip below and choose **Start locally**; Stage 1 will confirm the 14 pre-answers with Kira.
 
 ## Re-runs and mid-discovery additions
 
@@ -193,7 +193,7 @@ Intake is append-only across runs. A second "run intake" or an "intake this fold
 8. **Pre-answers are not answers.** Every extracted fact carries "intake-derived, confirm in Stage 1" and its source. The operator confirms in discovery.
 9. **Idempotent re-runs.** A second run against the same sources changes nothing already decided and only adds new items.
 10. No em-dashes.
-11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per NDLC's `references/next-step.md` doctrine. Turns ending in buttons are exempt.
+11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per `references/next-step.md` (plugin root). Turns ending in buttons are exempt.
 12. **Cite and define (every turn).** No bare IDs or rule names in prose for the human; every mention carries its gist, per `references/cite-and-define.md` (plugin root). Business terms get their plain-English gloss from `references/plain-english.md`.
 
 ## Outputs summary

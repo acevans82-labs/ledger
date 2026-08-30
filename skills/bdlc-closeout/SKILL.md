@@ -192,7 +192,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 2. Set phase N+1 to `scoped` if the roadmap holds or replan settled it; leave it untouched when NO-GO sent the phase back.
 3. Mark the phase-gate Readouts row delivered with the audience and date.
 3a. For each attached track: set the track's phase in Notion `Coaching Tracks.Current phase` to N+1 (or leave at N with the open-epic flag from Step 6), and keep `Status` active unless the mentor pressed END THE TRACK, which this skill offers per track as one button after the graduation report.
-4. End with the footer: "scope phase N+1" (bdlc-scoping), or the replan phrase when the look-forward demanded changes, or "Next: nothing" when the venture stopped.
+4. **End on the successor (0.10.0; next-step form 4, doctrine in `references/thread-naming.md`).** Roadmap holds: spawn the scoping chip via `spawn_task` - `title` EXACTLY `{venture} · phase {N+1} scoping *` (the lifecycle baton moves with it), `cwd` = the venture checkout, `tldr` the imperative phrase, a lean prompt (the role claim, the birth title as a fact, the closeout doc path as the declared input, this thread's exact title as the predecessor whose archive to offer, "the predecessor owns your title - do not set one"); arm the repair pass; the footer points at the chip with **Start locally** in bold. The look-forward demanded changes: the replan phrase in a fence (replan is a helper and runs in place - no chip). The venture stopped: "Next: nothing" plus what, if anything, will ping the human.
 
 ## Hard rules
 
