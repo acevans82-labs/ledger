@@ -7,11 +7,15 @@ disagree). Tool names below are the Notion MCP connector's (`notion-search`,
 `notion-update-page`, `notion-create-view`, `notion-get-teams`, `notion-get-users`).
 
 Principles: everything is created under one BDLC top-level page in the RIGHT workspace
-(the houses-not-rooms doctrine, `references/information-architecture.md`). A shared
-venture (`notion_mode: bridge`) gets its databases under the BDLC page of the VENTURE
-WORKSPACE, reached through the repo bridge; a solo venture (`notion_mode: connector`)
-gets them under the BDLC page of the owner's personal workspace, and that one page serves
-every solo venture, each row tagged with its Venture relation. Never create anything
+(the houses-not-rooms doctrine, `references/information-architecture.md`). A
+backstop-owned shared venture (`notion_mode: bridge`, `workspace_owner: backstop` or
+absent) gets its databases under the BDLC page of the VENTURE WORKSPACE, reached
+through the repo bridge; an owner-hosted shared venture (`notion_mode: bridge`,
+`workspace_owner: operator`) gets them under that venture's own BDLC page in the
+OPERATOR-OWNER's personal workspace, also reached through the repo bridge, one page and
+one integration per venture; a solo venture (`notion_mode: connector`) gets them under
+the BDLC page of the owner's personal workspace, and that one page serves every solo
+venture, each row tagged with its Venture relation. Never create anything
 inside the owner's other databases (Recall stays unpolluted; the only bridge is one link
 FROM Recall's Ventures database TO the venture's BDLC page, and that link is the owner's
 to add). Every step is idempotent: probe, then create only what is missing, then record

@@ -1,4 +1,4 @@
-<!-- BDLC block v0.8.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- BDLC block v0.9.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. bdlc-doctor compares this version stamp to the installed plugin and offers a
 sync PR when the block lags; keep the stamp when editing. -->
 
@@ -21,12 +21,15 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
   human-readable mirrors and links back to the file paths here. The day a plan gets pasted
   into a Notion page body as the source of truth, the copy-paste hop has been rebuilt.
 - Sessions write Notion; humans read it. Nobody hand-edits state (brief principle 1).
-- Notion is reached per `notion_mode` in `.bdlc/config.md`: `bridge` (a shared venture in
-  its own workspace; this repo's `.mcp.json` declares the venture's Notion MCP server,
-  keyed by the integration token in YOUR env under `integration_env_var`) or `connector`
-  (a solo venture in the owner's personal workspace, via the official connector). Never
-  write venture state through a personal-workspace connection in bridge mode; doctrine:
-  the plugin's `references/information-architecture.md`.
+- Notion is reached per `notion_mode` in `.bdlc/config.md`: `bridge` (a shared venture,
+  in its own workspace when `workspace_owner: backstop`, or as a guest-shared BDLC page
+  tree in the operator-owner's personal workspace when `workspace_owner: operator`;
+  either way this repo's `.mcp.json` declares the venture's Notion MCP server, keyed by
+  the integration token in YOUR env under `integration_env_var`) or `connector` (a solo
+  venture in the owner's personal workspace, via the official connector). Never write
+  venture state through a personal-workspace CONNECTOR in bridge mode, even when the
+  workspace is the owner's own; the bridge is the venture path. Doctrine: the plugin's
+  `references/information-architecture.md`.
 - `.bdlc/config.md` - the venture knobs: people, tiers, cycle cap, burn rate, Notion ids.
 - `kind:` in config (business | mission) swaps words only: investor/funder, investment thesis/impact thesis, Investable/Sustainable; profiles in the plugin's `references/kind-profiles.md`.
 - Coaching tracks live at `docs/tracks/<slug>/` (attached to this venture, listed under `## Coaching tracks` in config); they reference venture epics and never write venture canon, epics, or gate metrics. Skill: bdlc-coach.

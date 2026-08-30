@@ -27,17 +27,24 @@ gets its own house.
    else inside. Ever.
 2. **Two or more humans on a venture = the venture gets its own workspace**, owned by the
    backstop (usually the mentor or the investor-side principal, the person who stays when
-   an operator changes), with everyone else a member.
+   an operator changes), with everyone else a member. The one exception: when the
+   OPERATOR owns the business, the venture may instead live in that operator-owner's
+   personal workspace under the owner-hosted bridge (its own section below), with every
+   other human a page-level guest.
 3. **A solo venture may live as a page tree inside the owner's personal workspace.** A
    hobby mission like Open Harbor lives inside Avery's Recall workspace, isolated
    by the one-link rule (the isolation rule in `references/notion-schema.md`). The moment
-   a second human joins, it moves to its own workspace.
+   a second human joins, it moves to its own workspace, or, when the operator is the
+   owner, adopts the owner-hosted bridge in place.
 
 Two corollaries that hold without exception:
 
-- **Nothing about a venture is ever stored in anyone's personal workspace.** Not a draft,
-  not a copy of the plan, not a private notes page about the venture. The venture's house
-  holds all of it.
+- **Nothing about a venture is ever stored in anyone's personal workspace, except the
+  owner's own under the owner-hosted bridge.** Not a draft, not a copy of the plan, not
+  a private notes page about the venture. The venture's house holds all of it; in the
+  owner-hosted layout that house is the BDLC page tree in the OWNER's workspace, and
+  even there nothing about the venture lives outside that tree, and nothing venture-
+  related ever touches any OTHER person's personal workspace.
 - **Nothing personal is ever visible in a venture workspace.** A member of Harbor Lane
   sees Harbor Lane and nothing else about anyone.
 
@@ -56,6 +63,7 @@ Personal workspaces, one per person:
 | Avery | Recall (the second brain) and Open Harbor (a solo hobby mission, a page tree under the one-link rule) |
 | Kira | Her own life: wedding planning, personal goals |
 | Sam | His own Recall |
+| Reid | His own life, and Echo Journal (an owner-hosted venture page tree; Avery a guest on its BDLC page only) |
 
 Shared venture workspaces, one per venture; a new house appears exactly when a new
 shared venture does, never sooner:
@@ -119,6 +127,49 @@ speaks to the venture's house; open a session anywhere else and it cannot.
 - `.bdlc/config.md` records `notion_mode: bridge`, the workspace name, and the env var
   name; bdlc-doctor probes all three.
 
+### The owner-hosted bridge (a shared venture in the operator-owner's house)
+
+The third layout, for the venture whose OPERATOR is also the business owner: a mentored
+solopreneur, someone building their own company with a mentor and an investor looking
+in. Houses-not-rooms puts a shared venture in a workspace owned by the backstop because
+the backstop is the person who stays when an operator changes. When the operator IS the
+owner, that reasoning inverts: the operator is the person who stays, and a separate
+workspace would cost a second workspace's billing to put ownership with the person who
+leaves. So:
+
+- The venture lives as a **BDLC page tree in the operator-owner's personal workspace**,
+  same shape as a solo venture's tree.
+- Every other human (mentor, investor) is a **page-level GUEST on the BDLC page**, never
+  a workspace member. Teamspaces stay out of the architecture here as everywhere. A
+  guest sees the BDLC page tree and nothing else of the owner's house; the owner's life
+  stays theirs. This is the standalone coaching track's pattern (the mentor as guest on
+  the track's page tree), generalized to a venture.
+- The **internal integration is minted in the owner's workspace** and shared ONLY the
+  BDLC page, so the bridge cannot see anything personal even by accident. Token
+  handling, `.mcp.json`, and the env var are exactly the repo bridge above; the only
+  difference is which house minted the token.
+- **One BDLC page and one integration per owner-hosted venture.** Guest scope is the
+  page, so two owner-hosted ventures in the same owner's workspace get separate pages,
+  separate integrations, separate tokens; venture A's guests never see venture B. (This
+  differs from connector mode, where one BDLC page serves every solo venture, because
+  solo ventures have no guests to scope.)
+- `.bdlc/config.md` records `notion_mode: bridge` plus `workspace_owner: operator`;
+  `workspace_name` names the owner's personal workspace.
+
+The tradeoff, stated honestly: **the backstop does not own the Notion state.** If the
+owner walks, the mentor cannot recover the workspace. That is acceptable exactly when
+the operator IS the owner, because the business walks with them anyway, and content
+continuity for the mentor is already covered by the git repo, which holds every
+authoritative markdown document. State in Notion is a mirror of work whose record lives
+in git. Houses-not-rooms stays the default for every backstop-owned venture; the
+owner-hosted bridge is chosen deliberately at setup, by the "who owns the venture"
+question, never by default.
+
+Worked example: Echo Journal. Reid (operator) owns the business, so the BDLC page tree
+lives in Reid's personal workspace; Avery (mentor and investor) is a guest on the BDLC
+page; the `bdlc-bridge` integration is minted in Reid's workspace and shared only that
+page; both reach it through the repo bridge.
+
 ### The hosted bridge (future; for claude.ai chat and Cowork)
 
 The repo bridge only works where a repo and a local environment exist. For claude.ai
@@ -136,7 +187,8 @@ shared ventures are Claude Code only, and that is stated plainly at setup.
 | Venture shape | Workspace | `notion_mode` | Claude reaches it via |
 |---|---|---|---|
 | Solo venture | owner's personal workspace | connector | the official Notion connector |
-| Shared venture | its own workspace | bridge | the repo bridge now; the hosted bridge later |
+| Shared venture, backstop-owned | its own workspace | bridge | the repo bridge now; the hosted bridge later |
+| Shared venture, operator-owned | owner's personal workspace, guests page-scoped | bridge, plus `workspace_owner: operator` | the repo bridge now; the hosted bridge later |
 
 ### Reconcile on claim
 
@@ -162,6 +214,18 @@ The 15-minute test, run before any venture content exists:
 4. Run bdlc-setup to create the BDLC page and databases inside it.
 5. Verify NOTHING landed in any personal workspace.
 
-If step 5 fails, that is a BDLC bug: file it against the skill that wrote the page, and
-fix the placement before writing anything else. The test is cheap precisely because it
-runs while the house is still empty.
+The owner-hosted variant (no workspace to create):
+
+1. The owner creates the top-level `BDLC` page in their own workspace.
+2. The owner mints the internal integration there and connects it to the BDLC page.
+3. The owner shares the BDLC page with each other person from `.bdlc/config.md` by
+   email, as a page-level guest, with their role noted.
+4. Verify each person's Claude can reach it (the bridge probe, per person, on their own
+   machine).
+5. Run bdlc-setup to create the databases under the BDLC page.
+6. Verify nothing landed OUTSIDE the BDLC page tree, and no guest became a workspace
+   member.
+
+If the final verification fails in either variant, that is a BDLC bug: file it against
+the skill that wrote the page, and fix the placement before writing anything else. The
+test is cheap precisely because it runs while the house is still empty.

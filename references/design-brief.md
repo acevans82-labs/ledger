@@ -308,6 +308,16 @@ Two Notion modes, recorded as `notion_mode` in `.bdlc/config.md`:
 - **connector** (solo ventures): sessions use the official Notion connector against the
   personal workspace.
 
+Bridge mode has a second layout, the **owner-hosted bridge** (`workspace_owner:
+operator` in config): when the operator also OWNS the business (a mentored
+solopreneur), the venture lives as a BDLC page tree in that operator-owner's personal
+workspace, every other human a page-level guest on the BDLC page, the integration
+minted in the owner's workspace and shared only that page. Same repo-bridge plumbing;
+the tradeoff (the backstop does not own the Notion state; git carries content
+continuity) and the full doctrine are in `references/information-architecture.md`,
+"The owner-hosted bridge". Houses-not-rooms stays the default for backstop-owned
+ventures.
+
 The hosted bridge, for claude.ai chat and Cowork, comes later: a small MCP server on the
 owner's Vercel with one token per venture workspace and per-person auth, built and
 hardened as its own NDLC project (`notion-bridge`) before BDLC leverages it (decided

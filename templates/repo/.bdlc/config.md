@@ -118,15 +118,25 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 ## Notion (required; the state store and human surface - brief section 6)
 
 - notion_mode: bridge
-  <!-- bridge (default for shared ventures): the venture lives in its OWN Notion
-       workspace and sessions reach it through the repo bridge, the .mcp.json written
-       from the plugin's templates/repo/mcp.json.md. connector (solo ventures): the
-       venture lives as a page tree in the owner's personal workspace and sessions use
-       the official Notion connector. Doctrine: the plugin's
-       references/information-architecture.md. -->
+  <!-- bridge (default for shared ventures): sessions reach the venture's workspace
+       through the repo bridge, the .mcp.json written from the plugin's
+       templates/repo/mcp.json.md; which workspace that is depends on workspace_owner
+       below. connector (solo ventures): the venture lives as a page tree in the
+       owner's personal workspace and sessions use the official Notion connector.
+       Doctrine: the plugin's references/information-architecture.md. -->
+- workspace_owner: backstop
+  <!-- bridge mode only. backstop (default; houses-not-rooms): the venture lives in its
+       OWN workspace, owned by the backstop, everyone else a member. operator (the
+       owner-hosted bridge): the operator ALSO owns the business, so the venture lives
+       as a BDLC page tree in that operator-owner's personal workspace and every other
+       person is a page-level GUEST on the BDLC page, never a workspace member; the
+       integration is minted in the owner's workspace and shared only the BDLC page.
+       Absent means backstop. Doctrine: references/information-architecture.md, "The
+       owner-hosted bridge". -->
 - workspace_name: <the workspace holding this venture, e.g. Harbor Lane>
-  <!-- bridge mode: the venture's own workspace, owned by the backstop. connector mode:
-       the owner's personal workspace. -->
+  <!-- bridge mode, workspace_owner backstop: the venture's own workspace. bridge mode,
+       workspace_owner operator: the operator-owner's personal workspace. connector
+       mode: the owner's personal workspace. -->
 - integration_env_var: <bridge mode only, e.g. NOTION_TOKEN_HARBOR_LANE>
   <!-- the NAME of the environment variable each person sets locally with their copy of
        the venture workspace's internal integration token (the robot key). The token

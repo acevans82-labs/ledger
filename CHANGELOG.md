@@ -2,6 +2,42 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.9.0 - 2026-08-29 - the owner-hosted bridge
+
+A third Notion layout: a shared venture living in the OPERATOR-OWNER's personal
+workspace, with the mentor and investor as page-level guests on the BDLC page. Config:
+`notion_mode: bridge` plus a new companion key `workspace_owner: backstop | operator`
+(absent means backstop, today's behavior), chosen at setup by a new "who owns the
+venture" question when People has two or more names.
+
+Why. Houses-not-rooms puts a shared venture in a workspace owned by the backstop
+because the backstop is the person who stays when an operator changes. For a mentored
+solopreneur the operator IS the owner, so that shape inverts: a separate workspace
+costs a second workspace's billing and puts ownership with the person who leaves rather
+than the person who stays. The mentor's continuity is already covered by the git repo,
+which holds all authoritative content; Notion state is a mirror. Houses-not-rooms stays
+the default for backstop-owned ventures. The prompting case is total-recall
+(acevans82/total-recall): Reid Lambacher operator-owner, Avery mentor plus investor as
+guest.
+
+What changed. `references/information-architecture.md` gains "The owner-hosted bridge"
+(who-sees-what, the guest rule, one page and one integration per venture, the honest
+tradeoff, the standalone-coaching-track precedent it generalizes, the owner-hosted
+15-minute test variant, the mode summary row). bdlc-setup: the config interview asks
+who owns the venture; item 6 is backstop-only (owner-hosted creates no workspace); item
+7 gains the owner-hosted clicks (owner creates the BDLC page, mints `bdlc-bridge-
+<slug>` in their own workspace, connects it to the page, guest-shares the page by email
+with each other person; never Settings, People); the personal-workspace verifications,
+degraded-modes row, hard rule 4, second-ventures fast path, onboarding O4 (guest-share
+fix branch), and outputs all learned the layout. bdlc-doctor: check 1 validates
+`workspace_owner`; check 6's isolation rule gains the owner-hosted exception (venture
+pages allowed in the owner's workspace under the BDLC page tree, guests never promoted
+to members). Templates: `.bdlc/config.md` documents `workspace_owner`;
+`workspace-setup.md` routes database creation per layout; the CLAUDE block's Notion
+bullet covers both bridge layouts (block stamp bumped to 0.9.0). `design-brief.md`
+section 6 names the variant. All bridge plumbing (.mcp.json, `integration_env_var`,
+one token per venture, password-manager sharing) is unchanged and layout-independent.
+
 ## 0.8.1 - 2026-08-29 - stamp/probe agreement
 
 Bug fix. bdlc-setup verified a venture repo's CLAUDE block with `grep "BDLC v"
