@@ -26,7 +26,7 @@ so a pull is a complete update - nothing to reinstall or restart.
 | Layer | What | Mechanism |
 |---|---|---|
 | Plugin install (per machine) | skills, templates, references | bdlc-doctor check 13: fetch, compare to origin/main, prompt to `git pull --ff-only`. Declining writes a 3-day machine-level snooze (`~/.claude/bdlc/update-snooze`); a snooze is never broken by a newer release; pulling clears it. |
-| Venture-committed copies (per venture repo) | the CLAUDE.md BDLC block, `.bdlc/config.md` knobs that gained a field | bdlc-doctor check 3 compares the block's stamp against the installed plugin and offers a sync; new config knobs are reported with their defaults, never silently added. |
+| Venture-committed copies (per venture repo) | the CLAUDE.md BDLC block, `.bdlc/config.md` knobs that gained a field | bdlc-doctor check 3 compares the block's stamp against the stamp on the installed plugin's block template (never the plugin version; the two differ whenever a release leaves the block untouched, per step 4 above) and offers a sync; new config knobs are reported with their defaults, never silently added. |
 | Optional cloud routines | critic, readout, watchdog prompts | cloned at setup from `templates/routines/`; updated by hand when a template materially changes - note it in the CHANGELOG entry when required. |
 
 Net effect: push once, and every venture offers to bring itself current at its next

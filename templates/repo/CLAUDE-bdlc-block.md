@@ -1,6 +1,8 @@
-<!-- BDLC block v0.9.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
-remove. bdlc-doctor compares this version stamp to the installed plugin and offers a
-sync PR when the block lags; keep the stamp when editing. -->
+<!-- BDLC block v0.10.1. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+remove. bdlc-doctor compares this version stamp to the stamp on the installed plugin's
+block template (the block's own revision, which trails the plugin version whenever a
+release leaves the block untouched; never the plugin version itself) and offers a sync
+when this copy lags; keep the stamp when editing. -->
 
 # BDLC
 

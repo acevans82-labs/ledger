@@ -47,7 +47,7 @@ Every item below is PROBE, then FIX, then VERIFY with a read-back. Re-running se
 
 - A Notion database is "exists" when `notion-search` (filtered to the BDLC page, in the venture's workspace) returns a database whose title matches the schema name exactly; a near-match ("Epic" vs "Epics") is reported, never silently adopted or duplicated. Ask with buttons: "Use the existing one" / "Create the schema one".
 - A database with the right title but missing properties is fixed by `notion-update-data-source` adding the missing properties; existing properties and rows are never removed or renamed.
-- A repo file is "exists" when it is present and non-empty; a template file is never overwritten. The CLAUDE block is appended only when its version stamp is absent; a lagging stamp is reported and a sync offered.
+- A repo file is "exists" when it is present and non-empty; a template file is never overwritten. The CLAUDE block is appended only when its version stamp is absent; a stamp lagging the template's own stamp is reported and a sync offered.
 - A registry row is "exists" when the slug matches; a changed repo path or Notion id updates the row in place.
 - Notion ids discovered by probing are written to `.bdlc/config.md` so every later skill reads ids from config and never searches by title again.
 
@@ -226,7 +226,7 @@ ventures_row_url: ...
 
 ## The CLAUDE block (item 13)
 
-`templates/repo/CLAUDE-bdlc-block.md` is appended verbatim; it tells any session opened in the repo that canon and governance are read-only outside closeout and replan, that Notion ids come from `.bdlc/config.md`, that the three roles and their gates apply, that every metric carries a source, and which skill owns which phrase. Keep its version stamp; bdlc-doctor compares the stamp to the installed plugin and offers a sync when it lags.
+`templates/repo/CLAUDE-bdlc-block.md` is appended verbatim; it tells any session opened in the repo that canon and governance are read-only outside closeout and replan, that Notion ids come from `.bdlc/config.md`, that the three roles and their gates apply, that every metric carries a source, and which skill owns which phrase. Keep its version stamp; bdlc-doctor compares the stamp to the template's own stamp (the block's revision, not the plugin version) and offers a sync when it lags.
 
 ## Second-and-later ventures: the fast path
 

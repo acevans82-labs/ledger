@@ -2,6 +2,27 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.10.1 - 2026-08-30 - the stamp measures the block, and doctor now knows it
+
+Doctor check 3 (and bdlc-setup's matching prose, and the block's own header comment) now
+compare the venture's BDLC block stamp against the stamp on the installed plugin's
+`templates/repo/CLAUDE-bdlc-block.md`, the block's own revision, instead of against the
+plugin version in plugin.json.
+
+Why. Found 2026-08-30 on the ASS venture: its CLAUDE.md block was byte-identical to the
+current template (stamped 0.9.0, correctly, because 0.10.0 never touched the block and
+RELEASING.md step 4 says the stamp marks the block's own revision), yet doctor check 3
+flagged a stale-stamp YELLOW because it compared the stamp to the 0.10.0 plugin version.
+The repo contradicted itself: RELEASING.md defined one semantics, while doctor, setup,
+and the block comment all stated the other. The alternative fix, bumping the template
+stamp to the plugin version on every release, was rejected: it would offer every venture
+a stamp-only sync diff on every plugin release, churn on a pull-based system built so
+nobody is force-updated mid-phase. RELEASING.md step 4 stays the rule; the three places
+that misstated the comparison target now agree with it. The block's stamp moves to
+0.10.1 in this release because the block itself changed (its header comment stated the
+wrong mechanism), so the one sync ventures are offered carries a real diff. Both live
+ventures (total-recall, ASS) were synced by hand in the same session.
+
 ## 0.10.0 - 2026-08-29 - the handoff chips, the jump, and BDLC's own thread-naming doctrine
 
 Every "work continues in a new thread" handoff is now a spawn_task chip, bdlc-setup
