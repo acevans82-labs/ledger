@@ -374,6 +374,10 @@ Read the record back after writing and confirm the literal state landed. If the 
 
 On ESCALATE, the mentor is the addressee (brief principle 5: the mentor reviews critic verdicts). Present the options as buttons (AskUserQuestion) in the session; the mentor picks, and the pick is recorded in `docs/governance/decision-log.md` with tier `escalate` or `decide-with-review` as `decision-rights.md` dictates. If the mentor is not the person in the session, say so by name and end with a next-step footer pointing at the mentor.
 
+**The chosen door is written twice, in one step (0.11.0, Harbor Lane item 2).** When the mentor picks, this skill writes the decision-log entry (the next `D-nnn`, with `Date`, `Tier`, `Category:` matching the Decisions database's Category select, `Status: decided`, `Decided by:` the mentor (and the investor at tier escalate), `Epic:` or the phase, `What:` the door chosen in one sentence, `Why:` the escalation reason and the options not taken, `Leans on:` the assumption ids that were escalated, `What the operator learns:` one line) AND creates the matching Decisions row in Notion with the same fields and the Epic or Phase relation, reads the row back, and then runs the commit-and-push block from `references/sync-discipline.md` for the pass and the log entry. An escalation whose door lives only in the transcript, or only in the file, or only in Notion, is the failure this paragraph exists for.
+
+**Every pass pushes.** APPROVED, REVISE, or ESCALATE, the appended `## Critic Pass N` is committed and pushed in the same step as its Notion state transition (rule 11 reads the state back; the push is read back with `git status -sb`). A pass that sits unpushed on one laptop is invisible to the mentor on another, which is how a verdict goes unread.
+
 ## Cycle loop (when a skill invoked the spar)
 
 When bdlc-discovery, bdlc-scoping, or bdlc-solo called this skill as its gate, a REVISE returns control to that skill, which revises the document with the human, then calls this skill again. Each call recomputes the cycle from the file. The loop ends on APPROVED (the calling skill proceeds) or ESCALATE (the calling skill stops and hands the mentor the options). The cap is the only thing that ends a stalled loop; it is never skipped because the changes "look small."
@@ -399,6 +403,7 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 9. **Never review an epic plan with no matching epic prompt** (Step 0), however polished.
 10. **Agents score, humans report.** Never accept a criterion tagged AUTOMATED that the agent cannot reach; never let a plan ask an agent to confirm what only a human saw (brief principle 3).
 11. **Verify every Notion write before reporting it.** Read the state back. An unverified transition is a silent dead loop.
+11a. **Push every pass, and write every escalation door twice** (`references/sync-discipline.md`; 0.11.0). The pass file and the decision-log entry are committed and pushed in the step that wrote them; the mentor's chosen door has a decision-log entry with a `Category:` line and a Decisions row, both read back, before the turn ends.
 12. **Plain English and cite-and-define, every human-facing turn.** Define terms per `references/plain-english.md`; every criterion carries its text, every rule its gist, every Notion record its link plus identity clause, on every mention (`references/cite-and-define.md`).
 13. **The next-step footer** per `references/next-step.md` ends every human-facing turn: the one next action, last; button turns exempt.
 
@@ -406,7 +411,8 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 
 - A `## Critic Pass {{cycle}}` appended to the reviewed file, with the check summary block, numbered findings, and the VERDICT line.
 - The Notion state transition on the matching Epic, Phase, or Venture record, verified.
-- On ESCALATE: the batched findings and numbered options presented to the mentor as buttons; the decision recorded in `docs/governance/decision-log.md`.
+- On ESCALATE: the batched findings and numbered options presented to the mentor as buttons; the decision recorded in `docs/governance/decision-log.md` (with its `Category:` line) and as a Decisions row in Notion, read back.
+- The pass and any log entry committed and pushed to `origin/main` in the same step.
 - The in-session report: the check summary block, the verdict, and the footer.
 
 ## What this skill does NOT do

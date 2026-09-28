@@ -154,7 +154,7 @@ When the operator says "accept" (or clicks it) and the approver has said yes, th
 3. **Record the gate contribution.** On the Phase record, the gate metric this epic moves gets its new value and a note naming this epic; if the epic moved it less than the PRD projected, say by how much, so closeout's look-back starts honest.
 4. **Close the assumptions loop.** Any register entry this epic tested moves to `confirmed` or `refuted` with the evidence from the sitting, in the repo and in Notion; only the evidence gathered here justifies the move.
 5. **Capture what the operator learned.** Ask once, plainly: "One line, in your words: what did you learn doing this?" Write it verbatim into `acceptance.md` and the Epic record. If the answer names a decision they now feel ready to make alone, flag it as a graduation candidate for closeout (brief section 4: the mentorship progress bar).
-6. **Set the Epic to `accepted` in Notion** and read it back. Close the epic's Tasks. Never report the close on an unverified write.
+6. **Set the Epic to `accepted` in Notion** and read it back. Close the epic's Tasks. Never report the close on an unverified write. The approver's decision is a decision-log entry with its `Category:` line and a Decisions row. Then commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean): `acceptance.md`, the register, the log, and any live-fix files; the state flip and the push are one step (0.11.0).
 7. **Name what is next.** Read the phase's Epic records: any epic whose dependencies are now all accepted and whose owner is free moves to `in-progress` (or `planned` if it needs a plan pass) and the operator hears its first concrete action; if this was the last epic of the phase, say so and point at bdlc-closeout; otherwise name the next readout from `operating-rhythm.md` and what the operator reports at it.
 8. **End with the next-step footer** per `references/next-step.md`: the one action, last, in a copy-paste fence if it is a phrase (`accept epic N.M+1`, `close out phase N`, `draft the pipeline readout`).
 
@@ -180,6 +180,7 @@ When the operator says "accept" (or clicks it) and the approver has said yes, th
 8. **Metrics keep their source.** Agent-observed and operator-reported values never overwrite each other.
 9. **The learning line is the operator's words.** Never drafted for them, never skipped.
 10. **No em-dashes.**
+10a. **The accept step pushes** (`references/sync-discipline.md`). An acceptance file on one laptop is not an acceptance; `git add -A` only after `git status --short` was printed and read.
 11. **Plain English and cite and define on every human-facing turn** (`references/plain-english.md`, `references/cite-and-define.md`): every criterion with its text, every tier and rule with its gist, every term the operator may not know defined, on every mention.
 12. **The next-step footer on every human-facing turn** (`references/next-step.md`); button turns exempt.
 13. **Verify every Notion write by reading it back.** The state string is what the rest of BDLC reads; an unverified `accepted` is an epic that silently never closed.

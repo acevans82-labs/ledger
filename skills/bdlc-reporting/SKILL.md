@@ -102,6 +102,7 @@ The venture list comes from `~/.claude/bdlc/registry.md` (slug, repo path, Notio
 3. Money across ventures: burn and runway side by side; the operator's hours split across ventures when the same person operates more than one.
 4. Anomalies: a venture with no readout in two cadences, a kill criterion near in one venture only, a stale Notion mirror in exactly one venture.
 5. Tracks: one line per coaching track across every venture and every standalone coaching repo in the registry (Section I's first block), so the portfolio shows the people being coached beside the businesses being run.
+6. Machines (0.11.0): per venture, the `plugin version` column of THIS machine's registry row beside the plugin's current version, and the venture checkout's origin state from a cheap `git fetch` plus `git log origin/main..HEAD` (unpushed: N) and `git log HEAD..origin/main` (behind: N), read-only, so the mentor sees at a glance which machine is on an old plugin and which checkout is holding commits hostage (`references/sync-discipline.md`). Other machines' rows are not readable from here; the doctor on each machine owns them.
 
 ### I. Coaching tracks, and one mentee across tracks
 

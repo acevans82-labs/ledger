@@ -122,6 +122,7 @@ For every Keep row:
 1. **Canonical copy or link in the venture repo.** Small text-like items (markdown, small PDFs, CSV exports of sheets, the text of an email thread) are copied into `docs/intake/<class>/<slug>.<ext>`. Large binaries, live spreadsheets, and Notion pages the user still edits are linked, not copied: a `docs/intake/<class>/<slug>.md` stub with the location and the gist. Ask before copying anything over 5 MB. Never modify the original.
 2. **One Notion Intake database row** per kept item, per `references/notion-schema.md`: name, class, original location, repo path or link, date, gist, decision, venture tag. Merged-into items get one row for the survivor with the merged sources listed.
 3. Update the inventory row with the landing path and the Notion row URL.
+4. **Commit and push the landed batch** (0.11.0): after each batch of Keep rows lands, commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean). Intake runs over several sittings; a landed item that is on one laptop and not on origin has not landed. The Notion Intake rows and the push are one step.
 
 Email threads land as a markdown transcript (sender, date, body, attachments listed by name) with the thread id at the top; attachments are landed individually as their own rows if kept.
 
@@ -193,6 +194,7 @@ Intake is append-only across runs. A second "run intake" or an "intake this fold
 8. **Pre-answers are not answers.** Every extracted fact carries "intake-derived, confirm in Stage 1" and its source. The operator confirms in discovery.
 9. **Idempotent re-runs.** A second run against the same sources changes nothing already decided and only adds new items.
 10. No em-dashes.
+10a. **Every landed batch pushes** (`references/sync-discipline.md`). `git add -A` only after `git status --short` was printed and read; a ` 2.pdf` or `conflicted copy` duplicate in `docs/intake/` is never staged.
 11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per `references/next-step.md` (plugin root). Turns ending in buttons are exempt.
 12. **Cite and define (every turn).** No bare IDs or rule names in prose for the human; every mention carries its gist, per `references/cite-and-define.md` (plugin root). Business terms get their plain-English gloss from `references/plain-english.md`.
 

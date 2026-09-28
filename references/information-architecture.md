@@ -153,8 +153,10 @@ leaves. So:
   separate integrations, separate tokens; venture A's guests never see venture B. (This
   differs from connector mode, where one BDLC page serves every solo venture, because
   solo ventures have no guests to scope.)
-- `.bdlc/config.md` records `notion_mode: bridge` plus `workspace_owner: operator`;
-  `workspace_name` names the owner's personal workspace.
+- `.bdlc/config.md` records `notion_mode: bridge` plus `workspace_owner: operator` and
+  `workspace_hosting: owner-hosted`; `workspace_name` names the owner's personal
+  workspace. (The same hosting with the backstop as host is its own named shape, "The
+  three hosting shapes" below.)
 
 The tradeoff, stated honestly: **the backstop does not own the Notion state.** If the
 owner walks, the mentor cannot recover the workspace. That is acceptable exactly when
@@ -169,6 +171,61 @@ Worked example: Echo Journal. Reid (operator) owns the business, so the BDLC pag
 lives in Reid's personal workspace; Avery (mentor and investor) is a guest on the BDLC
 page; the `bdlc-bridge` integration is minted in Reid's workspace and shared only that
 page; both reach it through the repo bridge.
+
+### The three hosting shapes (`workspace_owner` x `workspace_hosting`, 0.11.0)
+
+Harbor Lane surfaced a shape the two sections above did not name. On 2026-09-01 the
+mentor (the backstop) hosted the venture's BDLC page tree in HIS OWN personal workspace,
+with Kira (operator) and Sam (investor) as page-level guests, to avoid paying for a
+second workspace. That is the owner-hosted bridge's mechanics with the seats reversed:
+the host is the backstop, not the operator. Config could only say
+`workspace_owner: backstop`, which check 6 read as "must be its own workspace", and the
+doctor flagged the venture forever.
+
+So `.bdlc/config.md` now carries two knobs, and they are independent:
+
+| Knob | Question it answers | Values |
+|---|---|---|
+| `workspace_owner` | WHO stays when the other leaves; whose account the state ultimately belongs to | `backstop` (default) or `operator` |
+| `workspace_hosting` | WHERE the BDLC page tree physically lives | `venture-workspace` or `owner-hosted` |
+
+The legal combinations:
+
+| `workspace_owner` | `workspace_hosting` | Shape | Host | Everyone else |
+|---|---|---|---|---|
+| backstop | venture-workspace | houses-not-rooms (the default) | the venture's own workspace, backstop owns it | workspace members |
+| operator | owner-hosted | the owner-hosted bridge | the operator-owner's personal workspace | page-level guests on the BDLC page |
+| backstop | owner-hosted | the backstop-hosted bridge (Harbor Lane) | the backstop's personal workspace | page-level guests on the BDLC page |
+
+`operator` + `venture-workspace` is not a fourth shape: an operator who creates a
+separate workspace for the venture and owns it has become the backstop of that
+workspace, and config writes `backstop`. Absent `workspace_hosting` derives from
+`workspace_owner` (backstop gives venture-workspace, operator gives owner-hosted), so
+every config written before 0.11.0 keeps its meaning.
+
+The backstop-hosted bridge trades exactly what the owner-hosted one trades, reversed:
+the backstop DOES own the Notion state (good), but the operator's venture pages live in
+someone else's house as a guest, so the operator cannot mint integrations there and
+everything the operator creates about the venture must be created under the BDLC page,
+where the guest share and the integration can see it. Its mechanics are the owner-hosted
+ones (one BDLC page, one integration minted in the host's workspace and shared only that
+page, guest shares by email, never Settings, People); bdlc-setup's items 7 and 8 run with
+the backstop driving; the doctor's check 6 reads both knobs and expects the page tree in
+the HOST's workspace with every other person a guest.
+
+### The operator's space is not the venture's (0.11.0)
+
+Kira built Harbor Lane's homework table in her own Notion workspace. Neither the
+bridge (which sees only what the BDLC page shares with it) nor the mentor's personal
+connector (which sees only the mentor's workspace) could read it; the session read it
+through the mentor's logged-in Chrome, which is not a method. The rule, stated once for
+every skill: **every artefact about a venture is created under the venture's BDLC page
+or in the venture repo.** A homework table, a notes page, a copy of the plan, a list of
+contacts: under the BDLC page. Skills that hand the operator homework name the exact
+location (bdlc-discovery's homework handoff, bdlc-coach's epics); the doctor's check 6
+lists venture pages it can see outside the tree and asks by name about the ones it
+cannot. Reading a personal page through a browser is never the fix; recreating it under
+the tree is.
 
 ### The hosted bridge (future; for claude.ai chat and Cowork)
 
@@ -188,7 +245,8 @@ shared ventures are Claude Code only, and that is stated plainly at setup.
 |---|---|---|---|
 | Solo venture | owner's personal workspace | connector | the official Notion connector |
 | Shared venture, backstop-owned | its own workspace | bridge | the repo bridge now; the hosted bridge later |
-| Shared venture, operator-owned | owner's personal workspace, guests page-scoped | bridge, plus `workspace_owner: operator` | the repo bridge now; the hosted bridge later |
+| Shared venture, operator-owned | owner's personal workspace, guests page-scoped | bridge, plus `workspace_owner: operator`, `workspace_hosting: owner-hosted` | the repo bridge now; the hosted bridge later |
+| Shared venture, backstop-hosted (Harbor Lane) | backstop's personal workspace, guests page-scoped | bridge, plus `workspace_owner: backstop`, `workspace_hosting: owner-hosted` | the repo bridge now; the hosted bridge later |
 
 ### Reconcile on claim
 

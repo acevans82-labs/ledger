@@ -139,7 +139,7 @@ the canon reflects the operator's thinking.
 | Skill | Purpose |
 |---|---|
 | `bdlc-setup` | Venture repo scaffold, `.bdlc/config.md`, the venture's Notion workspace and bridge (shared ventures), the BDLC page and databases, registry |
-| `bdlc-doctor` | Preflight: config, Notion, connectors, stale state; auto-fixes plain state |
+| `bdlc-doctor` | Preflight: config, Notion, connectors, stale state, origin sync (unpushed commits, behind, iCloud checkouts), plugin freshness with the changelog; auto-fixes plain state |
 | `bdlc-intake` | Inventory, classify, keep/merge/archive pre-existing content; pre-answer the interview |
 | `bdlc-discovery` | Route, sniff test, deep interview, canon + governance docs, critic spar, phase plan, Phase 0 PRD + epics, kickoff |
 | `bdlc-scoping` | Phase N PRD, typed epics with owners/dates/tiers, critic spar, Notion sync, NDLC handoff for Build epics, mid-phase gaps |
@@ -174,7 +174,8 @@ the canon reflects the operator's thinking.
 1. Install this plugin (it lives in the same local marketplace as `ndlc-v2`).
 2. In a new or existing venture repo: **"set up bdlc for <venture>."**
 3. **"run intake"** if there is prior material, then **"start business discovery."**
-4. Onboard each other person onto their own machine: **"onboard Kira's machine for Harbor Lane."** Setup runs once on the mentor's machine (the accounts are the mentor's); discovery and everything after run from the operator's keyboard.
+4. Onboard each other person onto their own machine: **"onboard Kira's machine for Harbor Lane."** Setup runs once on the mentor's machine (the accounts are the mentor's); discovery and everything after run from the operator's keyboard. A fresh laptop has no plugin, so that phrase means nothing until the person has run the four-step bootstrap block: setup's final report prints it, and every venture repo's `README.md` carries it under "Working on this venture from a new machine" (`templates/repo/README-bdlc-block.md`). The plugin repo is private and personal, so collaborators get write access to it (GitHub cannot grant read-only there); they pull, they never edit.
+5. Pull at session start, push after every commit. Every skill step that commits pushes to `origin/main` in the same step, and the doctor's check 15 fails a shared venture with unpushed commits. Doctrine: `references/sync-discipline.md`. Keep venture clones at `~/Ventures/<slug>`, never under `~/Documents` or `~/Desktop` on a Mac with iCloud Desktop and Documents sync.
 
 ## Requirements
 
@@ -197,7 +198,8 @@ the canon reflects the operator's thinking.
 - `references/governance.md` - decision rights, operating rhythm, RACI, registers, scored-vs-reported
 - `references/epic-types.md` - the six types and their acceptance shapes
 - `references/critic-ruleset.md` - the adversarial checks
-- `references/information-architecture.md` - houses not rooms: accounts, workspaces, the bridge, who sees what
+- `references/information-architecture.md` - houses not rooms: accounts, workspaces, the bridge, the three hosting shapes, who sees what
+- `references/sync-discipline.md` - nothing is real until it is on origin: pull first, push after every commit, mirror Notion in the same step, the iCloud guard
 - `references/notion-schema.md` - the databases
 - `references/plain-english.md` - the operator's answer bank
 - `references/cite-and-define.md` - no bare IDs, ever

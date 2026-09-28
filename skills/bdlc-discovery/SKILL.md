@@ -19,6 +19,8 @@ Trigger phrases are in the frontmatter description; each advances the state mach
 
 Before route detection or any stage runs, run the bdlc-doctor preflight (see the bdlc-doctor skill; do not duplicate its logic here). Doctor verifies: `.bdlc/config.md` exists and names three roles, the BDLC page and its databases exist in the venture's workspace, the Notion path answers per `notion_mode` (the repo bridge for a shared venture, the official connector for a solo one), the venture is registered in `~/.claude/bdlc/registry.md`, and the `docs/` scaffold is present. Anything it cannot fix routes to bdlc-setup. A venture with no Notion connected may proceed in repo-only mode, but only after a loud one-paragraph warning that no human surface exists and every Notion step below becomes a no-op recorded in `docs/discovery/venture-config.md` under "Notion: not connected".
 
+Sync first (0.11.0, `references/sync-discipline.md`): the doctor's check 15 runs in the preflight, so a shared venture with unpushed commits or a checkout behind origin is NOT READY before any stage starts; `git pull --ff-only origin main` is the first git act of every discovery session, and every stage boundary below ends with the commit-and-push block. Content that is not on origin does not exist to the other machine.
+
 If `docs/intake/inventory.md` exists, bdlc-intake has run. Read it and `docs/discovery/venture-config.md` before the interview: intake-derived facts are pre-answers, not answers (see Stage 1 step 5).
 
 ## The belongs-in-BDLC gate (before everything)
@@ -55,6 +57,9 @@ Read the three roles from `.bdlc/config.md` (operator, mentor, investor; one per
 - Every recorded answer carries who answered: `(answered: Kira)` or `(answered: Avery on Kira's behalf - confirm with Kira)`. A mentor answering for the operator is a pre-answer, not an answer; it lands in the Assumptions Register as `unconfirmed` until the operator confirms it.
 - The transcript at `docs/discovery/interview-transcript.md` records the who-answered on every line.
 - At the end of each stage, list the questions the operator has not personally answered and offer to pause until they can.
+- **The driver switch is recorded (0.11.0, Harbor Lane item 7).** On a shared laptop the keyboard changes hands mid-interview. Every section of `docs/discovery/interview-transcript.md` opens with a `driver:` line naming who is typing for that section, and the line is rewritten the moment the keyboard changes hands ("driver: Kira from Q14"). `answered by:` stays per answer; `driver:` is per section. Without it, three re-attributions cost an afternoon.
+- **Recorded calls are the default source in this mode (0.11.0).** When the operator is not at the keyboard, the interview's best raw material is a recorded conversation the operator already had (a Granola or other meeting transcript, a voice memo). Ingest it first: read the transcript, map each passage to a checklist item, write it into the interview transcript as `(answered: Kira, from the recorded call of <date>)`, and ask the operator only what the recording did not cover. Harbor Lane's Stage 1 ran this way and it worked; it is the default, not a fallback.
+- **The homework handoff.** When a stage pauses for the operator to answer alone (a list to build, a table to fill, numbers to pull), the homework is created UNDER THE VENTURE'S BDLC PAGE in Notion (a page or a database row the bridge can read) or as a file in the venture repo, never in the operator's own Notion space, a desktop spreadsheet, or a chat thread. Say so when handing it over, by name and with the exact location ("Kira, the referral table lives at BDLC / Homework / Referral partners; fill it there, not in your own workspace"). Kira built Harbor Lane's homework table in her own workspace and neither the bridge nor the connector could read it; the doctor now lists such pages when it can see them (check 6), and the fix is to recreate the page under the BDLC tree.
 
 This mode is written into `docs/discovery/venture-config.md` and every downstream skill reads it.
 
@@ -84,7 +89,9 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 5. **Decision, as buttons:** "Run full discovery" / "Park it" / "It is a solo, not a venture". Parking writes the sketch to Notion's Ventures database with status `parked` and stops.
 
-**Output:** `docs/discovery/thesis-sketch.md`.
+6. **Commit and push** (`references/sync-discipline.md`): the sketch, the validation report, and any register seed, with the block (`git status --short`, stage by name, commit, `git push origin main`, `git status -sb` clean). The parked Ventures row and the pushed sketch are one step.
+
+**Output:** `docs/discovery/thesis-sketch.md`, on origin.
 
 **Hard stop:** Do NOT proceed to Stage 1 until the decision button is "Run full discovery".
 
@@ -123,9 +130,11 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 7. **Never invent an answer.** If the operator does not know, write `unconfirmed assumption: <the best guess and whose guess it is>` into the transcript and into `docs/canon/assumptions.md`. A plan that leans on an unconfirmed assumption will be caught by the critic; a plan that leans on an invented one will not, which is exactly why inventing is forbidden.
 
-8. Write the transcript to `docs/discovery/interview-transcript.md` (route at the top, who-answered on every line) and update `docs/discovery/venture-config.md`.
+8. Write the transcript to `docs/discovery/interview-transcript.md` (route at the top, `driver:` per section, who-answered on every line) and update `docs/discovery/venture-config.md`.
 
-**Output:** `docs/discovery/interview-transcript.md`, updated `docs/discovery/venture-config.md`, seed entries in `docs/canon/assumptions.md`.
+9. **Commit and push** at every sitting's end, not only at the stage's end: an interview spans days, and a transcript that exists on one laptop is not an interview. The commit-and-push block from `references/sync-discipline.md`, files by name.
+
+**Output:** `docs/discovery/interview-transcript.md`, updated `docs/discovery/venture-config.md`, seed entries in `docs/canon/assumptions.md`, all on origin.
 
 **Hard stop:** Do NOT proceed to canon generation until the user explicitly says "ready to generate canon." In driver-≠-operator mode, first list any question the operator has not personally answered and get a button: "Proceed anyway, mark them unconfirmed" / "Wait for the operator".
 
@@ -166,9 +175,16 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 7. **Mandatory critic spar on canon and the thesis.** Invoke bdlc-critic in-session against the kind's thesis doc (`docs/canon/investment-thesis.md` or `docs/canon/impact-thesis.md`) with the full canon and governance set as context. The critic appends `## Critic Pass N` to the thesis file; REVISE verdicts come back here for edits (the operator should read each verdict, it is written for a learner); the cycle cap from `.bdlc/config.md` (default 6) escalates to the mentor with buttons. Canon is not "real" until the thesis carries an APPROVED pass.
 
-8. **Notion sync (first write).** Create the Venture row (Ventures database) with kind, route, roles, status `discovery`, and links to the repo paths; create one Assumptions row per register entry; create one Metrics row per KPI. Per `references/notion-schema.md`. Content stays in the repo; Notion holds state and pointers.
+   **Expect a door, not a verdict, on the Existing Business route (0.11.0, Harbor Lane item 7).** An Existing Business thesis leans on what named third parties will keep doing (the adjuster keeps direct-billing, the contractor keeps referring). Those claims are UNTESTABLE from a desk by construction, so the critic's Check 2 returns them as field tests and pass 1 ESCALATES, however good the canon is. That is the ruleset working, not the thesis failing. Tell the mentor before the spar: "pass 1 will almost certainly escalate with the field tests as option [1]; your job is to choose the door (approve the field tests as Research epics, confirm from your own evidence, or patch), not to expect APPROVED." The chosen door is a decision-log entry with its `Category:` and its Decisions row (bdlc-critic writes both), and the thesis carries the ESCALATE pass plus the mentor's ruling; Stage 3 then turns each approved field test into a Research epic. Fresh Idea theses usually go the same way for the same reason; say so there too.
 
-**Output:** 10 canon files, 4 governance files, thesis with an APPROVED critic pass, Notion Venture + Assumptions + Metrics rows.
+8. **Notion sync (first write).** Create the Venture row (Ventures database) with kind, route, roles, status `discovery`, and links to the repo paths; create one Assumptions row per register entry; create one Metrics row per KPI. Per `references/notion-schema.md`. Content stays in the repo; Notion holds state and pointers. And, 0.11.0 (Harbor Lane item 2: both databases sat empty until a second machine's doctor asked):
+   - **Decisions:** one row per `D-nnn` in `docs/governance/decision-log.md` (the route, the roles, the deal terms, the kill criteria, every validate-driven canon change from step 6a, the mentor's door from step 7): ID, Date, Tier, Category (from the entry's `Category:` line, matching the select), What, Why, Decided by, Reversible. A Decisions row with a blank Category is the bug this line fixes.
+   - **Partners/People:** one row per named human in `market.md`'s referral-ecosystem table ("Named humans" column) and in `operations.md`'s tools table ("Administered by" column, when the administrator is outside the venture's three roles) and any vendor or professional named in `operations.md` or `legal-regulatory.md`: Name, Kind (contractor, adjuster, realtor, carrier, vendor, professional, other), Org, Stage (none, warm, or signed from the table), Owner. A category with no named human gets no row; the Outreach epic will create it.
+   - **Idempotent:** every row is probed by its title (the `D-nnn`, the person's name) before creation, so the doctor's routing "re-run the Stage 2 Notion mirror" is safe to run twice. Read every write back.
+
+9. **Commit and push, then the stage is over.** The full canon and governance set, the thesis with its passes, the validation reports, and the register, with the commit-and-push block from `references/sync-discipline.md`. Step 8 and step 9 are one step: canon that is mirrored to Notion but sits unpushed is the exact failure the doctrine names.
+
+**Output:** 10 canon files, 4 governance files, thesis with an APPROVED critic pass (or an ESCALATE pass with the mentor's chosen door logged), Notion Venture + Assumptions + Metrics + Decisions + Partners rows, everything on origin.
 
 **Hard stop:** Do NOT proceed to the phase plan until the user explicitly says "canon done build phase plan."
 
@@ -225,15 +241,17 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 7. **Self-check every epic prompt against the PRD.** Before anything syncs: every PRD criterion is in the prompt; owner, tier, date, time-box, done-enough, gate contribution, learning paragraph, and mode are all present; no criterion, spend, or partner not in the PRD; Build epics name an NDLC brief, not a build; every AUTOMATED criterion names a system the agent can actually read. Fix and re-check. This is the load-bearing step; there is no human review of the prompts.
 
-8. **Notion sync.** Per `references/notion-schema.md`: update the Venture row to `active` and set `stage` to Hypothesis (from hobby; record "earned at discovery"); create a Phases row per phase in the plan (Phase 0 `active`, the rest `scoped`) with gate metrics, kill criteria, `earns_stage`, and target dates; create an Epics row per Phase 0 epic (status `scoped`, type, owner, tier, target date, pointer to the prompt path); refresh Assumptions and Metrics rows for anything the PRD added. Pointers and state only; no document content in Notion.
+8. **Notion sync.** Per `references/notion-schema.md`: update the Venture row to `active` and set `stage` to Hypothesis (from hobby; record "earned at discovery"); create a Phases row per phase in the plan (Phase 0 `active`, the rest `scoped`) with gate metrics, kill criteria, `earns_stage`, and target dates; create an Epics row per Phase 0 epic (status `scoped`, type, owner, tier, target date, pointer to the prompt path); refresh Assumptions and Metrics rows for anything the PRD added; **Tasks (0.11.0):** one row per PENDING ACTION the PRD, the epic prompts, or the critic passes named (Name, Venture, Epic, Owner, State `todo`, Due, Source `pending-action`), so the critic's Check 3 finds them tracked and the operator's Monday list is a database, not a paragraph; **Decisions:** a row for every `D-nnn` added since Stage 2 (the phase decomposition, the PRD's door choices), same fields as Stage 2 step 8. Pointers and state only; no document content in Notion.
 
-**Output:** `docs/phase-plan.md`, `docs/phase-0/prd-phase-0.md` with an APPROVED pass, every `docs/phase-0/epic-M/epic-prompt.md` self-checked, Notion Venture/Phases/Epics/Assumptions/Metrics rows.
+9. **Commit and push, then the stage is over.** The plan, the consultation, the PRD with its passes, every epic prompt, and the register, with the commit-and-push block from `references/sync-discipline.md`; step 8's Notion writes and this push are one step.
+
+**Output:** `docs/phase-plan.md`, `docs/phase-0/prd-phase-0.md` with an APPROVED pass, every `docs/phase-0/epic-M/epic-prompt.md` self-checked, Notion Venture/Phases/Epics/Assumptions/Metrics/Tasks/Decisions rows, everything on origin.
 
 ## Kickoff
 
 Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in `.bdlc/config.md`, which restores a "ready" stop sign):
 
-1. Set epic 0.1 to `in-progress` in Notion and in the Decision Log (a decide-and-inform entry: "Phase 0 started").
+1. Set epic 0.1 to `in-progress` in Notion and in the Decision Log (a decide-and-inform entry: "Phase 0 started", with its `Category:` and its Decisions row), then commit and push the entry in the same step (`references/sync-discipline.md`: a Notion state write and its repo commit-and-push are one step).
 2. Write the first Monday-morning brief to the operator, by name, in plain English: the epic's goal in one line, the first three concrete actions in order (who to call, what to open, what to write), what the agent will do alongside them, which metric moves when it works, the time-box, and the done-enough rule.
 3. Note the first readout date from the Operating Rhythm and create it as a Readouts row.
 4. **Spawn the epic thread(s) (0.10.0; next-step form 4, doctrine in `references/thread-naming.md`).** One `spawn_task` chip per epic starting now whose owner is the person in this session: `title` EXACTLY `{venture} · epic 0.{M}` (no star - epic threads never carry it), `cwd` = the venture checkout, `tldr` the epic's goal, a lean prompt (the role claim, the birth title as a fact, the epic-prompt path, owner, target date, time-box, "the predecessor owns your title - do not set one"). An absent owner gets the form-2 phrase in the final message instead; a Build epic wears the NDLC destination's title and cwd per `references/ndlc-integration.md`, chip only when the runner is present and the product checkout exists on this machine. Arm the repair pass, then deliver the final message.
@@ -256,6 +274,8 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 7. **Agents score, humans report.** Every metric and every acceptance criterion carries a source. The agent never fills a REPORTED value.
 8. Local files carry the content; Notion carries state and pointers. Never paste a document into a Notion page body.
 9. No em-dashes in any artifact.
+9a. **Every stage boundary pushes** (`references/sync-discipline.md`). Stage 0, every Stage 1 sitting, Stage 2 (with its Notion mirror), Stage 3 (with its Notion mirror), and the kickoff each end with the commit-and-push block; `git add -A` only after `git status --short` was printed and read. A stage whose push failed is not over.
+9b. **Homework lives under the BDLC page or in the repo.** Never hand the operator a task that lands in their own Notion space or a local spreadsheet.
 10. **Driver ≠ operator:** questions go to the operator by name; who-answered is recorded; a mentor's answer for the operator is unconfirmed until the operator confirms.
 11. **The next-step footer (every turn).** End every human-facing turn with the single next human action as the absolute last content, per `references/next-step.md` (plugin root). Turns ending in buttons are exempt.
 12. **Cite and define (every turn).** No bare criterion numbers, rule names, or IDs in prose for the human; every mention carries its text or gist, per `references/cite-and-define.md` (plugin root). Every business term gets its plain-English gloss from `references/plain-english.md` on first use in a turn.
@@ -270,7 +290,8 @@ Discovery ends kicked off. As Stage 3's final act (unless `auto_kickoff: off` in
 - `docs/phase-0/consultation.md` when the consultation ran (the default)
 - `docs/phase-0/prd-phase-0.md` (with the watchlist in its header and critic passes)
 - `docs/phase-0/epic-M/epic-prompt.md` for every Phase 0 epic
-- Notion: Venture, Phases, Epics (Phase 0), Assumptions, Metrics, first Readouts row
+- Notion: Venture, Phases, Epics (Phase 0), Assumptions, Metrics, Decisions (one per D-nnn), Partners/People (every named human), Tasks (every pending action), first Readouts row
+- Every file above on `origin/main` at the end of each stage
 
 ## What this skill does NOT do
 

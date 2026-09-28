@@ -1,4 +1,4 @@
-<!-- BDLC block v0.10.1. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- BDLC block v0.11.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. bdlc-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
@@ -23,6 +23,7 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
   human-readable mirrors and links back to the file paths here. The day a plan gets pasted
   into a Notion page body as the source of truth, the copy-paste hop has been rebuilt.
 - Sessions write Notion; humans read it. Nobody hand-edits state (brief principle 1).
+- **Content is not real until it is on origin.** See "Sync discipline" below.
 - Notion is reached per `notion_mode` in `.bdlc/config.md`: `bridge` (a shared venture,
   in its own workspace when `workspace_owner: backstop`, or as a guest-shared BDLC page
   tree in the operator-owner's personal workspace when `workspace_owner: operator`;
@@ -35,6 +36,31 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
 - `.bdlc/config.md` - the venture knobs: people, tiers, cycle cap, burn rate, Notion ids.
 - `kind:` in config (business | mission) swaps words only: investor/funder, investment thesis/impact thesis, Investable/Sustainable; profiles in the plugin's `references/kind-profiles.md`.
 - Coaching tracks live at `docs/tracks/<slug>/` (attached to this venture, listed under `## Coaching tracks` in config); they reference venture epics and never write venture canon, epics, or gate metrics. Skill: bdlc-coach.
+
+## Sync discipline (every machine, every session)
+
+This venture runs on more than one machine. The repo on THIS laptop is a copy; origin is
+the venture. Doctrine: the plugin's `references/sync-discipline.md`; bdlc-doctor check 15
+enforces it, and a shared venture with unpushed commits is NOT READY.
+
+- **Pull at session start:** `git pull --ff-only origin main` before reading anything the
+  session will build on. Diverged or dirty means stop and say so.
+- **Push after every commit:** a step that commits is not done until `git push origin
+  main` returned; at minimum at every stage boundary and every Notion state write. Run the
+  commit-and-push block from the doctrine: `git status --short` (read it), stage by name,
+  commit, push, `git status -sb` shows no `[ahead N]`. Never `git add -A` without printing
+  `git status --short` first.
+- **Mirror Notion in the same step:** a Notion state write and its repo commit-and-push
+  are one step, never two sessions.
+- **Venture artefacts live only under the BDLC page or in this repo.** Not in a personal
+  Notion space, a desktop folder, or a chat thread; a homework table in your own Notion is
+  invisible to the bridge and to every other machine.
+- **One canon editor at a time:** the session that edits `docs/canon/` or
+  `docs/governance/` says so in its first turn; every other machine pulls before its next
+  stage.
+- **iCloud guard:** never keep this checkout under `~/Documents` or `~/Desktop` on a Mac
+  with iCloud Desktop and Documents sync (the default clone path is `~/Ventures/<slug>`);
+  the `.gitignore` refuses ` 2.*` and `conflicted copy` duplicates.
 
 ## Canon (read-only during planning)
 

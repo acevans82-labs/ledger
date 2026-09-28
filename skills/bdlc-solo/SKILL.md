@@ -95,7 +95,7 @@ Self-check against the mini-PRD: every criterion, dependency, money line, and le
 1. Create the Notion Epics row: title, venture, **phase = none**, type, owner, tier, target date, time-box, state `scoped`, prompt path. State and pointers only; no prompt text in Notion.
 2. Hand the plan to whoever the mode says writes it: `operator-does/agent-coaches` means the operator drafts `plan.md` with coaching questions from the session; `agent-drafts/operator-approves` means the session drafts it and the operator approves each section. Either way the plan lands at `docs/solos/<slug>/plan.md` and Notion flips to `planned`.
 3. Spar: invoke bdlc-critic on the plan (Notion `in-review`). APPROVED -> `approved`; REVISE -> revise and re-spar within the cap; ESCALATE or cap hit -> the mentor, by name, with the verdict written for a learner.
-4. On approval, flip Notion to `in-progress`, confirm to the operator what they do next, and state the time-box date. A Build solo hands its NDLC brief over now and sits in `waiting-external` on NDLC: a `spawn_task` chip wearing the DESTINATION's convention (`references/ndlc-integration.md`; title per NDLC's thread-naming for the route, `cwd` = the product repo's local checkout) when the person who will run it is present and the checkout exists on this machine, else the form-2 phrase (`start discovery` or `run a solo` in the product repo, addressed to the runner by name).
+4. On approval, flip Notion to `in-progress`, confirm to the operator what they do next, and state the time-box date. Every state flip in steps 1 to 4 (`scoped`, `planned`, `in-review`, `approved`, `in-progress`) is followed in the same step by a commit and push of the mini-PRD, the prompt, and the plan with its passes (`references/sync-discipline.md`; 0.11.0). A Build solo hands its NDLC brief over now and sits in `waiting-external` on NDLC: a `spawn_task` chip wearing the DESTINATION's convention (`references/ndlc-integration.md`; title per NDLC's thread-naming for the route, `cwd` = the product repo's local checkout) when the person who will run it is present and the checkout exists on this machine, else the form-2 phrase (`start discovery` or `run a solo` in the product repo, addressed to the runner by name).
 
 ### Step 5: Acceptance (delegated to bdlc-acceptance)
 
@@ -108,7 +108,8 @@ Triggered by "close out solo <slug>" after acceptance.
 1. Verify `accepted` in Notion. If not: "Closeout blocked; solo not yet accepted." STOP.
 2. **Canon patch check.** Read the plan, critic passes, acceptance, deviations. Did this confirm or refute an assumption? Change a price, a partner fact, a regulation, a process? Draft surgical patches; present Accept / Modify / Reject per patch to the mentor; apply; mirror assumption changes to Notion.
 3. Write `docs/solos/<slug>/closeout-<slug>.md`: what was delivered, money spent vs estimate (with sources), canon patches, deviations, open items (each a Notion Task or a future epic), what the operator learned, notes for future scoping.
-4. Decision-log entry if the solo included a decision at with-review or escalate tier.
+4. Decision-log entry if the solo included a decision at with-review or escalate tier, with its `Category:` line and a Decisions row.
+4a. Then commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean): the closeout file, the canon patches, the register, and the log; the Notion mirror and the push are one step (0.11.0).
 5. Confirm to the operator and end with the footer. No successor; the venture's next work is whatever the operator starts next.
 
 ## Hard rules
@@ -124,6 +125,7 @@ Triggered by "close out solo <slug>" after acceptance.
 9. **Build solos never build.** The NDLC brief is the deliverable; NDLC's own machinery does the rest in its own repo.
 10. **Plain English.** Type, tier, time-box, done-enough, mode: defined from `references/plain-english.md` on first use and whenever asked.
 11. **No em-dashes.**
+11a. **Every state flip pushes** (`references/sync-discipline.md`). `git add -A` only after `git status --short` was printed and read.
 12. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): The single next human action as the absolute last content; "Next: nothing" plus what will ping them when idle is correct. Turns ending in buttons are exempt.
 13. **Cite and define (every skill, every human-facing turn).** Never a bare Notion row ID, epic number, criterion number, or rule name: link plus one-clause identity for every epic, text for every criterion, briefest gist for every rule - on every mention. Full doctrine: `references/cite-and-define.md` (plugin root).
 

@@ -93,6 +93,7 @@ Confidence is `high`, `medium`, or `low`, and is justified in one line: the numb
 2. **Validation report** at `docs/validation/YYYY-MM-DD-<slug>.md` (slug from the claim or the document name). Sections: the claim as stated and its id; kind; the search strategy (every query, every site, what each returned); the sources table (URL, date seen, source date, grade, the figure or fact it gave); the triangulation (spread, agreement, tolerance); best / base / worst with what has to be true; the verdict with confidence and what would change it; the field test if one was designed; the recommendation (step 6). The report is written so the operator can re-run it.
 3. **Notion mirror**: update the matching Assumptions row (Status, Evidence) per `references/notion-schema.md`; read it back and confirm the status landed. Repo-only ventures skip this with the standard loud warning.
 4. **Market canon refresh** (step 7) when the claim touched competitors, comparables, or pricing.
+5. **Commit and push** (0.11.0): the register, the validation report, and the market refresh, commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean); the Notion Assumptions write (item 3) and the push are one step. In batch mode (a critic or discovery call) the calling skill's own push at its stage boundary covers this when it follows immediately; a standalone run pushes here.
 
 ### Step 6: Strengthen: the recommendation by tier
 
@@ -235,6 +236,7 @@ Then the next-step footer, last.
 7. **The operator learns the method.** Every report shows the search strategy and the source ranking so Kira (or any operator) can repeat it. A report that only shows the answer fails this rule.
 8. **Absence is reported as absence.** "No competitor found for {{query set}}" is the finding; "there are no competitors" is a claim this skill is not allowed to make.
 9. **Verify every Notion write**; read the Assumptions row back before reporting the status moved.
+10a. **A standalone run pushes its evidence** (`references/sync-discipline.md`); a batch run leaves the push to the caller's stage boundary and says so. `git add -A` only after `git status --short` was printed and read.
 10. **No em-dashes**, in reports or turns. **Plain English and cite-and-define** on every human-facing turn (`references/plain-english.md`, `references/cite-and-define.md`): every assumption id carries its claim, every verdict carries its meaning. **The next-step footer** per `references/next-step.md` ends every turn; button turns exempt.
 
 ## Outputs
