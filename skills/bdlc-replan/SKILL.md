@@ -93,7 +93,8 @@ Epic prompts that changed materially (new dependencies, new acceptance criteria)
 ## Step 5: Sync and report
 
 1. Write everything to the repo.
-2. Sync Notion: retitle and relink Phases and Epics, set `parked` / `killed` states with their notes, update Assumptions for anything added or flipped, the Decisions row for this replan. State and pointers; content stays in the repo.
+2. Sync Notion: retitle and relink Phases and Epics, set `parked` / `killed` states with their notes, update Assumptions for anything added or flipped, the Decisions row for this replan (with the entry's `Category:` matching the select), Tasks for any pending action the surgery created. State and pointers; content stays in the repo.
+2a. Then commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean): the phase plan, every renumbered PRD, prompt, and directory, the canon edits, the rename map, and the log; the Notion writes and the push are one step (0.11.0). A replan that is not on origin leaves every other machine on the old numbering.
 3. Report to the humans at the tier that decided: what changed, the new order, the rename map path, every dependency accepted or patched, the critic verdict on any changed PRD, the gate metrics now and who is moving each, and what happens next (which epic is now up, and whether its owner knows).
 
 ## Hard rules
@@ -108,6 +109,7 @@ Epic prompts that changed materially (new dependencies, new acceptance criteria)
 8. Repo and Notion sync in the same run. A replan that updates one and not the other manufactured the drift this system exists to kill.
 9. **Plain English.** Tier, gate contribution, park vs kill, critical path: defined from `references/plain-english.md` on first use and whenever asked.
 10. **No em-dashes.**
+10a. **Step 5 pushes** (`references/sync-discipline.md`). Renumbered directories are exactly where a blind `git add -A` stages an iCloud ` 2/` duplicate; print and read `git status --short` first.
 11. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): The single next human action as the absolute last content; "Next: nothing" plus what will ping them when idle is correct. Turns ending in buttons are exempt.
 12. **Cite and define (every skill, every human-facing turn).** Never a bare Notion row ID, epic number, metric name, criterion number, or rule name: link plus one-clause identity for every epic, target plus source for every metric, briefest gist for every rule - on every mention. Full doctrine: `references/cite-and-define.md` (plugin root).
 

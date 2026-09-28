@@ -11,7 +11,11 @@ so a pull is a complete update - nothing to reinstall or restart.
 2. Bump `version` in `.claude-plugin/plugin.json` - patch for fixes, minor for doctrine
    or behavior changes, major at a generation boundary.
 3. Write the CHANGELOG entry: what shipped AND why (the why is how the next person
-   inherits the thought process; owner rulings are cited by date). No em-dashes.
+   inherits the thought process; owner rulings are cited by date). No em-dashes. Since
+   0.11.0 the entry is also user-facing: bdlc-doctor check 13 prints every entry between
+   a machine's installed version and origin before it offers the pull, so the heading
+   line and the first paragraph are what Paul, Reid, and Kira read when prompted.
+   Write the first paragraph for them.
 4. If `templates/repo/CLAUDE-bdlc-block.md` changed, bump its version stamp (first line)
    to the new version in the same commit. A release that does not touch the block leaves
    the stamp alone - it marks the block's own revision, not the plugin's.
@@ -25,7 +29,8 @@ so a pull is a complete update - nothing to reinstall or restart.
 
 | Layer | What | Mechanism |
 |---|---|---|
-| Plugin install (per machine) | skills, templates, references | bdlc-doctor check 13: fetch, compare to origin/main, prompt to `git pull --ff-only`. Declining writes a 3-day machine-level snooze (`~/.claude/bdlc/update-snooze`); a snooze is never broken by a newer release; pulling clears it. |
+| Plugin install (per machine) | skills, templates, references | bdlc-doctor check 13: fetch, compare to origin/main, print the CHANGELOG entries between the installed version and origin, prompt to `git pull --ff-only`. Declining writes a 3-day machine-level snooze (`~/.claude/bdlc/update-snooze`); a snooze is never broken by a newer release; pulling clears it and refreshes the machine's `plugin version` in `~/.claude/bdlc/registry.md`. |
+| Venture repo content (per machine) | everything under `docs/`, the config, the logs | `references/sync-discipline.md`: every skill step that commits pushes; bdlc-doctor check 15 fails a shared venture with unpushed commits and prompts a pull when behind. |
 | Venture-committed copies (per venture repo) | the CLAUDE.md BDLC block, `.bdlc/config.md` knobs that gained a field | bdlc-doctor check 3 compares the block's stamp against the stamp on the installed plugin's block template (never the plugin version; the two differ whenever a release leaves the block untouched, per step 4 above) and offers a sync; new config knobs are reported with their defaults, never silently added. |
 | Optional cloud routines | critic, readout, watchdog prompts | cloned at setup from `templates/routines/`; updated by hand when a template materially changes - note it in the CHANGELOG entry when required. |
 
@@ -42,7 +47,17 @@ owner is the author, the CHANGELOG is the record. Work directly in the plugin cl
 protection precisely so this is allowed.
 
 **The one rule: one plugin session at a time.** If a second session must run, it pulls
-before it pushes and takes the next version number.
+before it pushes and takes the next version number. This rule is also what makes the
+collaborator grants safe: `acevans82/bdlc` is a private PERSONAL repo, and GitHub cannot
+grant read-only on one, so every person onboarded onto a second machine holds WRITE on
+the plugin (`gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f
+permission=push`). They never edit it; they pull. Moving the plugin to an organization
+repo, where a read role exists, is the change that would let the grants shrink.
+
+**The multi-machine patch set of 2026-09-28 (0.11.0) went in on a branch with a PR**, at
+the owner's explicit request, as the exception that proves this rule: a change touching
+every skill after the first shared-venture run deserved a reviewable diff mapped to the
+issue that motivated it. The rule above stands for ordinary releases.
 
 **Where plugin work happens.** In a session rooted at the plugin directory, titled
 `bdlc · <what you are doing>`. Not from a venture thread.

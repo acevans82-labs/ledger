@@ -96,7 +96,8 @@ Longer material goes in an appendix section the brief links to; the page itself 
 
 1. Create the Notion Readouts row: kind, date, audience, delivered (empty until the operator says so), doc path, a one-line summary. Pointers and state; the content stays in the repo file.
 2. Tell the operator the doc is ready and how to deliver it (paste into the meeting, read it aloud, share the file). The skill does not email, message, or share it unless the operator explicitly says "send it to Sam" - then, and only then, use the matching connector and confirm the recipient first.
-3. When the operator says it was delivered ("delivered", "sent it", "we went through it"), set the Readouts row to delivered with the date and audience, and note any decisions or asks that were answered in the meeting as decision-log entries at their tier.
+3. When the operator says it was delivered ("delivered", "sent it", "we went through it"), set the Readouts row to delivered with the date and audience, and note any decisions or asks that were answered in the meeting as decision-log entries at their tier, each with its `Category:` line and a Decisions row.
+4. **Commit and push twice** (0.11.0): once when the draft is parked at its doc path (step 1) and once when it is marked delivered (step 3), each time with the commit-and-push block from `references/sync-discipline.md`; the Readouts row write and the push are one step. The mentor reads the readout on another machine from origin, not from this laptop.
 
 ## Scheduled form (optional)
 
@@ -111,6 +112,7 @@ The Operating Rhythm can be backed by a scheduled routine that runs Steps 0-3 on
 5. **Optional connectors are reported, never failed.** "Pipedrive not connected; operator reports pipeline" is the whole message. No errors, no red.
 6. **Plain English.** The operator may be new to business. Define every term on the page from `references/plain-english.md` (burn, runway, gate metric, kill criterion, tier) the first time it appears in the draft and whenever asked.
 7. **No em-dashes.**
+7a. **Drafted and delivered both push** (`references/sync-discipline.md`). `git add -A` only after `git status --short` was printed and read.
 8. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): End every human-facing turn with the single next human action as the absolute last content - one action, a copy-paste fence for anything they will say, an explicit "Next: nothing" (plus what will ping them) when idle is correct. Turns ending in buttons are exempt.
 9. **Cite and define (every skill, every human-facing turn).** Never a bare Notion row ID, epic number, criterion number, or rule name in prose for the human: every epic mention is a link plus a one-clause identity, every gate metric carries its target and source, every named rule its briefest gist - on every mention. Full doctrine: `references/cite-and-define.md` (plugin root).
 

@@ -255,6 +255,17 @@ the person, and bdlc-reporting's per-mentee view is the only place they are show
 | Landed at | url | Repo path or Notion page |
 | Pre-answered sections | multi-select | Checklist section names it pre-answered |
 
+## Counting rows: query the data source, never the relation array (0.11.0)
+
+A relation property on a row (Ventures.Phases, Ventures.Assumptions, an Epic's Tasks)
+returns at most 25 linked ids and sets `has_more: true` when there are more. It is a
+preview, not a count. Every skill that needs "how many X does this venture have" or
+"which X are linked" queries the X data source itself, filtered on its `Venture` relation
+(or `Epic`, `Phase`) equal to the id in question, and follows `has_more` and
+`next_cursor` until the last page. Harbor Lane's doctor reported "25 of 34 assumptions
+linked" from the relation array when all 34 were; the rule exists so that never reads as
+a finding again.
+
 ## Relations at a glance
 
 ```

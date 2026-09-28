@@ -153,13 +153,15 @@ Per `references/notion-schema.md`, tagged with the venture:
 - **Assumptions:** mirror every register entry this phase tests, with status and the epic that tests it.
 - **Tasks:** every PENDING ACTION the PRD named, with owner and date.
 
-Read each record back after writing. Never report a sync you did not verify. No PRD or prompt text goes into a Notion body: pointers, one-liners, and state only.
+- **Decisions:** one row per `D-nnn` this scoping wrote (the phase's door choices, any overrule with its revisit trigger), with the entry's `Category:` matching the select.
+
+Read each record back after writing. Never report a sync you did not verify. No PRD or prompt text goes into a Notion body: pointers, one-liners, and state only. Then commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean): the PRD with its passes, every epic prompt, the consultation, the register, and the log; the Notion writes and the push are one step (0.11.0).
 
 ### Step 13: Kickoff
 
 1. **Doctor preflight again** (quick mode). Do not kick off through a red preflight.
 2. **Pick the first epic(s).** Every epic with no unaccepted dependency and no unresolved external wait starts now; because owners differ, that is usually more than one. An epic whose plan needs its own critic pass (any `agent-drafts` epic, and every Build epic's NDLC brief) moves to `planned`; it goes `in-review` when its plan exists and `in-progress` after the critic approves. An `operator-does` epic whose prompt is its plan moves straight to `in-progress`.
-3. **Set Notion states** and read them back.
+3. **Set Notion states** and read them back, then commit and push the kickoff's decision-log entry in the same step (`references/sync-discipline.md`).
 4. **Spawn the epic threads (0.10.0; next-step form 4, doctrine in `references/thread-naming.md`).** One `spawn_task` chip per epic now `in-progress` whose OWNER is the person in this session: `title` EXACTLY `{venture} · epic {N}.{M}` (no star - epic threads run in parallel and never carry it; the star stays on the lifecycle chain), `cwd` = the venture checkout, `tldr` the epic's goal as one imperative sentence, and a lean prompt (you are epic N.M's thread, born titled `{venture} · epic {N}.{M}`; the epic prompt is at `docs/phase-N/epic-M/epic-prompt.md`; owner, target date, time-box; check-ins, coaching, and acceptance for this epic run in you; the predecessor owns your title - do not set one). An epic whose owner is NOT present gets no chip: a chip lands only on the machine that spawned it, so that person is named in the final message with the form-2 phrase for their own machine. A Build epic's handoff wears the DESTINATION's convention instead (`references/ndlc-integration.md`): `title` per NDLC's thread-naming for the brief's route (`{prod} · discovery` new product repo, `{prod} · solo {slug}` existing one), `cwd` = the product repo's local checkout (from `## ndlc` in `.bdlc/config.md`; ask once if unknown) - chip only when the person who will run it is present and the checkout exists on this machine, else the form-2 phrase. Arm the repair pass once for the batch (each chip's exact title checked on wake).
 5. **Tell the operator the concrete first actions,** by name, per epic now in progress: the first call to make, the first document to open, the first list to build, with the target date and the time-box restated - and which chip below is that epic's thread. For a Build epic without a chip: the repo and the exact phrase to say there (`start ndlc` or `run a solo`).
 6. **Name the next readout date** from `operating-rhythm.md` (the operator check-in or pipeline readout that falls first) and what the operator will be asked to report at it.
@@ -229,6 +231,7 @@ Read each record back after writing. Never report a sync you did not verify. No 
 11. **Scoping ends by starting.** First epic(s) kicked off, first actions named, next readout dated. No second confirmation.
 12. **Gap epics append; they never renumber.** Reorders go through bdlc-replan. A scoped gap blocks closeout.
 13. **No em-dashes.**
+13a. **Step 12 and the kickoff push** (`references/sync-discipline.md`; 0.11.0). A scoped phase whose PRD is on one laptop is not scoped. `git add -A` only after `git status --short` was printed and read.
 14. **Plain English, cite and define, and the next-step footer** on every human-facing turn (`references/plain-english.md`, `references/cite-and-define.md`, `references/next-step.md`): define every term the operator may not know, carry every criterion's text and every rule's gist on every mention, end with the one next action.
 
 ## What this skill does NOT do

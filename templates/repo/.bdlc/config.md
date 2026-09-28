@@ -140,10 +140,27 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        integration is minted in the owner's workspace and shared only the BDLC page.
        Absent means backstop. Doctrine: references/information-architecture.md, "The
        owner-hosted bridge". -->
+- workspace_hosting: venture-workspace
+  <!-- bridge mode only. Which HOUSE holds the venture's BDLC page tree, independent of
+       who owns it. venture-workspace (default when workspace_owner is backstop): the
+       venture's own workspace, created for it, everyone a member. owner-hosted: a
+       person's PERSONAL workspace hosts the BDLC page tree and every other person is a
+       page-level guest on the BDLC page. The two knobs combine into three legal shapes:
+       backstop + venture-workspace (houses-not-rooms, the default), operator +
+       owner-hosted (the owner-hosted bridge: the operator owns the business and hosts
+       it), and backstop + owner-hosted (the backstop hosts the venture in their own
+       personal workspace with the operator and investor as page-level guests; chosen
+       for Harbor Lane on 2026-09-01 to avoid a second workspace's billing). The fourth
+       combination, operator + venture-workspace, is not a shape: an operator-owner who
+       creates a separate workspace has simply become a backstop, write that. Absent:
+       venture-workspace when workspace_owner is backstop, owner-hosted when it is
+       operator. bdlc-doctor check 6 reads BOTH knobs. Doctrine:
+       references/information-architecture.md, "The three hosting shapes". -->
 - workspace_name: <the workspace holding this venture, e.g. Harbor Lane>
-  <!-- bridge mode, workspace_owner backstop: the venture's own workspace. bridge mode,
-       workspace_owner operator: the operator-owner's personal workspace. connector
-       mode: the owner's personal workspace. -->
+  <!-- bridge mode, workspace_hosting venture-workspace: the venture's own workspace.
+       bridge mode, workspace_hosting owner-hosted: the hosting person's personal
+       workspace (the operator-owner's, or the backstop's). connector mode: the owner's
+       personal workspace. -->
 - integration_env_var: <bridge mode only, e.g. NOTION_TOKEN_HARBOR_LANE>
   <!-- the NAME of the environment variable each person sets locally with their copy of
        the venture workspace's internal integration token (the robot key). The token

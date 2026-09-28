@@ -2,6 +2,116 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.11.0 - 2026-09-28 - multi-machine sync: push discipline, Notion sync completeness, the third hosting shape
+
+Every skill step that commits now pushes to origin in the same step, bdlc-doctor gains
+check 15 (origin sync: NOT READY on a shared venture with unpushed commits, a pull prompt
+when behind, an iCloud-checkout warning) and prints the changelog before offering a plugin
+update, discovery mirrors Decisions, Partners, and Tasks rows and not just Venture,
+Assumptions, and Metrics, the doctor counts mirror rows by querying each database with
+pagination instead of reading the Ventures row's 25-link relation preview, config gains
+`workspace_hosting` so the backstop-hosted venture is a named legal shape, setup ends with
+the copy-paste bootstrap a fresh laptop needs (also appended to every venture README), the
+default clone path moves to `~/Ventures/<slug>` with the iCloud guard and a sync-safe
+`.gitignore`, and homework lives under the BDLC page. Every person prompted to pull:
+after the pull, say `run the doctor` in each venture and accept the CLAUDE block sync it
+offers (the block moved to 0.11.0 and now carries the "Sync discipline" section).
+
+Why. The first shared-venture run (Harbor Lane, acevans82/harbor-lane, 2026-09-01 to
+2026-09-28, Avery's machine then Kira's) produced acevans82/bdlc issue #1: seven places
+where the method did what the skills said and the result still surprised the humans. Each
+patch below cites its item.
+
+1. **Push discipline (issue item 1, highest impact).** Fifty commits of intake, Stage 0,
+   Stage 1, canon, governance, and a Board pass sat unpushed on the mentor's laptop for
+   four weeks because no skill step, the CLAUDE block, or the doctor ever said "push";
+   the second machine cloned an empty template and its doctor concluded discovery had
+   never happened. New `references/sync-discipline.md` (pull at session start, push after
+   every commit, mirror Notion in the same step, venture artefacts only under the BDLC
+   page or the repo, one canon editor at a time, and the commit-and-push block every
+   skill runs). Every skill that commits now says so and pushes in the same step:
+   discovery at every stage boundary and the kickoff, intake per landed batch, scoping
+   at step 12 and the kickoff, critic after every pass, acceptance at accept, closeout at
+   step 9, replan at step 5, readout at drafted and at delivered, solo at every state
+   flip and closeout, validate on a standalone run, coach at its sync, setup at every
+   item that writes. bdlc-doctor check 15 (quick mode included) fetches and requires
+   `git log origin/main..HEAD` empty on a tracking `main`; unpushed commits on a shared
+   venture are NOT READY with the block as the fix; behind origin prompts a pull. The
+   CLAUDE block gains a "Sync discipline" section and its stamp moves to 0.11.0, so
+   check 3 offers every venture the sync.
+2. **Notion sync completeness (item 2).** Stage 2 step 8 named Venture, Assumptions, and
+   Metrics only, while the decision-log template promised a row per entry and the
+   Partners database existed for named humans; both were empty until a second machine's
+   doctor asked. Stage 2 step 8 now mirrors Decisions (one row per D-nnn) and
+   Partners/People (every named human in market.md's referral table and operations.md's
+   tools and vendor lines); Stage 3 step 8 mirrors Tasks for every pending action and
+   the Decisions added since Stage 2; the mirror is idempotent so the doctor can route
+   "re-run the Stage 2 Notion mirror". The decision-log entry format gains a `Category:`
+   line matching the Decisions database's Category select, so rows are never blank.
+   bdlc-critic's escalation writes the mentor's chosen door as a decision-log entry AND
+   its Decisions row, read back, in one step. Acceptance, closeout, replan, readout, and
+   solo mirror their decisions the same way.
+3. **Doctor check 12 counts from data sources (item 3).** The Ventures row's relation
+   properties return the first 25 links with `has_more: true`; the doctor reported "25
+   of 34 assumptions linked" and "25 of 40 intake rows linked" when both were complete.
+   Check 12 now queries each database filtered on the Venture relation with pagination
+   and never reads a relation array as a count; `references/notion-schema.md` carries
+   the rule for every skill; the doctor's hard rule 7a says a relation-array number is
+   "at least 25", never a count.
+4. **The third hosting shape (item 4).** Harbor Lane's mentor hosts the venture in his
+   own personal workspace with the operator and investor as page-level guests (chosen
+   2026-09-01 to avoid a second workspace's billing): the owner-hosted mechanics with the
+   seats reversed. Config could only say `workspace_owner: backstop`, so check 6 flagged
+   it forever. Config gains `workspace_hosting: venture-workspace | owner-hosted`,
+   independent of `workspace_owner`; check 1 validates both and derives the absent one;
+   check 6 reads both and expects the tree in the HOST's workspace; setup's interview
+   asks where the venture is hosted and whose workspace; `references/information-
+   architecture.md` gains "The three hosting shapes" with the legal combinations and why
+   operator + venture-workspace is not a fourth.
+5. **Second-machine bootstrap (item 5).** The onboarding phrase lives inside the plugin,
+   so a fresh laptop cannot hear it; the clone, marketplace.json, and enabledPlugins
+   steps were hand-written. New `templates/repo/README-bdlc-block.md`: a four-step
+   copy-paste block (clone the plugin into the marketplace path, one python merge that
+   writes marketplace.json, known_marketplaces.json, installed_plugins.json, and
+   settings.json without clobbering, relaunch, clone the venture to `~/Ventures/<slug>`
+   and say the phrase). Setup item 4 appends it to the venture README; setup's final
+   report prints it filled in, with the collaborator grants per person. The doctrine
+   states the consequence: a private personal repo cannot grant read-only, so
+   collaborators get write on the plugin, guarded by RELEASING.md's one-session rule
+   until the plugin moves to an organization repo.
+6. **iCloud guard (item 1's second cause, and the ` 2.md` duplicates seen on Avery's
+   machine).** The default clone path is now `~/Ventures/<slug>` (was
+   `~/Documents/Ventures/<slug>`); setup, onboarding, and check 15 warn when the path is
+   under `~/Documents` or `~/Desktop` and `~/Library/Mobile Documents/com~apple~CloudDocs/
+   Documents` exists; new `templates/repo/gitignore.md` carries `* 2.*`, `* 2/`, and
+   `*conflicted copy*`; no skill runs `git add -A` without printing `git status --short`
+   first. The mentor's existing clone under `~/Documents` is grandfathered and warned
+   about, never moved by a skill.
+7. **Change notice.** `CHANGELOG.md` already existed; it is now read by the doctor. Check
+   13, when BEHIND, prints every entry between the installed version and origin (heading
+   plus first paragraph) before the pull offer, so Paul, Reid, and Kira see what
+   changed. Registry rows gain a `plugin version` column per machine, written by setup
+   and refreshed by check 13 after a pull; rows without it are filled by check 8.
+8. **Operator-space rule (item 6).** Kira built her homework table in her own Notion
+   space and neither the bridge nor the personal connector could read it. bdlc-discovery's
+   driver-not-operator section gains the homework handoff (create it under the BDLC page
+   or in the repo, name the location), bdlc-coach's epics say the same for every mentee
+   artefact, `references/information-architecture.md` gains "The operator's space is not
+   the venture's", and check 6 lists venture pages outside the tree when it can see them
+   and asks by name when it cannot.
+9. **The smaller three (item 7).** Discovery now tells the mentor before the Stage 2 spar
+   that an Existing Business (and usually a Fresh Idea) thesis escalates on pass 1 by
+   construction, because third-party claims are untestable from a desk, so the mentor
+   expects a door choice, not a verdict. The interview transcript records a `driver:`
+   line per section so a keyboard handoff is never re-attributed. Recorded calls
+   (Granola) are the named default source for driver-not-operator mode.
+
+Not in this release: the plugin does not move to an organization repo (the read-only
+grant stays unavailable), and the mentor's grandfathered `~/Documents` clone is not moved
+by any skill. This release went in on a branch with a PR at the owner's request;
+RELEASING.md notes it as the exception. The parent marketplace's `marketplace.json`
+version mirror (RELEASING step 5) is applied on merge, on the mentor's machine.
+
 ## 0.10.1 - 2026-08-30 - the stamp measures the block, and doctor now knows it
 
 Doctor check 3 (and bdlc-setup's matching prose, and the block's own header comment) now

@@ -2,7 +2,11 @@
 
 <!-- docs/governance/decision-log.md. Brief section 4. What, why, tier, who decided,
 date. Append-only; never rewrite an entry - add a new one that supersedes it. Mirrored
-to the Notion Decisions database (one row per entry; file authoritative). The operator
+to the Notion Decisions database (one row per entry; file authoritative), by
+bdlc-discovery Stage 2 step 8 for the seed entries and by whichever skill writes a later
+entry in the same step it writes it (bdlc-critic on an escalation, bdlc-acceptance on an
+approval, bdlc-closeout, bdlc-replan). The `Category:` line (0.11.0) must match an option
+of the Decisions database's Category select so the mirrored row is never blank. The operator
 learns from reading this, so the "why" is written for a learner, not as a receipt. -->
 
 - Entries: {{n}} | proposed {{n}} | awaiting review {{n}} | decided {{n}} | superseded {{n}}
@@ -13,6 +17,7 @@ learns from reading this, so the "why" is written for a learner, not as a receip
 ## D-{{nnn}} {{short title}}
 - Date: {{YYYY-MM-DD}}
 - Tier: {{decide-and-inform | decide-with-review | escalate}}
+- Category: {{one of the categories in docs/governance/decision-rights.md, spelled as the Notion Decisions database's Category select spells it}}
 - Status: {{proposed | awaiting-review | decided | superseded by D-nnn}}
 - Proposed by: {{name}}
 - Decided by: {{name(s)}} on {{date}}
@@ -30,6 +35,7 @@ learns from reading this, so the "why" is written for a learner, not as a receip
 ## D-001 {{title}}
 - Date: {{...}}
 - Tier: {{...}}
+- Category: {{...}}
 - Status: {{...}}
 - Proposed by: {{...}}
 - Decided by: {{...}}
