@@ -2,6 +2,23 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.11.3 - 2026-09-28 - the plugin moves to acevans82-labs; collaborators hold read
+
+The plugin repo is now `acevans82-labs/bdlc`, a private repo in a new GitHub organization
+owned by Avery, and every collaborator (Kira, Paul, Reid, operator-four) holds read, not
+write. Existing clones keep working through GitHub's redirect; doctor check 13 now checks
+the remote and repoints it with `git remote set-url` as a plain-state auto-fix. The
+bootstrap block, setup, RELEASING, and README all name the new address. No skill
+structure changed; the CLAUDE block did not change, so its stamp stays 0.11.0.
+
+Why. 0.11.2 established that a personal private repo refuses `permission=pull`, so every
+second machine held write on the plugin, which the owner never wanted: people use the
+methodology, they do not edit it, and a machine on an old version should pull, never
+diverge. An organization repo grants read, so the plugin moved (owner ruling 2026-09-28,
+after the Harbor Lane review). Free-plan private repos cannot carry branch protection,
+which is acceptable while the owner is the only writer. The local marketplace path is
+unchanged, so nothing about how the app loads the plugin moved.
+
 ## 0.11.2 - 2026-09-28 - 0.11.1 withdrawn: GitHub refuses read-only grants on this repo
 
 Collaborators on second machines hold WRITE on `acevans82/bdlc`, exactly as 0.11.0 said.

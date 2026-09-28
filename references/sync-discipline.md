@@ -3,7 +3,7 @@
 How a venture's content and state stay identical across every machine that runs it. Every
 skill that writes to the venture repo obeys this file; the venture's CLAUDE block carries a
 short copy under "Sync discipline"; bdlc-doctor check 15 enforces it. Owner ruling
-2026-09-28, from the Harbor Lane run (acevans82/bdlc issue #1, item 1).
+2026-09-28, from the Harbor Lane run (acevans82-labs/bdlc issue #1, item 1).
 
 ## Why this file exists
 

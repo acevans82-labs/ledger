@@ -14,15 +14,15 @@ steps once per machine, in order, then relaunch the Claude desktop app.
 machine uses the same one so the plugin's own update check works unchanged.
 
 ```bash
-mkdir -p ~/.claude/plugins/marketplaces/local-desktop-app-uploads && git clone https://github.com/acevans82/bdlc ~/.claude/plugins/marketplaces/local-desktop-app-uploads/bdlc
+mkdir -p ~/.claude/plugins/marketplaces/local-desktop-app-uploads && git clone https://github.com/acevans82-labs/bdlc ~/.claude/plugins/marketplaces/local-desktop-app-uploads/bdlc
 ```
 
-The plugin repo is private. GitHub cannot grant read-only access on a personal private
-repo (verified 2026-09-28: a `permission=pull` grant is refused), so every collaborator
-holds write access to it; the RELEASING.md rule inside the
-plugin (one plugin session at a time, pull before push) is what keeps that safe. If the
-clone is refused, ask the mentor to add your GitHub account as a collaborator on
-`acevans82/bdlc`.
+The plugin repo is private and lives in the `acevans82-labs` organization (moved there on
+2026-09-28 so collaborators can hold read-only access, which a personal private repo
+refuses). Every collaborator holds read; only the plugin's owner pushes; if the clone is refused, ask the
+mentor to add your GitHub account as a read collaborator on `acevans82-labs/bdlc`. A clone
+made before the move still works (GitHub redirects the old address); bdlc-doctor check 13
+repoints it when it notices.
 
 **2. Register the marketplace and enable the plugin.** One command; it merges into the
 three files Claude Code reads and creates any that are missing. Nothing already in them

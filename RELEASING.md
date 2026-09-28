@@ -43,16 +43,16 @@ mid-phase.
 BDLC is the process for building BUSINESSES. It is not the process for building itself.
 No phase plan, no PRD, no epics, no critic loop, no Notion venture for the plugin. The
 owner is the author, the CHANGELOG is the record. Work directly in the plugin clone on
-`main` - no feature branch, no PR, no merge wait. `acevans82/bdlc` has no branch
+`main` - no feature branch, no PR, no merge wait. `acevans82-labs/bdlc` has no branch
 protection precisely so this is allowed.
 
 **The one rule: one plugin session at a time.** If a second session must run, it pulls
-before it pushes and takes the next version number. This rule is also what makes the
-collaborator grants safe: `acevans82/bdlc` is a private PERSONAL repo, and GitHub cannot
-grant read-only on one, so every person onboarded onto a second machine holds WRITE on
-the plugin (`gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f
-permission=push`). They never edit it; they pull. Moving the plugin to an organization
-repo, where a read role exists, is the change that would let the grants shrink.
+before it pushes and takes the next version number. Since 2026-09-28 the plugin lives at
+`acevans82-labs/bdlc`, a private organization repo, because a personal private repo
+refuses read-only grants: every other person holds READ (`gh api -X PUT
+repos/acevans82-labs/bdlc/collaborators/<login> -f permission=pull`), only the owner can
+push, and "one session at a time" is a rule for the owner alone. Branch protection is
+not available on a free-plan private repo and is not needed while nobody else has write.
 
 **The multi-machine patch set of 2026-09-28 (0.11.0) went in on a branch with a PR**, at
 the owner's explicit request, as the exception that proves this rule: a change touching
