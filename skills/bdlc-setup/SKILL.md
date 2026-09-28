@@ -264,12 +264,11 @@ and enable the plugin in `~/.claude/plugins/known_marketplaces.json`,
 app, clone the venture to `~/Ventures/<slug>`). Only then does "onboard my machine for
 <venture>" reach this path, whose O2 finds the plugin clone green and moves on. The mentor
 sends the person the README link or the block itself; never a hand-typed reconstruction.
-`acevans82/bdlc` is private, so the mentor grants each person read access to it with
-`gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f permission=pull` and says
-so in the to-do. Read is enough: a second machine pulls the plugin and never edits it
-(RELEASING.md). (0.11.1 correction: 0.11.0 said a personal private repo cannot grant
-read-only and handed out write; it can, verified on 2026-09-28 against the live grants,
-and existing write grants were reduced to pull.)
+Because `acevans82/bdlc` is a private PERSONAL repo, GitHub cannot grant read-only access
+to it: every collaborator on the plugin holds write. That is accepted (RELEASING.md's
+one-session rule is the guard) until the plugin moves to an organization repo where a
+read role exists; the mentor grants it with `gh api -X PUT
+repos/acevans82/bdlc/collaborators/<login> -f permission=push` and says so in the to-do.
 
 | # | Item | Probe | Fix (rung) |
 |---|---|---|---|
@@ -318,7 +317,7 @@ The report's shape:
 1. Run **bdlc-doctor** end to end. Setup is not done until the doctor is green, or every yellow is explained and accepted with a button.
 2. Record the completed setup in `.bdlc/setup-state.md`: what was created, when, by whom, every Notion database id, every connector's status. This is the doctor's baseline.
 3. **Report exactly what it could not do as the user's to-do.** One list, each line the item, why the session could not do it (a connector not authorized, a workspace only a human can create, a repo the account cannot create), and the precise action the human takes, delivered to the button where possible. An empty list is stated as empty.
-3a. **Print the second-machine bootstrap (0.11.0).** The report carries, verbatim and filled in, the four-step block from `templates/repo/README-bdlc-block.md` (the same block item 4 appended to the venture's `README.md`), under the heading "For every other person's laptop", followed by the collaborator grants the mentor makes for each person in config who is not the mentor: `gh api -X PUT repos/<owner>/<slug>/collaborators/<login>` for the venture repo and `gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f permission=pull` for the plugin (read is enough; they pull, they never edit). Setup ends with this because the onboarding phrase lives inside the plugin and cannot bootstrap itself; the mentor forwards the block, or the README link, to each person.
+3a. **Print the second-machine bootstrap (0.11.0).** The report carries, verbatim and filled in, the four-step block from `templates/repo/README-bdlc-block.md` (the same block item 4 appended to the venture's `README.md`), under the heading "For every other person's laptop", followed by the collaborator grants the mentor makes for each person in config who is not the mentor: `gh api -X PUT repos/<owner>/<slug>/collaborators/<login>` for the venture repo and `gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f permission=push` for the plugin, with the one-line note that a private personal repo cannot grant read-only, so the plugin grant is write. Setup ends with this because the onboarding phrase lives inside the plugin and cannot bootstrap itself; the mentor forwards the block, or the README link, to each person.
 3b. **Confirm origin holds everything.** `git status -sb` in the venture checkout reads `## main...origin/main` with no `[ahead N]`, and `git log origin/main..HEAD` is empty. A setup that ends with an unpushed commit has not finished; run the commit-and-push block and say so.
 4. **Hand off to the next role with a chip (0.10.0; form 4, doctrine in `references/thread-naming.md`).** The skill PICKS one successor, never offers both: pre-existing documents to comb (ask with buttons if unknown) means intake; otherwise discovery. Spawn the chip - `title` EXACTLY `{venture} · intake *` or `{venture} · discovery *`, `cwd` = the venture checkout, `tldr` the imperative phrase, a lean prompt (the role claim, the successor's own birth title as a fact, this thread's exact title as the predecessor whose archive to offer, "the predecessor owns your title - do not set one") - then arm the repair pass, then deliver the final report as the last message, its footer pointing at the chip. In bridge mode this whole Finishing section runs in the `setup finish` session, so that session spawns this chip.
 
@@ -338,8 +337,8 @@ The final report's shape:
 > "Working on this venture from a new machine" section of the repo README.
 > <the four-step bootstrap block, filled in>
 > Grants to make from this machine: `gh api -X PUT repos/acevans82/harbor-lane/collaborators/<login>`
-> and `gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f permission=pull` per person
-> (read on the plugin is enough; they pull it, they never edit it).
+> and `gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f permission=push` per person
+> (the plugin repo is private and personal, so read-only cannot be granted; they get write).
 >
 > **Next:** click the new **harbor-lane · discovery** chip below and choose **Start locally**.
 

@@ -2,17 +2,27 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
-## 0.11.1 - 2026-09-28 - read-only plugin grants are possible after all
+## 0.11.2 - 2026-09-28 - 0.11.1 withdrawn: GitHub refuses read-only grants on this repo
 
-Second machines get READ (`permission=pull`) on `acevans82/bdlc`, not write. 0.11.0 wrote,
-from issue #1's wording, that a personal private repo cannot grant read-only and that every
-collaborator therefore holds write on the plugin; the README bootstrap block, bdlc-setup's
-bootstrap precondition and finish report, RELEASING.md, and the plugin README all said so.
-The first doctor run after 0.11.0 (Harbor Lane, 2026-09-28) read the live collaborator list
-and found Paul (`operator-two`) holding pull only, so the claim was false. All five places now say
-read, the grant command says `permission=pull`, and Kira's write grant on the plugin was
-reduced to pull in the same sitting. No skill structure changed; the CLAUDE block did not
-change, so its stamp stays 0.11.0.
+Collaborators on second machines hold WRITE on `acevans82/bdlc`, exactly as 0.11.0 said.
+This release reverts every wording change 0.11.1 made and restores 0.11.0's text; the
+CLAUDE block is untouched and its stamp stays 0.11.0.
+
+Why. 0.11.1 shipped an hour earlier on the strength of one observation: the live
+collaborator list showed Paul (`operator-two`) holding pull only, which looked like proof that
+issue #1's claim ("a personal private repo cannot grant read-only") was wrong. The same
+doctor sitting then ran the grant command itself,
+`gh api -X PUT repos/acevans82/bdlc/collaborators/kira-morgan -f permission=pull`, and
+GitHub answered "Cannot assign kira-morgan permission of read (Validation Failed)". The
+refusal is the authoritative test; the pull-only row is an anomaly whose origin is not
+known (possibly a grant made under a different repo state), and it is not a mechanism
+anyone can use. Lesson recorded for the next person: a single observed row is one
+anecdote, the critic's own smell; run the operation before rewriting doctrine on it.
+Kira's grant was never changed (the call failed), so no grant needs restoring.
+
+## 0.11.1 - 2026-09-28 - WITHDRAWN by 0.11.2 (claimed read-only grants were possible; they are not)
+
+Kept in the history so the version number is accounted for. Do not act on it.
 
 ## 0.11.0 - 2026-09-28 - multi-machine sync: push discipline, Notion sync completeness, the third hosting shape
 
@@ -90,8 +100,8 @@ patch below cites its item.
    report prints it filled in, with the collaborator grants per person. The doctrine
    states the consequence: a private personal repo cannot grant read-only, so
    collaborators get write on the plugin, guarded by RELEASING.md's one-session rule
-   until the plugin moves to an organization repo. (Corrected in 0.11.1: read-only is
-   grantable; collaborators get pull.)
+   until the plugin moves to an organization repo (verified 2026-09-28: `permission=pull`
+   is refused with "Validation Failed" on this repo).
 6. **iCloud guard (item 1's second cause, and the ` 2.md` duplicates seen on Avery's
    machine).** The default clone path is now `~/Ventures/<slug>` (was
    `~/Documents/Ventures/<slug>`); setup, onboarding, and check 15 warn when the path is

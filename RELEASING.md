@@ -47,12 +47,12 @@ owner is the author, the CHANGELOG is the record. Work directly in the plugin cl
 protection precisely so this is allowed.
 
 **The one rule: one plugin session at a time.** If a second session must run, it pulls
-before it pushes and takes the next version number. Collaborators on second machines
-hold READ on the plugin (`gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f
-permission=pull`): they pull it, they never edit it, so nobody but the owner can be the
-second session. (0.11.1: 0.11.0 claimed a personal private repo cannot grant read-only
-and handed out write; the live grants on 2026-09-28 showed a pull-only collaborator, so
-the claim was wrong and the write grants were reduced.)
+before it pushes and takes the next version number. This rule is also what makes the
+collaborator grants safe: `acevans82/bdlc` is a private PERSONAL repo, and GitHub cannot
+grant read-only on one, so every person onboarded onto a second machine holds WRITE on
+the plugin (`gh api -X PUT repos/acevans82/bdlc/collaborators/<login> -f
+permission=push`). They never edit it; they pull. Moving the plugin to an organization
+repo, where a read role exists, is the change that would let the grants shrink.
 
 **The multi-machine patch set of 2026-09-28 (0.11.0) went in on a branch with a PR**, at
 the owner's explicit request, as the exception that proves this rule: a change touching
