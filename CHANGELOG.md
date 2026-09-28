@@ -2,6 +2,18 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.11.1 - 2026-09-28 - read-only plugin grants are possible after all
+
+Second machines get READ (`permission=pull`) on `acevans82/bdlc`, not write. 0.11.0 wrote,
+from issue #1's wording, that a personal private repo cannot grant read-only and that every
+collaborator therefore holds write on the plugin; the README bootstrap block, bdlc-setup's
+bootstrap precondition and finish report, RELEASING.md, and the plugin README all said so.
+The first doctor run after 0.11.0 (Harbor Lane, 2026-09-28) read the live collaborator list
+and found Paul (`operator-two`) holding pull only, so the claim was false. All five places now say
+read, the grant command says `permission=pull`, and Kira's write grant on the plugin was
+reduced to pull in the same sitting. No skill structure changed; the CLAUDE block did not
+change, so its stamp stays 0.11.0.
+
 ## 0.11.0 - 2026-09-28 - multi-machine sync: push discipline, Notion sync completeness, the third hosting shape
 
 Every skill step that commits now pushes to origin in the same step, bdlc-doctor gains
@@ -78,7 +90,8 @@ patch below cites its item.
    report prints it filled in, with the collaborator grants per person. The doctrine
    states the consequence: a private personal repo cannot grant read-only, so
    collaborators get write on the plugin, guarded by RELEASING.md's one-session rule
-   until the plugin moves to an organization repo.
+   until the plugin moves to an organization repo. (Corrected in 0.11.1: read-only is
+   grantable; collaborators get pull.)
 6. **iCloud guard (item 1's second cause, and the ` 2.md` duplicates seen on Avery's
    machine).** The default clone path is now `~/Ventures/<slug>` (was
    `~/Documents/Ventures/<slug>`); setup, onboarding, and check 15 warn when the path is

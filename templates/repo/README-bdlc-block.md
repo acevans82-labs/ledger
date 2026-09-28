@@ -17,11 +17,10 @@ machine uses the same one so the plugin's own update check works unchanged.
 mkdir -p ~/.claude/plugins/marketplaces/local-desktop-app-uploads && git clone https://github.com/acevans82/bdlc ~/.claude/plugins/marketplaces/local-desktop-app-uploads/bdlc
 ```
 
-The plugin repo is private. GitHub cannot grant read-only access on a personal private
-repo, so every collaborator holds write access to it; the RELEASING.md rule inside the
-plugin (one plugin session at a time, pull before push) is what keeps that safe. If the
-clone is refused, ask the mentor to add your GitHub account as a collaborator on
-`acevans82/bdlc`.
+The plugin repo is private. If the clone is refused, ask the mentor to add your GitHub
+account as a collaborator on `acevans82/bdlc` with read (pull) permission; you never
+edit the plugin, you only pull it. (0.11.1: the earlier note that a personal private repo
+cannot grant read-only was wrong; it can, and read is what a second machine gets.)
 
 **2. Register the marketplace and enable the plugin.** One command; it merges into the
 three files Claude Code reads and creates any that are missing. Nothing already in them
