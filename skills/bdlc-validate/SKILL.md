@@ -29,6 +29,15 @@ Disambiguation: "validate the thesis" means every claim in `docs/canon/investmen
 - `.bdlc/config.md`: roles, decision tiers, connectors present, the venture's geography (city, county, state) which scopes every comparables search.
 - Connectors, if present: Pipedrive (or the CRM), QuickBooks, Calendar, Drive. Absent connectors narrow the methods available; say so in the report rather than guessing what the books would have shown.
 
+## Reconcile on claim
+
+On claiming the venture, before any step below:
+
+1. Pull first: `git pull --ff-only origin main` (`references/sync-discipline.md`).
+2. Read the Notion deltas since the last session of record (task states, epic states, dates, and notes that changed while no session was watching) and fold them into the working picture.
+3. A gate this skill opened (a Tasks row with Kind `gate`) that is now `done` with an `Answered` date means its step continues from where it stopped, with the recorded answer; `todo` means say so in one line and stop again; `dropped` means treat it as declined.
+4. Flag anything that looks like a replan trigger before doing this skill's own work (design brief principle 11).
+
 ## Process
 
 ### Step 1: Decompose and classify
@@ -104,7 +113,7 @@ A verdict that does not change the plan is trivia. For every NARROWED or REFUTED
 - **Add a contingency**: a second channel or a fallback price when the base case depends on one input the research found fragile.
 - **Change a gate metric or kill criterion**: the phase plan's target moves to what the comparables make achievable, or the kill date moves to when the evidence will exist.
 
-Each recommendation carries the decision tier from `docs/governance/decision-rights.md` that may apply it (a price is typically `decide-with-review`; a gate metric or a deal term is `escalate`), the person who holds that tier by name, and the skill that applies it (bdlc-replan for canon and the phase plan; bdlc-scoping or bdlc-discovery for a PRD in progress; the epic owner for a plan). Nothing is applied by this skill. The recommendation is written into the validation report and presented in the turn as buttons for the tier holder when they are present, or as a next-step footer naming them when they are not.
+Each recommendation carries the decision tier from `docs/governance/decision-rights.md` that may apply it (a price is typically `decide-with-review`; a gate metric or a deal term is `escalate`), the person who holds that tier by name, and the skill that applies it (bdlc-replan for canon and the phase plan; bdlc-scoping or bdlc-discovery for a PRD in progress; the epic owner for a plan). Nothing is applied by this skill. The recommendation is written into the validation report and presented in the turn as buttons for the tier holder when they are present, or, when they are not, as a tier-decision gate owned by them (bdlc-inbox's create-gate helper; Notes: the verdict line and the recommendation; phrase `decide <task name>`) with a form-3 footer naming the gate.
 
 ### Step 7: The standing "Competitors and comparables" section
 
@@ -220,7 +229,7 @@ The report is for the record; the turn is for the decision. After writing the fi
 1. **One line per claim**: the id with its claim text (cite and define), the verdict, the confidence, and the range if narrowed. Example shape: "A-03a (a furnished 3-bedroom rents for about $9k/month on a 2-6 month term): NARROWED to {{observed range}}, medium confidence, {{n}} listings and {{m}} rate cards seen today."
 2. **What moved**: which register entries changed status and which canon section was refreshed.
 3. **Field tests designed**: each with owner, date, and pass/fail threshold, in one line each.
-4. **Recommendations**, grouped by tier, each with the holder's name. If the holder is in the session, present them as buttons (AskUserQuestion): "Apply via {{skill}}" / "Reject, keep the plan" / "Park for the next readout". The pick lands in `docs/governance/decision-log.md` with the tier. If the holder is not present, end with the footer naming them and the phrase to say.
+4. **Recommendations**, grouped by tier, each with the holder's name. If the holder is in the session, present them as buttons (AskUserQuestion): "Apply via {{skill}}" / "Reject, keep the plan" / "Park for the next readout". The pick lands in `docs/governance/decision-log.md` with the tier. If the holder is not present, create a tier-decision gate owned by them (bdlc-inbox's create-gate helper; Notes: the verdict line and the recommendation; phrase `decide <task name>`) and end with a form-3 footer naming the gate.
 5. **How to repeat this**: two or three lines naming the searches and filters that did the work, so the operator can run them in a browser next month. This is the teaching line and it is never skipped.
 
 Then the next-step footer, last.

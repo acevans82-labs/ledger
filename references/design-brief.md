@@ -403,6 +403,7 @@ Fake-precision and one-anecdote-as-proof are named smells.
 | bdlc-solo | One epic outside a phase (a one-off deal, a quick setup task) through the same critic + acceptance gates |
 | bdlc-doctor | Preflight: config, the Notion path per mode (bridge or connector), workspace/databases, optional connectors (Pipedrive/QuickBooks/Calendar/Drive), repo scaffold |
 | bdlc-coach | Coaching tracks (section 4e): discovery, epics through the normal flow, readouts, the graduation report, closeout per phase, attach/detach |
+| bdlc-inbox | Gate tasks (0.12.0): what is waiting on a person, answering approvals, votes, rulings, and confirmations from their own machine, snooze, reassign, who is blocking whom; the create-gate helper every other skill calls when the person who must act is not in the session |
 
 ## 10. Trigger vocabulary
 

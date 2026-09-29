@@ -23,7 +23,7 @@ On claiming the venture, before any step below, read the Notion deltas since the
 
 ## Trigger phrases
 
-In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / "waiting on" -> Section B; "burn" / "runway" / "spent" -> Section C; "due" / "missed" / "readouts" -> Section D; "decisions" / "what needs {{name}}" -> Section E; "assumptions" -> Section F; "ETA" / "critical path" / "dates" -> Section G; "portfolio" / "across my ventures" -> Section H; "track status" / "coaching tracks" / "how is {{mentee}} doing" / "{{mentee}} across tracks" -> Section I.
+In the frontmatter. Routing: general status -> Section A; "blocked" / "stuck" / "waiting on" -> Section B; "burn" / "runway" / "spent" -> Section C; "due" / "missed" / "readouts" -> Section D; "decisions" / "what needs {{name}}" -> Section E; "assumptions" -> Section F; "ETA" / "critical path" / "dates" -> Section G; "portfolio" / "across my ventures" -> Section H; "track status" / "coaching tracks" / "how is {{mentee}} doing" / "{{mentee}} across tracks" -> Section I; "inbox" / "who is blocking" / "what is blocking {{name}}" / "dependency chain" / "gates" -> Section J (0.12.0). "What's waiting on ME" belongs to bdlc-inbox, which answers; this skill only reports.
 
 ## Process
 
@@ -45,6 +45,7 @@ Active: {{epic}} ({{type}}, {{owner}}, {{state}}, {{days in state}}).
 Gate metrics: {{met}}/{{total}} met - {{metric}}: {{actual}} vs {{target}} ({{source}}) ...
 Money: spent {{x}} of {{budget}}; runway {{months}} at current burn.
 Blocked / waiting: {{count}} (Section B, one line each)
+Inbox: {{open gates}} open gates (oldest {{d}} days, owed by {{name}}); blocked epics: {{n}} (Section J)
 Cycle pressure: {{any epic at critic passes >= cap-2}}
 Readouts: {{due / missed}}
 Mirror check: {{mismatches, or "Notion matches the repo"}}
@@ -56,7 +57,7 @@ The kind (brief section 4d) decides the words on every line: a mission venture r
 
 ### B. What's blocked and what's waiting
 
-Blocked in BDLC means a human owes the epic something, or the world does. In order:
+Blocked in BDLC means a human owes the epic something (a gate task, 0.12.0), a dependency has not accepted (`Blocked by`), or the world does. In order:
 
 1. **Epics in `in-review` with no fresh critic pass** (plan file's last `## Critic Pass` older than the config's review window, or no pass at all): the critic has not run, or its verdict was never read. Who un-sticks it: the mentor (verdict review) or the session that should run bdlc-critic.
 2. **Epics at the cycle cap** (critic passes = `cycle_cap`): escalated to the mentor by definition.
@@ -64,6 +65,8 @@ Blocked in BDLC means a human owes the epic something, or the world does. In ord
 4. **Epics past target date** in any active state.
 5. **Decisions pending** that a live epic names as a dependency (Section E logic).
 6. **Build epics waiting on NDLC**: the NDLC repo's state, read only as the brief's `references/ndlc-integration.md` describes; never drive the NDLC pipeline from here.
+7. **Open gate tasks per epic** (0.12.0): Kind = gate rows in todo or doing, from a paginated Tasks query, never a relation array: the Owner, the Gate type, days since Gate since, Chase count, Requested by, snoozed until when set. Who un-sticks it: the Owner, with the row's Phrase.
+8. **Epics blocked by other epics** (`Blocked by`, non-terminal blockers only): the blocking epic and its owner.
 
 One line per item: epic (linked, identified), what it waits on, how long, who un-sticks it.
 
@@ -98,7 +101,7 @@ Cross `docs/canon/assumptions.md` (status, evidence) with each active epic's pro
 The venture list comes from `~/.claude/bdlc/registry.md` (slug, repo path, Notion venture page, people, status), cross-checked against Notion Ventures - a venture in one list and not the other is itself a finding.
 
 1. Group ventures by maturity stage, ladder order top-down (Endowed and Investable share the top row, then Sustainable, Scalable, Repeatable, Proof, Hypothesis, hobby; stage from Notion `Ventures.stage`, brief section 4b; the kind is shown after each venture name). Under each stage, per venture, one line: phase N/total, epics accepted/total, active epic and state, health, gate ETA, runway, and the stage the active phase earns. A venture whose repo phase plan and Notion stage disagree is a mirror finding.
-2. Attention: readouts delivered vs missed per venture in the window (default 30 days), decisions pending and their ages, epics in waiting-external.
+2. Attention: readouts delivered vs missed per venture in the window (default 30 days), decisions pending and their ages, epics in waiting-external, open gates per venture with the oldest one's age and owner (0.12.0).
 3. Money across ventures: burn and runway side by side; the operator's hours split across ventures when the same person operates more than one.
 4. Anomalies: a venture with no readout in two cadences, a kill criterion near in one venture only, a stale Notion mirror in exactly one venture.
 5. Tracks: one line per coaching track across every venture and every standalone coaching repo in the registry (Section I's first block), so the portfolio shows the people being coached beside the businesses being run.
@@ -112,6 +115,15 @@ Tracks come from Notion `Coaching Tracks` cross-checked against every `## Coachi
 2. **Per-mentee view** ("how is Kira doing", "Kira across tracks"): every track where `Mentee` = the person, attached and standalone, each on its own lines as above, then one joined line: total categories graduated across tracks, the oldest open with-review category, the next check-in of any track. Nothing else is joined; a graduation in one track is never presented as evidence in another, and venture metrics never appear in this view.
 3. **Mismatches** are flagged as everywhere: a track whose folder exists with no Notion row, a coaching epic with `references_epic` pointing at a venture epic in a different venture, a standalone track with an `attached_to` set.
 
+### J. Inbox and blockers (0.12.0)
+
+Per person, for every name in `## People` (a venture may have five or more), read-only, Notion wins for state:
+
+1. **Owes:** open gates where Owner = the person (Gate type, target cited and defined, days since Gate since, Chase count, Requested by), then tasks and epics whose `Blocked by` chain ends at something this person owns.
+2. **Waiting on:** open gates where Requested by = the person, with the owner and age; epics they own whose `Blocked by` epics are not accepted.
+3. **Chains:** the computation lives in bdlc-inbox ("Who is blocking whom": open gates, task chains, epic chains, transitive); this section renders it, one line per chain (`Sam (gate-vote, 6 days) -> Phase 0 closeout -> Kira's Phase 1 scoping`), never restates the rules. A cycle is a RED finding with both ends named. Snoozed gates show the date.
+4. **The one-line answer** when asked "what is blocking {{name}}": the chain that ends at them, or "nothing; {{name}} owes {{n}} gates" when the block runs the other way.
+
 ## Hard rules
 
 1. **Read-only against venture state.** Never write canon, PRDs, plans, Notion, or the decision log. No fixing stale mirrors, only flagging them. This skill writes no files at all.
@@ -121,8 +133,8 @@ Tracks come from Notion `Coaching Tracks` cross-checked against every `## Coachi
 5. **Tight prose, always timestamped.** Reports go stale fast.
 6. **Health colors** (cycle cap from `.bdlc/config.md`, default 6):
    - Green: on track for the gate date, no blockers, no waiting-external past time-box, readouts current, cycle counts below 3.
-   - Yellow: gate at risk by under two weeks, or 1-2 blockers, or a waiting-external past time-box, or a readout missed once, or a cycle count at 3 to cap-1.
-   - Red: gate at risk by over two weeks, or a kill criterion near, or runway under two months, or a cycle count at cap, or a refuted assumption a live plan leans on, or a Notion/repo mismatch.
+   - Yellow: gate at risk by under two weeks, or 1-2 blockers, or a waiting-external past time-box, or a readout missed once, or a cycle count at 3 to cap-1, or a gate task open past 7 days (0.12.0).
+   - Red: gate at risk by over two weeks, or a kill criterion near, or runway under two months, or a cycle count at cap, or a refuted assumption a live plan leans on, or a Notion/repo mismatch, or a gate task open past 14 days, or a `Blocked by` cycle (0.12.0).
 7. **Plain English.** Every term defined from `references/plain-english.md` when it first appears in a report and whenever asked.
 8. **No em-dashes.**
 9. **The next-step footer (every skill, every turn).** Per `references/next-step.md` (plugin root): The single next human action as the absolute last content; "Next: nothing" plus what will ping them when idle is correct. Turns ending in buttons are exempt.

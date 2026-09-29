@@ -64,6 +64,8 @@ human opening a thread cold from a notification when no session is live, and hea
 cloud sessions with no chip tool. Never send a human to hand-open-and-name a thread when
 the skill running the handoff can spawn the chip instead.
 
+An approval, vote, ruling, or confirmation owed by a person who is not in the session is never a form-2 footer (0.12.0): it is a gate task in Notion (bdlc-inbox's create-gate helper), and the footer is form 3, naming the gate and who owes it; the watchdog and the person's own `waiting on you` line carry it from there.
+
 ## The rules
 
 1. **Exactly one action.** If several things could plausibly be done, the skill

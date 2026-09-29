@@ -38,7 +38,11 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        notify channels, comma-separated: notion (assign/@-mention on the Notion page ->
        Notion mobile push; the mandatory spine, listed first) | smsalert:<countrycode+
        number, no plus> | ntfy:<topic> | mcp:<connector>:<target>.
-       Example: "- Kira: operator, notify: notion, smsalert:15555550100" -->
+       Example: "- Kira: operator, notify: notion, smsalert:15555550100"
+       Optional (0.12.0): "email: <the address of this person's Notion account>", read by
+       bdlc-inbox to resolve the Owner and Requested by person properties through
+       get-users; without it the match is by display name. Each person adds their own
+       phone with "add my phone number" (bdlc-inbox), which commits and pushes the line. -->
 - <name>: mentor, notify: notion
 - <name>: investor, notify: notion
   <!-- kind: mission uses the role word "funder" for this seat; "investor" is accepted as
@@ -49,9 +53,15 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        person (second machine)" path, run on that person's own machine. bdlc-doctor check 8
        reads it to say "this machine: <name> (<role>)". Accounts belong to the mentor,
        keyboards to the operator; no machine is precious because state is here and in Notion.
+       0.12.0: each line also carries "plugin <version>", the bdlc version that machine
+       last pulled (written by the onboarding path and refreshed by bdlc-doctor check 13
+       after a pull), so the watchdog and the doctor can name which machine is behind.
+       Every person in People needs a line here by the deadline in bdlc-discovery's
+       "Onboarding before the interview" (operator before Stage 1, mentor before the first
+       spar, investor before the Phase 0 PRD spar); bdlc-doctor check 19 reports the gap.
        Example:
-       - Kira, operator, onboarded 2026-08-23
-       - Avery, mentor, onboarded 2026-08-20 -->
+       - Kira, operator, onboarded 2026-08-23, plugin 0.12.0
+       - Avery, mentor, onboarded 2026-08-20, plugin 0.12.0 -->
 
 ## Decision tiers (brief section 4; mirrors docs/governance/decision-rights.md)
 
@@ -156,6 +166,13 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        venture-workspace when workspace_owner is backstop, owner-hosted when it is
        operator. bdlc-doctor check 6 reads BOTH knobs. Doctrine:
        references/information-architecture.md, "The three hosting shapes". -->
+- notion_server: notion-venture
+  <!-- 0.12.0. The NAME of the MCP server every skill writes venture state through, so a
+       session that also carries other Notion servers never picks the wrong one:
+       notion-venture (bridge mode; the server .mcp.json declares), notion-official
+       (connector mode; the claude.ai Notion connector), notion-bridge (the hosted bridge,
+       when the notion-bridge project ships). Derived from notion_mode when absent.
+       bdlc-doctor check 4 verifies this name answers, not any Notion server. -->
 - workspace_name: <the workspace holding this venture, e.g. Harbor Lane>
   <!-- bridge mode, workspace_hosting venture-workspace: the venture's own workspace.
        bridge mode, workspace_hosting owner-hosted: the hosting person's personal
@@ -211,6 +228,25 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        venture repo every track is mode=attached, attached_to=this venture. A standalone
        coaching repo (<mentee>-coaching) has this section and no Venture section. The
        track's own config is docs/tracks/<slug>/track-config.md. No lines = no tracks. -->
+
+## Watchdog (0.12.0; the escalation ladder for human gates, doctrine references/alerts.md)
+
+- watchdog_trigger: <trig id>, owner: <name>
+  <!-- written by bdlc-setup item 17 on the account that owns the shared bdlc-watchdog
+       routine; other machines read it to say who can run the watchdog on demand. -->
+- watchdog_ladder_unit: hours
+  <!-- hours (default). minutes ONLY during an end-to-end test, so the 1h/2h/4h/8h rungs
+       become 1/2/4/8 minutes; bdlc-doctor flags any value but hours as YELLOW. -->
+- sms_after_hours: 8
+  <!-- the bump-only rungs (Notion mention at 1h, 2h, 4h) become bump plus a text to the
+       OWNER once the gate is older than this, and on every daily rung after. -->
+- requester_after_hours: 48
+  <!-- after this age every chase also goes back to the REQUESTER (the person whose step
+       is waiting): a mention and a text saying the gate has been ignored, with the
+       reassign and snooze phrases. -->
+- mentor_after_hours: 96
+  <!-- after this age the mentor is mentioned too, when the mentor is neither the owner
+       nor the requester. -->
 
 ## Readout defaults (mirrors docs/governance/operating-rhythm.md)
 

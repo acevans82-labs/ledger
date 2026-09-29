@@ -21,6 +21,15 @@ In the frontmatter. Additive gaps (a missing epic discovered mid-phase) go throu
 - `.bdlc/config.md` (people, tiers, cycle cap)
 - Notion via the MCP connector: Phases, Epics, Decisions, Assumptions, Metrics
 
+## Reconcile on claim
+
+On claiming the venture, before any step below:
+
+1. Pull first: `git pull --ff-only origin main` (`references/sync-discipline.md`).
+2. Read the Notion deltas since the last session of record (task states, epic states, dates, and notes that changed while no session was watching) and fold them into the working picture.
+3. A gate this skill opened (a Tasks row with Kind `gate`) that is now `done` with an `Answered` date means its step continues from where it stopped, with the recorded answer; `todo` means say so in one line and stop again; `dropped` means treat it as declined.
+4. Flag anything that looks like a replan trigger before doing this skill's own work (design brief principle 11).
+
 ## Entry paths
 
 Four doors, one flow:
@@ -49,7 +58,7 @@ Before touching anything, interrogate the change like a mentor who has watched a
 1. **Real change or impatience?** Ask it in those words. What happened in the world since the plan was written? "I'm bored of outreach" gets pushed on; "two of three contractors said they only refer through adjusters" is a real why.
 2. **Which gate metric or assumption changed?** Every legitimate replan traces to a row in `docs/canon/assumptions.md` that flipped, a gate metric that is being measured and says something, or a kill criterion approaching. If the operator cannot name one, say so plainly and ask whether this is a replan or a feeling to note in the next check-in.
 3. **State the cost out loud.** Dependencies that break (an Outreach epic whose list came from a Research epic now parked), a gate contribution that disappears (which phase metric now has nothing moving it), canon that must change, money (budget lines that move, burn already spent on the epic), time (target dates that slip, the critical path after the change), and the operator's learning objective that vanishes with a killed epic.
-4. **Name the tier.** From `decision-rights.md`: reordering within a phase is usually `decide-with-review` (operator proposes, mentor approves); parking or killing an epic with a gate contribution, rescoping a phase, or any change to a gate metric, budget, or target date is `escalate` (mentor and investor). Say who must agree before this goes live, by name.
+4. **Name the tier.** From `decision-rights.md`: reordering within a phase is usually `decide-with-review` (operator proposes, mentor approves); parking or killing an epic with a gate contribution, rescoping a phase, or any change to a gate metric, budget, or target date is `escalate` (mentor and investor). Say who must agree before this goes live, by name. If any of them is not in the session, the pushback is written into a tier-decision gate for each (bdlc-inbox's create-gate helper; Notes: the world change, the cost, the smaller alternative, the recommendation; phrase `decide <task name>`), and Step 2 does not run until every gate is answered Approve.
 5. **Push back materially when warranted.** If the change weakens the investment thesis, removes the only epic moving a gate metric, or is a scope expansion wearing a reorder costume, say so and propose the smaller change that gets the same outcome. You are not a turnstile.
 6. **Then defer.** If the people at the named tier confirm after hearing the pushback, execute cleanly and completely. High bar, not a wall.
 
@@ -78,7 +87,7 @@ Constraints:
 Not a courtesy. The skill may not report success without all six:
 
 1. **Recompute the canonical order**, then renumber every PENDING phase and epic strictly sequentially. No gaps, no duplicates, no "2.5" wedged between 2 and 3.
-2. **Cascade through every artifact that carries a number or a name:** `docs/phase-plan.md`, each PRD's epic list, `docs/phase-N/epic-M/` directory paths and the prompts inside them (including "gate contribution" and dependency lines that name other epics), readout templates that list epics, Notion Phases and Epics titles and relations.
+2. **Cascade through every artifact that carries a number or a name:** `docs/phase-plan.md`, each PRD's epic list, `docs/phase-N/epic-M/` directory paths and the prompts inside them (including "gate contribution" and dependency lines that name other epics), readout templates that list epics, Notion Phases and Epics titles and relations, and Epics `Blocked by` relations (the dependency lines and the relations must agree after the renumber).
 3. **Write the rename map** (old -> new, with the why) at `docs/replans/<date>-<slug>.md`, so history and any in-flight conversation still resolve.
 4. **Respect the pins**: the in-review epic untouched, accepted epics keep historical numbers.
 5. **Decision-log entry**: what changed, why (the world change named in Step 1), tier, who decided (by name and role), date, pointer to the rename map. Mirrored to Notion Decisions.
@@ -93,7 +102,7 @@ Epic prompts that changed materially (new dependencies, new acceptance criteria)
 ## Step 5: Sync and report
 
 1. Write everything to the repo.
-2. Sync Notion: retitle and relink Phases and Epics, set `parked` / `killed` states with their notes, update Assumptions for anything added or flipped, the Decisions row for this replan (with the entry's `Category:` matching the select), Tasks for any pending action the surgery created. State and pointers; content stays in the repo.
+2. Sync Notion: retitle and relink Phases and Epics, rewrite `Blocked by` for every renumbered epic, set `parked` / `killed` states with their notes, update Assumptions for anything added or flipped, the Decisions row for this replan (with the entry's `Category:` matching the select), Tasks for any pending action the surgery created. State and pointers; content stays in the repo.
 2a. Then commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean): the phase plan, every renumbered PRD, prompt, and directory, the canon edits, the rename map, and the log; the Notion writes and the push are one step (0.11.0). A replan that is not on origin leaves every other machine on the old numbering.
 3. Report to the humans at the tier that decided: what changed, the new order, the rename map path, every dependency accepted or patched, the critic verdict on any changed PRD, the gate metrics now and who is moving each, and what happens next (which epic is now up, and whether its owner knows).
 

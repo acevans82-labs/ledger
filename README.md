@@ -103,8 +103,8 @@ stateDiagram-v2
     planned --> in_review: "spar epic N.M"
     in_review --> approved: critic APPROVED
     in_review --> planned: critic REVISE (cap 6)
-    in_review --> escalated: critic ESCALATE -> mentor decides
-    escalated --> planned: mentor triages
+    in_review --> in_review: critic ESCALATE (Needs human, an escalation-door gate to the mentor)
+    in_review --> planned: mentor resolves the escalation (bdlc-inbox, from any machine)
     approved --> in_progress: kickoff
     in_progress --> waiting_external: a stranger has the ball (or NDLC has it)
     waiting_external --> in_progress
@@ -129,6 +129,9 @@ stateDiagram-v2
 | Status | anyone | "venture status", "what's blocked", "burn" |
 | Change the plan | mentor (investor for gate metrics) | "replan", "pull epic 0.4 forward" |
 | Coach someone | mentor | "coach Kira on Harbor Lane", "coach Mason", "graduation report" |
+| Answer what is owed to you | whoever owes it, on their own machine | "what's waiting on me", "approve epic 0.3", "cast my gate vote for phase 0" |
+
+**Any number of people, each on their own machine (0.12.0).** Every approval, vote, ruling, or confirmation owed by someone not in the session is a Notion Tasks row of kind gate, owned by that person, pushed to their Notion mobile at once, listed as `waiting on you` at their next session, chased by the shared watchdog on an escalation ladder (Notion bumps, then a text, then back to the requester), and answered with a phrase from their own machine. Nobody texts anybody by hand. Doctrine: `references/alerts.md`.
 
 **Driver ≠ operator.** The mentor can drive the session while the operator answers. The
 skills address questions to the operator by name and record who actually answered, so
@@ -152,6 +155,7 @@ the canon reflects the operator's thinking.
 | `bdlc-replan` | Roadmap surgery with hard pushback and renumber-and-reconcile |
 | `bdlc-solo` | One epic outside a phase through the same gates |
 | `bdlc-coach` | Coaching tracks, attached or standalone: short discovery, epics through the normal flow, check-ins, the graduation report, closeout per phase, attach/detach |
+| `bdlc-inbox` | Gate tasks: what is waiting on you, answering approvals, votes, rulings, and confirmations from your own machine; snooze, reassign, who is blocking whom |
 
 ## Where things live
 
@@ -199,6 +203,7 @@ the canon reflects the operator's thinking.
 - `references/epic-types.md` - the six types and their acceptance shapes
 - `references/critic-ruleset.md` - the adversarial checks
 - `references/information-architecture.md` - houses not rooms: accounts, workspaces, the bridge, the three hosting shapes, who sees what
+- `references/alerts.md` - the escalation ladder for human gates: Notion bumps, the text rung, back to the requester, the heartbeat, and why there is no on-call switch
 - `references/sync-discipline.md` - nothing is real until it is on origin: pull first, push after every commit, mirror Notion in the same step, the iCloud guard
 - `references/notion-schema.md` - the databases
 - `references/plain-english.md` - the operator's answer bank

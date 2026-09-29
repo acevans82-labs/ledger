@@ -31,6 +31,15 @@ See the frontmatter. Routing:
 - Optional connectors, each reported as connected or absent, never failed: Pipedrive (deal and contact counts by stage), QuickBooks (expenses, revenue, cash), Calendar (the next meeting with the audience, to date the readout and detect misses).
 - The previous readout of the same kind under `docs/readouts/` - the skill reads it so this one can say "since last time".
 
+## Reconcile on claim
+
+On claiming the venture, before any step below:
+
+1. Pull first: `git pull --ff-only origin main` (`references/sync-discipline.md`).
+2. Read the Notion deltas since the last session of record (task states, epic states, dates, and notes that changed while no session was watching) and fold them into the working picture.
+3. A gate this skill opened (a Tasks row with Kind `gate`) that is now `done` with an `Answered` date means its step continues from where it stopped, with the recorded answer; `todo` means say so in one line and stop again; `dropped` means treat it as declined.
+4. Flag anything that looks like a replan trigger before doing this skill's own work (design brief principle 11).
+
 ## Process
 
 ### Step 0: What is due, what was missed
@@ -87,7 +96,7 @@ The investor readout is one page, in this order, nothing else (mission: the fund
 
 1. **Burn vs budget** - spend this period and phase-to-date against the phase budget, runway in months at current burn, with sources.
 2. **KPIs vs gate metrics** - each gate metric: target, current, trend, source; the kill criteria and whether any is near.
-3. **Decisions needing the investor** - every escalate-tier decision pending, each with the question in one sentence, the options, and the operator's recommendation.
+3. **Decisions needing the investor** - every escalate-tier decision pending, each with the question in one sentence, the options, and the operator's recommendation. Each one also exists as a tier-decision gate owned by the investor (created idempotently here when missing through bdlc-inbox's create-gate helper, phrase `decide <task name>`), so the investor can answer before or after the meeting from their own machine.
 4. **Asks** - what the operator wants from the investor this month (a decision, an introduction, capital, nothing).
 
 Longer material goes in an appendix section the brief links to; the page itself stays one page.
@@ -96,7 +105,7 @@ Longer material goes in an appendix section the brief links to; the page itself 
 
 1. Create the Notion Readouts row: kind, date, audience, delivered (empty until the operator says so), doc path, a one-line summary. Pointers and state; the content stays in the repo file.
 2. Tell the operator the doc is ready and how to deliver it (paste into the meeting, read it aloud, share the file). The skill does not email, message, or share it unless the operator explicitly says "send it to Sam" - then, and only then, use the matching connector and confirm the recipient first.
-3. When the operator says it was delivered ("delivered", "sent it", "we went through it"), set the Readouts row to delivered with the date and audience, and note any decisions or asks that were answered in the meeting as decision-log entries at their tier, each with its `Category:` line and a Decisions row.
+3. When the operator says it was delivered ("delivered", "sent it", "we went through it"), set the Readouts row to delivered with the date and audience, and note any decisions or asks that were answered in the meeting as decision-log entries at their tier, each with its `Category:` line and a Decisions row, and close the matching gate rows (Answered = the meeting date, Notes = "answered in the readout meeting, reported by <operator>").
 4. **Commit and push twice** (0.11.0): once when the draft is parked at its doc path (step 1) and once when it is marked delivered (step 3), each time with the commit-and-push block from `references/sync-discipline.md`; the Readouts row write and the push are one step. The mentor reads the readout on another machine from origin, not from this laptop.
 
 ## Scheduled form (optional)

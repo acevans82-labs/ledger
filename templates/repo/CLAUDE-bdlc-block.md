@@ -1,4 +1,4 @@
-<!-- BDLC block v0.11.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- BDLC block v0.12.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. bdlc-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
@@ -27,8 +27,10 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
 - Notion is reached per `notion_mode` in `.bdlc/config.md`: `bridge` (a shared venture,
   in its own workspace when `workspace_owner: backstop`, or as a guest-shared BDLC page
   tree in the operator-owner's personal workspace when `workspace_owner: operator`;
-  either way this repo's `.mcp.json` declares the venture's Notion MCP server, keyed by
-  the integration token in YOUR env under `integration_env_var`) or `connector` (a solo
+  either way this repo's `.mcp.json` declares the venture's Notion MCP server, named
+  `notion-venture`, keyed by the integration token in YOUR env under `integration_env_var`;
+  skills write through the server `notion_server` in config names and never through
+  another Notion server that happens to be loaded) or `connector` (a solo
   venture in the owner's personal workspace, via the official connector). Never write
   venture state through a personal-workspace CONNECTOR in bridge mode, even when the
   workspace is the owner's own; the bridge is the venture path. Doctrine: the plugin's
@@ -62,6 +64,31 @@ enforces it, and a shared venture with unpushed commits is NOT READY.
   with iCloud Desktop and Documents sync (the default clone path is `~/Ventures/<slug>`);
   the `.gitignore` refuses ` 2.*` and `conflicted copy` duplicates.
 
+## Session claim (every session, before its own work)
+
+1. `git pull --ff-only origin main` (Sync discipline above).
+2. Run bdlc-doctor's QUICK MODE. Silent when healthy except its first two lines:
+   `this machine: <name> (<role>)` and `waiting on you: N`, one line per gate owed to
+   the person at this keyboard with the phrase that answers it. A finding never blocks
+   the claim's real work; it names the fix and moves on.
+3. Reconcile on claim (brief principle 11): read the Notion deltas since the last session
+   of record (task states, epic states, dates, notes) and fold them in. A gate a skill
+   opened that is now answered means that skill's step continues from where it stopped.
+4. A gate that is yours is answered HERE with its phrase (skill bdlc-inbox: "approve epic
+   0.3", "cast my gate vote for phase 0", "resolve the escalation on the thesis"). Nobody
+   relays an approval by text, and nobody answers a gate owed to someone else.
+
+## Gates (0.12.0)
+
+Every point where a named person must approve, vote, rule, or confirm while not in the
+session is a Notion Tasks row with Kind = gate: owned by the person who owes it, carrying
+who requested it and the phrase that answers it, pushed to their Notion mobile at once,
+listed as `waiting on you` at their next claim, chased by the shared watchdog on the
+escalation ladder (Notion bumps at 1h, 2h, 4h; a text after 8h and daily; back to the
+requester after 48h; doctrine in the plugin's `references/alerts.md`), and answered from
+their own machine. Any number of people can hold gates at once. The epic stays in its
+working state while a gate is open; `waiting-external` is for third parties only.
+
 ## Canon (read-only during planning)
 
 `docs/canon/`: venture, goals, market, offer, economics, operations, legal-regulatory,
@@ -75,6 +102,8 @@ canon change says so and stops (the critic escalates it); it does not edit canon
 `scoped -> planned -> in-review -> approved -> in-progress -> waiting-external -> accepted |
 parked | killed`. Phase states: `scoped -> active -> gate-pending -> closed`. One state per
 epic. Only a skill flips a state, and it flips it as the last act of the step that earned it.
+There is no `escalated` state: a critic ESCALATE is `in-review` plus `Needs human` plus an
+escalation-door gate for the mentor.
 
 ## The roles (from `.bdlc/config.md` People; brief section 3)
 
@@ -83,7 +112,9 @@ epic. Only a skill flips a state, and it flips it as the last act of the step th
   look-backs.
 - **Investor** - gates phases and capital, reads the investor readout.
 Questions go to the operator BY NAME even when the mentor is driving the session; every
-recorded answer carries `answered by:`.
+recorded answer carries `answered by:`. A venture may have more people than these three
+seats (a second operator, a coach, an observer); every one of them is onboarded on their
+own machine before their first gate, and every gate they owe reaches them the same way.
 
 ## The critic rule
 

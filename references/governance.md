@@ -12,7 +12,7 @@ attacks them.
 | Tier | Who | When it applies | What happens |
 |---|---|---|---|
 | `decide-and-inform` | Operator alone | Routine execution inside an approved epic | Operator acts, logs it in the Decision Log, mentor reads the log |
-| `decide-with-review` | Operator proposes, mentor approves | Anything that changes how the business presents itself or commits money above the operator's threshold | Nothing goes live until the mentor says so; bdlc-acceptance routes the approval |
+| `decide-with-review` | Operator proposes, mentor approves | Anything that changes how the business presents itself or commits money above the operator's threshold | Nothing goes live until the mentor says so; bdlc-acceptance routes the approval. The mentor's yes is a gate task the mentor answers (bdlc-inbox), in the session or from their own machine; never a message the operator relays (0.12.0) |
 | `escalate` | Mentor and investor together | Capital, deal terms, phase gates, kill criteria, canon changes | Decision recorded with both names; investor readout references it |
 
 The investor seat is the third seat, whatever the venture's kind (brief section 4d). For

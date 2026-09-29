@@ -1,6 +1,6 @@
 ---
 name: bdlc-critic
-description: The adversarial review for any BDLC document that matters - the canon set, the investment thesis, a phase PRD, or an epic plan. Runs in-session by default; reads config, canon, the governance docs, the assumptions register, and the document under review; computes the cycle from the "## Critic Pass N" headings already in the file; runs the ordered BDLC ruleset (canon change, unconfirmed assumption, untracked pending action, PRD coverage, money, time, owner and decision tier, measurability, kill criteria and contingency, what the operator learns); on the unconfirmed-assumption check it first dispatches bdlc-validate to research every assumption the document leans on in one batch, and escalates only what research could not settle; convenes the Board (the six named review personas from .bdlc/config.md's board: section) per the convening matrix, opening every pass after the first with the prior-findings disposition ledger and starting pass 1 from the consultation's watchlist when one exists; appends a Critic Pass written for a learner; sets the epic or phase state in Notion (in-review to approved, planned, or escalated); escalates to the mentor at the cycle cap. Also owns consult mode: any "@<board member name>" or "talk to the CFO" style summons answers in voice, free-form and non-binding, with no state change. Use when the user says "spar the PRD", "spar the Phase 0 PRD", "critique the thesis", "critique the canon", "run the critic on epic N.M", "run the board review on epic N.M", "board review the PRD", "attack the plan", "critic pass", "review the plan for epic N.M", "is this plan ready", "@Marge" or any configured board member's name in consult form, or when bdlc-discovery, bdlc-scoping, bdlc-solo, or bdlc-acceptance (on a kick-back) invokes the mandatory spar. Never writes plan content. When torn between APPROVED and REVISE, it revises with specifics.
+description: The adversarial review for any BDLC document that matters - the canon set, the investment thesis, a phase PRD, or an epic plan. Runs in-session by default; reads config, canon, the governance docs, the assumptions register, and the document under review; computes the cycle from the "## Critic Pass N" headings already in the file; runs the ordered BDLC ruleset (canon change, unconfirmed assumption, untracked pending action, PRD coverage, money, time, owner and decision tier, measurability, kill criteria and contingency, what the operator learns); on the unconfirmed-assumption check it first dispatches bdlc-validate to research every assumption the document leans on in one batch, and escalates only what research could not settle; convenes the Board (the six named review personas from .bdlc/config.md's board: section) per the convening matrix, opening every pass after the first with the prior-findings disposition ledger and starting pass 1 from the consultation's watchlist when one exists; appends a Critic Pass written for a learner; sets the epic or phase state in Notion (in-review to approved or planned; ESCALATE leaves in-review with Needs human set and opens an escalation-door gate for the mentor); escalates to the mentor at the cycle cap. Also owns consult mode: any "@<board member name>" or "talk to the CFO" style summons answers in voice, free-form and non-binding, with no state change. Use when the user says "spar the PRD", "spar the Phase 0 PRD", "critique the thesis", "critique the canon", "run the critic on epic N.M", "run the board review on epic N.M", "board review the PRD", "attack the plan", "critic pass", "review the plan for epic N.M", "is this plan ready", "@Marge" or any configured board member's name in consult form, or when bdlc-discovery, bdlc-scoping, bdlc-solo, or bdlc-acceptance (on a kick-back) invokes the mandatory spar. Never writes plan content. When torn between APPROVED and REVISE, it revises with specifics.
 ---
 
 # BDLC-Critic Skill
@@ -29,6 +29,15 @@ Disambiguation: "spar the PRD" with no phase number means the most recent phase 
   - epic plan: `docs/phase-N/epic-M/plan.md` (solo: `docs/solos/<slug>/plan.md`)
 - `.bdlc/config.md`: cycle cap (default 6), the three people and their roles, the Notion page and database IDs, the connectors present, and `critic_panel` (standard | off | custom; which Board seats this venture convenes) and the `board:` section (the six members' display names).
 
+## Reconcile on claim
+
+On claiming the venture, before any step below:
+
+1. Pull first: `git pull --ff-only origin main` (`references/sync-discipline.md`).
+2. Read the Notion deltas since the last session of record (task states, epic states, dates, and notes that changed while no session was watching) and fold them into the working picture.
+3. A gate this skill opened (a Tasks row with Kind `gate`) that is now `done` with an `Answered` date means its step continues from where it stopped, with the recorded answer; `todo` means say so in one line and stop again; `dropped` means treat it as declined.
+4. Flag anything that looks like a replan trigger before doing this skill's own work (design brief principle 11).
+
 ## Context establishment (every run)
 
 Read, in this order, before judging anything:
@@ -45,7 +54,7 @@ Then compute the cycle: `cycle = (number of existing "## Critic Pass" headings i
 
 ## Step 0: Origin check (epic plans only)
 
-Before running the ruleset on an epic plan, confirm `docs/phase-N/epic-M/epic-prompt.md` exists and matches this specific epic: right type, right owner, right acceptance criteria, not a template and not a neighbouring epic's prompt. If it is missing or does not match, STOP. Do not run the ruleset. Set the epic to `escalated` in Notion and tell the human: "No matching epic prompt found for this plan. This epic was never scoped through bdlc-scoping, so the scope guardrail (the rule that an epic may only address the criteria and documents it was scoped for) was never in play. Recommend discarding this plan and re-running scoping for this epic." An unscoped plan with no prompt behind it is exactly the failure NDLC's origin check exists to catch; it carries over unchanged.
+Before running the ruleset on an epic plan, confirm `docs/phase-N/epic-M/epic-prompt.md` exists and matches this specific epic: right type, right owner, right acceptance criteria, not a template and not a neighbouring epic's prompt. If it is missing or does not match, STOP. Do not run the ruleset. Leave the epic `in-review`, set `Needs human` and `Escalation reason: no matching epic prompt`, and create an escalation-door gate for the mentor (bdlc-inbox's create-gate helper) with the recommendation as option [1], and tell the human: "No matching epic prompt found for this plan. This epic was never scoped through bdlc-scoping, so the scope guardrail (the rule that an epic may only address the criteria and documents it was scoped for) was never in play. Recommend discarding this plan and re-running scoping for this epic." An unscoped plan with no prompt behind it is exactly the failure NDLC's origin check exists to catch; it carries over unchanged.
 
 ## Review at any document size
 
@@ -368,11 +377,13 @@ After the pass is appended, set the state on the matching Notion record (Epics d
 |---|---|---|
 | APPROVED | in-review -> approved | scoped (PRD approved flag set) |
 | REVISE | in-review -> planned | scoped (PRD approved flag cleared) |
-| ESCALATE | in-review -> escalated | scoped (escalation flag set, mentor named) |
+| ESCALATE | stays in-review; `Needs human` true; `Escalation reason` written; an escalation-door gate for the mentor (and the investor at tier escalate) | scoped; the gate carries the Phase relation and Points to = the PRD path |
+
+There is no `escalated` state (0.12.0); the routine form (`templates/routines/routine-critic.md`) encodes ESCALATE the same way.
 
 Read the record back after writing and confirm the literal state landed. If the write did not stick, retry once; if it still fails, say so in the turn and name the record - never report a transition you did not see. A venture with no Notion connected degrades to repo-only: the pass still lands in the file, and the turn warns loudly that Notion holds no state for it.
 
-On ESCALATE, the mentor is the addressee (brief principle 5: the mentor reviews critic verdicts). Present the options as buttons (AskUserQuestion) in the session; the mentor picks, and the pick is recorded in `docs/governance/decision-log.md` with tier `escalate` or `decide-with-review` as `decision-rights.md` dictates. If the mentor is not the person in the session, say so by name and end with a next-step footer pointing at the mentor.
+On ESCALATE, the mentor is the addressee (brief principle 5: the mentor reviews critic verdicts). Present the options as buttons (AskUserQuestion) in the session; the mentor picks, and the pick is recorded in `docs/governance/decision-log.md` with tier `escalate` or `decide-with-review` as `decision-rights.md` dictates. If the mentor is not the person in the session, create the escalation-door gate (owner the mentor, plus the investor at tier escalate; page body: the batched findings and the numbered options; phrase `resolve the escalation on <doc>`), push the pass, and end with a form-3 footer. The mentor's pick, made through bdlc-inbox, is the "written twice" step below; the calling skill reads it at its next claim.
 
 **The chosen door is written twice, in one step (0.11.0, Harbor Lane item 2).** When the mentor picks, this skill writes the decision-log entry (the next `D-nnn`, with `Date`, `Tier`, `Category:` matching the Decisions database's Category select, `Status: decided`, `Decided by:` the mentor (and the investor at tier escalate), `Epic:` or the phase, `What:` the door chosen in one sentence, `Why:` the escalation reason and the options not taken, `Leans on:` the assumption ids that were escalated, `What the operator learns:` one line) AND creates the matching Decisions row in Notion with the same fields and the Epic or Phase relation, reads the row back, and then runs the commit-and-push block from `references/sync-discipline.md` for the pass and the log entry. An escalation whose door lives only in the transcript, or only in the file, or only in Notion, is the failure this paragraph exists for.
 
@@ -384,7 +395,7 @@ When bdlc-discovery, bdlc-scoping, or bdlc-solo called this skill as its gate, a
 
 ## The scheduled-routine form (optional)
 
-A venture may also run this skill as a cloud routine (template: `templates/routines/routine-critic.md`), polling Notion for epics in `in-review` whose plan has no pass at the current cycle, and running the same process headless. In that form nobody is watching: the pass and the state transition are the whole output, every transition is read back, and an ESCALATE writes the batched options into the epic's Notion record and notifies the mentor per `.bdlc/config.md`. Nothing in the ruleset changes between the two forms.
+A venture may also run this skill as a cloud routine (template: `templates/routines/routine-critic.md`), polling Notion for epics in `in-review` whose plan has no pass at the current cycle, and running the same process headless. In that form nobody is watching: the pass and the state transition are the whole output, every transition is read back, and an ESCALATE creates the escalation-door gate exactly as the helper does (title, owner, phrase, mention comment); the watchdog chases it. Nothing in the ruleset changes between the two forms.
 
 ## Hard rules
 
@@ -403,7 +414,7 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 9. **Never review an epic plan with no matching epic prompt** (Step 0), however polished.
 10. **Agents score, humans report.** Never accept a criterion tagged AUTOMATED that the agent cannot reach; never let a plan ask an agent to confirm what only a human saw (brief principle 3).
 11. **Verify every Notion write before reporting it.** Read the state back. An unverified transition is a silent dead loop.
-11a. **Push every pass, and write every escalation door twice** (`references/sync-discipline.md`; 0.11.0). The pass file and the decision-log entry are committed and pushed in the step that wrote them; the mentor's chosen door has a decision-log entry with a `Category:` line and a Decisions row, both read back, before the turn ends.
+11a. **Push every pass, and write every escalation door twice** (`references/sync-discipline.md`; 0.11.0). The pass file and the decision-log entry are committed and pushed in the step that wrote them; the mentor's chosen door has a decision-log entry with a `Category:` line and a Decisions row, both read back, before the turn ends. When the mentor is not the person in the session, the escalation-door gate (bdlc-inbox's create-gate helper) is created in the same step as the pass, and the door is written twice by bdlc-inbox when the mentor answers it.
 12. **Plain English and cite-and-define, every human-facing turn.** Define terms per `references/plain-english.md`; every criterion carries its text, every rule its gist, every Notion record its link plus identity clause, on every mention (`references/cite-and-define.md`).
 13. **The next-step footer** per `references/next-step.md` ends every human-facing turn: the one next action, last; button turns exempt.
 
@@ -411,7 +422,7 @@ A venture may also run this skill as a cloud routine (template: `templates/routi
 
 - A `## Critic Pass {{cycle}}` appended to the reviewed file, with the check summary block, numbered findings, and the VERDICT line.
 - The Notion state transition on the matching Epic, Phase, or Venture record, verified.
-- On ESCALATE: the batched findings and numbered options presented to the mentor as buttons; the decision recorded in `docs/governance/decision-log.md` (with its `Category:` line) and as a Decisions row in Notion, read back.
+- On ESCALATE: the batched findings and numbered options presented to the mentor as buttons; the decision recorded in `docs/governance/decision-log.md` (with its `Category:` line) and as a Decisions row in Notion, read back. When the mentor is absent: an escalation-door gate for them (and the investor at tier escalate) created through bdlc-inbox's create-gate helper, and the epic left `in-review` with `Needs human` set.
 - The pass and any log entry committed and pushed to `origin/main` in the same step.
 - The in-session report: the check summary block, the verdict, and the footer.
 

@@ -58,6 +58,8 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Canon summary | rich text | Mirror of venture.md first section |
 | Phases | relation -> Phases | |
 | Coaching tracks | relation -> Coaching Tracks | Tracks attached to this venture |
+| Watchdog heartbeat | date | 0.12.0; stamped by the bdlc-watchdog routine on every run, before any analysis; bdlc-doctor check 18 reads its age |
+| Watchdog note | rich text | 0.12.0; the watchdog's one-line problem report (a missing comment capability, a missing token); empty when healthy |
 | Kickoff date | date | |
 
 ### Phases
@@ -91,7 +93,7 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Type | select | Build, Outreach, Research, Setup, Content, Finance/Legal |
 | coaching_track | relation -> Coaching Tracks | Set when this is a coaching epic; blank for a venture epic. A coaching epic never counts toward the venture's epic list, burn, or gate metrics |
 | references_epic | relation -> Epics (self) | Attached tracks only: the venture epic this coaching epic is a lens on. The venture epic is untouched |
-| State | status | scoped, planned, in-review, approved, in-progress, waiting-external, accepted, parked, killed |
+| State | status | scoped, planned, in-review, approved, in-progress, waiting-external, accepted, parked, killed. There is no `escalated` state (0.12.0): a critic ESCALATE leaves the epic in-review, sets Needs human, writes Escalation reason, and opens an escalation-door gate for the mentor; the mentor's door moves it to planned or hands it to replan |
 | Owner | person | From RACI |
 | Tier | select | decide-and-inform, decide-with-review, escalate |
 | Domain | select | Lead gen, Partner relationships, Property/product ops, Finance and books, Websites/tech, Legal, Investor relations |
@@ -105,6 +107,9 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | What the operator learns | rich text | |
 | Waiting on | rich text | Party name; required in waiting-external |
 | Chase date | date | Required in waiting-external |
+| Blocked by | relation -> Epics (self) | 0.12.0; two-way, back-relation `Blocks`; written by scoping from the PRD's critical path and by replan's reconcile |
+| Needs human | checkbox | DERIVED (0.12.0): true while any Tasks row with Kind = gate and Status todo or doing points at this epic; set and cleared by bdlc-inbox's create-gate helper and answer flow, never by hand |
+| Escalation reason | rich text | written by bdlc-critic on ESCALATE |
 | Critic cycle | number | Count of `## Critic Pass N` headings; written by bdlc-critic |
 | Last verdict | select | APPROVED, REVISE, ESCALATE |
 | Prompt | url | Repo path |
@@ -118,17 +123,38 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 
 | Property | Type | Notes |
 |---|---|---|
-| Name | title | |
+| Name | title | Gate rows: `GATE: <gate type> · <target> · <owner>` (the idempotency key) |
 | Venture | relation -> Ventures | |
-| Epic | relation -> Epics | |
-| Owner | person | |
-| State | status | todo, doing, waiting-external, done, dropped |
+| Epic | relation -> Epics | two-way (Epics.Tasks) |
+| Phase | relation -> Phases | 0.12.0; two-way, shown on Phases as Tasks |
+| Decision | relation -> Decisions | 0.12.0; the D-nnn row the answer wrote |
+| Points to | url | 0.12.0; repo path of the document the gate is about when it has no epic or phase |
+| Owner | person | the ONE person who owes the action; a gate with several approvers is one row per person |
+| Requested by | person | 0.12.0; the person whose step is waiting (the person in the session that created the gate); the ladder escalates back to them |
+| Status | select | todo, doing, waiting, done, dropped (the live name; the API cannot create status-typed properties, so this is a select) |
+| Kind | select | 0.12.0: action (default; a pending action), gate (something a named person owes before a skill's step can finish) |
+| Gate type | select | 0.12.0: approve-epic, escalation-door, gate-vote, stage-decision, overrule-ruling, canon-patch, graduation, confirm-answers, confirm-terms, tier-decision, other; blank when Kind = action |
+| Phrase | rich text | 0.12.0; the exact phrase that answers the gate, as the doctor prints it (`approve epic 0.3`) |
+| Blocked by | relation -> Tasks (self) | 0.12.0; two-way, back-relation `Blocks`; bdlc-inbox computes who blocks whom across it |
 | Due | date | |
-| Source | select | plan, acceptance, pending-action, readout |
-| Notes | rich text | |
+| Gate since | date | 0.12.0; set at creation; T0 of the watchdog's ladder |
+| Answered | date | 0.12.0; set when the answer lands |
+| Snoozed until | date | 0.12.0; written by bdlc-inbox's snooze phrase; the watchdog skips the row until then, and an expired snooze restarts the ladder |
+| Chase count | number | 0.12.0; the watchdog's one Tasks write: the rung reached |
+| Source | select | plan, acceptance, pending-action, readout, critic, closeout, discovery, replan, validate, coach, solo, scoping, inbox (the skill that created the row) |
+| Notes | rich text | what is owed, in two plain lines; after the answer, the answer verbatim with `answered by:` |
 
 Tasks are the tracked form of a pending action (the critic's untracked-pending-action check
 accepts a Tasks row or an acceptance checklist item, nothing else).
+
+A Tasks row with Kind = gate is a GATE (0.12.0): something a named person owes the venture
+before a skill's step can finish (an approval, a vote, a ruling, a confirmation). Gates are
+created by the skill that needs the answer, at the moment it is owed, owned by the person
+who owes it, chased by the watchdog on the escalation ladder (`references/alerts.md`), and
+answered by that person with the row's Phrase from their own machine (skill bdlc-inbox).
+The epic stays in its working state while a gate is open; `waiting-external` is for third
+parties only, never for an absent mentor or investor. Any number of people can hold gates
+at once: the inbox and the doctor's `waiting on you` line are per person.
 
 ### Decisions
 
@@ -144,7 +170,7 @@ accepts a Tasks row or an acceptance checklist item, nothing else).
 | Epic | relation -> Epics | |
 | Phase | relation -> Phases | |
 | Reversible | checkbox | |
-| Category | select | From decision-rights categories |
+| Category | select | From decision-rights categories, plus the gate categories epic-acceptance, escalation, phase-gate, stage, overrule, graduation, deal-terms, canon changes (0.12.0); the decision-log entry's `Category:` line must match one of these |
 | Graduation event | checkbox | True when this entry records a with-review to decide-and-inform move |
 
 ### Assumptions
@@ -270,6 +296,7 @@ a finding again.
 
 ```
 Ventures 1 -> n Phases 1 -> n Epics 1 -> n Tasks
+Tasks n -> n Tasks (Blocked by, self); Epics n -> n Epics (Blocked by, self); Tasks n -> 1 Phases, n -> 1 Decisions (0.12.0)
 Epics n -> n Decisions, Assumptions, Metrics (gate contribution), Partners/People
 Phases n -> n Metrics (gate metrics), 1 -> n Readouts, 1 -> 1 Decisions (gate decision)
 Ventures 1 -> n Intake
@@ -291,6 +318,8 @@ Every venture-scoped database -> Ventures (the per-venture tag); Coaching Tracks
 | Time-box watch | Epics | Time-box expires within 7 days and State != accepted | Operator |
 | Tracks by mentee | Coaching Tracks | Group by Mentee; shows Mode, attached_to, Status, Graduated categories | Mentor |
 | Coaching epics | Epics | coaching_track is not empty; group by coaching_track; shows references_epic | Mentor and mentee |
+| My inbox | Tasks | Kind = gate, Status in (todo, doing), group by Owner, sorted by Gate since; shows Gate type, Phrase, Requested by, Chase count | Everyone; bdlc-doctor check 16 reads the same filter (0.12.0) |
+| Blocked | Tasks and Epics | Blocked by is not empty, or an open gate points at the row; shows Owner and the blocker's owner | Operator and mentor (0.12.0) |
 
 bdlc-setup creates every database and view; bdlc-doctor verifies them by name and reports
 any missing property or view as a fix-it item.

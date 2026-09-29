@@ -69,8 +69,8 @@ stateDiagram-v2
     planned --> in_review: "spar epic N.M"
     in_review --> approved: critic APPROVED
     in_review --> planned: critic REVISE (cap 6)
-    in_review --> escalated: critic ESCALATE
-    escalated --> planned: mentor triages (buttons)
+    in_review --> in_review: critic ESCALATE (Needs human, escalation-door gate)
+    in_review --> planned: mentor resolves the escalation (bdlc-inbox)
     approved --> in_progress: kickoff
     in_progress --> waiting_external: a stranger has the ball<br/>(contractor, lawyer, NDLC build)
     waiting_external --> in_progress

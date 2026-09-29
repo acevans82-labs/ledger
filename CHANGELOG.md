@@ -2,6 +2,84 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 0.12.0 - 2026-09-29 - gates are Notion objects, and something chases them
+
+Every approval, vote, ruling, or confirmation owed by someone who is not in the session is
+now a Notion Tasks row of kind gate: owned by that person, carrying who asked and the
+phrase that answers it, pushed to their Notion mobile at once, listed as `waiting on you: N`
+at every session claim (the CLAUDE block now runs the doctor's quick mode at claim), chased
+by a brand-new shared BDLC watchdog on an escalation ladder (Notion bumps at 1h, 2h, 4h; a
+text after 8h and daily; back to the requester after 48h; the mentor after 96h), and
+answered with a phrase from that person's own machine through the new bdlc-inbox skill.
+Nobody texts anybody by hand. Tasks and epics can be blocked by other tasks and epics, and
+status says who is blocking whom. Any number of people, each on their own machine. After
+pulling: Avery says `set up bdlc` once for the two new items (the live-database migration and
+the watchdog); everyone else says `run the doctor`, accepts the CLAUDE block sync (0.12.0),
+and says `add my phone number`.
+
+Why. The first shared-venture review (Harbor Lane, 2026-09-28, with the operator's machine
+finally onboarded) showed that 0.11.x had made the plumbing multi-machine safe while the
+method still assumed one keyboard: acceptance parked an absent mentor in `waiting-external`
+(a state for third parties), the critic set an epic to `escalated` (a state the schema does
+not have), closeout had the operator relay other people's votes, the doctor was never run at
+session claim, there was no per-person inbox, nobody was told it was their turn, and no
+watchdog was wired. Owner decisions the same day: a gate is a Notion object with an owner
+and a requester; the system chases the owner; the escalation ladder is Notion bumps, then a
+text, then back to the person whose step is waiting; hourly polling only, no on-call switch
+(BDLC gates are days, not minutes); a wholly separate BDLC watchdog ("two dogs": different
+environment, sender, people, and goals from NDLC's); straight to main.
+
+1. **Schema.** Tasks gains Kind (action, gate), Gate type (eleven kinds), Phrase, Requested
+   by, Gate since, Answered, Snoozed until, Chase count, Blocked by (self, back-relation
+   Blocks), Phase and Decision relations, Points to, Notes, the `dropped` Status option and
+   new Source options; the Tasks state property keeps its live name `Status` (the API cannot
+   create status-typed properties; renaming is forbidden). Epics gains Blocked by; `Needs
+   human` is now a derived flag. Ventures gains Watchdog heartbeat and Watchdog note.
+   Decisions Category gains the gate categories. `references/notion-schema.md` and
+   `templates/notion/workspace-setup.md` agree again. New views: My inbox, Blocked.
+2. **bdlc-inbox (new skill).** The create-gate helper every other skill calls (owner
+   resolution by `email:` on the People line, idempotency by title, the rung-0 mention
+   comment, the derived flag), the answer flow (owner equality; the decision-log entry with
+   its Category and the Decisions row written twice in one step; the task closed with
+   Answered; commit and push), the per-gate table (approve-epic, escalation-door,
+   gate-vote, stage-decision, overrule-ruling, canon-patch, graduation, confirm-answers,
+   confirm-terms, tier-decision, other), snooze, assign, "add my phone number", and the
+   who-blocks-whom computation. The inbox records; the owning skill applies.
+3. **Every skill with a human gate** gains the absent clause and a Reconcile on claim
+   section: acceptance (the `waiting-external` misuse is retired; an absent approver is a
+   gate and the epic stays in-progress), critic (`escalated` retired: in-review plus Needs
+   human plus an escalation-door gate; the routine form matches), closeout (votes, stage,
+   overrules, canon patches, graduation), discovery (proxied answers, the investor's kill
+   criteria, the Stage 0 decision, and the onboarding rule: operator before Stage 1, mentor
+   before the first spar, investor before the Phase 0 PRD spar), replan, validate, coach,
+   solo, scoping (`Blocked by` from the critical path), readout.
+4. **The CLAUDE block** (stamp 0.12.0) gains "Session claim" (pull, quick doctor with
+   `waiting on you`, reconcile, answer your own gates here) and "Gates", and names the
+   Notion server skills write through (`notion_server` in config).
+5. **bdlc-doctor** checks 16 (gates owed, quick mode), 17 (gate hygiene), 18 (watchdog
+   heartbeat, quick mode), 19 (onboarding coverage); check 4 verifies the server name;
+   check 8 reads the machines line's plugin version.
+6. **bdlc-reporting** Section J "Inbox and blockers", the snapshot's Inbox line, gate rows
+   in Section B, gate ages in the health colours.
+7. **bdlc-setup** items 16 (the idempotent gate-schema migration for live databases) and
+   17 (the shared watchdog: the two human clicks, the routine, the first run), the
+   "Wiring the watchdog" section, `gh auth setup-git` and git identity on a second machine,
+   the token's documented home in `~/.claude/settings.json` env, the `.mcp.json` trust
+   prompt, the plugin version on the machines line, the phone line (O9), the push test (O10).
+8. **The watchdog** (`templates/routines/routine-watchdog.md`, rewritten) chases open gate
+   rows by owner on the ladder, stamps the heartbeat first on every run, texts through
+   smsalert on the late rungs, escalates back to the requester and then the mentor, keeps
+   the three older checks, and never flips a state. New `references/alerts.md` is the
+   doctrine. Config gains `## Watchdog` with the four timing knobs and the ladder unit.
+9. **Retired words.** `escalated` as a state, "triage epic N.M" as a phrase, "a recorded
+   message the operator relays" as an approval, `waiting-external` for an internal
+   approver, and a chip or form-2 footer for an absent person's gate (now form 3).
+
+Migration note. Existing ventures run `set up bdlc` on the owner's machine once: item 16
+adds the properties (GET first, PATCH only what is absent, never rename or remove) and
+backfills existing Tasks rows with Kind = action; item 17 wires the watchdog. Until item 16
+has run, every gate-creating step degrades to the pre-0.12.0 footer and says so.
+
 ## 0.11.3 - 2026-09-28 - the plugin moves to acevans82-labs; collaborators hold read
 
 The plugin repo is now `acevans82-labs/bdlc`, a private repo in a new GitHub organization

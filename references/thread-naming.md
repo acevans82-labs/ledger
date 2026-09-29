@@ -38,6 +38,7 @@ title IS the role, for the life of the thread ("A role is a birth fact", below).
 | Solo | `{venture} · solo {slug}` |
 | Phase closeout | `{venture} · phase {N} closeout *` |
 | Replan | `{venture} · replan {topic}` - helper, unstarred |
+| Inbox (0.12.0) | none: bdlc-inbox runs in place in whatever session invoked it, like doctor and reporting; a gate is answered in the thread the owner happens to be in |
 | Coaching track | `{venture} · coaching {mentee}` (attached) / `{track-slug} · coaching` (standalone) |
 
 ## The star: BDLC's one deliberate divergence from NDLC

@@ -123,7 +123,7 @@ portfolio report does not know about ventures; BDLC's does.
 | coverage floor, hardening, Playwright | no code to test; acceptance is metrics + reported outcomes |
 | git-ops, branches, rollback | documents live in the venture repo's main branch; the critic pass is the history |
 | dev-server stewardship | nothing to boot |
-| on-call / SMS pager | readouts have a human cadence; the watchdog routine flags misses, it does not page |
+| on-call / SMS pager | inherited in shape, not mechanism (0.12.0): a BDLC gate is a Notion Tasks row, so the pager is the watchdog's escalation ladder (Notion bump, then a text, then back to the requester), never a PR-label workflow and never an on-call switch; doctrine in references/alerts.md |
 
 ## The notion-bridge product
 

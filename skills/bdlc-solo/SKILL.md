@@ -31,6 +31,15 @@ In the frontmatter. "Close out solo <slug>" jumps to Step 6. Everything else sta
 - `.bdlc/config.md` (people, tiers, cycle cap, default time-box, rate)
 - Notion via the MCP connector: the Ventures row, Epics, Decisions, Assumptions
 
+## Reconcile on claim
+
+On claiming the venture, before any step below:
+
+1. Pull first: `git pull --ff-only origin main` (`references/sync-discipline.md`).
+2. Read the Notion deltas since the last session of record (task states, epic states, dates, and notes that changed while no session was watching) and fold them into the working picture.
+3. A gate this skill opened (a Tasks row with Kind `gate`) that is now `done` with an `Answered` date means its step continues from where it stopped, with the recorded answer; `todo` means say so in one line and stop again; `dropped` means treat it as declined.
+4. Flag anything that looks like a replan trigger before doing this skill's own work (design brief principle 11).
+
 ## Pre-flight
 
 1. Canon present? If not: "This venture has no canon. Run bdlc-discovery first." STOP.
@@ -94,7 +103,7 @@ Self-check against the mini-PRD: every criterion, dependency, money line, and le
 
 1. Create the Notion Epics row: title, venture, **phase = none**, type, owner, tier, target date, time-box, state `scoped`, prompt path. State and pointers only; no prompt text in Notion.
 2. Hand the plan to whoever the mode says writes it: `operator-does/agent-coaches` means the operator drafts `plan.md` with coaching questions from the session; `agent-drafts/operator-approves` means the session drafts it and the operator approves each section. Either way the plan lands at `docs/solos/<slug>/plan.md` and Notion flips to `planned`.
-3. Spar: invoke bdlc-critic on the plan (Notion `in-review`). APPROVED -> `approved`; REVISE -> revise and re-spar within the cap; ESCALATE or cap hit -> the mentor, by name, with the verdict written for a learner.
+3. Spar: invoke bdlc-critic on the plan (Notion `in-review`). APPROVED -> `approved`; REVISE -> revise and re-spar within the cap; ESCALATE or cap hit -> the mentor, by name, with the verdict written for a learner (the critic opens the escalation-door gate when the mentor is absent; this step resumes on its answer).
 4. On approval, flip Notion to `in-progress`, confirm to the operator what they do next, and state the time-box date. Every state flip in steps 1 to 4 (`scoped`, `planned`, `in-review`, `approved`, `in-progress`) is followed in the same step by a commit and push of the mini-PRD, the prompt, and the plan with its passes (`references/sync-discipline.md`; 0.11.0). A Build solo hands its NDLC brief over now and sits in `waiting-external` on NDLC: a `spawn_task` chip wearing the DESTINATION's convention (`references/ndlc-integration.md`; title per NDLC's thread-naming for the route, `cwd` = the product repo's local checkout) when the person who will run it is present and the checkout exists on this machine, else the form-2 phrase (`start discovery` or `run a solo` in the product repo, addressed to the runner by name).
 
 ### Step 5: Acceptance (delegated to bdlc-acceptance)
@@ -106,7 +115,7 @@ When the operator says the work is done (or the time-box lands and the done-enou
 Triggered by "close out solo <slug>" after acceptance.
 
 1. Verify `accepted` in Notion. If not: "Closeout blocked; solo not yet accepted." STOP.
-2. **Canon patch check.** Read the plan, critic passes, acceptance, deviations. Did this confirm or refute an assumption? Change a price, a partner fact, a regulation, a process? Draft surgical patches; present Accept / Modify / Reject per patch to the mentor; apply; mirror assumption changes to Notion.
+2. **Canon patch check.** Read the plan, critic passes, acceptance, deviations. Did this confirm or refute an assumption? Change a price, a partner fact, a regulation, a process? Draft surgical patches; present Accept / Modify / Reject per patch to the mentor (absent: one canon-patch gate per patch); apply the accepted ones; mirror assumption changes to Notion.
 3. Write `docs/solos/<slug>/closeout-<slug>.md`: what was delivered, money spent vs estimate (with sources), canon patches, deviations, open items (each a Notion Task or a future epic), what the operator learned, notes for future scoping.
 4. Decision-log entry if the solo included a decision at with-review or escalate tier, with its `Category:` line and a Decisions row.
 4a. Then commit and push with the commit-and-push block from `references/sync-discipline.md` (`git status --short`, read it; stage by name; commit; `git push origin main`; `git status -sb` clean): the closeout file, the canon patches, the register, and the log; the Notion mirror and the push are one step (0.11.0).

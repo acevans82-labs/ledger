@@ -39,6 +39,15 @@ In the frontmatter. Routing:
 - Notion via the MCP connector: `Coaching Tracks`, `Epics` (with `coaching_track` and `references_epic`), `Decisions`, `Readouts`. Schema: `references/notion-schema.md`.
 - `references/kind-profiles.md` only when attached: the track speaks the venture's profile words (investor or funder) because the third seat IS the venture's.
 
+## Reconcile on claim
+
+On claiming the venture, before any step below:
+
+1. Pull first: `git pull --ff-only origin main` (`references/sync-discipline.md`).
+2. Read the Notion deltas since the last session of record (task states, epic states, dates, and notes that changed while no session was watching) and fold them into the working picture.
+3. A gate this skill opened (a Tasks row with Kind `gate`) that is now `done` with an `Answered` date means its step continues from where it stopped, with the recorded answer; `todo` means say so in one line and stop again; `dropped` means treat it as declined.
+4. Flag anything that looks like a replan trigger before doing this skill's own work (design brief principle 11).
+
 ## Where a track lives (the one rule)
 
 Same path shape, two possible roots:
@@ -117,9 +126,9 @@ For an attached track the graduation review is RUN by the venture's bdlc-closeou
 "Close out the season" / "close out track phase N":
 
 1. Every coaching epic in the phase is accepted, parked, or killed (bdlc-acceptance accepts; bdlc-replan parks or kills). Otherwise list and stop.
-2. Goals by horizon for the phase, scored: each with its current reading and source; met / not met / partially. No gate vote: a track has no capital stage to fund, so the mentor and mentee each press one button, CONTINUE / ADJUST / END THE TRACK, and the decision is logged at `decide-with-review`.
+2. Goals by horizon for the phase, scored: each with its current reading and source; met / not met / partially. No gate vote: a track has no capital stage to fund, so the mentor and mentee each press one button, CONTINUE / ADJUST / END THE TRACK; an absent one gets a stage-decision gate (bdlc-inbox's create-gate helper; Notes = the scored goals; phrase `decide the stage for track <slug> phase N`), and the decision is logged at `decide-with-review`.
 3. The graduation report (above), mandatory, even when nothing graduated.
-4. Decision-rights patches: each graduation is a patch to the track's `decision-rights.md` with the mentor's button.
+4. Decision-rights patches: each graduation is a patch to the track's `decision-rights.md` with the mentor's button. When the mentor is not the person in the session, each patch is a canon-patch gate owned by the mentor (bdlc-inbox's create-gate helper; Notes = the diff; phrase `review canon patch <n> for phase N`).
 5. Look-back / look-forward with the mentee: what changed, do the goals still hold, what the next phase should be. Changes go through bdlc-replan scoped to the track.
 6. Write `docs/tracks/<slug>/phase-N/closeout.md`; flip the track's phase in Notion; open the next phase or set the track to `completed` on END THE TRACK.
 
@@ -131,7 +140,7 @@ bdlc-acceptance runs it; this is what it checks differently when `coaching_track
 
 1. **AUTOMATED criteria** are limited to what the agent can read: a number in a shared sheet or connected system, a document that exists, a decision-log entry with a tier and an approval, a state on a referenced venture epic.
 2. **REPORTED criteria** name who reports: the mentee (effort, confidence, what they decided and why) or the mentor (whether the decision came unprompted, whether it was approved without changes). A criterion that reads "mentee is ready" tagged AUTOMATED is the same format error as "partner agrees to refer".
-3. **The approver** is the mentor for every coaching epic (the track's tier table names no investor). The observer never approves.
+3. **The approver** is the mentor for every coaching epic (the track's tier table names no investor). The observer never approves. A mentor who is not the person in the session gets an approve-epic gate (bdlc-inbox's create-gate helper; phrase `approve epic N.M`); the coaching epic stays `in-progress` until it is answered.
 4. **Attached only:** the referenced venture epic must be in a terminal state (`accepted`, `parked`, `killed`) before the coaching epic can close; otherwise acceptance parks the coaching epic in `waiting-external` with "waiting on venture epic {{n}} {{title}}".
 5. On accept: the track's goals table gets the new reading with its source; the graduation bar is recomputed; nothing is written to the venture.
 

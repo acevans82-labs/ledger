@@ -65,7 +65,7 @@ Present the scored metrics, the kill-criteria result, the money line, and the br
 Rules for the vote:
 
 1. Every gate is recorded even when one person holds two or three roles: a solo founder presses three buttons and reads the brief three times, as operator, as mentor, as investor. The skill addresses each role by name and records which role answered.
-2. If a person is not in the session, record their vote as PENDING with the channel the operator will use to get it, and park closeout at this step. Resume when the operator reports the answer ("Sam said go"), recorded as operator-reported with the date.
+2. If a person is not in the session, record their vote as PENDING, create a gate-vote gate for them (bdlc-inbox's create-gate helper; page body: the scored table, the kill-criteria line, the money line, the brief's path; phrase `cast my gate vote for phase N`), push the brief, and park closeout at this step. Their vote is their own act from their own machine (bdlc-inbox writes "Phase N gate vote: <name>"); the operator never relays it. On the next claim with every voter's row done, continue here and write the consolidated entry citing them.
 3. GO WITH CONDITIONS requires the conditions in writing; they become criteria in the next phase's PRD and are handed to bdlc-scoping.
 4. NO-GO means the phase does not close: the skill asks what must change, records it, and routes to bdlc-replan (rescope this phase, extend its date, or change gate metrics at the investor's tier).
 5. STOP THE VENTURE is recorded, the phase is closed with outcome `stopped`, and the skill writes the closeout document as a post-mortem. No look-forward.
@@ -81,6 +81,8 @@ Then ask for one of three, with buttons:
 - **PROMOTE** to the declared stage. Allowed only on a GO or GO WITH CONDITIONS whose conditions do not touch the stage's "what must be true", and only when every metric that covers it was met. Scalable and the ladder top (Investable; Sustainable and Endowed for a mission) additionally require the **investor's** (funder's) explicit button; the mentor's alone does not promote them.
 - **HOLD** at the current stage. The default for a `none` phase, for a NO-GO, for GO WITH CONDITIONS where a condition is one of the stage's requirements, and for any gate that passed on the holders' judgement rather than on the metric that covers the stage.
 - **DEMOTE** to a named lower stage. Required as an option when a kill criterion fired or a refuted assumption (Step 5's register delta) invalidates an earlier gate: the "repeat" that turned out to be two referrals from one friend moves Proof back to Hypothesis. The holders choose the rung; the evidence is quoted.
+
+A gate holder who is not the person in the session gets a stage-decision gate (bdlc-inbox's create-gate helper; owner the holder; Notes: the stage line, the evidence line by line, and the recommendation; phrase `decide the stage for phase N`), one row per absent holder, and this step resumes when every row is done. The investor's (funder's) own row is mandatory for Scalable and the ladder top; nobody presses it for them.
 
 Record the decision in `docs/governance/decision-log.md` and Notion Decisions as its own entry ("Phase N stage decision", tier `escalate`, who decided, promote/hold/demote, from and to stage, the evidence line), write it to the closeout document's "Stage decision" section, and set Notion `Ventures.stage` (and `Stage earned at`) plus `Phases.Stage decision`. Read both back. A stage is never changed anywhere else in BDLC.
 
@@ -103,7 +105,7 @@ exists").
    later the occupancy data says..."), with any new evidence from this phase's gate
    metrics, acceptance records, and the assumptions register. New evidence is quoted
    with its source; no new evidence is said plainly too.
-3. The human who holds the tier answers, per overrule, with buttons:
+3. The human who holds the tier answers, per overrule, with buttons (absent: one overrule-ruling gate per arrived overrule, owner the tier holder who overruled, created through bdlc-inbox's create-gate helper with the re-raise and any new evidence in Notes, phrase `rule on the overrule D-nnn`; the docket resumes when every row is done):
    - **RE-AFFIRM**: the overrule stands, with a NEW revisit trigger (never "forever";
      default the next closeout), logged as a fresh decision-log entry citing the old one.
    - **CONCEDE**: the member was right. The finding reopens into the next phase's
@@ -126,14 +128,14 @@ Canon is read-only everywhere else in BDLC; here it is patched, surgically, with
 1. Read the PRD, every epic's plan, critic passes, acceptance record, and deviations log.
 2. Identify drift: what the phase learned that canon does not yet say. Common kinds: a market claim in `market.md` contradicted by calls; an offer or price change in `offer.md`; unit economics in `economics.md` now measured rather than assumed; a regulatory fact in `legal-regulatory.md`; an assumption in `assumptions.md` that should flip to confirmed or refuted with its evidence; a thesis claim in `investment-thesis.md` that held or did not; a RACI row that turned out wrong in practice.
 3. Draft each patch as a surgical diff: file, exact text added or changed, reasoning (which epic surfaced it). Current truth only; the history goes in the closeout doc.
-4. Present each patch with Accept / Modify / Reject buttons. The mentor reviews canon patches; the investor reviews any patch to `investment-thesis.md` or to deal terms.
+4. Present each patch with Accept / Modify / Reject buttons. The mentor reviews canon patches; the investor reviews any patch to `investment-thesis.md` or to deal terms. A reviewer who is not the person in the session gets one canon-patch gate per patch (bdlc-inbox's create-gate helper; Notes = the diff; phrase `review canon patch <n> for phase N`); accepted patches are applied at item 5 on resume.
 5. Apply accepted patches and mirror assumption status changes to Notion Assumptions. Log the set under "Canon patches" in the closeout doc.
 
 If nothing drifted, say so. Do not manufacture patches.
 
 ### Step 6: Decision-rights graduation review
 
-Read `docs/governance/decision-rights.md` and every decision-log entry from phase N tagged `decide-with-review`. For each category of with-review decision the operator made this phase, ask the mentor, one at a time, in plain words: "Kira made N decisions about {{category}} this phase; you approved all of them without changes. Graduate this category to decide-and-inform?" Buttons: Graduate / Keep with review / Tighten to escalate.
+Read `docs/governance/decision-rights.md` and every decision-log entry from phase N tagged `decide-with-review`. For each category of with-review decision the operator made this phase, ask the mentor, one at a time, in plain words: "Kira made N decisions about {{category}} this phase; you approved all of them without changes. Graduate this category to decide-and-inform?" Buttons: Graduate / Keep with review / Tighten to escalate. If the mentor is not the person in the session, each category is a graduation gate owned by the mentor (bdlc-inbox's create-gate helper; Notes: the count line and the decision-log ids it rests on; phrase `rule on graduation for <category>`); the review resumes when every row is done.
 
 Each graduation is a patch to `decision-rights.md` (Step 5's review rules apply; the mentor decides) and a decision-log entry at the mentor's tier. Report the progress bar: categories at each tier now vs at discovery, and what graduated this phase. This is the mentorship outcome made measurable; it is never skipped, even when the answer is "nothing graduates yet".
 
@@ -197,7 +199,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 
 ## Hard rules
 
-1. **The gate is real.** No phase closes without the three votes recorded. A missing person is PENDING, not assumed.
+1. **The gate is real.** No phase closes without the three votes recorded. A missing person is PENDING, not assumed, and PENDING is a gate task in Notion, not a text message.
 1a. **The stage moves only here, only on gate metrics.** Promote, hold, or demote is decided at Step 4b on the scored metrics, recorded in the decision log at `escalate`, and written to Notion `Ventures.stage`. Scalable and Investable need the investor's own button. No other skill writes the stage.
 2. **Agents score, humans report.** Every metric on the gate table carries its source; sources are never upgraded; unobservable metrics are asked for, never estimated.
 3. **Canon patches are human-reviewed and surgical.** Drafting is the skill's; accepting is the mentor's (investor for thesis and deal terms). Never rewrite a canon file.
@@ -205,7 +207,7 @@ Outcomes: "roadmap holds" with the sharpest learnings recorded, or a set of prop
 5. **Graduation review is mandatory**, even when nothing graduates, and it writes to every attached coaching track.
 5a. **The overrule docket is mandatory**, even when empty. Every arrived revisit trigger is heard once, in the member's voice; every re-affirm carries a new trigger; every concession reopens the finding into the next phase's planning. No overrule is ever buried by silence.
 6. **Look-back/look-forward is mandatory**, even when the roadmap holds. Roadmap edits go through bdlc-replan only.
-7. **Notion is written by the session, never hand-edited.** State flips and pointers here; content in the repo. No Notion: repo-only with a loud warning, and the vote still happens in session.
+7. **Notion is written by the session, never hand-edited.** State flips and pointers here; content in the repo. No Notion: repo-only with a loud warning. The vote still happens in a BDLC session: each voter's own, on any machine, through the gate-vote gate when they are not in the closeout session; a vote relayed by the operator is not a vote (repo-only mode excepted, with its loud warning).
 8. **Plain English.** Gate metric, kill criterion, burn, runway, tier, graduation: defined from `references/plain-english.md` on first use and whenever asked.
 9. **No em-dashes.**
 9a. **Step 9 pushes before the handoff chip is spawned** (`references/sync-discipline.md`). The scoping thread on any machine reads the closeout from origin; `git add -A` only after `git status --short` was printed and read.
