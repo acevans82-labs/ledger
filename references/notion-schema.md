@@ -400,11 +400,13 @@ roll-up is one self-relation.
 | Helper | relation -> Helpers | |
 | Person | person | blank for venture helpers |
 | Model | rich text | |
-| Action | select | create, update, status, trash, restore, forecast, nudge, text, warn, escalate, hold, undo, merge |
+| Action | select | create, update, status, trash, restore, forecast, nudge, comment, text, warn, escalate, hold, undo, merge (`comment` 2.0.3) |
 | Row | url | the row written |
 | What changed | rich text | exact values |
-| Evidence | rich text | "Review because:" first when medium, naming the runner-up candidate when there was one |
-| Source id | rich text | meeting id, message id, routine run; the dedupe key |
+| Evidence | rich text | excerpt verbatim, who, reason (`references/helpers.md`, "Evidence and citations"); "Review because:" first when medium, naming the runner-up candidate when there was one |
+| Said by | rich text | who wrote or said the excerpt, with how sure (2.0.3) |
+| Source link | url | opens the exact source, or the earlier Agent log row holding it (2.0.3) |
+| Source id | rich text | meeting id, message id, discussion id, routine run; the dedupe key |
 | Confidence | select | high, medium |
 
 ### 2.0 views

@@ -2,6 +2,36 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.3 - 2026-12-15 - Every log row quotes its evidence, says who said it, and links the source
+
+Pulling this is safe and changes nothing about a 1.x venture. Avery's rulings of 2026-12-15:
+
+1. **Evidence is quoted.** Every Agent log row carries the words it rests on, verbatim, then
+   who wrote or said them, then the reason. A number worked out from other rows names
+   those rows and quotes the figures.
+2. **Who said it, with how sure.** New field `Said by`: high when the source's own author
+   field or a matched speaker label names the person; medium when inferred (the note's
+   owner for the recorder's own microphone, a document's owner for pasted text); low when
+   unknown. Medium or low never counts as a decider's yes.
+3. **Source link.** New field `Source link` opens the exact source: the meeting note, the
+   comment thread, the message, the row; or the earlier Agent log row that holds the words.
+4. **Comments are copied into the log.** Every comment an agent posts and every reply it
+   acts on is copied in full, so resolving, deleting or trashing a thread loses nothing.
+   New Action `comment`.
+5. **Products are swappable.** The state-store and recorder contracts gain `cite` and
+   `comments`, and a short guide to adding Avoma, Fireflies, ClickUp and others. Granola,
+   Notion and Attio stay the defaults.
+6. Doctor check 21 adds the two fields and the option to ventures migrated earlier.
+7. **Tightened after review.** Excerpts come from the transcript or the comment, never an
+   AI summary; a decider's meeting yes needs a `Said by` rated high from the transcript.
+   Secrets are redacted before anything is copied. Every reply an agent reads is copied
+   into its question's `hold` row at once, applied or not. A log missing the new fields
+   gets the same text in Evidence until the doctor adds them; no row is dropped.
+8. **Checked live on a scratch copy, 2026-12-15:** a question, a reply, the forecast
+   applied with the reply quoted, the extra request in the reply ignored, the thread
+   resolved; the resolved thread is hidden from a normal read, still readable when asked,
+   and its saved link still opens it in Notion.
+
 ## 2.0.2 - 2026-12-15 - Helpers talk in comments; every agent write is logged; DCI on any node
 
 Pulling this is safe and changes nothing about a 1.x venture. Three changes Avery asked for

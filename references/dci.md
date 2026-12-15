@@ -84,8 +84,9 @@ milestones").
 
 A row with the flag always needs a decider's explicit yes; no helper may decide it, at
 any confidence. A clear yes in a recorded meeting counts as that approval only when
-every decider's yes is in the transcript or the notes, attributed to that speaker
-(amendment 35). The meeting intake then:
+every decider's yes is in the transcript, attributed to that speaker with a `Said by` rated
+high (`references/helpers.md`, "Evidence and citations"; amendment 35, tightened 2.0.3).
+Meeting notes and AI summaries never count: they are not anyone's words. The meeting intake then:
 
 1. closes each decider's gate row with the passage cited (meeting id, time, speaker);
 2. writes the decision log entry;

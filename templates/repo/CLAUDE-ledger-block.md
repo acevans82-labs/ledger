@@ -1,4 +1,4 @@
-<!-- Ledger block v2.0.2. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- Ledger block v2.0.3. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. ledger-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
@@ -97,7 +97,9 @@ working state while a gate is open; `waiting-external` is for third parties only
   own `Ledger:` comment requests.
 - **Helpers follow the confidence rule** (high writes and cascades, medium writes with
   review, low does nothing). Every agent write, including any change made in this session,
-  gets one Agent log row (Person = the person at the keyboard). The word the humans
+  gets one Agent log row (Person = the person at the keyboard), quoting the words it rests
+  on, who said them and how sure, and a link to the source (`references/helpers.md`,
+  "Evidence and citations"). The word the humans
   hear is `helper_word` from config.
 - **DCI decides who decides, on every node.** Before changing anything a person asks for
   (re-date, re-measure, drop, pause, reassign, a priced or flagged decision), find that

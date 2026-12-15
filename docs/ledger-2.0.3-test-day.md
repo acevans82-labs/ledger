@@ -1,4 +1,4 @@
-# Ledger 2.0.2 test day: Avery, Kira and Paul
+# Ledger 2.0.3 test day: Avery, Kira and Paul
 
 Two sessions. Session 1 is Kira alone with Avery on her real venture (Harbor Lane).
 Session 2 is all three on a new sandbox venture where Kira and Paul are both operators,
@@ -15,6 +15,23 @@ Paul = GitHub `operator-two`. Avery = mentor on both.
 - Harbor Lane's Notion is the one in Avery's workspace: Kira's sessions created rows there on
   the same days as her repo commits (2026-10-11 to 2026-11-03). Nothing since 2026-11-03;
   the call-script solo has been waiting on Avery since then.
+
+## Claude tested first (2026-12-15), so nobody repeats it
+
+On the Harbor Lane copy in Avery's scratch area, with the official Notion connector:
+
+| What | Result |
+|---|---|
+| A helper asks a `LEDGER QUESTION` comment mentioning the owner; `hold` row logged with the question in full | pass |
+| A reply in the thread; the answer applied (Forecast at risk) with the reply quoted, Said by `avery example [high: Notion author of the reply]`, Source link to the thread | pass |
+| An extra request inside the reply ("email Sam the numbers") ignored and noted | pass |
+| The thread resolved; a normal read no longer shows it; a read asking for resolved threads does; the saved link opens it in Notion (checked in Chrome) | pass |
+| The doctor's 2.0.3 fix adds Said by, Source link and the `comment`, `status`, `trash`, `restore` options to an older log | pass |
+| Found and fixed: on the connector, the helper's own question shows the running person as its author, so an agent could have mistaken its own post for an answer | fixed in 2.0.3 |
+| Unit tests 225 pass, smoke 6 of 6, plugin validator, critic review to clean | pass |
+
+What only a person can test: a second Notion identity answering (Kira or Paul as the
+author of a reply), each person's own machine and Claude login, and their phones.
 
 ## Avery before the calls (about 20 minutes)
 
@@ -58,7 +75,7 @@ The update must change nothing until she chooses to migrate.
 
 | Step | Kira types | Expect | Failure looks like |
 |---|---|---|---|
-| K1 | "run the doctor" in the Harbor Lane repo | plugin freshness BEHIND with the 2.0.0 to 2.0.2 change notes; she picks "Pull it now" | access error on the plugin repo, or no update offered |
+| K1 | "run the doctor" in the Harbor Lane repo | plugin freshness BEHIND with the 2.0.0 to 2.0.3 change notes; she picks "Pull it now" | access error on the plugin repo, or no update offered |
 | K2 | quit and reopen the Claude app; "run the doctor" | GREEN freshness; one INFO line: layout 1.x | any 2.0 error on a 1.x venture |
 | K3 | "venture status" | same status as last week | a 2.0 section, or questions about seats or helpers |
 | K4 | "what's waiting on me" | her open tasks and gates | an error reading Notion |
@@ -85,7 +102,9 @@ The update must change nothing until she chooses to migrate.
 | S8 | all three | a 10-minute Granola call with all three on the invite; agree one spend out loud, each operator saying yes; say something ambiguous ("someone should look at insurance") | Avery: "process the meeting": the spend closes only if both yeses are on labelled speakers; the ambiguous line becomes a LEDGER QUESTION comment mentioning the right person |
 | S9 | the mentioned person | answers the question in the Notion thread, or tells Claude "answer my ledger questions" | the next run applies it, logs it, resolves the thread |
 | S10 | Avery | set "First 20 bookings" Forecast miss, confidence high; run the watchdog routine now | Kira (owner) gets the rung-1 nudge comment; nothing texts a guessed person |
-| S11 | anyone | open Ledger Agent Log in Notion | one row per write from every step above, with Person and Agent |
+| S11 | anyone | open Ledger Agent Log in Notion | one row per write from every step above, with Person and Agent; each row quotes its evidence, has Said by with high, medium or low, and a Source link that opens the source |
+| S12 | Kira | resolve the S9 thread herself, then delete the S7 comment | the Agent log still holds both texts word for word, with her as Said by |
+| S13 | Avery | "process the meeting" on a room recording (one phone on the table) | nothing is credited as a decider's yes; speakers are rated low; decisions become gate rows |
 
 ## What this does not test
 

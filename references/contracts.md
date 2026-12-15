@@ -21,6 +21,8 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 | `people(email)` | resolve a person to the store's user, by the matching ladder below |
 | `page(parent, title, body)` | create a document page (the convene package) |
 | `log(entry)` | write an Agent log row (`references/helpers.md`) |
+| `comments(row, resolved)` | read a row's comment threads, resolved ones too when asked, each with its author and time (2.0.3) |
+| `cite(item)` | for a row, a comment or a thread: a link that opens it, and its author with how known (2.0.3) |
 
 ### Notion (built)
 
@@ -34,6 +36,13 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 | people | `notion-get-users` | (not exposed; match by name, say so) | `API-get-users` |
 | page | `notion-create-pages` | `create_page` + `append_blocks` | `API-post-page` |
 | log | `notion-create-pages` on `agent_log_db` | `create_page` | `API-post-page` |
+| comments | `notion-get-comments` with `include_resolved` | `fetch_comments` | `API-retrieve-a-comment` (unresolved threads only) |
+| cite | row: the page URL; thread: the page URL plus `?d=<discussion id without dashes>` (Notion's own comment link form, checked 2026-12-15); author: `created_by` | page URL; author not returned | page URL; author from the comment's `created_by` |
+
+Notion keeps a resolved thread until someone deletes it or trashes its page; the connector
+reads it with `include_resolved` and its `?d=` link still opens it (both checked
+2026-12-15); the raw API returns unresolved threads only. The Agent log copy (`references/helpers.md`, "Evidence and citations")
+is what survives either way.
 
 Which column applies follows `notion_mode` in config (`references/information-architecture.md`,
 "Mode summary"). The hosted bridge is the path to a Notion workspace that is not the
@@ -74,6 +83,7 @@ Notion until it is", and sets `state_store: notion`.
 | `search(meeting, words)` | find passages (used for decider yes attribution) |
 | `upcoming(days)` | scheduled meetings ahead (for convene prep) |
 | `prep(upcoming, markdown)` | put prep material where the convener sees it |
+| `cite(meeting, time)` | a link that opens the meeting (at the moment, where the product can), and who the speaker at that time was, with how known (2.0.3) |
 
 ### Granola (built)
 
@@ -85,6 +95,7 @@ Notion until it is", and sets `state_store: notion`.
 | search | `search_transcripts` with `meeting_ids` |
 | upcoming | `search_meetings` with a future `to_date` (returns `upcoming_meetings`, `evt_` ids) |
 | prep | `update_private_notes` with the `evt_` id and `purpose: prep` |
+| cite | the note URL `get_meetings` returns; Granola has no link to a moment, so the transcript time goes in Evidence; speaker labels give `high` only when a label is matched to a person |
 
 Known limit (checked 2026-12-14 from the tool's own description): `prep` writes the
 convener's private notes, which other attendees do not see. So convene prep always also
@@ -97,6 +108,24 @@ public note id (`not_...`).
 ### Avoma (listed, not built)
 
 Recorded at onboarding; meeting intake skips Avoma meetings with one line saying so.
+
+## Swapping a product (2.0.3)
+
+Granola, Notion and Attio are defaults, not requirements. No helper or routine names a product's tools; evidence, citations and authorship come through
+`cite` and `comments`. Setup, migrate and the doctor still name Notion tools directly: a
+new state store also needs its own branch there. Adding a product means filling its table here:
+
+- **A recorder** (Avoma, Fireflies, Zoom, Otter, Fathom): map `recent`, `get`,
+  `transcript` with speakers, `search`, `upcoming`, and `cite`. Most of these link to a
+  moment in the recording; use it. This is a small build.
+- **A state store** (ClickUp, Airtable, Linear): each Ledger database becomes a list or
+  table with the same fields, comments map to the product's comment threads (ClickUp has
+  assigned comments that resolve), `people` maps to its members, and `cite` to its task
+  and comment links. This is a large build: every database, view and seed in
+  `references/notion-schema.md` needs its counterpart, and the doctor's checks need theirs.
+- **Messages** (Beeper, iMessage, Slack, WhatsApp): `cite` is the message link where the
+  app has one; otherwise Source link is blank, Source id is the message id, and the
+  excerpt is the record.
 
 ## The CRM contract
 

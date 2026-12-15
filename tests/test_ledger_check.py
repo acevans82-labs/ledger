@@ -886,3 +886,24 @@ def test_old_helper_log_key_accepted(tmp_path, capsys):
     root = make_venture(tmp_path, cfg=text)
     out, f = venture(root, capsys)
     assert "agent_log_db" not in out
+
+
+def test_agent_log_cites_evidence_2_0_3():
+    """2.0.3: the Agent log carries Said by and Source link, contracts carry cite."""
+    root = Path(__file__).resolve().parent.parent
+    schema = (root / "references" / "notion-schema.md").read_text()
+    log = schema.split("### Agent log", 1)[1].split("###", 1)[0]
+    for field in ("| Said by |", "| Source link |"):
+        assert field in log, field
+    action = [l for l in log.splitlines() if l.startswith("| Action |")][0]
+    assert " comment," in action
+    hl = (root / "references" / "helpers.md").read_text()
+    table = hl.split("| Field | Meaning |", 1)[1].split("## Evidence and citations", 1)[0]
+    assert "| Said by |" in table and "| Source link |" in table and " comment," in table
+    step6 = (root / "skills" / "ledger-helpers" / "SKILL.md").read_text()
+    assert "Said by, Source link" in step6
+    contracts = (root / "references" / "contracts.md").read_text()
+    assert contracts.count("`cite(") >= 2
+    helpers = (root / "references" / "helpers.md").read_text()
+    assert "## Evidence and citations (2.0.3)" in helpers
+    assert "comments are not logged" not in helpers
