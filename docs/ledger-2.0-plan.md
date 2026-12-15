@@ -72,18 +72,39 @@ Proving grounds, in order: Northfield (Jon owns it; Avery and Paul are operators
 
 ## Build order
 
-1. Fast-forward, branch `ledger-2.0`, rename plugin, skills and config paths; keep old names as aliases for one release.
-2. Schema and canon templates: people and seats, goal tree, milestones, dependencies, scenarios, DCI table, helper register, helper log, review state.
+0. Critic pass on this plan as a spec (done 2026-12-14; amendments 33 to 47 below).
+1. Fast-forward, branch `ledger-2.0`, rename plugin, skills and config paths; keep old names as aliases for one release (user-only alias skills, never chosen by the model).
+2. Schema and canon templates: people and seats, goal tree, milestones (with forecast, forecast confidence, forecast evidence, ladder rung, ladder since), dependencies, scenarios, DCI table, helper register, helper log (with source id), review state.
 3. Contracts (state store, recorder, CRM) and the Notion, Granola, Attio and Notion-CRM implementations.
-4. Setup and onboarding interview with every choice in section 21, vault creation, DCI convene script.
-5. Multi-operator mechanics: ownership, per-person view, groups and vaults, the promotion interview.
-6. The four day-one helpers and the ladder; backlog rows for the rest.
+4. Multi-operator mechanics: ownership, per-person view, groups and vaults, the promotion interview.
+5. Setup and onboarding interview with every choice in section 21, vault creation, DCI convene script.
+6. The four day-one helpers and the forecast ladder; backlog rows for the rest.
 7. Bridge revival for a second Notion workspace.
 8. Council tether in the engine repo.
-9. Migration skill, doctor changes, CHANGELOG, critic pass, conflict check, release, rename.
+9. Migration skill, doctor changes, CHANGELOG, conflict check, release, rename.
 10. Morning report at `docs/ledger-2.0-build-report.md`: what shipped, what was cut, what is unproven, what Avery must do by hand.
 
 Cut line if time runs out, last first: Attio CRM, text digest, convene prep. Scenario planning is not on the cut line.
+
+## Critic pass 1 amendments (2026-12-14)
+
+The spec critic ran before any building. These amendments tighten decisions above; where one names a decision, it governs that decision's reading. None reverses a choice Avery made.
+
+33. **Solo, defined** (amends 1, 5, 21). Solo means exactly one operator. A solo venture asks none of the section 21 questions (every one has a default: helpers, Notion, Granola if connected else none, Notion-CRM only if asked, surfaces as found, no vaults, this machine as host), skips the DCI table, and escalates to the mentor, or to nobody when there is no mentor. Mentor and investor seats on other people do not make a venture multi-operator.
+34. **DCI replaces DIC and RACI** (amends 5; governs `references/governance.md`). The three tiers become the default rows of the DCI table: decide-and-inform is one operator deciding with the mentor informed; decide-with-review carries the always-needs-approval flag with the mentor as decider; escalate has mentor and investor as joint deciders. Spend thresholds and graduation at closeout carry over unchanged. `raci.md` keeps its filename for one release and is regenerated as the DCI table.
+35. **A meeting yes** (amends 12). It counts as approval only when every decider's yes is in the transcript or notes, attributed to that speaker. The intake then closes the gate row, cites the passage, and notifies each decider with a one-step undo. Anything less stays a gate.
+36. **Forecast ladder, separate from the gate ladder** (amends 11). The 0.12.0 gate ladder is unchanged and stays the only ladder for Kind = gate rows. Milestone forecasts get their own ladder with Avery's defaults: nudge at a forecast miss; text when the nudge has had no action for 48 hours; escalation warning at 48 hours before the deadline with one day to act; escalate when the warning has had no action or at once when the deadline passes. Action means the forecast changed, the milestone was re-dated by the person DCI allows, or a reason was recorded in reply. When rungs collide (a miss forecast inside 48 hours), the later rung wins and earlier ones are skipped. Escalation goes to the decider for "deadline change" on that node under DCI, else its parent node's owner, else the mentor.
+37. **Which forecasts start the ladder** (amends 3, 12). Only a high-confidence forecast, or a medium one a human has confirmed. A medium forecast is written with review and evidence and nudges nobody.
+38. **Vault containment** (amends 12, 18, 19). Any helper output that touched a vault, and any intake of a meeting that did not include every operator and was not marked, is held as a pending item in the launching person's own vault until the promotion interview. The confidence rule applies only after promotion. A scheduled helper with nobody to interview holds; it never promotes.
+39. **Vault creation leaves no trace in the venture** (amends 15, 16). Vault creation writes only to the creating person's `~/.claude/ledger/vaults.md` and the vault repo. Nothing about a vault goes into the venture repo, its state store or its logs. The vault repo is owned by the member who creates it; the others are added as admins; a missing GitHub username becomes a to-do, not a guess.
+40. **Host account isolation is checked, not asserted** (amends 9, 20). Venture helpers run with a GitHub identity or fine-grained token granted only the venture repo, and a Notion integration shared only with the venture's Ledger page. The doctor verifies the venture token cannot list a known vault (404) when the person running the doctor holds the vault list. Avery mints these tokens by hand.
+41. **One write per source** (amends 10). Each source item (meeting id, message id) is written once per venture. A helper checks the helper log for that source id before writing and adds to the existing row instead of creating a second.
+42. **Helper layers and triggers** (amends 9, 10). My Ledger check: personal; a session-start hook and a morning local scheduled task. Meeting intake: personal, run by whoever holds the recording, on request or by a local scheduled poll; deduplicated by 41. Text digest: personal, local scheduled task, allow-listed threads only. Convene prep: venture helper on the host account the day before the convene, also runnable by the convener by hand. For personal helpers "May write" is an instruction, checked by the doctor against the helper log, not a permission.
+43. **Council tether and vaults** (amends 18, 26). A tethered council run that includes vault content runs locally only and writes its findings into that vault. Only the promotion interview moves anything to the venture or to a council workspace.
+44. **Compatibility for one release** (amends 28, 30). Every 2.0 reader, the watchdog and doctor included, reads `.ledger/` first and `.bdlc/` second, so pulling 2.0 changes nothing for a live venture until its operator runs the migration. Migration updates the account's watchdog prompt in the same run. Existing installs see the pull offer from their own doctor as decided; the pull is safe because of this rule.
+45. **Release guardrail, made checkable** (amends 29). Plugin validates: `claude plugin validate` passes on the plugin folder. Doctor: the doctor's file checks report no ERROR on a scratch venture in a scratch folder outside every live venture, and its Notion checks pass against a scratch area in Avery's own Notion, outside Recall. Critic pass: the spec critic's verdict has no blocker or major. Conflict check: no two model-invocable skills share a trigger phrase or claim the same job.
+46. **Escalation in a solo venture** follows 33; the forecast ladder still runs for a solo person against their own milestones (nudge, text, warning) and stops at the person when there is no mentor.
+47. **Duplicate words.** "Meeting intake" is a helper; `ledger-intake` stays the skill for inventorying pre-existing material. "What is waiting on me" stays with `ledger-inbox`; "my ledger" is the My Ledger check, which includes the inbox count.
 
 ## Unknown or unverified
 
