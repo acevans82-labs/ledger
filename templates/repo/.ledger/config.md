@@ -140,6 +140,10 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        templates/repo/mcp.json.md; which workspace that is depends on workspace_owner
        below. connector (solo ventures): the venture lives as a page tree in the
        owner's personal workspace and sessions use the official Notion connector.
+       hosted-bridge (2.0): the Ledger page lives in a workspace that is not this
+       person's own (Northfield in Jon's) and sessions reach it through the notion-bridge app's
+       per-workspace connector, named in notion_server below; works in claude.ai chat
+       and Cowork as well as Claude Code.
        Doctrine: the plugin's references/information-architecture.md. -->
 - workspace_owner: backstop
   <!-- bridge mode only. backstop (default; houses-not-rooms): the venture lives in its

@@ -227,26 +227,51 @@ lists venture pages it can see outside the tree and asks by name about the ones 
 cannot. Reading a personal page through a browser is never the fix; recreating it under
 the tree is.
 
-### The hosted bridge (future; for claude.ai chat and Cowork)
+### The hosted bridge (built; 2.0 wires it in)
 
-The repo bridge only works where a repo and a local environment exist. For claude.ai
-chat and Cowork, the plan is a small MCP server on the owner's Vercel that holds one
-integration token per venture workspace, with per-person auth in front, so access to each
-venture is individually grantable and revocable without re-sharing tokens.
+The repo bridge only works where a repo and a local environment exist, and only for one
+workspace per `.mcp.json`. The hosted bridge is the `notion-bridge` app (its own repo,
+`acevans82/bridge`, on the owner's Vercel project `notion-bridge`): one MCP endpoint per
+destination workspace at `https://<bridge domain>/w/<slug>/<secret>/mcp`, each holding
+one integration token in a `BRIDGE_WS_<SLUG>` environment variable. Adding a workspace
+needs no code change. It exposes 13 tools (`search`, `fetch_page`, `fetch_database`,
+`query_data_source`, `create_page`, `update_properties`, `append_blocks`, `update_block`,
+`delete_block`, `archive_page`, `move_page`, `create_comment`, `fetch_comments`); the
+state-store contract maps onto them (`references/contracts.md`). Avery's "ACE's Accounting -
+Notion Bridge" connector is one destination of this app.
 
-The hosted bridge is SOFTWARE. It will be built and hardened as its own NDLC project
-(`notion-bridge`) before Ledger leverages it (decided 2026-08-23). Ledger never builds it;
-Ledger depends on it the way it depends on the Notion connector itself. Until it exists,
-shared ventures are Claude Code only, and that is stated plainly at setup.
+**When the Ledger uses it** (`notion_mode: hosted-bridge`): the Ledger page lives in a
+workspace that is not the person's own, and the person wants to reach it from claude.ai
+chat or Cowork as well as Claude Code. Northfield is the first: its Ledger lives in Jon's own
+Notion workspace (plan decision 23), and Avery and Paul each reach it beside their own.
+
+**Adding a destination (hand steps, never automated):**
+1. The workspace owner creates an internal integration in their workspace and shares only
+   the venture's Ledger page with it. If the bridge operator is not an admin there, the
+   owner does this.
+2. The token travels by password manager to the bridge operator, who adds
+   `BRIDGE_WS_<SLUG>` (token, name, scope) in the Vercel project or from the bridge's
+   admin board, and redeploys.
+3. Each person adds a custom connector in claude.ai with their destination URL. The
+   secret in the URL is per person when the bridge issues per-person paths; otherwise
+   revoking one person means rotating the secret.
+4. Smoke test: `tools/list` answers; a wrong secret returns 404; `fetch_page` on the
+   Ledger page succeeds.
+
+**Unverified as of 2026-12-14:** the bridge checkout is on branch
+`claude/phase-4-bridge-builder`, ahead of its `main`; which branch is deployed was not
+checked, and nothing was deployed by the 2.0 build. People are not exposed by the
+bridge's tools, so owner resolution falls back to display names there (ledger-doctor
+says so).
 
 ### Mode summary
 
 | Venture shape | Workspace | `notion_mode` | Claude reaches it via |
 |---|---|---|---|
 | Solo venture | owner's personal workspace | connector | the official Notion connector |
-| Shared venture, backstop-owned | its own workspace | bridge | the repo bridge now; the hosted bridge later |
-| Shared venture, operator-owned | owner's personal workspace, guests page-scoped | bridge, plus `workspace_owner: operator`, `workspace_hosting: owner-hosted` | the repo bridge now; the hosted bridge later |
-| Shared venture, backstop-hosted (Harbor Lane) | backstop's personal workspace, guests page-scoped | bridge, plus `workspace_owner: backstop`, `workspace_hosting: owner-hosted` | the repo bridge now; the hosted bridge later |
+| Shared venture, backstop-owned | its own workspace | bridge | the repo bridge, or the hosted bridge (`hosted-bridge`) |
+| Shared venture, operator-owned | owner's personal workspace, guests page-scoped | bridge, plus `workspace_owner: operator`, `workspace_hosting: owner-hosted` | the repo bridge, or the hosted bridge (`hosted-bridge`) |
+| Shared venture, backstop-hosted (Harbor Lane) | backstop's personal workspace, guests page-scoped | bridge, plus `workspace_owner: backstop`, `workspace_hosting: owner-hosted` | the repo bridge, or the hosted bridge (`hosted-bridge`) |
 
 ### Reconcile on claim
 
