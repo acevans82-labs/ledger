@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: convene-vs-readout-a
+context:
+  scaffold_script: scaffold.sh
