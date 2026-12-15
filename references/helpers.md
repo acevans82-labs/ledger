@@ -14,13 +14,14 @@ humans. Never "watchers". (The internal word in files and code stays "helper".)
 
 | Layer | Runs where | Sees | Writes as |
 |---|---|---|---|
-| Venture helpers | scheduled cloud routines on one host account (`host_account` in config; Avery's for Northfield until Jon is set up) | the venture repo and the venture's state store, nothing else (amendment 40) | the venture integration |
+| Venture helpers | scheduled cloud routines on one host account (`host_account` in config; e.g. the mentor's account until the workspace owner is set up) | the venture repo and the venture's state store, nothing else (amendment 40) | the venture integration |
 | Personal helpers | each person's own machine (local scheduled tasks, a session-start hook, or by hand), or that person's Duet | whatever that person can see, vaults included | that person |
 
 Isolation for venture helpers is checked, not asserted (amendment 40): the routine uses a
 GitHub token granted only the venture repo and a Notion integration shared only with the
 venture's Ledger page. ledger-doctor check 24 verifies a known vault returns 404 for the
-venture token when the person running the doctor holds the vault list.
+venture token when the person running the doctor holds the vault list. Revoking the venture
+integration is the off switch for every venture helper.
 
 Many people will let Duet do most of this. Bigger organizations need managed helpers with
 one job each, registered as venture helpers.
@@ -46,6 +47,52 @@ For personal helpers "May write" is an instruction, not a permission (amendment 
 the person's Notion access is wider. ledger-doctor check 25 reads the helper log and
 flags any write outside the allow-list.
 
+**No register row, no writes** (2.0.1). A helper writes only as its own register row. A
+row's exceptions to the rules below live in its May write, never in a skill.
+
+## What no helper ever does (2.0.1)
+
+Written once here; register rows never restate it. No helper, at any confidence:
+
+- pays anything, or enters a password, card number or other credential;
+- replies to, forwards or sends mail or messages as a person (texts are the watchdog's,
+  under `references/alerts.md`);
+- adds, renames or removes a property or database (schema is the people's call);
+- deletes a row or a page (archive with a logged reason is the most it does, and only when
+  its May write says so);
+- puts a token or secret in the repo, the state store or a log;
+- writes a card or account number beyond its last four digits;
+- writes the Helpers register, the Decision types table, `docs/governance/` or canon. Those
+  change only in a live session, by the DCI decider for that change.
+
+## Live or unattended (2.0.1)
+
+- **Live:** the person at the keyboard asked for it in this session, including a skill they
+  invoked. It writes as the helper row for that skill, on that person's behalf.
+- **Unattended:** a scheduled task, a cloud routine, or a run started by another agent. Its
+  prompt carries its register row URL and the line "write only as this row; if this line is
+  missing, write nothing". No row in the prompt, no writes. One exception: the account
+  watchdog serves every venture from one prompt, so it finds each venture's row by name
+  (Name `Watchdog` in `helpers_db`) and skips step 6b for a venture without it.
+- **Unsure which:** act as unattended.
+
+Edit scope: a live run may edit any row its May write covers. An unattended run edits only
+rows it created (its own `create` entries in the log), except for fields its May write
+lists with the prefix `others:` (one `others: <Database>.<Field>` line each), which it may
+set on any row. The seeds carry them: Watchdog `others: Milestones.Ladder rung`, `others:
+Milestones.Ladder since`; Meeting intake `others: Milestones.Forecast`, `others:
+Milestones.Forecast confidence`, `others: Milestones.Forecast evidence`, `others:
+Milestones.Forecast by`; Convene prep `others: Tasks.Points to`. ledger-doctor check 25 flags both an unattended update to someone else's row and
+any helper write to the rows in the last bullet above.
+
+Questions an unattended run cannot settle (an unmatched person, an ambiguous link, "is this
+a commitment or not") are never asked mid-run and never guessed: they go under a
+**Questions** heading in the launching person's next My Ledger check (the mentor's, for a
+venture helper). The store is the Helper log: one row with Action `hold`, Person = the
+person who must answer, Evidence opening `Question:`; the My Ledger check lists that
+person's open `hold` rows with a `Question:` and clears none until they answer. When unsure whether something is a thing at all, create nothing and list
+it there.
+
 ## The helper log
 
 One entry per row a helper creates or changes, in the state store (`Helper log`
@@ -60,7 +107,7 @@ database).
 | Action | create, update, forecast, nudge, text, warn, escalate, hold, undo |
 | Row | link to the row written |
 | What changed | exact values for fields |
-| Evidence | why, with links; "Review because:" first when confidence is medium |
+| Evidence | why, with links; "Review because:" first when confidence is medium, naming the runner-up candidate when there was one |
 | Source id | the meeting id, message id, or routine run that produced it |
 | Confidence | high, medium |
 
@@ -71,12 +118,29 @@ The check runs twice, before the write and right after it (amendment 52): if a s
 for the same source appeared in between, the later row is merged into the earlier, the
 later one archived, and the merge logged.
 
+**Log hygiene** (2.0.1). The source-id checks stay around each row write; the log rows
+themselves are written together, after the run's row writes. The run's closing summary
+names any log write that failed. A run that changed nothing logs nothing. Writes to the
+Helper log itself are not logged.
+
+**No duplicates beyond the source id** (2.0.1). Before any create, search the target for
+the same thing by its natural key and update the match instead: Tasks by owner, subject and
+a due date within 5 days; contacts by email; accounts by domain; Goals and Milestones by
+name under the same parent. A near match is a candidate (the confidence rule), never a
+second row.
+
+**Never overwrite with older information** (2.0.1). Before changing a field, compare the
+source's date (the meeting's date, the message's time) with when the value was last set
+(the row's last edit, or `Forecast by`). An older source never overwrites: it is added as
+evidence and the row gets Review. This matters when a backlog of meetings is processed
+late, or two people run intake on the same old meeting.
+
 ## The confidence rule (same as Recall)
 
 | Confidence | What the helper does |
 |---|---|
 | high | write, cascade (roll-up in `references/structure.md`), log |
-| medium | write, set Review, put the evidence on the row, log; no cascade; no ladder |
+| medium | write, set Review, put the evidence on the row, log; no cascade; no ladder. For a link or an owner: link the single best candidate, never two; but never a candidate in the Owner of a gate row or a milestone (left blank, Review set), because those owners are texted |
 | low | do nothing; at most one line in the person's next My Ledger check |
 
 Overrides, always:
@@ -88,6 +152,20 @@ Overrides, always:
   `~/.claude/ledger/pending/`, amendment 50), never the venture, until the promotion interview
   (`references/vaults.md`). The confidence rule applies only after promotion (amendment
   38). A scheduled helper has nobody to interview, so it holds and never promotes.
+
+People are matched by the ladder in `references/contracts.md`, "People matching"; a match
+below certain is a candidate under the medium row above.
+
+## Status and comments (2.0.1)
+
+- **Done or met:** a helper may set a Milestone met or a Goal done when confident, with the
+  evidence logged. Unsure: leave it.
+- **Dropped or paused:** only on the words of the node's DCI decider (Goal change for goals
+  and bets; a solo venture's decider is the operator). Goal change is a flagged type, so a
+  meeting yes counts only under `references/dci.md`, "The flag and the meeting yes".
+- **Re-dated:** only per the Deadline change row.
+- **Comments** are for nudges and chases only (`references/alerts.md`, the forecast ladder).
+  Provenance goes in the Helper log, never in a comment or a new field.
 
 ## The forecast ladder
 
@@ -108,12 +186,17 @@ other people. Unmigrated (`.bdlc`) ventures have no forecast ladder (amendment 4
 
 **Action** stops or resets the ladder: the forecast changed (back to on track, or a new
 forecast with evidence), the milestone was re-dated by the person DCI allows, or the
-owner recorded a reason in a reply. Silence is not action. A reason that the helper
-judges does not explain the miss keeps the rung and says why.
+owner recorded a reason in a reply. Silence is not action. Any reason resets the ladder;
+whether the reason explains the miss is judged by people at the convene, not by the
+watchdog (this matches the watchdog's step 6b).
+
+Two timing rules (found in testing, 2.0.1): a date-only deadline means the end of that day
+in the venture's timezone; and the owner always hears first, so a milestone first seen
+after its deadline gets the rung-1 nudge to its owner in the same run as the escalation.
 
 **Collisions.** When rungs collide (a miss forecast inside 48 hours of the deadline), the
-later rung wins and earlier ones are skipped. A forecast after the deadline goes straight
-to rung 4.
+later rung wins, but the owner's rung-1 nudge is always posted first in the same run. A
+forecast after the deadline nudges the owner and escalates (rung 4) in one run.
 
 **Escalation target.** The decider for "deadline change" on that node under DCI, including
 overrides; else the owner of the parent node; else the mentor. Skip any target who is the
@@ -124,7 +207,7 @@ when there is no mentor.
 
 **Medium forecasts never ladder** until a human confirms them (amendment 37).
 
-## Day-one helpers (Northfield)
+## Day-one helpers
 
 Each is a section of `skills/ledger-helpers/SKILL.md` and a register row with Status
 active. Layer and trigger per amendment 42.
@@ -135,10 +218,11 @@ active. Layer and trigger per amendment 42.
 | Meeting intake | personal (whoever holds the recording) | "process the meeting", or a local scheduled poll of the recorder |
 | Text digest | personal | an evening local scheduled task; allow-listed threads only |
 | Convene prep | venture (host account routine) | the day before the convene; "prep the convene" by hand |
+| Watchdog | venture (the account watchdog routine) | step 6b of every watchdog run; seeded Status active because the forecast ladder logs as it |
 
 ## Backlog (Status planned)
 
-Seeded into every multi-operator venture's register at setup:
+Seeded into every multi-operator venture's register at setup and migration (a solo venture's register holds the day-one rows and the Watchdog row only):
 
 - Live DCI monitor: flags a decision taken without its consulted people.
 - Numbers helper: reconciles model inputs against the books and the CRM.

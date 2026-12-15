@@ -18,7 +18,7 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 | `create(db, props)` | create a row; returns its id |
 | `update(row, props)` | change properties; never renames or removes a property |
 | `comment(row, text, mention)` | a comment on the row that mentions a person (the nudge) |
-| `people(email)` | resolve a person to the store's user |
+| `people(email)` | resolve a person to the store's user, by the matching ladder below |
 | `page(parent, title, body)` | create a document page (the convene package) |
 | `log(entry)` | write a Helper log row (`references/helpers.md`) |
 
@@ -38,6 +38,26 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 Which column applies follows `notion_mode` in config (`references/information-architecture.md`,
 "Mode summary"). The hosted bridge is the path to a Notion workspace that is not the
 person's own (Northfield in Jon's workspace).
+
+### People matching (2.0.1)
+
+Every skill and helper that links a person (an owner, a gate's Owner, a CRM contact) uses
+one ladder, in order:
+
+1. **Email** matches the store's user or the contact: certain.
+2. **Phone** matches: certain.
+3. **Full name plus context** (same company, same venture role): certain.
+4. **Name only:** certain only when that name is unique in the venture's `## People` list
+   in `.ledger/config.md`; otherwise a candidate. (The hosted bridge exposes no users, so
+   this rung is where most bridge matches land.)
+5. **First name only, a similar name, or several candidates:** a candidate.
+
+A candidate is linked (the best one, never two) with Review set and the runner-up named in
+the log's Evidence, except in an Owner field anything chases by text (Tasks gate rows,
+Milestones): there a candidate is never written; the Owner stays blank, Review is set, and
+the best and runner-up are named in the row's evidence (2.0.1). No match: live, ask the person in the session whether to add them and
+what details matter; unattended, leave the link blank and park the question
+(`references/helpers.md`, "Live or unattended").
 
 ### ClickUp (listed, not built)
 
@@ -82,8 +102,8 @@ Recorded at onboarding; meeting intake skips Avoma meetings with one line saying
 
 | Operation | Meaning |
 |---|---|
-| `account(name)` | find or create an account (company) |
-| `contact(email or name)` | find or create a person |
+| `account(name)` | find an account (company) by domain, else name; create only when none matches (`references/helpers.md`, no duplicates) |
+| `contact(email or name)` | find a person by the matching ladder below; create only on no match, and never from a name alone in an unattended run |
 | `deal(account)` | open opportunities for an account |
 | `note(record, text)` | attach a note |
 | `task(record, text, owner, due)` | create a to-do on a record (the later cascade, plan decision 22) |

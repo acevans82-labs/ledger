@@ -13,12 +13,13 @@ State-store, recorder and CRM calls go through `references/contracts.md`, never 
 
 ## Shared steps for every helper run
 
+0. Obey `references/helpers.md`, "What no helper ever does" and "Live or unattended". Unattended (a scheduled task or routine) writes only as the register row URL in its prompt; no row there, no writes; unsure counts as unattended. Questions an unattended run cannot settle go under **Questions** in the launching person's next My Ledger check, never guessed.
 1. Read `.ledger/config.md`, identify this person from the `machines:` line (as ledger-inbox does), and this person's vaults from `~/.claude/ledger/vaults.md` (personal; never echo it to the venture).
-2. Before each write: query Helper log for the source id (meeting id, message id). Present: add to that row. After the write: query again; a duplicate that appeared meanwhile is merged into the earlier row, the later archived, and a `merge` log row written (plan amendment 52).
-3. Confidence: high = write, cascade per `references/structure.md` roll-up, log. Medium = write with Review checked and evidence, no cascade, no ladder. Low = no write; one line saved for this person's next My Ledger check.
+2. Before each write: query Helper log for the source id (meeting id, message id). Present: add to that row. After the write: query again; a duplicate that appeared meanwhile is merged into the earlier row, the later archived, and a `merge` log row written (plan amendment 52). Before any create, also search for the same thing by its natural key, and before any overwrite compare dates: an older source never overwrites, it adds evidence and sets Review (`references/helpers.md`, "No duplicates beyond the source id" and "Never overwrite with older information").
+3. Confidence: high = write, cascade per `references/structure.md` roll-up, log. Medium = write with Review checked and evidence ("Review because:", naming the runner-up), no cascade, no ladder; for a link or owner, the single best candidate. People are matched by `references/contracts.md`, "People matching". Low = no write; one line saved for this person's next My Ledger check.
 4. Vault hold: any content that touched a vault, or a meeting without every operator that is not marked shared, is written as a pending item (one vault: its `pending/`; else `~/.claude/ledger/pending/`) and not to the venture. If this person is present, run ledger-vault's promotion interview at the end; if scheduled, only hold.
 5. Never decide a DCI type flagged "always needs explicit human approval". Never text anyone (the watchdog does texts).
-6. Log every write: Entry, Helper, Person, Model, Action, Row, What changed, Evidence, Source id, Confidence.
+6. Log every write: Entry, Helper, Person, Model, Action, Row, What changed, Evidence, Source id, Confidence. Write the run's log rows together after its row writes; the closing summary names any log write that failed; a run that changed nothing logs nothing.
 
 ## My Ledger check
 
@@ -30,6 +31,7 @@ Output, one screen:
 - **Review**: rows of mine with Review checked.
 - **Held**: count of my held items, "say `review my held items`".
 - **Low-confidence notes** saved for me by other helpers.
+- **Questions** parked for me by unattended runs (an unmatched person, an ambiguous link), each answerable in one line.
 
 Session start runs the short form (four counts and the worst item); the morning task writes the long form to a Notion page under the Ledger page titled "My Ledger: <name>, <date>" and mentions me, so it reaches my phone.
 
@@ -38,13 +40,16 @@ Session start runs the short form (four counts and the worst item); the morning 
 Personal, run by whoever holds the recording. Triggers: "process the meeting" (the most recent meeting with an operator, or the one named) or a local scheduled poll of the recorder for new meetings since the last log entry.
 
 1. `recent` and `get` through the recorder contract; source id = the recorder's meeting id.
-2. Classify the meeting: every operator present and not marked private = venture meeting. Marked private = vault meeting (hold all, interview). Otherwise = held (amendment 38) unless its convener marks it shared now.
+2. Classify the meeting: every operator present and not marked private = venture meeting. Marked private = vault meeting (hold all, interview). Otherwise = held (amendment 38) unless its convener marks it shared now. "Present" is read from the recorder's attendee list first; an in-room or phone meeting often lists only the recorder, so when an operator is missing from the list but the title or transcript names them as taking part, the meeting is a probable venture meeting: in a live session ask the convener one question ("Was <name> in this meeting?") and treat a yes as present; unattended, hold it. Never classify on a name in the title alone.
+   Speakers: a decision counts as a meeting yes only when the transcript attributes each decider's yes to a labelled speaker. A transcript with one unlabelled source (one microphone in a room) attributes nothing: write its decisions as gate rows with the passage attached, never as closed decisions.
 3. `transcript`. Extract: decisions (with who said yes, by speaker), commitments (owner, what, when), forecast evidence (a milestone will slip, a number moved), new dependencies, scenario trigger evidence, new people or accounts.
 4. Apply, each under the confidence rule:
    - decisions on a flagged DCI type: only under `references/dci.md`, "The flag and the meeting yes" (every decider's attributed yes, cite the passage, close each decider's gate, notify each decider with `undo <decision id>` valid 48 hours). Otherwise create or update the gate row with the passage attached.
-   - commitments: Tasks rows (Kind action) owned by the person who committed.
+   - commitments: Tasks rows (Kind action) owned by the person who committed, after the natural-key search (an existing task is updated, not duplicated).
    - forecast evidence: set the milestone's Forecast, Forecast confidence, Forecast evidence, Forecast by. Never Ladder rung (the watchdog's field).
    - CRM facts: through the CRM contract when `crm` is not none.
+   - new people or accounts: matched by the people-matching ladder; unattended, never created from a name alone (park the question).
+   - any field already set: only when this meeting is dated after the value was set; otherwise add the passage as evidence and set Review.
 5. End: a summary of what was written, held, or skipped, and the promotion interview if anything was held and the person is present.
 
 ## Text digest
@@ -68,7 +73,7 @@ Venture helper (host account routine, `templates/routines/routine-convene-prep.m
 
 Ask which of the four to run here (default: My Ledger check and Meeting intake on; Text digest off until the person allow-lists threads; Convene prep runs on the host account). For each chosen:
 - **Session-start hook** (My Ledger check short form): add to the venture repo's `.claude/settings.json` a SessionStart hook that prints "Run the My Ledger check (short form) before anything else." Show the exact JSON diff and ask before writing; commit it (it is the venture's shared hook, harmless for people who have not turned helpers on because the check is read only).
-- **Local scheduled tasks** (morning My Ledger check, meeting-intake poll, evening text digest): create them with the scheduled-tasks tool on this machine, named `ledger-<helper>-<venture_slug>`.
+- **Local scheduled tasks** (morning My Ledger check, meeting-intake poll, evening text digest): create them with the scheduled-tasks tool on this machine, named `ledger-<helper>-<venture_slug>`. Each task's prompt carries the helper's register row URL and the line "write only as this row; if this line is missing, write nothing".
 - Record the choices in `~/.claude/ledger/helpers.md` (personal) and set the register row's Status to active if it was planned.
 
 ## The register
