@@ -1,6 +1,6 @@
 ---
 name: ledger-migrate
-description: Move a live 1.x (BDLC) venture onto the Ledger 2.0 layout, only when its operator asks. Shows the full plan first and waits for a yes; then moves .bdlc/ to .ledger/ in the repo, carries the config forward and adds the 2.0 section (asking the onboarding choices for multi-operator ventures), syncs the CLAUDE and README blocks, moves the personal ~/.claude/bdlc/ files, creates the 2.0 Notion databases beside the existing ones (probe first, never rename or remove), seeds seats, the default DCI rows, the helper register and the base scenario, regenerates raci.md as the DCI table, seeds the goal tree from goals.md with phases as projects, and rewrites the venture's critic and readout routine prompts and the account watchdog from the 2.0 templates. Use when the user says "migrate to the ledger", "migrate this venture", "upgrade to ledger 2.0", "move this venture to 2.0", or answers the doctor's migration offer.
+description: Move a live 1.x (BDLC) venture onto the Ledger 2.0 layout, only when its operator asks. Shows the full plan first and waits for a yes; then moves .bdlc/ to .ledger/ in the repo, carries the config forward and adds the 2.0 section (asking the onboarding choices for multi-operator ventures), syncs the CLAUDE and README blocks, moves the personal ~/.claude/bdlc/ files, creates the 2.0 Notion databases beside the existing ones (probe first, never rename or remove), seeds seats, the default DCI rows, the helper register and the base scenario, regenerates raci.md as the DCI table, seeds the goal tree from goals.md with phases as projects, and rewrites the venture's critic and readout routine prompts and the account watchdog from the 2.0 templates. Then interviews the operator for what 2.0 adds, one question at a time, each with Later: other operators, decision rights, the goal tree, scenarios, the council, helpers, connectors and contacts, and the first convene date. Use when the user says "migrate to the ledger", "migrate this venture", "upgrade to ledger 2.0", "move this venture to 2.0", or answers the doctor's migration offer.
 ---
 
 # Ledger-Migrate Skill
@@ -19,7 +19,7 @@ description: Move a live 1.x (BDLC) venture onto the Ledger 2.0 layout, only whe
 
 ## Step 1: Show the plan, wait for yes
 
-Print, in one screen, the backup that will be taken first (Step 1b), then exactly what will change: the repo file moves, the config additions, the Notion databases to be created (names), the seeds, the docs regenerated (`raci.md`, a new `goal-tree.md`, `org.md`, `scenarios.md`, `helper-register.md`), the routines rewritten, and what does NOT change (every 1.x database and row, every epic, every gate, the decision log history). Buttons: **Migrate now**, **Not yet**. Not yet writes nothing.
+Print, in one screen, the backup that will be taken first (Step 1b), then exactly what will change: the repo file moves, the config additions, the Notion databases to be created (names), the seeds, the docs regenerated (`raci.md`, a new `goal-tree.md`, `org.md`, `scenarios.md`, `helper-register.md`), the routines rewritten, the interview that follows the seeds (Step 4b: other operators, decision rights, the goal tree, scenarios, the council, helpers, connectors and contacts, the first convene; each question can be answered Later), and what does NOT change (every 1.x database and row, every epic, every gate, the decision log history). Buttons: **Migrate now**, **Not yet**. Not yet writes nothing.
 
 ## Step 1b: Back up first (2.0.2)
 
@@ -31,7 +31,7 @@ Before any write, keep a copy of the venture exactly as it was:
 ## Step 2: Repo layout (one commit)
 
 1. `git mv .bdlc .ledger`. Inside `.ledger/config.md`: rename the key `bdlc_page_id` to `ledger_page_id` (same value); keep every other key and value. Append the `## Ledger 2.0` and `## Forecast ladder` sections from the plugin's `templates/repo/.ledger/config.md` WITHOUT the `layout: 2.0` line. That line is written in Step 5, after the Notion seeds and the docs exist, so a crash anywhere before it leaves `.ledger/` without `layout: 2.0`: the half-migrated state precondition 1 resumes from (verified 2026-12-15 on a copy of a live venture: writing it here made the doctor report four missing canon files mid-migration).
-2. Onboarding choices: solo writes the defaults silently; multi-operator asks the questions in `references/onboarding.md` (vault creation runs ledger-vault and leaves nothing in the venture).
+2. Onboarding choices: write the defaults here. Step 4b asks them once the people are known (a venture often becomes multi-operator in Step 4b's first question; SP Cylinders did).
 3. CLAUDE block and README block: replace with the 2.0 templates (`templates/repo/CLAUDE-ledger-block.md`, `README-ledger-block.md`), keeping the venture-specific lines.
 4. Commit "migrate to the Ledger 2.0: layout" and push (`references/sync-discipline.md`).
 
@@ -41,7 +41,7 @@ Copy `~/.claude/bdlc/registry.md` and `update-snooze` to `~/.claude/ledger/` whe
 
 ## Step 4: Notion (2.0 databases beside the 1.x ones)
 
-`templates/notion/workspace-setup.md` Step 3b, through the venture's Notion path: probe each title first, create only what is absent, add relations after both sides exist, write ids into config. Also add the options `watchdog`, `helper` and `convene` to the 1.x Tasks database's `Source` select (ALTER the select listing every existing option plus the three; the connector refuses an unknown option, so the watchdog's rung-4 gate row fails without them), add `convene-prep` to the Readouts database's kind select (`Readout` or `Kind`, whichever it has; Convene prep's row fails without it), and write every new database id into config `## Notion` (`seats_db`, `goals_db`, `milestones_db`, `scenarios_db`, `decision_types_db`, `helpers_db`, `agent_log_db`, each with its data source id in a comment). The watchdog reads these keys.
+`templates/notion/workspace-setup.md` Step 3b, through the venture's Notion path: probe each title first, create only what is absent, add relations after both sides exist, write ids into config. Also add the options `watchdog`, `helper` and `convene` to the 1.x Tasks database's `Source` select (ALTER the select listing every existing option plus the three; the connector refuses an unknown option, so the watchdog's rung-4 gate row fails without them), add `convene-prep`, `coaching-check-in` and `observer` to the Readouts database's kind select when absent (`Readout` or `Kind`, whichever it has; Convene prep's row fails without convene-prep), add Epics `Needs human` and `Escalation reason` when absent and offer the `escalated` conversion (ledger-setup item 16, 2.0.7), and write every new database id into config `## Notion` (`seats_db`, `goals_db`, `milestones_db`, `scenarios_db`, `decision_types_db`, `helpers_db`, `agent_log_db`, each with its data source id in a comment). The watchdog reads these keys.
 
 Resolve people before seeding: for every name in `## People`, find their Notion user (`notion-get-users`, or `API-get-users` on the raw bridge; page guests count). Person fields take only a resolved user. A person who does not resolve is left blank on every row, the row's Review is checked, and the Step 7 report names them. (A live 1.x venture can have a blank Operator on its Ventures row; do not copy that blank as an answer.)
 
@@ -55,11 +55,25 @@ Then seed:
 
 Every seeded row is plain state written by the operator's own migration, and like every agent write it is logged: one Agent log row per row or page created or changed, written in one batch after Step 4's writes, as the register row `Claude (live sessions)` with Person = the operator.
 
+## Step 4b: The 2.0 interview (2.0.7; `references/journey.md`)
+
+The Ledger leads from here: the operator answers, never has to know a phrase, and can say Later to any question (a gate row owned by them with the step's phrase from `references/journey.md`, so it comes back at the next session start and through the watchdog). One question per turn, a proposed answer first. Each answer is written to config, Notion or the repo only after it is played back, and logged (Agent log, `Claude (live sessions)`, Person = the operator, the answer quoted in Evidence). Avery's ruling 2026-12-15: the migration interviews the operator to fill the gaps 2.0 adds.
+
+1. **People.** "Here is who the Ledger knows for <venture>: <People with roles>. Who else operates it with you, and is anyone missing or changed?" For each new person, one per turn: name; role (operator, mentor, investor or funder, observer); email (to find their Notion user; unresolved means blank person fields with Review checked); GitHub login (for the repo invite, which the repo owner sends; never sent from here). Writes `## People`, recomputes `operators:` (two or more operators = multi), adds their seats reporting to the root, and adds them to the seat's DCI rows as blanks. Adding a person invites no one; Step 7 lists the invites to send.
+2. **The 2.0 choices** (`references/onboarding.md`). Multi-operator after question 1: asked one per turn. Solo: the one-line defaults note, then question 8 (the convene day) is still asked, because the Ledger proposes the rhythm (step 9 here).
+3. **Decision rights.** Show the decision types (`templates/canon/dci.md` for multi-operator; the three tier rows for solo) each with a PROPOSED decider drawn from the tiers and the seats ("Spend under $250: Paul decides, Avery informed"). Buttons: **Go through them now** (Recommended when the other operators are in the room or the venture is solo) / **At the first convene with <names>**. Now: one row per turn, **Accept** / **Change**; a row naming another operator as decider is written with Review checked and listed for the first convene, because DCI needs every decider's yes.
+4. **The goal tree.** Show the goals, projects and milestones Step 4 seeded, as a short tree with owner and Due on every line, and the milestones whose Due has passed. "Anything wrong, missing or already done?" Edits applied one at a time; an owner change names the new holder's seat.
+5. **Scenarios.** "What is coming in the next 90 days that could change the plan? A customer decision, a hire, a price change, a season, a funding event." Each answer becomes a named scenario (trigger, what it changes, the planned response), written through ledger-scenarios. Then offer the Up and Down cases (**Draft them** / **Later**). None: write `scenarios: none yet` to `docs/discovery/venture-config.md`.
+6. **Council.** "Do you use a council for the big calls?" Yes: the operator names the workspace (path), ledger-council records the tether (`references/council-tether.md`). No: nothing is written.
+7. **Helpers.** One per turn: the morning check ("what moved and what you owe, at session start"), meeting intake (only when a recorder is connected), the text digest (asks which threads, by name). Each **Turn on** / **Not now**; turning on runs ledger-helpers "Turning helpers on" for this machine.
+8. **Connectors and contacts.** For each system config names and each recorder or CRM choice: "Connect <system> now? It lets me <what it watches>." (ledger-setup item 14). Then: "Shall I pull the people you work with on <venture> into the Ledger from <a source you name>?" (ledger-intake, contacts class).
+9. **Rhythm.** Propose the convene day (from question 2) and the first convene date: the first such day at least two days out on which every operator is free when a calendar is connected, else the first such day. **Accept** / **Change**. Multi-operator: create the first-convene gate rows (ledger-setup item 19) with that date as Due; offer to draft the calendar invite (**Draft it** / **No**); sending it is the operator's own yes, never assumed.
+
 ## Step 5: Docs regenerated (one commit)
 
 - `docs/governance/raci.md`: regenerated as the DCI table from `templates/canon/dci.md` with the default tier rows; the 1.x content is preserved in git history and summarised in the revision log line "migrated from DIC (or RACI) on <date>".
 - New: `docs/canon/org.md`, `docs/canon/goal-tree.md` (mirroring the seeds), `docs/canon/scenarios.md` (Base), `docs/canon/helper-register.md`.
-- Decision log entry: "Migrated to the Ledger 2.0", tier decide-and-inform, decided by the operator.
+- Decision log entry: "Migrated to the Ledger 2.0", tier decide-and-inform, decided by the operator, and its Decisions row in Notion in the same step (2.0.7: the doctor found a migrated venture whose log entry had no row). The decision lists the Step 4b answers that changed the venture (people added, DCI rows filled, scenarios named).
 - Append `- layout: 2.0` as the last line of `.ledger/config.md` (the switch that turns on 2.0 behavior; see Step 2).
 - Commit "migrate to the Ledger 2.0: docs" and push.
 - Run `python3 <plugin>/scripts/ledger_check.py --venture .` and fix anything it reports before Step 6.
@@ -72,7 +86,7 @@ Every seeded row is plain state written by the operator's own migration, and lik
 
 ## Step 7: Close
 
-Run ledger-doctor in full. Report what changed, what was skipped, and the next steps: multi-operator ventures get the first-convene gate rows (ledger-setup item 19); each other person runs "run the doctor" on their machine and "turn on my helpers".
+Run ledger-doctor in full. Report what changed, what was skipped, the invites the repo and Notion owners send to people added in Step 4b, every question answered Later with when it comes back, and the schedule: the first convene date and who attends, and the next step per person from `references/journey.md`. Then the next steps: multi-operator ventures get the first-convene gate rows (ledger-setup item 19); each other person runs "run the doctor" on their machine and "turn on my helpers".
 
 ## Undo
 

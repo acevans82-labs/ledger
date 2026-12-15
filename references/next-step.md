@@ -8,6 +8,14 @@ required action sits at the top or middle of a wall of status, the human starts
 inferring extra obligations that do not exist. The last thing they read must be
 the one thing they actually need to do.
 
+## The Ledger leads (2.0.7)
+
+During onboarding, migration and setup, the next step is never a phrase for the person to
+type: it is the next step of `references/journey.md`, offered as buttons (**Start now**,
+**Later**, the recommended one first). A phrase in a fence is for a step that must happen
+somewhere else (another machine, another person, a later time). "Next: nothing" is only
+correct once every journey step is done for this person.
+
 ## The three forms
 
 **1. An action performed here (or anywhere that is not "say a phrase"):**

@@ -1,4 +1,4 @@
-<!-- Ledger block v2.0.6. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- Ledger block v2.0.7. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. ledger-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
@@ -91,6 +91,10 @@ working state while a gate is open; `waiting-external` is for third parties only
 
 ## Ledger 2.0 (when `.ledger/config.md` says `layout: 2.0`)
 
+- **The Ledger leads (2.0.7; the plugin's `references/journey.md`).** At session start, after
+  the doctor's quick check, find the first journey step not done for the person at this
+  keyboard and offer it in one line with Start now / Later. Every turn ends with one
+  question or the next step as buttons; the person never has to know a phrase.
 - **My Ledger check at session start.** After the session claim, run the My Ledger check
   (short form) from ledger-helpers if this person turned it on: what I own at risk, what
   I owe, rows waiting for my review, held items, LEDGER QUESTION comments for me and my

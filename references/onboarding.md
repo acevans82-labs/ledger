@@ -6,10 +6,12 @@ venture. Plan decisions 16, 21, 23, amendments 33, 39. Answers land in `.ledger/
 
 ## Solo asks nothing
 
-If config `## People` has exactly one operator, every choice below takes its default and
-the interview is one line: "Solo venture: using the defaults (helpers, Notion, Granola if
-connected, no CRM, no vaults). Say `change my ledger setup` any time." Mentor and
-investor seats on other people do not change this (amendment 33).
+If config `## People` has exactly one operator, choices 1 to 7 and 9 take their defaults
+in one line: "Solo venture: using the defaults (helpers, Notion, Granola if connected, no
+CRM, no vaults). Say `change my ledger setup` any time." Choice 8 (the convene day) is
+still asked with a proposed day, because the Ledger proposes the rhythm
+(`references/journey.md`, J9; 2.0.7). Mentor and investor seats on other people do not
+change this (amendment 33).
 
 ## The choices, in order (multi-operator)
 

@@ -929,3 +929,36 @@ def test_signature_mention_and_cite_copy_2_0_6():
     h = (REPO / "references/helpers.md").read_text()
     assert '<mention url="<register row URL>" />' in h and "Never a\n  bare URL" in h or "Never a bare URL" in h.replace("\n  ", " ")
     assert "copied, never typed" in (REPO / "references/contracts.md").read_text()
+
+
+def test_the_ledger_leads_2_0_7():
+    j = (REPO / "references/journey.md").read_text()
+    for step in ("J0", "J1", "J5", "J7", "J9", "J11"):
+        assert f"| {step} |" in j
+    assert "Later is always a button" in j and "read, never stored" in j
+    d = (REPO / "skills/ledger-discovery/SKILL.md").read_text()
+    assert "## Context first (2.0.7" in d and "What has changed since" in d
+    assert d.index("## Context first") < d.index("## Entry-point routing")
+    m = (REPO / "skills/ledger-migrate/SKILL.md").read_text()
+    assert "## Step 4b: The 2.0 interview" in m
+    for word in ("Who else operates it", "Decision rights", "Scenarios", "Council", "Helpers", "Rhythm"):
+        assert word in m
+    assert "its Decisions row in Notion in the same step" in m
+    i = (REPO / "skills/ledger-intake/SKILL.md").read_text()
+    assert "| council |" in i and "| contacts |" in i and "| plan |" in i
+    b = (REPO / "templates/repo/CLAUDE-ledger-block.md").read_text()
+    assert "Ledger block v2.0.7." in b and "The Ledger leads" in b
+    assert "The Ledger leads (2.0.7)" in (REPO / "references/next-step.md").read_text()
+
+
+def test_doctor_run_fixes_2_0_7():
+    s = (REPO / "skills/ledger-setup/SKILL.md").read_text()
+    assert "Needs human (checkbox) and Escalation reason (text)" in s
+    assert "State `escalated`" in s and "Never silent" in s
+    assert "The successor is always discovery (2.0.7)" in s
+    doc = (REPO / "skills/ledger-doctor/SKILL.md").read_text()
+    assert "an epic in `escalated` (removed in 0.12.0) is RED" in doc
+    assert 'starts with \\"Watchdog\\"' in doc or 'starts with "Watchdog"' in doc
+    assert "coaching-check-in and observer (2.0.7)" in doc
+    assert "counted from the Phase 0 kickoff date" in doc
+    assert "no `~/.claude/ledger/registry.md` on this machine at all" in doc

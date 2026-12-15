@@ -2,6 +2,40 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.7 - 2026-12-15 - The Ledger leads; fixes from the full doctor run
+
+Pulling this is safe and changes nothing about a 1.x venture. Avery's ruling 2026-12-15: the
+Ledger is agent-first. People sit back; the Ledger onboards them, asks what they have, gets
+it, asks what changed, interviews the gaps and steps them through planning. Plan:
+`docs/ledger-2.0.7-plan.md`.
+
+1. **The journey** (`references/journey.md`): one map from install to running (J0 to J11).
+   Where a person is in it is read from the venture, never stored. At session start the
+   Ledger offers the next step with Start now / Later; Later becomes a gate row that comes
+   back. The next-step footer during onboarding is a button, not a phrase to type.
+2. **Context first** (ledger-discovery): before the route, "What do you already have?" (a
+   business plan, council runs, a client list, books, contacts, project plans, recordings,
+   or just an idea), then where each one is, then intake reads them, plays them back with
+   citations, asks what has changed since the newest one, and the interview asks only the
+   gaps. Intake gains the plan, council and contacts classes. Setup now always hands to
+   discovery.
+3. **The migration interview** (ledger-migrate Step 4b): after the seeds, one question per
+   turn, each with Later: other operators (name, role, email, GitHub login), the 2.0
+   choices, decision rights with a proposed decider per row, the goal tree, the scenarios
+   coming in the next 90 days, the council tether, helpers, connectors and contacts, and the
+   first convene date. The migration decision is mirrored to a Decisions row.
+4. **Connectors are offered**, one per turn, saying what each lets the Ledger watch (setup
+   item 14). Solo ventures are still asked their convene day.
+5. **The second person's path** walks the journey from their seat instead of handing them a
+   phrase.
+6. **Fixes from the 2.0.6 full doctor run on the Harbor Lane copy:** setup item 16 adds Epics
+   `Needs human` and `Escalation reason` and offers to convert epics stuck in `escalated`
+   (removed in 0.12.0; one had waited 43 days with no gate, invisible to the inbox and the
+   watchdog); the doctor flags state values the schema does not list; the Watchdog helper row
+   matches by prefix; Readouts gains coaching-check-in and observer; readouts are owed from
+   Phase 0 kickoff, not setup; a `crm:` choice that contradicts the connected systems is
+   flagged; a machine with no registry is told so and offered one.
+
 ## 2.0.6 - 2026-12-15 - Found by the live Notion test of 2.0.5
 
 Pulling this is safe and changes nothing about a 1.x venture. Tested on the Harbor Lane copy

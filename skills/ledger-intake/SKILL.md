@@ -86,6 +86,9 @@ Assign every row one class:
 | marketing/content | listings, logos, site copy, brochures, photos, social posts |
 | process doc | checklists, SOPs, onboarding notes, how-we-do-it pages |
 | legal/entity | formation docs, EIN letters, licenses, permits, registered-agent mail |
+| plan | a business plan, a pitch deck, a project plan or task list, an old strategy doc |
+| council | a council effort the person pointed at (2.0.7): its `brief.md`, each round's ledger and dashboard, its consults. Linked, never copied; one inventory row per round and per consult, dated; its scores and verdicts are claims to confirm in the interview, never facts. Read-only: the Ledger never writes into a council workspace from intake |
+| contacts | an address book export, a CRM contact list, a contacts connector read: rows become Partners/People only for the people the person confirms belong to this venture (shown as a list first, then **Add these** / **Pick some**) |
 | junk/duplicate | empty files, OS artifacts, exact duplicates, abandoned drafts with nothing in them |
 
 Add a Class column to the inventory. When a row fits two classes, pick the one discovery needs more (a signed quote is contract/lease, not financial). Flag rows the agent is unsure about for the user in Step 4.
