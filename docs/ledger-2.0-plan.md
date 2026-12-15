@@ -73,7 +73,7 @@ Proving grounds, in order: Northfield (Jon owns it; Avery and Paul are operators
 ## Build order
 
 0. Critic pass on this plan as a spec (done 2026-12-14; amendments 33 to 47 below).
-1. Fast-forward, branch `ledger-2.0`, rename plugin, skills and config paths; keep old names as aliases for one release (user-only alias skills, never chosen by the model).
+1. Fast-forward, branch `ledger-2.0`, rename plugin, skills and config paths; keep old names as aliases for one release (user-only alias skills, never chosen by the model, except the two named in amendment 53).
 2. Schema and canon templates: people and seats, goal tree, milestones (with forecast, forecast confidence, forecast evidence, ladder rung, ladder since), dependencies, scenarios, DCI table, helper register, helper log (with source id), review state.
 3. Contracts (state store, recorder, CRM) and the Notion, Granola, Attio and Notion-CRM implementations.
 4. Multi-operator mechanics: ownership, per-person view, groups and vaults, the promotion interview.

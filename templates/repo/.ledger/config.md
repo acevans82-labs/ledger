@@ -257,3 +257,45 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - readout_overdue_grace_hours: 48
   <!-- after this the watchdog flags the readout as missed and notifies per People. -->
 - timezone: <IANA zone, e.g. America/New_York>
+
+## Ledger 2.0 (the onboarding choices; doctrine references/onboarding.md)
+
+- layout: 2.0
+  <!-- written by ledger-setup on a new venture and by ledger-migrate. Its presence (and
+       this file living at .ledger/ rather than .bdlc/) is what turns on 2.0 behavior.
+       A venture without it runs 0.12.0 behavior (plan amendment 48). -->
+- operators: solo
+  <!-- solo (exactly one operator) | multi. Derived from People; written so routines
+       need not re-derive it. solo skips every question below and takes the defaults. -->
+- helper_word: helpers
+  <!-- helpers (default) | agents | keepers | <your own word>. Never "watchers". -->
+- state_store: notion
+  <!-- notion (built) | clickup (listed, not built; setup refuses it with a pointer). -->
+- recorder: granola
+  <!-- granola (built) | avoma (listed, not built) | none. Comma-separated when a venture
+       has both ("granola, avoma"); only built ones run. -->
+- crm: none
+  <!-- none | attio (default when connected) | notion-crm (built in the state store) |
+       salesforce (listed, not built) | other:<name> (listed, not built). -->
+- surfaces: claude-code
+  <!-- found on the person's setup at onboarding, in preference order:
+       claude-chat, claude-code, duet. Per machine; this is the setup machine's. -->
+- workspace: <notion workspace name that holds the Ledger page>
+  <!-- e.g. Jon's workspace for Northfield. When it is not the person's own, the hosted bridge
+       is the path (references/information-architecture.md, "The hosted bridge"). -->
+- host_account: <whose cloud account runs the venture helpers>
+  <!-- Avery's for Northfield until Jon is set up. Venture helpers there get only the venture repo
+       and the venture's state store (references/helpers.md, "Two layers"). -->
+- convene: weekly, <day>
+  <!-- the relock rhythm (plan decision 6). Convene prep runs the day before. -->
+- recorder_meeting_rule: all-operators-shared
+  <!-- a meeting with every operator present is a venture meeting. Any other meeting is
+       held for its convener's vault interview unless marked shared (plan amendment 38).
+       Vaults are NEVER named in this file (plan decision 15). -->
+
+## Forecast ladder (2.0; doctrine references/helpers.md, "The forecast ladder")
+
+- forecast_text_after_hours: 48
+- forecast_warn_before_hours: 48
+- forecast_warn_grace_hours: 24
+  <!-- per-helper overrides: "<helper name>: <knob>=<value>" lines below. -->
