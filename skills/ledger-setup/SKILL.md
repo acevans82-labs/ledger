@@ -207,53 +207,7 @@ Ask only what the template cannot default. Buttons wherever a default exists.
 
 Write the result to `.ledger/config.md` and commit and push to main.
 
-The template's shape, so the interview fills the right slots:
-
-```
-# Ledger venture config
-venture_slug: harbor-lane
-display_name: Harbor Lane
-repo: acevans82/harbor-lane
-local_path: /Users/ac/Ventures/harbor-lane
-
-## People
-operator: Kira (notion: @kira)
-mentor: Avery (notion: @ac)
-investor: Sam (notion: @sam)
-
-## Decision tiers (spend ceilings, USD)
-decide_and_inform: 250
-decide_with_review: 2500
-escalate: above, plus any signature, new partner, or capital
-
-## Loop
-cycle_cap: 6
-auto_kickoff: on
-operator_hourly_rate: 45   # or "not tracked"
-
-## Board
-board:
-  Customer: June
-  Competitor: Marcus
-  Regulator: Priya
-  CFO: Marge
-  Skeptical Investor: Sterling
-  Operator's Advocate: Dee
-
-## Connected systems
-notion: connected
-pipedrive: later
-quickbooks: connected
-calendar: connected
-drive: connected
-
-## Notion (filled by setup)
-ledger_page_id: ...
-db_ventures: ...
-db_phases: ...
-(one line per database)
-ventures_row_url: ...
-```
+The shape is the plugin's `templates/repo/.ledger/config.md`: copy it and fill its slots, keeping its `- key: value` lines, key names and sections exactly (People lines as `- <name>: <roles>, notify: notion`; tiers as `tier_decide_and_inform` and friends; database ids as `<name>_db`; the `## Ledger 2.0` and `## Forecast ladder` sections). `scripts/ledger_check.py --venture .` reads those exact keys, and so do the watchdog and the doctor. (2.0.1: an older inline sketch here used different key names; it is gone.)
 
 ## The CLAUDE block (item 13)
 

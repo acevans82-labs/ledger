@@ -23,7 +23,7 @@ Print, in one screen, exactly what will change: the repo file moves, the config 
 
 ## Step 2: Repo layout (one commit)
 
-1. `git mv .bdlc .ledger`. Inside `.ledger/config.md`: rename the key `bdlc_page_id` to `ledger_page_id` (same value); keep every other key and value. Append the `## Ledger 2.0` and `## Forecast ladder` sections from the plugin's `templates/repo/.ledger/config.md` with `layout: 2.0` written LAST (so a crash leaves a half-migrated venture the doctor recognises).
+1. `git mv .bdlc .ledger`. Inside `.ledger/config.md`: rename the key `bdlc_page_id` to `ledger_page_id` (same value); keep every other key and value. Append the `## Ledger 2.0` and `## Forecast ladder` sections from the plugin's `templates/repo/.ledger/config.md` WITHOUT the `layout: 2.0` line. That line is written in Step 5, after the Notion seeds and the docs exist, so a crash anywhere before it leaves `.ledger/` without `layout: 2.0`: the half-migrated state precondition 1 resumes from (verified 2026-12-15 on a copy of a live venture: writing it here made the doctor report four missing canon files mid-migration).
 2. Onboarding choices: solo writes the defaults silently; multi-operator asks the questions in `references/onboarding.md` (vault creation runs ledger-vault and leaves nothing in the venture).
 3. CLAUDE block and README block: replace with the 2.0 templates (`templates/repo/CLAUDE-ledger-block.md`, `README-ledger-block.md`), keeping the venture-specific lines.
 4. Commit "migrate to the Ledger 2.0: layout" and push (`references/sync-discipline.md`).
@@ -34,12 +34,16 @@ Copy `~/.claude/bdlc/registry.md` and `update-snooze` to `~/.claude/ledger/` whe
 
 ## Step 4: Notion (2.0 databases beside the 1.x ones)
 
-`templates/notion/workspace-setup.md` Step 3b, through the venture's Notion path: probe each title first, create only what is absent, add relations after both sides exist, write ids into config. Then seed:
-- **Seats:** the root seat (the venture) held by the operators; one seat per other person in `## People` with their roles.
-- **Decision Types:** the default tier rows from config's tier knobs (`references/dci.md`, "The tiers become default rows"), Relocked blank.
-- **Goals:** one goal row per goal in `docs/canon/goals.md` (horizon from its section), one project row per Phase (Level project, Phase relation set), and one bet row per assumption the investment or impact thesis leans on (Assumption id set, kill line from the thesis's kill criteria where stated, else blank and Review checked). Owner = the operator until the convene assigns seats. Epics stay where they are, linked to their phase's project.
-- **Milestones:** one per phase gate metric with a target and a date (Measure, Proof source = the metric's source, Due = the phase target end), Forecast blank.
-- **Helpers:** the four day-one rows and the backlog rows (`references/helpers.md`).
+`templates/notion/workspace-setup.md` Step 3b, through the venture's Notion path: probe each title first, create only what is absent, add relations after both sides exist, write ids into config. Also add the options `watchdog`, `helper` and `convene` to the 1.x Tasks database's `Source` select (ALTER the select listing every existing option plus the three; the connector refuses an unknown option, so the watchdog's rung-4 gate row fails without them), and write every new database id into config `## Notion` (`seats_db`, `goals_db`, `milestones_db`, `scenarios_db`, `decision_types_db`, `helpers_db`, `helper_log_db`, each with its data source id in a comment). The watchdog reads these keys.
+
+Resolve people before seeding: for every name in `## People`, find their Notion user (`notion-get-users`, or `API-get-users` on the raw bridge; page guests count). Person fields take only a resolved user. A person who does not resolve is left blank on every row, the row's Review is checked, and the Step 7 report names them. (A live 1.x venture can have a blank Operator on its Ventures row; do not copy that blank as an answer.)
+
+Then seed:
+- **Seats:** the root seat (the venture) held by the operators; one seat per other person in `## People` with their roles, reporting to the root. This holds for a solo venture too: mentor and investor seats on other people exist so DCI rows can name them, and they do not make the venture multi-operator (amendment 33).
+- **Decision Types:** the three tier rows from config's tier knobs (`references/dci.md`, "The tiers become default rows") with their deciders, Relocked blank. Solo stops there (amendment 33: no convene fills the rest). Multi-operator also gets the named types of `templates/canon/dci.md` with their flag and a blank Decider, filled at the first convene. Notion holds exactly the rows `raci.md` shows with a Decider or a blank to fill; the watchdog's rung 4 uses a "Deadline change" row when one exists and otherwise falls through to the parent node's owner, then the mentor.
+- **Goals:** one goal row per goal in `docs/canon/goals.md` whose section is a year horizon (Horizon: "1 year" -> 1 year; "3 to 5 years" or "3 years" -> 3 years; "10 years" -> 10 years; any other year span -> the nearest, Review checked). Sections dated in days or by a named check (30 days, 90 days, a pivot check, a phase gate) are not goals: each countable line in them becomes a Milestone (below) with that section's date as Due. One project row per phase in `docs/phase-plan.md`'s Phases table (Level project, Parent = the 1-year goal, Depends on = the previous phase's project), with the Phase relation set when a Phases row exists in Notion and left blank when it does not (a 1.x venture can keep phases only in the repo; verified 2026-12-15), and one bet row per assumption the investment or impact thesis leans on (Assumption id set, kill line from the thesis's kill criteria where stated, else blank and Review checked). Owner = the operator until the convene assigns seats. Epics stay where they are, linked to their phase's project.
+- **Milestones:** one per phase gate metric with a target and a date (Measure, Proof source = the metric's source, Due = the metric's own date when the gate table gives one, else the phase target end), plus the dated countable lines from goals.md above, Forecast blank. Owner = the owner seat's resolved holder.
+- **Helpers:** the day-one rows (`references/helpers.md`, "Day-one helpers"), Status planned until each person turns theirs on; a **Watchdog** row (Where it runs venture, Trigger "the account watchdog routine, step 6b", May write `Tasks` (escalation gate rows, Source watchdog), `Helper log`, `others: Milestones.Ladder rung`, `others: Milestones.Ladder since`; the day-one rows carry the `others:` fields `templates/canon/helper-register.md` gives them), Status active, because the watchdog logs as it; and, for a multi-operator venture only, the backlog rows (Status planned).
 - **Scenarios:** Base from canon; Up and Down offered via ledger-scenarios afterwards.
 
 Every seeded row is plain state written by the operator's own migration; no Helper log rows.
@@ -49,7 +53,9 @@ Every seeded row is plain state written by the operator's own migration; no Help
 - `docs/governance/raci.md`: regenerated as the DCI table from `templates/canon/dci.md` with the default tier rows; the 1.x content is preserved in git history and summarised in the revision log line "migrated from DIC (or RACI) on <date>".
 - New: `docs/canon/org.md`, `docs/canon/goal-tree.md` (mirroring the seeds), `docs/canon/scenarios.md` (Base), `docs/canon/helper-register.md`.
 - Decision log entry: "Migrated to the Ledger 2.0", tier decide-and-inform, decided by the operator.
+- Append `- layout: 2.0` as the last line of `.ledger/config.md` (the switch that turns on 2.0 behavior; see Step 2).
 - Commit "migrate to the Ledger 2.0: docs" and push.
+- Run `python3 <plugin>/scripts/ledger_check.py --venture .` and fix anything it reports before Step 6.
 
 ## Step 6: Routines
 

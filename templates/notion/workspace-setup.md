@@ -60,7 +60,7 @@ properties listed. Title property is always `Name`. Record each id in `.ledger/c
 |---|---|---|---|
 | 3.1 | Ledger Phases | phases_db | Venture (relation -> Ventures, two-way), Number (number), State (select: scoped, active, gate-pending, closed), Target end (date), Budget (number), PRD path (text), Gate metrics (text), Kill criteria (text), earns_stage (select: Hypothesis, Proof, Repeatable, Scalable, Investable, Sustainable, Endowed, none), Stage decision (select: promote, hold, demote), Closed on (date) |
 | 3.2 | Ledger Epics | epics_db | Venture (relation -> Ventures), Phase (relation -> Phases, two-way), Number (text e.g. 0.2), Type (select: Build, Outreach, Research, Setup, Content, Finance/Legal), State (select: scoped, planned, in-review, approved, in-progress, waiting-external, accepted, parked, killed), Owner (person), Tier (select: decide-and-inform, decide-with-review, escalate), Target date (date), Time-box end (date), Waiting since (date), Waiting on (text), Gate contribution (text), Mode (select: operator-does/agent-coaches, agent-drafts/operator-approves), Prompt path (text), Plan path (text), Critic passes (number), Last critic verdict (select: APPROVED, REVISE, ESCALATE), Last critic at (date), Needs human (checkbox), Escalation reason (text), NDLC repo (url), NDLC PR (url); after 3.2 exists: Blocked by (relation -> Epics, self, two-way as Blocks) |
-| 3.3 | Ledger Tasks | tasks_db | Venture (relation -> Ventures), Epic (relation -> Epics, two-way), Owner (person), Requested by (person), Status (select: todo, doing, waiting, done, dropped), Kind (select: action, gate), Gate type (select: approve-epic, escalation-door, gate-vote, stage-decision, overrule-ruling, canon-patch, graduation, confirm-answers, confirm-terms, tier-decision, other), Phrase (text), Points to (url), Due (date), Gate since (date), Answered (date), Snoozed until (date), Chase count (number), Source (select: plan, acceptance, pending-action, readout, critic, closeout, discovery, replan, validate, coach, solo, scoping, inbox), Notes (text); after 3.3 exists: Blocked by (relation -> Tasks, self, two-way as Blocks); after 3.4 exists: Decision (relation -> Decisions); after 2.2 exists: Phase (relation -> Phases, two-way) |
+| 3.3 | Ledger Tasks | tasks_db | Venture (relation -> Ventures), Epic (relation -> Epics, two-way), Owner (person), Requested by (person), Status (select: todo, doing, waiting, done, dropped), Kind (select: action, gate), Gate type (select: approve-epic, escalation-door, gate-vote, stage-decision, overrule-ruling, canon-patch, graduation, confirm-answers, confirm-terms, tier-decision, other), Phrase (text), Points to (url), Due (date), Gate since (date), Answered (date), Snoozed until (date), Chase count (number), Source (select: plan, acceptance, pending-action, readout, critic, closeout, discovery, replan, validate, coach, solo, scoping, inbox, watchdog, helper, convene), Notes (text); after 3.3 exists: Blocked by (relation -> Tasks, self, two-way as Blocks); after 3.4 exists: Decision (relation -> Decisions); after 2.2 exists: Phase (relation -> Phases, two-way) |
 | 3.4 | Ledger Decisions | decisions_db | Venture (relation -> Ventures), Epic (relation -> Epics), Id (text e.g. D-014), Tier (select, as Epics.Tier), Status (select: proposed, awaiting-review, decided, superseded), Proposed by (person), Decided by (person), Decided on (date), Cost (number), Reversible (select: yes-cheaply, yes-at-cost, no), Log path (text), Category (select: seeded from docs/governance/decision-rights.md's categories plus epic-acceptance, escalation, phase-gate, stage, overrule, graduation, deal-terms, canon changes) |
 | 3.5 | Ledger Assumptions | assumptions_db | Venture (relation -> Ventures), Id (text e.g. A-07), Status (select: unconfirmed, confirmed, refuted), Evidence (text), Owner (person), Leaned on by (text), Tested by (relation -> Epics), Changed on (date) |
 | 3.6 | Ledger Metrics | metrics_db | Venture (relation -> Ventures), Phase (relation -> Phases), KPI id (text), Target (number), Value (number), Value text (text), Source (select: agent-observed, operator-reported), Observed via (text), Measured at (date), Reported by (person), Gate for (text) |
@@ -92,11 +92,16 @@ self-relation and cross-relation with `notion-update-data-source` once both side
 | 3b.7 | Ledger Helper Log | helper_log_db | Venture; Helper (-> Helpers) |
 
 Then seed:
-1. Seats: the root seat (the venture) held by the operators; one seat per person in
-   config `## People` when there is more than one operator.
-2. Decision Types: the default tier rows (`references/dci.md`), silently for solo.
-3. Helpers: the four day-one rows (Status active, or planned when the person did not turn
-   them on) and the backlog rows (Status planned), from `references/helpers.md`.
+1. Seats: the root seat (the venture) held by the operators; one seat per other person in
+   config `## People` with their roles, reporting to the root (mentor and investor seats
+   exist on a solo venture too; they do not make it multi-operator).
+2. Decision Types: the default tier rows (`references/dci.md`), silently for solo; a
+   multi-operator venture also gets the named types of `templates/canon/dci.md` with a blank
+   Decider, filled at the first convene.
+3. Helpers: the day-one rows (Status active, or planned when the person did not turn
+   them on), the Watchdog row (Status active; the watchdog logs as it), and for a
+   multi-operator venture the backlog rows (Status planned), from `references/helpers.md`.
+   Tasks `Source` must include watchdog, helper and convene (`references/notion-schema.md`).
 4. Scenarios: Base only; Up and Down are written by ledger-scenarios.
 
 Views: "My Ledger", "Needs my review", "At risk", "Register" (`references/notion-schema.md`,

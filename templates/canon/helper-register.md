@@ -6,10 +6,16 @@ only in the state store.
 
 | Name | What it does | Trigger | Where it runs | Instructions live in | May write | Needs a yes for | Status | Built by |
 |---|---|---|---|---|---|---|---|---|
-| My Ledger check | what I own, what I owe, my milestones forecast to miss | session start; each morning | personal | skills/ledger-helpers, "My Ledger check" | nothing (read only) | n/a | active | Ledger 2.0 |
-| Meeting intake | applies a recorded meeting to the plan under the confidence rule | after a recorded meeting | personal | skills/ledger-helpers, "Meeting intake" | Milestones.Forecast*, Goals.Forecast, Tasks, Decisions, Helper log | any flagged DCI decision type | active | Ledger 2.0 |
+| My Ledger check | what I own, what I owe, my milestones forecast to miss, and my open questions | session start; each morning | personal | skills/ledger-helpers, "My Ledger check" | nothing (read only) | n/a | planned (active once its person turns it on) | Ledger 2.0 |
+| Meeting intake | applies a recorded meeting to the plan under the confidence rule | after a recorded meeting | personal | skills/ledger-helpers, "Meeting intake" | Tasks, Decisions, Helper log; others: Milestones.Forecast, others: Milestones.Forecast confidence, others: Milestones.Forecast evidence, others: Milestones.Forecast by | any flagged DCI decision type | planned (active once turned on) | Ledger 2.0 |
 | Text digest | files allow-listed thread messages as review items | each evening | personal | skills/ledger-helpers, "Text digest" | Tasks (review items), Helper log | everything it files is review | planned | Ledger 2.0 |
-| Convene prep | agenda, forecast, open decisions with DCI, before the convene | the day before the convene | venture | skills/ledger-helpers, "Convene prep" | Readouts (the package page), Helper log | nothing | planned | Ledger 2.0 |
+| Convene prep | agenda, forecast, open decisions with DCI, before the convene | the day before the convene | venture | skills/ledger-helpers, "Convene prep" | Readouts (the package page), Helper log; others: Tasks.Points to | nothing | planned | Ledger 2.0 |
+| Watchdog | the forecast ladder on milestones (step 6b of the account watchdog) | every watchdog run | venture | templates/routines/routine-watchdog.md | Tasks (escalation gate rows, Source watchdog), Helper log; others: Milestones.Ladder rung, others: Milestones.Ladder since | nothing | active | Ledger 2.0 |
+
+Multi-operator ventures only (the backlog, all planned; a solo venture has none of these rows):
+
+| Name | What it does | Trigger | Where it runs | Instructions live in | May write | Needs a yes for | Status | Built by |
+|---|---|---|---|---|---|---|---|---|
 | Live DCI monitor | flags decisions taken without consulted people | weekly | venture | (not built) | | | planned | |
 | Numbers helper | reconciles model inputs against books and CRM | weekly | venture | (not built) | | | planned | |
 | Dependency helper | proposes dependency edges from evidence | weekly | venture | (not built) | | | planned | |

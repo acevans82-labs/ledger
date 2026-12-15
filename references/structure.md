@@ -11,8 +11,10 @@ canon files are in `templates/canon/` (`org.md`, `goal-tree.md`, `scenarios.md`,
 A solo venture and a 100-person organization use the same objects. Solo is not a mode
 that turns things off; it is a tree with one node.
 
-- **Solo** means exactly one operator (amendment 33). A solo venture has one seat, one
-  person, every goal owned by that person. It asks none of the multi-operator questions,
+- **Solo** means exactly one operator (amendment 33). A solo venture has one operator seat (the
+  root), every goal owned by that person; a mentor or investor on someone else gets a seat
+  of their own reporting to the root (2.0.1) so DCI rows can name them, without making
+  the venture multi-operator. It asks none of the multi-operator questions,
   gets the default DCI tier rows silently (`references/dci.md`), and has no convene to
   fill them. Mentor and investor seats held by
   other people do not make a venture multi-operator.
@@ -38,8 +40,9 @@ venture adds. The same person can be operator on one seat and mentor on another.
 | Scope | one sentence: what this seat owns |
 | Groups | named lists this seat's holders belong to (see `references/vaults.md`) |
 
-The root seat is the venture. In a solo venture the root is the only seat and its holder
-carries every role (today's 1.x shape). `.ledger/config.md` `## People` stays the
+The root seat is the venture. In a solo venture the root is the only operator seat and its holder
+carries every operator role (today's 1.x shape); mentor and investor seats on other people
+report to it. `.ledger/config.md` `## People` stays the
 machine-readable list of people and their notify channels; `docs/canon/org.md` is the
 tree. When they disagree, the doctor flags it and `org.md` wins for structure, config
 wins for contact details.
@@ -62,6 +65,16 @@ line is a gate for the bet's DCI decider (`references/dci.md`).
 
 1.x ventures already have goals (`docs/canon/goals.md`), phases and epics. Their phases
 become projects at migration (`skills/ledger-migrate`); nothing is renumbered.
+
+**Link the lowest node** (2.0.1). A row that links into the tree (a task, a milestone's
+`On`, a log row) links the lowest, most specific node its content supports, never a node
+together with its own ancestor; roll-up carries it upward. If the content does not settle
+which child, ask, or link the parent. Several nodes only when they are genuinely different
+branches.
+
+**Status changes** follow `references/helpers.md`, "Status and comments": a helper sets
+done or met only when confident; dropped or paused only on the words of the node's DCI
+decider; re-dated only per the Deadline change row.
 
 ## Milestones
 

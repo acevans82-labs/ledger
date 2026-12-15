@@ -141,7 +141,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        below. connector (solo ventures): the venture lives as a page tree in the
        owner's personal workspace and sessions use the official Notion connector.
        hosted-bridge (2.0): the Ledger page lives in a workspace that is not this
-       person's own (Northfield in Jon's) and sessions reach it through the notion-bridge app's
+       person's own (a partner's workspace) and sessions reach it through the notion-bridge app's
        per-workspace connector, named in notion_server below; works in claude.ai chat
        and Cowork as well as Claude Code.
        Doctrine: the plugin's references/information-architecture.md. -->
@@ -199,6 +199,16 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - partners_db: <database id>
 - intake_db: <database id>
 - coaching_tracks_db: <database id>
+- seats_db: <database id>
+- goals_db: <database id>
+- milestones_db: <database id>
+- scenarios_db: <database id>
+- decision_types_db: <database id>
+- helpers_db: <database id>
+- helper_log_db: <database id>
+  <!-- 2.0 only (layout: 2.0). Written by ledger-setup Step 3b or ledger-migrate Step 4;
+       the watchdog's step 6b and ledger-doctor read them. A data source id goes in a
+       comment under each when the venture's Notion path needs it. -->
 - venture_page_id: <id of this venture's row/page in ventures_db>
   <!-- all filled by ledger-setup from templates/notion/workspace-setup.md; schema in the
        plugin's references/notion-schema.md. One Ledger page can serve many ventures (a
@@ -285,10 +295,10 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
   <!-- found on the person's setup at onboarding, in preference order:
        claude-chat, claude-code, duet. Per machine; this is the setup machine's. -->
 - workspace: <notion workspace name that holds the Ledger page>
-  <!-- e.g. Jon's workspace for Northfield. When it is not the person's own, the hosted bridge
+  <!-- e.g. a partner's workspace. When it is not the person's own, the hosted bridge
        is the path (references/information-architecture.md, "The hosted bridge"). -->
 - host_account: <whose cloud account runs the venture helpers>
-  <!-- Avery's for Northfield until Jon is set up. Venture helpers there get only the venture repo
+  <!-- e.g. the mentor's account until the workspace owner is set up. Venture helpers there get only the venture repo
        and the venture's state store (references/helpers.md, "Two layers"). -->
 - convene: weekly, <day>
   <!-- the relock rhythm (plan decision 6). Convene prep runs the day before. -->

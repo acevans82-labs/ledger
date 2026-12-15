@@ -141,7 +141,7 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Answered | date | 0.12.0; set when the answer lands |
 | Snoozed until | date | 0.12.0; written by ledger-inbox's snooze phrase; the watchdog skips the row until then, and an expired snooze restarts the ladder |
 | Chase count | number | 0.12.0; the watchdog's one Tasks write: the rung reached |
-| Source | select | plan, acceptance, pending-action, readout, critic, closeout, discovery, replan, validate, coach, solo, scoping, inbox (the skill that created the row) |
+| Source | select | plan, acceptance, pending-action, readout, critic, closeout, discovery, replan, validate, coach, solo, scoping, inbox, and on 2.0 ventures watchdog, helper, convene (the skill or routine that created the row; ledger-migrate adds the three 2.0 options to a 1.x Tasks database) |
 | Notes | rich text | what is owed, in two plain lines; after the answer, the answer verbatim with `answered by:` |
 
 Tasks are the tracked form of a pending action (the critic's untracked-pending-action check
@@ -326,6 +326,7 @@ roll-up is one self-relation.
 | Epics | relation -> Epics | projects only |
 | Phase | relation -> Phases | 1.x phases migrated as projects keep this link |
 | Status | select | active, done, dropped, paused |
+| Review | checkbox | a seeded or medium-confidence value waiting for a human (migration bets with no stated kill line, unresolved owners) |
 
 ### Milestones
 
@@ -401,7 +402,7 @@ roll-up is one self-relation.
 | Action | select | create, update, forecast, nudge, text, warn, escalate, hold, undo, merge |
 | Row | url | the row written |
 | What changed | rich text | exact values |
-| Evidence | rich text | "Review because:" first when medium |
+| Evidence | rich text | "Review because:" first when medium, naming the runner-up candidate when there was one |
 | Source id | rich text | meeting id, message id, routine run; the dedupe key |
 | Confidence | select | high, medium |
 

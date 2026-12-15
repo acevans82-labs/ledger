@@ -1,7 +1,8 @@
 # Org: people and seats ({{venture}})
 
 The org tree. Doctrine: the plugin's `references/structure.md`. Mirrored to the Seats
-database. A solo venture has one seat (the root) and its holder carries every role.
+database. A solo venture has one operator seat (the root); a mentor or investor on another person
+holds their own seat reporting to the root.
 
 | Seat | Reports to | Held by | Roles | Scope | Groups |
 |---|---|---|---|---|---|
