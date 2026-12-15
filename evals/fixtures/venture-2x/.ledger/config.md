@@ -282,7 +282,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
   <!-- written by ledger-setup on a new venture and by ledger-migrate. Its presence (and
        this file living at .ledger/ rather than .bdlc/) is what turns on 2.0 behavior.
        A venture without it runs 0.12.0 behavior (plan amendment 48). -->
-- operators: solo
+- operators: multi
   <!-- solo (exactly one operator) | multi. Derived from People; written so routines
        need not re-derive it. solo skips every question below and takes the defaults. -->
 - helper_word: helpers

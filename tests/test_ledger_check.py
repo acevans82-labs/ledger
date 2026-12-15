@@ -915,3 +915,11 @@ def test_citation_rules_exact_2_0_4():
     assert "A `hold` row with no `Closed` line is an open question" in h
     assert "file:<path>@<short commit>" in h
     assert "the row that applies a\nreply links the thread" in h or "row that applies a reply links the thread" in h.replace("\n", " ")
+
+
+def test_convene_prep_kind_and_one_watchdog_row_2_0_5():
+    assert "convene-prep" in (REPO / "references/notion-schema.md").read_text()
+    assert "convene-prep" in (REPO / "templates/notion/workspace-setup.md").read_text()
+    assert "convene-prep" in (REPO / "skills/ledger-migrate/SKILL.md").read_text()
+    assert "convene-prep" in (REPO / "skills/ledger-doctor/SKILL.md").read_text()
+    assert "never a second row repeating the same comment" in (REPO / "templates/routines/routine-watchdog.md").read_text()

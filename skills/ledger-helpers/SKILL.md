@@ -68,7 +68,7 @@ Venture helper (host account routine, `templates/routines/routine-convene-prep.m
 
 1. Agenda: every milestone at risk or miss (owner, evidence, rung), every open decision with its D, C, I and whether consultation is done, every scenario trigger fired, dependency changes since the last relock.
 2. Forecast: one table, goals and projects with their rolled-up forecast.
-3. Write the package as a state-store page under the Ledger page ("Convene <date>") and a Readouts row of kind convene-prep. Then the recorder's `prep` on the convene's upcoming meeting for the person whose recorder account it is (Granola private prep notes, visible to that person only), and the package link into the calendar invite description when a calendar connector is present; otherwise into each operator's convene gate row.
+3. Write the package as a state-store page under the Ledger page ("Convene <date>") and a Readouts row: Name `Convene prep <convene date>`, Venture, kind `convene-prep`, Due = the convene date, state `drafted`, Draft = the package page URL, Audience = the attendees (the kind select is `Readout` or `Kind` and the state `Status` or `State`, whichever the database has; if `convene-prep` is not an option yet, say `run the doctor` and write the page only). Then the recorder's `prep` on the convene's upcoming meeting for the person whose recorder account it is (Granola private prep notes, visible to that person only), and the package link into the calendar invite description when a calendar connector is present; otherwise into each operator's convene gate row.
 4. The venture helper sees only the venture: it never reads a vault and has nothing to hold.
 
 ## Turning helpers on (this person, this machine)

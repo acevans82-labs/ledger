@@ -2,6 +2,20 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.5 - 2026-12-15 - Convene prep's Readouts row can be written; one watchdog row per nudge
+
+Pulling this is safe and changes nothing about a 1.x venture. Found by the second round of
+simulated sessions (Paul as a second operator):
+
+1. **`convene-prep` added to the Readouts kind select.** Convene prep wrote a Readouts row of
+   kind `convene-prep`, an option no database had, so the write would fail. Setup creates
+   it, migrate adds it, and the doctor adds it to a venture migrated earlier. The schema doc
+   now matches setup: the select is `Readout` and the state `Status` on every venture setup
+   made; a writer uses whichever names the database has.
+2. **One Agent log row per watchdog nudge.** A rung that posts a comment writes one row keyed
+   by that comment, with the ladder fields and the comment verbatim, not two rows repeating it.
+3. The 2.0 eval fixture says `operators: multi`, matching its two operators.
+
 ## 2.0.4 - 2026-12-15 - Three citation rules made exact, found by simulated sessions
 
 Pulling this is safe and changes nothing about a 1.x venture. Found by eight headless

@@ -215,7 +215,7 @@ reports; a row with Source = operator-reported and Observed by = agent is a bug.
 | Name | title | "Investor readout, Sep 2026" |
 | Venture | relation -> Ventures | |
 | Phase | relation -> Phases | |
-| Kind | select | operator-check-in, pipeline, investor, phase-gate |
+| Kind | select | operator-check-in, pipeline, investor, phase-gate, coaching-check-in, observer, convene-prep (`convene-prep` 2.0.5, written by Convene prep). Setup has always created this select as `Readout` and the state as `Status` (due, drafted, delivered, missed); a writer probes the database and uses whichever names it has, never adding a second property |
 | Due | date | |
 | State | status | drafted, delivered, missed |
 | Delivered date | date | |

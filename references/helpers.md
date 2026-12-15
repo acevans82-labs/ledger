@@ -186,8 +186,10 @@ recorder can expire or delete a transcript; a message can be unsent. The log nev
 on the source surviving: the excerpt is always copied into Evidence, and comments are
 copied in full:
 
-- Every comment an agent posts (a question, a forecast nudge, a statement, a reply) gets a
-  row: Action `hold` for a question, `nudge` for a ladder comment, `comment` for anything
+- Every comment an agent posts (a question, a forecast nudge, a statement, a reply) gets
+  exactly one row, keyed by that comment; when the comment is the action's only effect plus
+  field changes made with it (a watchdog nudge setting the ladder), that one row also
+  carries the field changes in What changed. Never two rows for one comment (2.0.5). The row: Action `hold` for a question, `nudge` for a ladder comment, `comment` for anything
   else; Evidence = the comment text verbatim; Source link = the thread; Source id
   `comment:<discussion id>:<comment id>`, so the agent can tell its own posts from
   replies later.

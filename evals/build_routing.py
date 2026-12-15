@@ -21,6 +21,7 @@ def fill(text):
         "- route: <fresh-idea | existing-business | takeover | turnaround>": "- route: existing-business",
         "- notion_mode: bridge": "- notion_mode: connector",
         "- workspace_name: <the workspace holding this venture, e.g. Harbor Lane>": "- workspace_name: Eval Fixture (mock only)",
+        "- operators: solo": "- operators: multi",
     }
     for a, b in reps.items():
         text = text.replace(a, b)
