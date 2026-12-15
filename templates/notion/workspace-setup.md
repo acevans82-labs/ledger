@@ -75,6 +75,33 @@ on Intake add `Venture` (relation -> Ventures). After 3.7 exists, add to Epics:
 target created later are always added with `notion-update-data-source` after both sides
 exist.
 
+## Step 3b: The 2.0 databases (new 2.0 ventures, and ledger-migrate on 1.x ventures)
+
+Never on an unmigrated `.bdlc` venture (plan amendment 48). Shapes and select options are
+in `references/notion-schema.md`, "2.0 databases". Create in this order; add each
+self-relation and cross-relation with `notion-update-data-source` once both sides exist.
+
+| Order | Title | Config key | Relations added after creation |
+|---|---|---|---|
+| 3b.1 | Ledger Seats | seats_db | Venture; Reports to (self) |
+| 3b.2 | Ledger Goals | goals_db | Venture; Parent (self); Owner seat (-> Seats); Depends on (self, two-way as Needed by); Epics (-> Epics); Phase (-> Phases) |
+| 3b.3 | Ledger Milestones | milestones_db | Venture; On (-> Goals); Depends on (self, two-way as Needed by) |
+| 3b.4 | Ledger Scenarios | scenarios_db | Venture |
+| 3b.5 | Ledger Decision Types | decision_types_db | Venture |
+| 3b.6 | Ledger Helpers | helpers_db | Venture |
+| 3b.7 | Ledger Helper Log | helper_log_db | Venture; Helper (-> Helpers) |
+
+Then seed:
+1. Seats: the root seat (the venture) held by the operators; one seat per person in
+   config `## People` when there is more than one operator.
+2. Decision Types: the default tier rows (`references/dci.md`), silently for solo.
+3. Helpers: the four day-one rows (Status active, or planned when the person did not turn
+   them on) and the backlog rows (Status planned), from `references/helpers.md`.
+4. Scenarios: Base only; Up and Down are written by ledger-scenarios.
+
+Views: "My Ledger", "Needs my review", "At risk", "Register" (`references/notion-schema.md`,
+"2.0 views").
+
 ## Step 4: Views (optional but recommended)
 
 `notion-create-view` on Epics: "Board by State" (board, group by State, filter Venture =

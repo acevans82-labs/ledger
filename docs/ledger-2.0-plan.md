@@ -112,6 +112,8 @@ The spec critic ran before any building. These amendments tighten decisions abov
 51. **Escalation skips the person being chased** (amends 36). Walk the target order (deadline-change decider, parent owner, mentor) and skip anyone who is the person the ladder is already chasing. When every target is that person, rung 3 is the last rung.
 52. **Concurrent writers** (amends 41). Source-id dedupe is checked twice: before writing, and again right after; if a second row for the same source appeared, the later row is merged into the earlier and archived, and the merge is logged.
 
+53. **Routines that name a 1.x skill** (amends 48). The 0.12.0 critic and readout routine prompts name `bdlc-critic` and `bdlc-readout` and read the plugin's reference files. So until 2.1 those two alias skills stay callable when a prompt names them explicitly (their descriptions match only the exact old name, which keeps the conflict check clean), and every 2.0 addition to `references/critic-ruleset.md` and to the readout applies only when the venture has `.ledger/config.md`. The release's conflict check confirms both against the 0.12.0 routine prompt text.
+
 ## Unknown or unverified
 
 - Where the bridge project lives on disk and what state it is in.

@@ -1,7 +1,6 @@
 ---
 name: bdlc-critic
-description: Old name for ledger-critic, kept for the 2.0 release only and removed in 2.1. Typed by hand only; never chosen on its own.
-disable-model-invocation: true
+description: Old name for ledger-critic, kept until 2.1 so 0.12.0 cloud routine prompts that name bdlc-critic explicitly still resolve. Use only when a prompt or the user names bdlc-critic exactly; for anything else use ledger-critic.
 ---
 
 # bdlc-critic (alias)

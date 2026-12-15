@@ -281,6 +281,138 @@ the person, and ledger-reporting's per-mentee view is the only place they are sh
 | Landed at | url | Repo path or Notion page |
 | Pre-answered sections | multi-select | Checklist section names it pre-answered |
 
+## 2.0 databases (migrated ventures only)
+
+Created by ledger-setup on a new 2.0 venture and by ledger-migrate on a 1.x venture.
+An unmigrated `.bdlc` venture never gets them (plan amendment 48). Doctrine:
+`references/structure.md`, `references/dci.md`, `references/helpers.md`. All live under
+the venture's Ledger page, beside the 1.x databases. Same probe-first, never-rename
+rules as above.
+
+### Seats
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | the seat, e.g. "Northfield sales" |
+| Venture | relation -> Ventures | |
+| Reports to | relation -> Seats (self) | blank at the root |
+| Held by | person | one or more |
+| Roles | multi-select | operator, mentor, investor, funder, plus custom |
+| Scope | rich text | one sentence |
+| Groups | multi-select | named lists (`references/vaults.md`); never a vault name |
+
+### Goals
+
+One database for goals, branch goals, bets and projects (Level tells them apart), so
+roll-up is one self-relation.
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | |
+| Venture | relation -> Ventures | |
+| Level | select | goal, branch goal, bet, project |
+| Parent | relation -> Goals (self) | the node this serves |
+| Owner seat | relation -> Seats | exactly one |
+| Owner | person | the seat holder accountable, denormalized for mentions and views |
+| Horizon | select | 1 year, 3 years, 10 years (goals only) |
+| Measure | rich text | |
+| Claim | rich text | bets only |
+| Metric | rich text | bets only |
+| Kill line | rich text | bets only |
+| Assumption id | rich text | bets only; the id in `docs/canon/assumptions.md` |
+| Forecast | select | on track, at risk, miss (rolled up) |
+| DCI override | rich text | "<decision type>: D <names>; C <names>; I <names>", one per line |
+| Depends on | relation -> Goals (self) | back-relation Needed by |
+| Epics | relation -> Epics | projects only |
+| Phase | relation -> Phases | 1.x phases migrated as projects keep this link |
+| Status | select | active, done, dropped, paused |
+
+### Milestones
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | |
+| Venture | relation -> Ventures | |
+| On | relation -> Goals | the goal or project |
+| Owner | person | |
+| Measure | rich text | a date, or a number by a date |
+| Proof source | rich text | |
+| Due | date | |
+| Forecast | select | on track, at risk, miss |
+| Forecast confidence | select | high, medium, low |
+| Forecast evidence | rich text | |
+| Forecast by | rich text | helper or person, and when |
+| Ladder rung | number | 0 to 4; written only by the watchdog's forecast step |
+| Ladder since | date | written only by the watchdog's forecast step |
+| Review | checkbox | medium-confidence write waiting for a human |
+| Depends on | relation -> Milestones (self) | back-relation Needed by |
+| Status | select | open, met, missed, re-dated, dropped |
+
+### Scenarios
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | base, up, down, or a named case |
+| Venture | relation -> Ventures | |
+| Assumptions | rich text | values per bet and model input |
+| Triggers | rich text | observable signals |
+| Effect on goals | rich text | |
+| Response | rich text | |
+| Critic verdict | rich text | latest verdict and pass number |
+| Fired | checkbox | set by a person or the scenario trigger watch (planned helper) |
+
+### Decision types (the DCI table)
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | the decision type |
+| Venture | relation -> Ventures | |
+| Decider | person | one or more; all must agree |
+| Consulted | person | |
+| Informed | person | |
+| Always needs approval | checkbox | |
+| Spend max | number | budget rows only |
+| Relocked | date | last convene that confirmed it |
+
+### Helpers (the register)
+
+| Property | Type | Notes |
+|---|---|---|
+| Name | title | |
+| Venture | relation -> Ventures | |
+| What it does | rich text | |
+| Trigger | rich text | |
+| Where it runs | select | venture, personal |
+| Instructions live in | rich text | path |
+| May write | rich text | allow-list, one database.field per line |
+| Needs a yes for | rich text | |
+| Status | select | planned, active, paused, retired |
+| Built by | rich text | person or agent, and date |
+
+### Helper log
+
+| Property | Type | Notes |
+|---|---|---|
+| Entry | title | "<helper>: <action>, <row>" |
+| Venture | relation -> Ventures | |
+| Helper | relation -> Helpers | |
+| Person | person | blank for venture helpers |
+| Model | rich text | |
+| Action | select | create, update, forecast, nudge, text, warn, escalate, hold, undo, merge |
+| Row | url | the row written |
+| What changed | rich text | exact values |
+| Evidence | rich text | "Review because:" first when medium |
+| Source id | rich text | meeting id, message id, routine run; the dedupe key |
+| Confidence | select | high, medium |
+
+### 2.0 views
+
+- **My Ledger** (Goals and Milestones, filtered Owner = me): what I own, sorted by Due,
+  forecast colour.
+- **Needs my review** (Milestones and Goals, Review checked, Owner = me).
+- **At risk** (Milestones, Forecast in at risk or miss).
+- **Register** (Helpers, grouped by Status).
+
 ## Counting rows: query the data source, never the relation array (0.11.0)
 
 A relation property on a row (Ventures.Phases, Ventures.Assumptions, an Epic's Tasks)

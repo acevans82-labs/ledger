@@ -1,7 +1,6 @@
 ---
 name: bdlc-readout
-description: Old name for ledger-readout, kept for the 2.0 release only and removed in 2.1. Typed by hand only; never chosen on its own.
-disable-model-invocation: true
+description: Old name for ledger-readout, kept until 2.1 so 0.12.0 cloud routine prompts that name bdlc-readout explicitly still resolve. Use only when a prompt or the user names bdlc-readout exactly; for anything else use ledger-readout.
 ---
 
 # bdlc-readout (alias)
