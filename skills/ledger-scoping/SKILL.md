@@ -5,6 +5,8 @@ description: Scope a non-zero Phase of a Ledger venture (Phase 1, Phase 2, ...) 
 
 # Ledger-Scoping Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 Scope one Phase (Phase 1 or higher) of a Ledger venture, end to end, in your interactive Claude Code session. The output is a phase PRD that has survived the critic, one prompt per epic that the operator (or the agent, per the epic's mode) can execute from cold, a Notion mirror the three humans can read from a phone, and the first epic(s) moving. Scoping is the last human-in step before work starts; the PRD interview, the prompt self-check, and the critic spar are the gates. There is no second "ready" stop sign: scoping ends by starting.

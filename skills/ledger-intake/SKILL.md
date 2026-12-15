@@ -5,6 +5,8 @@ description: Comb a venture's pre-existing content before or during discovery. L
 
 # Ledger-Intake Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 A business that is becoming real almost always arrives with a pile: a lease in Drive, a lead list in a spreadsheet, a half-written plan in Notion, a contractor's quote in an email thread, three copies of the same logo. Intake turns the pile into an inventory, decides with the user what survives, lands the survivors where Ledger can read them, and pulls out the facts that would otherwise be asked again in the discovery interview. It runs before ledger-discovery Stage 1 by default (mandatory on the Takeover route, strongly recommended on Existing Business and Turnaround), and can be re-run any time a new pile appears.

@@ -5,6 +5,8 @@ description: The per-person inbox for a Ledger venture. A gate is a Notion Tasks
 
 # Ledger-Inbox Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 Gates are Notion objects. When a skill reaches a step that needs a yes, a vote, a ruling, or a confirmation from a person who is not in the session, it does not park the epic in `waiting-external` (third parties only) and it does not ask the operator to relay a text. It creates a gate: a Tasks row with `Kind` = gate, owned by the person who owes the answer, requested by the person whose step is waiting, chased by the watchdog on its ladder. The inbox is where a person sees what is owed to them and answers it from their own machine, with a phrase. Nobody texts anybody by hand; the ladder does the chasing.

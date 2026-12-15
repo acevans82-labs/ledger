@@ -5,6 +5,8 @@ description: The phase gate for a Ledger venture. Confirms every epic in the pha
 
 # Ledger-Closeout Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 Run the phase gate. In NDLC, closeout is non-gating because a merged, hardened branch has already proved itself. In Ledger the phase gate IS the gate: principle 4 of the brief ("done is not worked") means a phase advances on gate metrics, decided by the people who hold the tier, not on the fact that everyone was busy. The investor funded a stage; this skill is where the stage is judged.

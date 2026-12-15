@@ -1,0 +1,70 @@
+---
+name: ledger-migrate
+description: Move a live 1.x (BDLC) venture onto the Ledger 2.0 layout, only when its operator asks. Shows the full plan first and waits for a yes; then moves .bdlc/ to .ledger/ in the repo, carries the config forward and adds the 2.0 section (asking the onboarding choices for multi-operator ventures), syncs the CLAUDE and README blocks, moves the personal ~/.claude/bdlc/ files, creates the 2.0 Notion databases beside the existing ones (probe first, never rename or remove), seeds seats, the default DCI rows, the helper register and the base scenario, regenerates raci.md as the DCI table, seeds the goal tree from goals.md with phases as projects, and rewrites the venture's critic and readout routine prompts and the account watchdog from the 2.0 templates. Use when the user says "migrate to the ledger", "migrate this venture", "upgrade to ledger 2.0", "move this venture to 2.0", or answers the doctor's migration offer.
+---
+
+# Ledger-Migrate Skill
+
+## Purpose
+
+2.0 ships into live ventures without changing them (`references/layout.md`). This skill is the one way a venture moves to 2.0, and it runs only on its operator's request (plan decision 30): never from a doctor, a routine, or another skill's flow, and never on a venture whose operator is not the person at this keyboard.
+
+## Preconditions (stop and say which failed)
+
+1. This repo is on the 1.x layout (`.bdlc/config.md`, no `.ledger/`), or half-migrated (`.ledger/` without `layout: 2.0`; resume from the first unfinished step).
+2. The person at this keyboard holds the operator role in config (the `machines:` line). A mentor-only seat may run it only with the operator's typed yes in this session.
+3. ledger-doctor check 15 is green (no unpushed commits, not behind). Migration on a stale checkout is refused.
+4. The venture's Notion path answers (doctor check 4).
+5. No other migration of this venture is in flight (no open branch or commit titled "migrate to the Ledger 2.0" on origin).
+
+## Step 1: Show the plan, wait for yes
+
+Print, in one screen, exactly what will change: the repo file moves, the config additions, the Notion databases to be created (names), the seeds, the docs regenerated (`raci.md`, a new `goal-tree.md`, `org.md`, `scenarios.md`, `helper-register.md`), the routines rewritten, and what does NOT change (every 1.x database and row, every epic, every gate, the decision log history). Buttons: **Migrate now**, **Not yet**. Not yet writes nothing.
+
+## Step 2: Repo layout (one commit)
+
+1. `git mv .bdlc .ledger`. Inside `.ledger/config.md`: rename the key `bdlc_page_id` to `ledger_page_id` (same value); keep every other key and value. Append the `## Ledger 2.0` and `## Forecast ladder` sections from the plugin's `templates/repo/.ledger/config.md` with `layout: 2.0` written LAST (so a crash leaves a half-migrated venture the doctor recognises).
+2. Onboarding choices: solo writes the defaults silently; multi-operator asks the questions in `references/onboarding.md` (vault creation runs ledger-vault and leaves nothing in the venture).
+3. CLAUDE block and README block: replace with the 2.0 templates (`templates/repo/CLAUDE-ledger-block.md`, `README-ledger-block.md`), keeping the venture-specific lines.
+4. Commit "migrate to the Ledger 2.0: layout" and push (`references/sync-discipline.md`).
+
+## Step 3: Personal files (this machine)
+
+Copy `~/.claude/bdlc/registry.md` and `update-snooze` to `~/.claude/ledger/` when the target is absent; leave the originals for other ventures still on 1.x. Each other person's machine does this on its own next doctor run (check 8 reads either).
+
+## Step 4: Notion (2.0 databases beside the 1.x ones)
+
+`templates/notion/workspace-setup.md` Step 3b, through the venture's Notion path: probe each title first, create only what is absent, add relations after both sides exist, write ids into config. Then seed:
+- **Seats:** the root seat (the venture) held by the operators; one seat per other person in `## People` with their roles.
+- **Decision Types:** the default tier rows from config's tier knobs (`references/dci.md`, "The tiers become default rows"), Relocked blank.
+- **Goals:** one goal row per goal in `docs/canon/goals.md` (horizon from its section), one project row per Phase (Level project, Phase relation set), and one bet row per assumption the investment or impact thesis leans on (Assumption id set, kill line from the thesis's kill criteria where stated, else blank and Review checked). Owner = the operator until the convene assigns seats. Epics stay where they are, linked to their phase's project.
+- **Milestones:** one per phase gate metric with a target and a date (Measure, Proof source = the metric's source, Due = the phase target end), Forecast blank.
+- **Helpers:** the four day-one rows and the backlog rows (`references/helpers.md`).
+- **Scenarios:** Base from canon; Up and Down offered via ledger-scenarios afterwards.
+
+Every seeded row is plain state written by the operator's own migration; no Helper log rows.
+
+## Step 5: Docs regenerated (one commit)
+
+- `docs/governance/raci.md`: regenerated as the DCI table from `templates/canon/dci.md` with the default tier rows; the 1.x content is preserved in git history and summarised in the revision log line "migrated from DIC (or RACI) on <date>".
+- New: `docs/canon/org.md`, `docs/canon/goal-tree.md` (mirroring the seeds), `docs/canon/scenarios.md` (Base), `docs/canon/helper-register.md`.
+- Decision log entry: "Migrated to the Ledger 2.0", tier decide-and-inform, decided by the operator.
+- Commit "migrate to the Ledger 2.0: docs" and push.
+
+## Step 6: Routines
+
+- The venture's critic and readout routines (if any): show the new prompts from `templates/routines/` and ask before replacing each (RemoteTrigger update); the 0.12.0 prompts keep working until replaced.
+- The account watchdog: the 2.0 template reads both layouts, so update the account's watchdog prompt once (ask first). Other ventures on 1.x are unaffected by the new prompt.
+- Multi-operator: offer the convene-prep routine on the `host_account` (`templates/routines/routine-convene-prep.md`).
+
+## Step 7: Close
+
+Run ledger-doctor in full. Report what changed, what was skipped, and the next steps: multi-operator ventures get the first-convene gate rows (ledger-setup item 19); each other person runs "run the doctor" on their machine and "turn on my helpers".
+
+## Undo
+
+Before Step 4: `git revert` the layout commit and push. After Step 4: the same, plus the 2.0 databases stay in Notion, unused and harmless (never deleted by this skill; deleting is the owner's choice in Notion). Say this before the yes in Step 1.
+
+## Install id
+
+An existing install registered as `bdlc` keeps loading after the pull (the marketplace entry name is the install id; verified 2026-12-14 with `claude plugin validate`). Re-registering under `ledger` is optional and not part of this skill; 2.1 will offer it.

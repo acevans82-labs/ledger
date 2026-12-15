@@ -5,6 +5,8 @@ description: The research arm of Ledger. Takes a claim (a number, a comparison, 
 
 # Ledger-Validate Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 Owner ruling 2026-08-22: agents challenge before humans decide. Until this skill existed, the critic could only flag an unconfirmed assumption and hand it to the mentor, which turned every spar into a homework list for a person. That is backwards. Most of the claims a business plan leans on can be researched in an afternoon by an agent that knows where to look: what furnished rentals in the county actually list for, whether insurers pay housing vendors directly, what a competitor charges, what the city says about leases under 30 days, what a contractor referral fee looks like in this trade. This skill does that work first, comes back with dated evidence, and says which way the claim moved: confirmed, narrowed to a range, refuted, or not answerable from a desk. Humans still decide. Agents do the legwork.

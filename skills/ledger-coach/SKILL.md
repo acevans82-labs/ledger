@@ -5,6 +5,8 @@ description: Start and run a coaching track, a mentor-to-mentee relationship wit
 
 # Ledger-Coach Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 A coaching track is the first-class sibling of a venture (brief section 4e). It is NOT a venture kind: a venture is a thing that must make money or deliver outcomes; a track is a relationship between a mentor and a mentee that must produce growth. The growth is measured the way Ledger already measures it for an operator: decision-rights graduation, what the mentee now decides alone, since when, with evidence. Everything else (goals by horizon, typed epics, the critic, readouts, closeout) is the same machinery pointed at a person instead of a business.

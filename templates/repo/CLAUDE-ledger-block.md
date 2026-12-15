@@ -1,4 +1,4 @@
-<!-- Ledger block v0.12.0. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- Ledger block v2.0.0. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. ledger-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
@@ -88,6 +88,20 @@ escalation ladder (Notion bumps at 1h, 2h, 4h; a text after 8h and daily; back t
 requester after 48h; doctrine in the plugin's `references/alerts.md`), and answered from
 their own machine. Any number of people can hold gates at once. The epic stays in its
 working state while a gate is open; `waiting-external` is for third parties only.
+
+## Ledger 2.0 (when `.ledger/config.md` says `layout: 2.0`)
+
+- **My Ledger check at session start.** After the session claim, run the My Ledger check
+  (short form) from ledger-helpers if this person turned it on: what I own at risk, what
+  I owe, rows waiting for my review, held items.
+- **Helpers follow the confidence rule** (high writes and cascades, medium writes with
+  review, low does nothing) and write one Helper log row per change. The word the humans
+  hear is `helper_word` from config.
+- **DCI decides who decides.** Flagged decision types need each decider's own yes. A
+  meeting yes counts only when every decider's yes is attributed in the recording.
+- **The venture never names a vault.** Nothing from a vault reaches this repo or the
+  state store except through the promotion interview on its owner's machine.
+- **Convene and relock** on the rhythm in config (`ledger-convene`).
 
 ## Canon (read-only during planning)
 

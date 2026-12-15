@@ -5,6 +5,8 @@ description: Accept a Ledger epic, per its type, with the operator in the sessio
 
 # Ledger-Acceptance Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 The gate where "worked on" becomes "done" (brief principle 4: done is not worked). The operator sits in the session and the epic is judged against the acceptance criteria its prompt locked, by type. The agent scores what it can observe and shows the evidence; the operator reports what only a person saw and the agent writes their words down unchanged (brief principle 3: agents score, humans report). The named approver for the epic's decision tier says yes or the epic does not close. And because the venture is a mentorship, the sitting ends by asking the operator what they learned, in one line, in their own words.

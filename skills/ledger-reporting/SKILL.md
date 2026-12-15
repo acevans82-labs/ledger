@@ -5,6 +5,8 @@ description: Query Ledger venture status, read-only. Answers "where are we", "wh
 
 # Ledger-Reporting Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 Pull venture state from Notion and the venture repo and present it in plain English, in your interactive Claude Code session. Replaces the standup and the "can you send me an update" text. Read-only: never modifies venture state, never fixes a mismatch, only names it.

@@ -5,6 +5,8 @@ description: Roadmap surgery for a Ledger venture, with hard pushback and a mand
 
 # Ledger-Replan Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 The only door through which the roadmap changes. Plans should change when the world changes: a partner says no, a regulation appears, a gate metric turns out to be unmeasurable, a phase teaches you the next one is ordered wrong. But in a business the commonest reason to replan is impatience dressed as insight, and roadmap edits are how ventures quietly drift away from the thesis the investor funded. So this skill runs with a deliberately high bar, and it never leaves the plan inconsistent: every replan ends with a renumber-and-reconcile pass across the phase plan, the PRDs, the epic prompts, and Notion. A replan that skips it has failed, whatever else it did.

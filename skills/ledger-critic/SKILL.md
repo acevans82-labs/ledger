@@ -5,6 +5,8 @@ description: The adversarial review for any Ledger document that matters - the c
 
 # Ledger-Critic Skill
 
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
+
 ## Purpose
 
 The adversarial half of every Ledger planning loop. A business plan is a stack of claims about money, time, people, and what the world will do when asked; this skill attacks that stack before anyone spends a dollar or an hour on it. It reviews four kinds of document - the canon set, the investment thesis, a phase PRD, an epic plan - and on each one asks the same unforgiving questions in the same order: is this changing the foundations, is it leaning on something nobody has confirmed, is there a task hiding as a paragraph, does it cover what the PRD demanded, where is the money, where is the time, who owns it and who decides, can anything here actually be measured, what stops us, and what does the operator learn.

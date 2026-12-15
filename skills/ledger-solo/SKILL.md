@@ -1,9 +1,11 @@
 ---
 name: ledger-solo
-description: Run a single Ledger epic outside a phase through the same gates a phase epic gets - a one-off deal, a quick setup task, a single research question, a piece of content, a small finance or legal document. Reads canon read-only, writes a mini-PRD, generates a typed epic prompt (Build, Outreach, Research, Setup, Content, Finance/Legal) with owner, tier, target date, time-box, done-enough rule, mode, and "what the operator learns here", runs a ledger-critic spar on the plan, creates the Notion epic with phase = none, hands acceptance to ledger-acceptance, and closes out with optional canon patches on "close out solo <slug>". Use when the user says "run a solo", "solo for Harbor Lane", "one-off epic", "quick task through the ledger", "one deal", "single research question", "just set up Pipedrive", "one-off outreach", "close out solo <slug>", or wants one epic outside a phase.
+description: Run a single Ledger epic outside a phase through the same gates a phase epic gets - a one-off deal, a quick setup task, a single research question, a piece of content, a small finance or legal document. Reads canon read-only, writes a mini-PRD, generates a typed epic prompt (Build, Outreach, Research, Setup, Content, Finance/Legal) with owner, tier, target date, time-box, done-enough rule, mode, and "what the operator learns here", runs a ledger-critic spar on the plan, creates the Notion epic with phase = none, hands acceptance to ledger-acceptance, and closes out with optional canon patches on "close out solo <slug>". Use when the user says "run a solo", "solo for Harbor Lane", "one-off epic", "quick task through the ledger", "quick task through bdlc", "one deal", "single research question", "just set up Pipedrive", "one-off outreach", "close out solo <slug>", or wants one epic outside a phase.
 ---
 
 # Ledger-Solo Skill
+
+> **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
 
 ## Purpose
 
