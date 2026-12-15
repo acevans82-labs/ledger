@@ -907,3 +907,11 @@ def test_agent_log_cites_evidence_2_0_3():
     helpers = (root / "references" / "helpers.md").read_text()
     assert "## Evidence and citations (2.0.3)" in helpers
     assert "comments are not logged" not in helpers
+
+
+def test_citation_rules_exact_2_0_4():
+    h = (REPO / "references/helpers.md").read_text()
+    assert "Closed <date>: answered" in h
+    assert "A `hold` row with no `Closed` line is an open question" in h
+    assert "file:<path>@<short commit>" in h
+    assert "the row that applies a\nreply links the thread" in h or "row that applies a reply links the thread" in h.replace("\n", " ")

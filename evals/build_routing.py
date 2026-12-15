@@ -25,7 +25,7 @@ def fill(text):
     for a, b in reps.items():
         text = text.replace(a, b)
     text = re.sub(r"^- <name>: <operator\|mentor\|investor\[,\.\.\.\]>, notify: <channels>",
-                  "- Kira: operator, notify: notion\n- Avery: mentor, notify: notion\n- Sam: investor, notify: notion",
+                  "- Kira: operator, notify: notion\n- Paul: operator, notify: notion\n- Avery: mentor, notify: notion\n- Sam: investor, notify: notion",
                   text, flags=re.M)
     return text
 

@@ -2,6 +2,27 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.4 - 2026-12-15 - Three citation rules made exact, found by simulated sessions
+
+Pulling this is safe and changes nothing about a 1.x venture. Found by eight headless
+simulated sessions (Kira on a 1.x venture, Paul on a 2.0 venture, no Notion attached):
+
+1. **Source link prefers the live source.** The row that applies a reply links the thread,
+   not the `hold` row that copied it. Only a later write built on an already-applied answer
+   links the earlier log row.
+2. **Closing a `hold` row is defined.** It appends `Closed <date>: answered ...` or
+   `Closed <date>: withdrawn, <reason>` to What changed. A `hold` row with no `Closed` line
+   is an open question. No new field.
+3. **Source id for a repo file** with no recorder or message id: `file:<path>@<short commit>`.
+4. **Every agent comment is signed** (Avery's ruling, 2026-12-15): it ends with
+   `[Ledger: <helper or routine>, run by <person>'s Claude, <register row link>]`, so a
+   reader sees which helper or routine posted it and whose Claude ran it. The logged comment
+   id stays the test of whether a comment is an agent's; a signature can be typed by anyone.
+5. **Routing sharpened** after the first run on the real router (89 of 93): ledger-validate
+   leads with its trigger phrases, "pressure-test the model" goes to validate not scenarios,
+   and "review my held items" goes to vault not the My Ledger check.
+6. The eval fixtures list Paul as a second operator, matching the sandbox venture.
+
 ## 2.0.3 - 2026-12-15 - Every log row quotes its evidence, says who said it, and links the source
 
 Pulling this is safe and changes nothing about a 1.x venture. Avery's rulings of 2026-12-15:

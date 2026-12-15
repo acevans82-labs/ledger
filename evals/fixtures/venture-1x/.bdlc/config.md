@@ -30,6 +30,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 ## People (one line each; roles are comma-separated; a person may hold several)
 
 - Kira: operator, notify: notion
+- Paul: operator, notify: notion
 - Avery: mentor, notify: notion
 - Sam: investor, notify: notion
   <!-- roles (brief section 3): operator = day-to-day execution, accepts epics, writes
@@ -143,7 +144,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        below. connector (solo ventures): the venture lives as a page tree in the
        owner's personal workspace and sessions use the official Notion connector.
        hosted-bridge (2.0): the Ledger page lives in a workspace that is not this
-       person's own (Northfield in Jon's) and sessions reach it through the notion-bridge app's
+       person's own (a partner's workspace) and sessions reach it through the notion-bridge app's
        per-workspace connector, named in notion_server below; works in claude.ai chat
        and Cowork as well as Claude Code.
        Doctrine: the plugin's references/information-architecture.md. -->
@@ -201,6 +202,17 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - partners_db: <database id>
 - intake_db: <database id>
 - coaching_tracks_db: <database id>
+- seats_db: <database id>
+- goals_db: <database id>
+- milestones_db: <database id>
+- scenarios_db: <database id>
+- decision_types_db: <database id>
+- helpers_db: <database id>
+- agent_log_db: <database id>
+  <!-- 2.0 only (layout: 2.0). Written by ledger-setup Step 3b or ledger-migrate Step 4;
+       the watchdog's step 6b and ledger-doctor read them. A data source id goes in a
+       comment under each when the venture's Notion path needs it. -->
+- backup_page_id: <the private pre-migration copy; written by ledger-migrate Step 1b>
 - venture_page_id: <id of this venture's row/page in ventures_db>
   <!-- all filled by ledger-setup from templates/notion/workspace-setup.md; schema in the
        plugin's references/notion-schema.md. One Ledger page can serve many ventures (a

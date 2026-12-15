@@ -120,7 +120,7 @@ because a comment thread can be resolved, deleted, or trashed with its page (see
 | Evidence | the excerpt (verbatim, quoted), who wrote or said it with how sure, then the reason; "Review because:" first when confidence is medium, naming the runner-up candidate when there was one (see "Evidence and citations") |
 | Said by | who wrote or said the excerpt, with how sure: `Name [high: how known]`, `Name [medium: inferred, basis]`, `[low: unknown, best guess]` |
 | Source link | a link that opens the exact source, or the earlier Agent log row that holds it |
-| Source id | the meeting id, message id, discussion id, or routine run that produced it; the dedupe key |
+| Source id | the meeting id, message id, discussion id, or routine run that produced it; the dedupe key. A repo file with no recorder or message id: `file:<path>@<short commit>` (2.0.4) |
 | Confidence | high, medium |
 
 ## Evidence and citations (2.0.3)
@@ -172,9 +172,11 @@ the meeting yes"), and makes the write itself at most medium (Review).
 
 **Source link** opens the exact source, built by the contract's `cite` operation
 (`references/contracts.md`): the meeting note, the comment thread, the message, the routine
-run, the row. Where a later write rests on an answer or item an agent already applied (a
-reply to a question, a promoted vault item, an undo), it links that earlier Agent log row,
-which holds the words. Where nothing can be linked (no deep link exists, the source is gone,
+run, the row. While the source still exists, link the source itself: the row that applies a
+reply links the thread, not the `hold` row that copied it. Only a later write that rests on
+an answer or item an agent already applied (a second change built on that reply, a promoted
+vault item, an undo) links that earlier Agent log row, which holds the words (2.0.4). Where
+nothing can be linked (no deep link exists, the source is gone,
 the person said it in a session), Source link is blank and Evidence ends `no link:
 <reason>`; the excerpt is then the record.
 
@@ -269,12 +271,21 @@ below certain is a candidate under the medium row above.
 ## Comments are conversations (2.0.2; logging 2.0.3)
 
 Comments are how helpers talk to people and people talk back: nudges, chases, questions and
-statements ("I set this milestone at risk because..."). Never provenance (the Agent log
-holds that).
+statements ("I set this milestone at risk because..."). Never provenance beyond the
+signature line below (the Agent log holds the rest).
+
+- **Signature (2.0.4).** Every comment an agent posts ends with one line naming what ran it:
+  `[Ledger: <helper or routine name>, run by <person>'s Claude, <register row link>]`, for
+  example `[Ledger: Watchdog, run by Avery's Claude, https://app.notion.com/p/...]`. The link is
+  the helper's register row (the same row the Agent log's Helper field points to), so a
+  reader can open what ran it, and the Agent log row for the comment links back by its
+  Source id. A live session signs as `Claude (live sessions)`. The signature is for people
+  reading the thread; it is not the test of whether a comment is an agent's (anyone can type
+  it), the logged comment id is.
 
 - **Asking.** A helper posts on the row the question is about, mentioning the person who
   must answer, starting `LEDGER QUESTION (<helper>):`, one question per comment, with the
-  options it sees and its best guess. It records the `hold` row in the Agent log, with the
+  options it sees and its best guess, ending with the signature line. It records the `hold` row in the Agent log, with the
   question copied in full (2.0.3).
 - **Answering.** The person replies in the comment thread in Notion, or answers in a live
   session ("answer my ledger questions"); there the answer is applied directly as that
@@ -304,7 +315,10 @@ holds that).
   sessions also apply candidates the person confirms. Each applied answer is logged with
   the reply copied verbatim and its Said by line (2.0.3), then the discussion is resolved;
   where the state-store path cannot resolve (on Notion, the raw API and the bridge cannot), Claude replies `Applied, thanks.` and closes the `hold` row, and the
-  closed `hold` row (with the discussion id) is what marks it done. Unanswered questions
+  closed `hold` row (with the discussion id) is what marks it done. Closing a `hold` row
+  (2.0.4) appends one line to its What changed: `Closed <date>: answered, <link to the row
+  that applied it>`, `Closed <date>: answered in a session by <name>`, or `Closed <date>:
+  withdrawn, <reason>`. A `hold` row with no `Closed` line is an open question; no new field. Unanswered questions
   stay open and are not re-asked; the forecast ladder never chases a question.
 - **People asking the Ledger.** A comment starting `Ledger:` on a venture row is a request.
   Only a live session acts on one, only for the person at the keyboard, only after showing
