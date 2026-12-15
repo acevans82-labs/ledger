@@ -1,6 +1,6 @@
 {
   "name": "ledger",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "The Ledger (BDLC renamed): one canonical plan from a solo idea to a 100+ person organization, with people and seats, a goal tree, milestones and forecasts, scenarios, DCI, helpers, vaults and a council tether. Still the Business Development Life Cycle: NDLC's sibling for building a business instead of software: deep discovery interview, canon + governance docs (investment thesis, decision rights, operating rhythm, RACI), adversarial critic loop on every document, typed epics executed by people and scored by agents, readouts to mentor and investor, funded phase gates. Notion is the state store and human surface; Build epics hand off to NDLC.",
   "author": {
     "name": "Avery Evans"

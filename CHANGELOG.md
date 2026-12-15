@@ -2,6 +2,43 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.1 - 2026-12-15 - Fixes from rehearsing a real migration
+
+Pulling this is safe and, like 2.0.0, changes nothing about a 1.x venture. It fixes what
+went wrong when 2.0 was run end to end on a full copy of a live venture (repo and Notion),
+and builds the generic parts of Avery's own agent rules into the helpers. If you have not
+migrated yet, you will migrate on this version, not 2.0.0.
+
+Why. On 2026-12-15 the migration, the watchdog's forecast step and the meeting helper were
+run by hand against a duplicate of a live 1.x venture. Each fix below is something that
+run hit.
+
+1. **Migration.** `layout: 2.0` is now written last (after the Notion seeds and the docs),
+   so a crash leaves a resumable half-migrated venture instead of a broken one. Phases are
+   read from `docs/phase-plan.md` (a 1.x venture may have no Phases rows in Notion). Goal
+   horizons map to the Horizon field; dated goals (30 days, 90 days, a pivot check) become
+   milestones. People are resolved to Notion users before any person field is written.
+   Seats exist for mentors and investors on a solo venture. All ten DCI rows are seeded
+   so Notion and `raci.md` match. A Watchdog row is seeded in the helper register.
+2. **Schema.** Tasks `Source` gains `watchdog`, `helper` and `convene` (the watchdog's
+   escalation row failed without them); Goals gains `Review`. The seven 2.0 database ids
+   are config keys in the template, and `ledger_check.py` requires them.
+3. **Forecast ladder.** A date-only deadline means the end of that day in the venture's
+   timezone. A milestone first seen after its deadline nudges its owner in the same run
+   as the escalation, so the owner always hears first. Any reply with a reason resets the
+   ladder (the doctrine and the watchdog now agree).
+4. **Meeting intake.** A meeting whose invite lists only the recorder is a probable
+   venture meeting when the transcript names the operator: asked live, held unattended. A
+   decision closes from a meeting only when each decider's yes is on a labelled speaker.
+5. **Helper rules from Avery's own system** (`docs/ledger-2.0.1-governance-port.md`): a list
+   of things no helper ever does; no register row, no writes; live vs unattended edit
+   scope; people matched by email, then phone, then full name; duplicate checks beyond the
+   source id; never overwrite with older information; log hygiene; doctor check 25 extended.
+6. **Tests.** `tests/` (223 unit and consistency tests, plus install smoke tests from the
+   local path, the org repo and the old `bdlc` name) and `evals/routing/` (93 routing
+   cases; run with `claude plugin eval . --tag routing`). Eight bugs in
+   `scripts/ledger_check.py` fixed. Generic wording replaces client names in templates.
+
 ## 2.0.0 - 2026-12-15 - BDLC is now the Ledger: one plan from a solo idea to a 100+ person organization
 
 Pulling this is safe and changes nothing about your venture today. BDLC is renamed the
