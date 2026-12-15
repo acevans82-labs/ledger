@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: convene-vs-helpers-prep
-context:
-  scaffold_script: scaffold.sh

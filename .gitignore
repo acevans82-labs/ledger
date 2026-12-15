@@ -1,2 +1,5 @@
 .DS_Store
 evals/results/
+# iCloud conflict copies
+* [0-9].*
+* [0-9]/

@@ -74,7 +74,7 @@ branches.
 
 **Status changes** follow `references/helpers.md`, "Status and comments": a helper sets
 done or met only when confident; dropped or paused only on the words of the node's DCI
-decider; re-dated only per the Deadline change row.
+decider; re-dated only by the node's Deadline change decider (`references/dci.md`, "DCI on any node").
 
 ## Milestones
 

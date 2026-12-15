@@ -205,10 +205,11 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - scenarios_db: <database id>
 - decision_types_db: <database id>
 - helpers_db: <database id>
-- helper_log_db: <database id>
+- agent_log_db: <database id>
   <!-- 2.0 only (layout: 2.0). Written by ledger-setup Step 3b or ledger-migrate Step 4;
        the watchdog's step 6b and ledger-doctor read them. A data source id goes in a
        comment under each when the venture's Notion path needs it. -->
+- backup_page_id: <the private pre-migration copy; written by ledger-migrate Step 1b>
 - venture_page_id: <id of this venture's row/page in ventures_db>
   <!-- all filled by ledger-setup from templates/notion/workspace-setup.md; schema in the
        plugin's references/notion-schema.md. One Ledger page can serve many ventures (a

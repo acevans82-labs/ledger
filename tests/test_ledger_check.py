@@ -878,3 +878,11 @@ def test_no_em_dash_or_emoji_in_tests_dir():
         if p.is_file() and p.suffix in (".py", ".sh", ".md"):
             t = p.read_text(encoding="utf-8")
             assert EM not in t and not emoji.search(t), p
+
+
+def test_old_helper_log_key_accepted(tmp_path, capsys):
+    # ventures migrated on 2.0.0 or 2.0.1 name the log helper_log_db (2.0.2 renamed it)
+    text = config_text().replace("- agent_log_db:", "- helper_log_db:")
+    root = make_venture(tmp_path, cfg=text)
+    out, f = venture(root, capsys)
+    assert "agent_log_db" not in out

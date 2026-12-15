@@ -11,7 +11,7 @@ Let two or more people keep their own goals and documents beside a shared ventur
 
 ## Hard rules
 
-1. Never write a vault's name, repo, path or member list into the venture repo, its `.ledger/config.md`, its state store, its Helper log, or a commit message in the venture repo. The only records are the vault repo itself and the creator's and members' personal `~/.claude/ledger/vaults.md`.
+1. Never write a vault's name, repo, path or member list into the venture repo, its `.ledger/config.md`, its state store, its Agent log, or a commit message in the venture repo. The only records are the vault repo itself and the creator's and members' personal `~/.claude/ledger/vaults.md`.
 2. Never create a repo in someone else's account or organization. The vault is owned by the member running this skill (plan amendment 39).
 3. Never guess a GitHub username. A member without one is a to-do printed at the end, with the exact command to run once it is known.
 4. Never promote anything without the interview below, and never from a scheduled run.
@@ -43,7 +43,7 @@ Read `~/.claude/ledger/vaults.md`; for each, say whether the path exists, whethe
 Follow `references/vaults.md`, "The promotion interview", one held item at a time. Sources of held items: each vault's `pending/`, and `~/.claude/ledger/pending/` (items with no vault yet; first ask which vault it belongs in, or whether it is dropped).
 
 - **Nothing**: move the item to the vault's `docs/notes/`, commit in the vault.
-- **All of it** or **Part of it**: show the exact text that would be written to the venture, with no vault name and no material the person did not approve. On **Write it**, write through the state-store contract (`references/contracts.md`) under the confidence rule (`references/helpers.md`), as this person, evidence citing only venture-visible sources, and a Helper log row with Action create or update and Source id `promotion:<date>:<n>`. Append to the vault's `log.md` and commit in the vault.
+- **All of it** or **Part of it**: show the exact text that would be written to the venture, with no vault name and no material the person did not approve. On **Write it**, write through the state-store contract (`references/contracts.md`) under the confidence rule (`references/helpers.md`), as this person, evidence citing only venture-visible sources, and an Agent log row with Action create or update and Source id `promotion:<date>:<n>`. Append to the vault's `log.md` and commit in the vault.
 
 End with one line: how many items came out, how many stayed, how many remain held.
 

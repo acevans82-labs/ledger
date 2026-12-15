@@ -23,15 +23,15 @@ Every bet is also a row in `docs/canon/assumptions.md` with the same id.
 
 ## Projects
 
-| Id | Project | Serves | Owner seat | Epics |
-|---|---|---|---|---|
-| P-1 | | G-1 | | |
+| Id | Project | Serves | Owner seat | Epics | DCI override |
+|---|---|---|---|---|---|
+| P-1 | | G-1 | | | |
 
 ## Milestones
 
-| Id | On | Measure | Proof source | Due | Owner |
-|---|---|---|---|---|---|
-| M-1 | P-1 | | | | |
+| Id | On | Measure | Proof source | Due | Owner | DCI override |
+|---|---|---|---|---|---|---|
+| M-1 | P-1 | | | | | |
 
 ## Dependencies
 

@@ -22,7 +22,7 @@ Run `references/dci.md`, "The convene script", exactly: seven steps, one decisio
 ## Regular convene
 
 1. **Open the package.** Find the convene prep package (a Readouts row of kind convene-prep dated within 2 days, or the page linked from the invite). Missing: run ledger-helpers "Convene prep" now, by hand, in this session.
-2. **Forecasts.** Walk every milestone at risk or miss, owner first: keep the date, re-date (only the deadline-change decider for that node, `references/dci.md`), drop, or add a dependency. Every change is a row update with evidence "convene <date>" and a Helper log row under the person who made it.
+2. **Forecasts.** Walk every milestone at risk or miss, owner first: keep the date, re-date (only the deadline-change decider for that node, `references/dci.md`), drop, or add a dependency. Every change is a row update with evidence "convene <date>" and an Agent log row under the person who made it.
 3. **Open decisions.** For each, show D, C, I. Consulted not yet consulted: it waits. Deciders present and every one says yes: record it (decision log plus Decisions row). Flagged types need each decider's own yes; nobody relays.
 4. **Scenarios.** Any trigger fired since the last convene: read the case's response, decide whether the venture is now living in that case. Switching base is a goal change under DCI.
 5. **Held items.** Remind each person of their held count. Promotion happens in ledger-vault on the person's own machine, never in the shared meeting.
@@ -35,4 +35,4 @@ When the convene is recorded, the meeting intake applies `references/dci.md`, "T
 
 ## Outputs
 
-`docs/governance/raci.md` (first convene), `docs/canon/goal-tree.md` revision, decision-log entries, Notion row updates, Helper log rows, gates for absent operators, a one-paragraph relock summary printed at the end.
+`docs/governance/raci.md` (first convene), `docs/canon/goal-tree.md` revision, decision-log entries, Notion row updates, Agent log rows, gates for absent operators, a one-paragraph relock summary printed at the end.

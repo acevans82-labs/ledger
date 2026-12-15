@@ -35,7 +35,7 @@ venture repo on its members' machines (decision 14).
 references the venture. Concretely:
 
 - the vault repo's `.ledger-vault.md` names the venture repo and slug;
-- the venture repo, its config, its state store, its logs and its Helper log never name a
+- the venture repo, its config, its state store, its logs and its Agent log never name a
   vault, a vault repo, or a vault member list (amendment 39);
 - each member's machine lists their vaults in `~/.claude/ledger/vaults.md` (path, repo,
   venture slug, members). That file is personal and never committed anywhere.

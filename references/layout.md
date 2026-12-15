@@ -21,7 +21,7 @@ second (registry, update snooze).
 On a 1.x layout a 2.0 skill runs 0.12.0 behavior:
 
 - no 2.0 database is read or written (Seats, Goals, Milestones, Scenarios, Decision
-  Types, Helpers, Helper log);
+  Types, Helpers, Agent log);
 - `docs/governance/raci.md` is never regenerated as the DCI table; the DIC or RACI shape
   in config stands;
 - no forecast ladder, no helper register, no vaults, no convene;

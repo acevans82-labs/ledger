@@ -2,6 +2,32 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.2 - 2026-12-15 - Helpers talk in comments; every agent write is logged; DCI on any node
+
+Pulling this is safe and changes nothing about a 1.x venture. Three changes Avery asked for
+after the overnight test, and a backup before every migration.
+
+1. **Every agent write is logged** (the model is Avery's Recall Agent Log). The Helper log is
+   now the **Agent log**: one row per row or page any agent creates or changes, live or
+   unattended, including every skill run in a session (logged as the register row
+   `Claude (live sessions)` with the person at the keyboard). Actions gain `status`,
+   `trash` and `restore`. Ventures migrated on 2.0.0 or 2.0.1 keep their Helper Log and
+   `helper_log_db`; both names are read.
+2. **Comments are conversations.** Helpers ask questions as `LEDGER QUESTION` comments on
+   the row, mentioning the person. Answer in Notion or tell Claude ("answer my ledger
+   questions"); the helper reads the reply on its next run, applies it within the DCI, logs
+   it and resolves the thread. Leave a comment starting `Ledger:` on any row and your next
+   session does it. Unattended runs only ask; they never act on a comment. The venture
+   integration needs Read comments and Insert comments (doctor check 26b).
+3. **DCI on any node.** Goals, bets, projects and milestones can each say who decides what
+   for that node, so one goal can give different parts to different people. Every node has
+   four decisions of its own: drop or pause, deadline change, measure change, reassign. By
+   default the node's owner makes them until they hand one off. The watchdog, the helpers
+   and the convene all find the decider the same way, nearest node first.
+4. **Backup before migrating.** ledger-migrate tags the repo `pre-ledger-2.0` and keeps a
+   private duplicate of the BDLC page before it writes anything.
+5. **Housekeeping.** 148 duplicate eval files made by iCloud sync are removed and ignored.
+
 ## 2.0.1 - 2026-12-15 - Fixes from rehearsing a real migration
 
 Pulling this is safe and, like 2.0.0, changes nothing about a 1.x venture. It fixes what

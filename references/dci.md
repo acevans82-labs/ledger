@@ -46,15 +46,39 @@ escalate = the mentor and the investor decide together, flag yes. Spend threshol
 graduation at closeout (`references/governance.md`) carry over unchanged: graduation
 moves a decision type's decider, it does not create a tier.
 
-## Overrides
+## DCI on any node (2.0.2)
 
-Any goal, bet or project may override a row for itself ("on the Kiosk project, Paul
-decides pricing"). The override lives on the node (`DCI override` in the goal tree) and
-wins over the venture table for that node and its children. The doctor lists overrides
-so nobody forgets they exist.
+DCI is not only a venture-wide table: every node of the goal tree (goal, branch goal, bet,
+project, milestone) can carry its own answers, so one goal can give different people
+different parts of it ("on the Kiosk project, Paul decides pricing; Jon re-dates its
+milestones").
 
-**Who may change a deadline is a DCI answer**, never a hard-coded rule. The forecast
-ladder escalates to the deadline-change decider for the node (`references/helpers.md`).
+- **Where it lives.** `DCI override` on the Goals or Milestones row, one line per decision
+  type: `<decision type>: D <names>; C <names>; I <names>`. Mirrored in
+  `docs/canon/goal-tree.md`.
+- **Node decision types.** Besides the venture table's types, four belong to every node:
+  **Drop or pause**, **Deadline change** (re-date the node or its milestones), **Measure
+  change**, and **Reassign** (change the owner or hand a decision type to someone).
+- **Resolution, nearest first.** For a decision on a node: the node's own override line for
+  that type; else its parent's, walking up to the root goal; else the venture table's row
+  for that type (Drop or pause and Measure change read the **Goal change** row, Deadline
+  change reads the **Deadline change** row, when the venture table has them); else, for the
+  four node types, the **node's owner** decides, consulting
+  nobody and informing the venture table's Goal change informed people. So by default the
+  owner of a goal drops, pauses, re-dates and re-measures it, until they hand a type to
+  someone else.
+- **Handing it off.** A node's decider for Reassign (by default its owner) may write an
+  override line on that node handing one of the **four node types** to another person; that
+  is itself a logged write, and it binds the node and everything under it until changed.
+  An override for any other type (spend, pricing, hiring, legal, anything flagged) may be
+  written only by that type's own decider as the venture table resolves it, and in a
+  multi-operator venture is confirmed at the next convene. Handing off upward
+  (to someone above the owner in the org) needs nothing; handing to a peer or below is
+  fine too; the doctor lists every override so nobody forgets one exists.
+- **Same rule everywhere.** The forecast ladder's rung 4, the helpers' status rules
+  (`references/helpers.md`), meeting intake and the convene all resolve a decider this way.
+
+**Who may change a deadline is a DCI answer**, never a hard-coded rule.
 
 ## The flag and the meeting yes
 

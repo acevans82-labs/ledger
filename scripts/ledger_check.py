@@ -36,7 +36,7 @@ def read(p):
 V2_KEYS = ["layout", "operators", "helper_word", "state_store", "recorder", "crm",
            "surfaces", "workspace", "host_account", "convene"]
 V2_DB_KEYS = ["seats_db", "goals_db", "milestones_db", "scenarios_db", "decision_types_db",
-              "helpers_db", "helper_log_db"]
+              "helpers_db", "agent_log_db"]
 V2_CANON = ["docs/canon/org.md", "docs/canon/goal-tree.md", "docs/canon/scenarios.md",
             "docs/canon/helper-register.md", "docs/governance/raci.md"]
 BUILT = {"state_store": {"notion"}, "recorder": {"granola", "none"},
@@ -77,6 +77,8 @@ def check_venture(root, vaults_file, plugin_root):
             report("ERROR", f"config key '{k}' missing or unfilled (check 1)")
     for k in V2_DB_KEYS:  # the watchdog's step 6b and the doctor read these (2.0.1)
         v = config_value(cfg, k)
+        if k == "agent_log_db" and (v is None or v.startswith("<")):
+            v = config_value(cfg, "helper_log_db") or v  # 2.0.0 and 2.0.1 name
         if v is None or v.startswith("<") or re.search(r"<[^>]+>", v):
             report("ERROR", f"config key '{k}' missing or unfilled; ledger-setup Step 3b or ledger-migrate Step 4 writes it (check 1)")
     word = (config_value(cfg, "helper_word") or "").lower()  # decision 7

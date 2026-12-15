@@ -89,7 +89,7 @@ self-relation and cross-relation with `notion-update-data-source` once both side
 | 3b.4 | Ledger Scenarios | scenarios_db | Venture |
 | 3b.5 | Ledger Decision Types | decision_types_db | Venture |
 | 3b.6 | Ledger Helpers | helpers_db | Venture |
-| 3b.7 | Ledger Helper Log | helper_log_db | Venture; Helper (-> Helpers) |
+| 3b.7 | Ledger Agent Log | agent_log_db | Venture; Helper (-> Helpers) |
 
 Then seed:
 1. Seats: the root seat (the venture) held by the operators; one seat per other person in
@@ -99,7 +99,7 @@ Then seed:
    multi-operator venture also gets the named types of `templates/canon/dci.md` with a blank
    Decider, filled at the first convene.
 3. Helpers: the day-one rows (Status active, or planned when the person did not turn
-   them on), the Watchdog row (Status active; the watchdog logs as it), and for a
+   them on), the Watchdog row (Status active; the watchdog logs as it), the Claude (live sessions) row (Status active; every skill run in a session logs as it), and for a
    multi-operator venture the backlog rows (Status planned), from `references/helpers.md`.
    Tasks `Source` must include watchdog, helper and convene (`references/notion-schema.md`).
 4. Scenarios: Base only; Up and Down are written by ledger-scenarios.

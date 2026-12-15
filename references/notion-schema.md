@@ -345,6 +345,7 @@ roll-up is one self-relation.
 | Forecast by | rich text | helper or person, and when |
 | Ladder rung | number | 0 to 4; written only by the watchdog's forecast step |
 | Ladder since | date | written only by the watchdog's forecast step |
+| DCI override | rich text | same format as Goals; wins over the node it is On (`references/dci.md`, "DCI on any node") |
 | Review | checkbox | medium-confidence write waiting for a human |
 | Depends on | relation -> Milestones (self) | back-relation Needed by |
 | Status | select | open, met, missed, re-dated, dropped |
@@ -390,7 +391,7 @@ roll-up is one self-relation.
 | Status | select | planned, active, paused, retired |
 | Built by | rich text | person or agent, and date |
 
-### Helper log
+### Agent log
 
 | Property | Type | Notes |
 |---|---|---|
@@ -399,7 +400,7 @@ roll-up is one self-relation.
 | Helper | relation -> Helpers | |
 | Person | person | blank for venture helpers |
 | Model | rich text | |
-| Action | select | create, update, forecast, nudge, text, warn, escalate, hold, undo, merge |
+| Action | select | create, update, status, trash, restore, forecast, nudge, text, warn, escalate, hold, undo, merge |
 | Row | url | the row written |
 | What changed | rich text | exact values |
 | Evidence | rich text | "Review because:" first when medium, naming the runner-up candidate when there was one |

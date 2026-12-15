@@ -20,7 +20,7 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 | `comment(row, text, mention)` | a comment on the row that mentions a person (the nudge) |
 | `people(email)` | resolve a person to the store's user, by the matching ladder below |
 | `page(parent, title, body)` | create a document page (the convene package) |
-| `log(entry)` | write a Helper log row (`references/helpers.md`) |
+| `log(entry)` | write an Agent log row (`references/helpers.md`) |
 
 ### Notion (built)
 
@@ -33,7 +33,7 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 | comment | `notion-create-comment` | `create_comment` | `API-create-a-comment` |
 | people | `notion-get-users` | (not exposed; match by name, say so) | `API-get-users` |
 | page | `notion-create-pages` | `create_page` + `append_blocks` | `API-post-page` |
-| log | `notion-create-pages` on `helper_log_db` | `create_page` | `API-post-page` |
+| log | `notion-create-pages` on `agent_log_db` | `create_page` | `API-post-page` |
 
 Which column applies follows `notion_mode` in config (`references/information-architecture.md`,
 "Mode summary"). The hosted bridge is the path to a Notion workspace that is not the

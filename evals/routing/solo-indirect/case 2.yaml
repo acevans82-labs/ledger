@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: solo-indirect
-context:
-  scaffold_script: scaffold.sh
