@@ -202,7 +202,7 @@ The answer turn always says four things: what was answered and how, where it was
 
 ### Step 4: Who is blocking whom
 
-Read-only. ledger-reporting Section J cites this computation; "what is blocking <name|me|epic N.M>" runs it directly and narrows the output to that person or epic.
+Read-only. ledger-reporting Section J cites this computation; when reporting answers "what is blocking <name|me|epic N.M>" it narrows the output to that person or epic.
 
 1. **Open gates.** Every Kind gate, Status todo (or doing) row means "the Owner blocks the Requested by person on <gate type>". Paginated query, never the relation array.
 2. **Task chains.** Follow `Blocked by` on Tasks transitively: a task blocked by a gate is blocked by that gate's owner, and a task blocked by that task inherits the same blocker.

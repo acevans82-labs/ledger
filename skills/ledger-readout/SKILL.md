@@ -19,7 +19,7 @@ See the frontmatter. Routing:
 
 - A named readout ("draft the investor readout", "prep the check-in", "pipeline readout") runs the full flow (Steps 1-6) for that kind.
 - "What readout is due" / "what's due this week" runs Step 0 only and reports.
-- "What did I miss" / "which readouts are overdue" runs Step 0 and lists every missed readout with its age and a one-line "draft it now?" offer per row.
+- "Which readouts did I miss" / "what readout is due" runs Step 0 and lists every missed readout with its age and a one-line "draft it now?" offer per row.
 - A scheduled routine run (see "Scheduled form" below) runs Steps 0-3 and parks the draft for the operator; it never runs Step 4's interview unattended.
 
 ## Inputs
@@ -49,7 +49,7 @@ On claiming the venture, before any step below:
 1. Read the Operating Rhythm table. For each row compute the next due date from the cadence and the last delivered date in the Notion Readouts database (fall back to the newest matching file under `docs/readouts/` when Notion is absent; say so).
 2. A readout is **due** when its next date falls within the current cadence window, **missed** when the window closed with no Readouts row marked delivered. Phase-gate readouts are due only when a phase is `gate-pending` in Notion.
 3. Report in one tight block: each readout kind, last delivered (date, to whom), next due, status (on time / due / missed N days). If Calendar is connected, name the next meeting with that audience so the draft can be dated to it.
-4. If the entry was a "what's due" or "what did I miss" query, stop here with the next-step footer (offer to draft the most overdue one).
+4. If the entry was a "what readout is due" or "which readouts did I miss" query, stop here with the next-step footer (offer to draft the most overdue one).
 
 ### Step 1: Pick the kind and read its row
 
@@ -133,7 +133,7 @@ The Operating Rhythm can be backed by a scheduled routine that runs Steps 0-3 on
 - A Notion Readouts row (kind, date, audience, delivered, doc path, summary)
 - For the investor readout: the one-page brief in the order above
 - Decision-log entries for anything decided in the readout meeting (after the operator reports back)
-- For "what's due" / "what did I miss": a chat block only, no files
+- For "what readout is due" / "which readouts did I miss": a chat block only, no files
 
 ## What this skill does NOT do
 

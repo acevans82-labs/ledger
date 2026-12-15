@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "ledger",
   "metadata": {
-    "description": "Ledger: the Business Development Life Cycle, NDLC's sibling for building a business in Claude Code."
+    "description": "The Ledger (BDLC renamed): one canonical plan for a venture, from a solo idea to a 100+ person organization."
   },
   "owner": {
     "name": "Avery Evans"

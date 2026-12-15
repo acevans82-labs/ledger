@@ -2,6 +2,69 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.0 - 2026-12-15 - BDLC is now the Ledger: one plan from a solo idea to a 100+ person organization
+
+Pulling this is safe and changes nothing about your venture today. BDLC is renamed the
+Ledger, and every skill is now `ledger-*` (the old `bdlc-*` names and phrases such as
+"set up bdlc" still work for this release). Your venture keeps running exactly as on
+0.12.0 until its operator says `migrate to the ledger`; the doctor offers that once per
+session and never does it for you. What 2.0 adds, once migrated: an org of people and
+seats, a goal tree with bets, projects and milestones that forecast their own misses,
+scenarios (base, up, down), a DCI table (who decides, who is consulted, who is told),
+helpers that keep the plan honest between weekly convenes, private vaults, and a tether
+to the council. If the doctor says you have lost access to the plugin repo, ask Avery to
+re-invite your GitHub user.
+
+Why. The 2026-09-25 conversation that defined the vision asked for one system that holds
+a venture's goals, bets, money and people from the first idea to a large organization,
+kept live by its owners and by agents that check on it. Northfield (Jon, Avery and Paul) is the
+first multi-operator venture and the first proof. Plan of record: `docs/ledger-2.0-plan.md`
+(32 decisions agreed with Avery on 2026-12-14, plus 21 amendments from the spec critic pass
+run before any building).
+
+1. **Rename.** Plugin, skills, config paths (`.bdlc/` to `.ledger/`, `~/.claude/bdlc/` to
+   `~/.claude/ledger/`). One release of compatibility: every skill and the watchdog read
+   `.ledger/` first and `.bdlc/` second and run 0.12.0 behavior on a 1.x venture
+   (`references/layout.md`); `bdlc-*` aliases are user-only, except `bdlc-critic` and
+   `bdlc-readout`, which 0.12.0 cloud routines call by name. An install registered as
+   `bdlc` keeps loading (the marketplace entry name is the install id; checked with
+   `claude plugin validate`).
+2. **Structure** (`references/structure.md`): seats and roles per seat, goals by horizon,
+   branch goals, bets with kill lines, projects, milestones with measure, proof source and
+   forecast, recorded dependencies with roll-up rules, scenarios, review state. Seven new
+   databases (Seats, Goals, Milestones, Scenarios, Decision Types, Helpers, Helper Log)
+   and new canon templates (`org.md`, `goal-tree.md`, `scenarios.md`, `dci.md`,
+   `helper-register.md`).
+3. **DCI replaces DIC and RACI** on 2.0 ventures (`references/dci.md`). More than one
+   decider means all must agree; the tiers become default rows; the first multi-operator
+   convene fills the table. A meeting yes counts only when every decider's yes is
+   attributed in the recording.
+4. **Helpers** (`references/helpers.md`, `ledger-helpers`): the register and the log
+   (copied from the shape of Avery's Recall Agents and Agent Log), the confidence rule, one
+   write per source, and four day-one helpers: My Ledger check, Meeting intake, Text
+   digest, Convene prep. The word is configurable; never the retired one.
+5. **The forecast ladder**, separate from the gate ladder (which is unchanged): nudge,
+   text after 48 hours, warning 48 hours before the deadline, escalation to the
+   deadline-change decider. The account watchdog runs it on 2.0 ventures only.
+6. **Vaults** (`references/vaults.md`, `ledger-vault`): private repos owned by a member;
+   the venture never names a vault; held items come out only through the promotion
+   interview.
+7. **Contracts** (`references/contracts.md`): state store (Notion), recorder (Granola),
+   CRM (Attio and a Notion-built CRM). ClickUp, Avoma and Salesforce are listed, not built.
+8. **Onboarding choices** (`references/onboarding.md`) in ledger-setup; solo asks none.
+9. **Hosted bridge** wired as `notion_mode: hosted-bridge` for a Ledger in someone else's
+   Notion workspace (Northfield in Jon's).
+10. **Council tether** (`ledger-council`, council engine 1.4.0 `skills/tether`).
+11. **ledger-convene, ledger-scenarios, ledger-migrate** (new skills); doctor checks 20 to
+    26 and a plain "you have lost access to the repo" error; `scripts/ledger_check.py`.
+12. **Conflict fixes** found by the release's skill-conflict check, several of them
+    pre-existing: reporting, readout, inbox, intake, coach, setup and discovery no longer
+    share trigger phrases.
+
+Migration note. Nothing to do on pull. When a venture's operator is ready: `migrate to
+the ledger` (`ledger-migrate`) shows the full plan and waits for a yes. The CLAUDE block
+stamp is 2.0.0, offered only on migrated ventures.
+
 ## 0.12.0 - 2026-09-29 - gates are Notion objects, and something chases them
 
 Every approval, vote, ruling, or confirmation owed by someone who is not in the session is

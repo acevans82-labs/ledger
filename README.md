@@ -1,6 +1,11 @@
-# Ledger
+# The Ledger
 
-**Business Development Life Cycle.** The agentic methodology for taking a business from
+**One canonical plan, from a solo idea to a 100+ person organization.** Goals, bets,
+money and people, kept live by the people who own them and by helpers that check on it.
+The Ledger 2.0 is BDLC (the Business Development Life Cycle) renamed and grown: people
+and seats, a goal tree with milestones and forecasts, scenarios, DCI (decider, consulted,
+informed), helpers with a register and a log, private vaults, and a tether to the council.
+A solo venture works exactly as before. It remains the agentic methodology for taking a business from
 idea (or hobby) to a real, operating venture - planned, adversarially reviewed, executed by
 people, scored by agents, and run entirely from Claude Code. The sibling of
 [NDLC v2](https://github.com/acevans82/ndlc-v2), the software methodology: same bones,
@@ -156,6 +161,13 @@ the canon reflects the operator's thinking.
 | `ledger-solo` | One epic outside a phase through the same gates |
 | `ledger-coach` | Coaching tracks, attached or standalone: short discovery, epics through the normal flow, check-ins, the graduation report, closeout per phase, attach/detach |
 | `ledger-inbox` | Gate tasks: what is waiting on you, answering approvals, votes, rulings, and confirmations from your own machine; snooze, reassign, who is blocking whom |
+| `ledger-helpers` | 2.0. The day-one helpers (My Ledger check, meeting intake, text digest, convene prep), turning them on per person, the register and the log |
+| `ledger-convene` | 2.0. The first convene's DCI table, and the regular convene that revisits and relocks the plan |
+| `ledger-scenarios` | 2.0. Base, up and down cases with triggers and responses; the critic attacks each |
+| `ledger-vault` | 2.0. Private vaults beside a venture, and the promotion interview |
+| `ledger-council` | 2.0. Convene the council on any node; findings return as evidence |
+| `ledger-migrate` | 2.0. Move a 1.x venture onto the 2.0 layout, only when its operator asks |
+| `bdlc-*` | Old names, kept as aliases for the 2.0 release only |
 
 ## Where things live
 
@@ -192,6 +204,14 @@ the canon reflects the operator's thinking.
 - `gh` CLI if any Build epic will hand off to NDLC, and the `ndlc-v2` plugin for those repos
 
 ## Reference docs
+
+2.0 doctrine: `references/structure.md` (people, seats, goal tree, milestones, scenarios),
+`references/dci.md`, `references/helpers.md` (register, log, confidence rule, forecast
+ladder), `references/vaults.md`, `references/contracts.md` (state store, recorder, CRM),
+`references/onboarding.md`, `references/council-tether.md`, `references/layout.md` (what
+a 1.x venture keeps doing until it migrates). `scripts/ledger_check.py` runs the doctor's
+file checks and the plugin's own release checks.
+
 
 - `references/diagrams.md` - the whole methodology in fourteen Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks, the houses, the belongs-in-the-Ledger gate
 - `references/belongs-in-the-ledger.md` - the front-door decision tree: NDLC only, or a venture, and how a product graduates

@@ -19,9 +19,12 @@ so a pull is a complete update - nothing to reinstall or restart.
 4. If `templates/repo/CLAUDE-ledger-block.md` changed, bump its version stamp (first line)
    to the new version in the same commit. A release that does not touch the block leaves
    the stamp alone - it marks the block's own revision, not the plugin's.
-5. Mirror the version into `../.claude-plugin/marketplace.json` (the local marketplace
-   entry for `ledger`).
-6. Commit and push to `main`. Check `git status` first: another session may be
+5. Mirror the version into `.claude-plugin/marketplace.json`, and on each machine's local
+   marketplace (`../.claude-plugin/marketplace.json` beside the install) the doctor
+   refreshes it. An install registered under the 1.x name `bdlc` keeps loading: the
+   marketplace entry name is the install id.
+6. Run `python3 scripts/ledger_check.py --plugin .` and `claude plugin validate .`; both must pass.
+7. Commit and push to `main`. Check `git status` first: another session may be
    mid-release with uncommitted edits - never sweep in work you did not do, and take the
    next free version number if one is already claimed in the working tree.
 
