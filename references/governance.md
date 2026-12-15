@@ -183,6 +183,12 @@ escalate to the mentor as a decision-log entry; the operator is told this rule e
 
 ### The decision model: DIC by default, RACI for real teams
 
+**2.0 layout: DCI replaces both shapes** (plan amendment 34). On a 2.0 venture the doc
+holds the DCI table (`references/dci.md`): the three tiers become its default rows, and
+more than one decider means all must agree. Spend thresholds and graduation below carry
+over unchanged. Everything in this subsection still governs 1.x ventures until they run
+ledger-migrate.
+
 The roles doc has two shapes, chosen by `decision_model` in `.ledger/config.md` (owner
 ruling 2026-08-24: a full RACI is overkill when the accountable person and the
 responsible person are the same person, which is the common case). The filename stays

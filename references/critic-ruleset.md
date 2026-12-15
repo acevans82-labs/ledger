@@ -470,3 +470,25 @@ is an operator who may be running their first business. So every finding explain
   real list fails 2; a Research plan with no assumption IDs fails 2; a Content plan with no
   metric fails 8.
 - Check 6 is strict: target date, time-box, done-enough rule, external waits, all four.
+
+## 2.0 checks (2.0 layout only)
+
+Applied only when the venture has `.ledger/config.md` with `layout: 2.0`
+(`references/layout.md`; plan amendment 53). A 1.x venture, and the 0.12.0 critic routine
+on it, never runs these.
+
+- **Goal tree.** Every goal, bet and project has exactly one owning seat; every bet has a
+  claim, a metric and a kill line and appears in the assumptions register under the same
+  id; every milestone has a measure, a proof source and a due date. A node with no owner
+  or a bet with no kill line is a REVISE finding.
+- **DCI.** Every decision the document proposes names its decision type; the deciders,
+  consulted and informed are the table's (or the node's override); consultation owed
+  before the decision is planned with a date. A flagged type with no named decider is a
+  REVISE finding. A plan that has a helper decide a flagged type is an ESCALATE finding.
+- **Scenarios** (each case is reviewed as its own document). Every value cites an
+  assumption id or is registered as new; every trigger is observable (measure, source,
+  window); the effect on goals restates runway and break-even for the case; the response
+  names its decider when it needs a flagged decision. Attack the case as the Skeptical
+  Investor and the CFO would: is the down case down enough, is the up case earned.
+- **Vault hygiene.** A venture document that names a vault, a vault repo or a vault's
+  members is an ESCALATE finding (plan decision 15).
