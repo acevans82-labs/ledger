@@ -276,10 +276,13 @@ Comments are how helpers talk to people and people talk back: nudges, chases, qu
 statements ("I set this milestone at risk because..."). Never provenance beyond the
 signature line below (the Agent log holds the rest).
 
-- **Signature (2.0.4).** Every comment an agent posts ends with one line naming what ran it:
-  `[Ledger: <helper or routine name>, run by <person>'s Claude, <register row link>]`, for
-  example `[Ledger: Watchdog, run by Avery's Claude, https://app.notion.com/p/...]`. The link is
-  the helper's register row (the same row the Agent log's Helper field points to), so a
+- **Signature (2.0.4; form 2.0.6).** Every comment an agent posts ends with one line naming
+  what ran it: `[Ledger: <helper or routine name, as a link to its register row>, run by
+  <person>'s Claude]`. On Notion the name is a page mention of the register row
+  (`<mention url="<register row URL>" />`, which shows the row's current name and opens it);
+  where mentions are not supported, a markdown link `[Watchdog](<register row URL>)`. Never a
+  bare URL (it shows as long plain text) and never `<mention-page>` (comments show it raw);
+  both checked in Notion 2026-12-15. The link is the helper's register row (the same row the Agent log's Helper field points to), so a
   reader can open what ran it, and the Agent log row for the comment links back by its
   Source id. A live session signs as `Claude (live sessions)`. The signature is for people
   reading the thread; it is not the test of whether a comment is an agent's (anyone can type

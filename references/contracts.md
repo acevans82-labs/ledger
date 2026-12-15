@@ -37,7 +37,7 @@ Which implementation a venture uses is in `.ledger/config.md`, `## Ledger 2.0`:
 | page | `notion-create-pages` | `create_page` + `append_blocks` | `API-post-page` |
 | log | `notion-create-pages` on `agent_log_db` | `create_page` | `API-post-page` |
 | comments | `notion-get-comments` with `include_resolved` | `fetch_comments` | `API-retrieve-a-comment` (unresolved threads only) |
-| cite | row: the page URL; thread: the page URL plus `?d=<discussion id without dashes>` (Notion's own comment link form, checked 2026-12-15); author: `created_by` | page URL; author not returned | page URL; author from the comment's `created_by` |
+| cite | row: the page URL; thread: the comment `url` the read returns (`notion-get-comments` gives it per comment), copied, never typed; only where no url is returned, the page URL plus `?d=<discussion id without dashes>` built by code from the returned id (Notion's own comment link form, checked 2026-12-15; a hand-typed id dropped characters in the 2.0.5 live test); author: `created_by` | page URL; author not returned | page URL; author from the comment's `created_by` |
 
 Notion keeps a resolved thread until someone deletes it or trashes its page; the connector
 reads it with `include_resolved` and its `?d=` link still opens it (both checked

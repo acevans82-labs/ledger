@@ -2,6 +2,21 @@
 
 Every version, every decision. Same rule as NDLC: no silent bumps.
 
+## 2.0.6 - 2026-12-15 - Found by the live Notion test of 2.0.5
+
+Pulling this is safe and changes nothing about a 1.x venture. Tested on the Harbor Lane copy
+in Avery's Notion test area: the doctor's fix added `convene-prep` to Readouts, a convene prep
+row and a signed question comment were written and logged, and the links were opened in
+Chrome.
+
+1. **The signature links the helper's name.** A bare register URL showed as a long line of
+   plain text. The helper's name is now a page mention of its register row (a markdown link
+   where mentions are not supported). `<mention-page>` shows raw in comments; never use it.
+2. **`cite` copies the comment link Notion returns.** A hand-typed discussion id in a Source
+   link dropped characters. Links are copied from the read, or built by code, never typed.
+3. **Readouts names corrected.** Harbor Lane's Readouts uses `Kind` and `State`; later setups
+   use `Readout` and `Status`. Writers use whichever the database has (2.0.5's note was wrong).
+
 ## 2.0.5 - 2026-12-15 - Convene prep's Readouts row can be written; one watchdog row per nudge
 
 Pulling this is safe and changes nothing about a 1.x venture. Found by the second round of

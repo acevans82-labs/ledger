@@ -923,3 +923,9 @@ def test_convene_prep_kind_and_one_watchdog_row_2_0_5():
     assert "convene-prep" in (REPO / "skills/ledger-migrate/SKILL.md").read_text()
     assert "convene-prep" in (REPO / "skills/ledger-doctor/SKILL.md").read_text()
     assert "never a second row repeating the same comment" in (REPO / "templates/routines/routine-watchdog.md").read_text()
+
+
+def test_signature_mention_and_cite_copy_2_0_6():
+    h = (REPO / "references/helpers.md").read_text()
+    assert '<mention url="<register row URL>" />' in h and "Never a\n  bare URL" in h or "Never a bare URL" in h.replace("\n  ", " ")
+    assert "copied, never typed" in (REPO / "references/contracts.md").read_text()

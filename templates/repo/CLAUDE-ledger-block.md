@@ -1,4 +1,4 @@
-<!-- Ledger block v2.0.5. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
+<!-- Ledger block v2.0.6. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
 remove. ledger-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
