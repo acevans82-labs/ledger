@@ -1,7 +1,7 @@
-# BDLC venture config
+# Ledger venture config
 
-Per-venture knobs. Set at setup (bdlc-setup interviews you), editable any time. This file is
-the source of truth: bdlc-doctor diffs it against the live Notion workspace and connectors
+Per-venture knobs. Set at setup (ledger-setup interviews you), editable any time. This file is
+the source of truth: ledger-doctor diffs it against the live Notion workspace and connectors
 and offers to push fixes. Nothing here is secret - credentials for connectors live in the
 connector itself (MCP) or in a cloud environment's env vars, never in this file.
 
@@ -14,18 +14,18 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        Notion, portfolio reports. Defaults to the repo name; set explicitly when that
        is long or multi-word. -->
 - local_path: <absolute path of the venture clone on the machine that ran setup>
-  <!-- written by bdlc-setup after THE JUMP (item 3). Chips born on this machine carry
+  <!-- written by ledger-setup after THE JUMP (item 3). Chips born on this machine carry
        it as cwd (references/thread-naming.md, "Chips carry the folder"). Paths are
        per-machine: on any other machine the clone may live elsewhere, and that
-       machine's ~/.claude/bdlc/registry.md row is the authority, not this value. -->
+       machine's ~/.claude/ledger/registry.md row is the authority, not this value. -->
 - kind: business
   <!-- business (default) | mission. A vocabulary profile, not a different process (brief
        section 4d; profiles in the plugin's references/kind-profiles.md). mission = a
        philanthropy, non-profit, or cause: the third role is the funder, the thesis is an
        impact thesis, gate metrics are outcomes / cost per outcome / funding coverage, and
-       the ladder ends at Sustainable. Asked first by bdlc-discovery. -->
+       the ladder ends at Sustainable. Asked first by ledger-discovery. -->
 - route: <fresh-idea | existing-business | takeover | turnaround>
-  <!-- chosen by bdlc-discovery; changes the emphasis of the interview, not the checklist. -->
+  <!-- chosen by ledger-discovery; changes the emphasis of the interview, not the checklist. -->
 
 ## People (one line each; roles are comma-separated; a person may hold several)
 
@@ -40,25 +40,25 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        number, no plus> | ntfy:<topic> | mcp:<connector>:<target>.
        Example: "- Kira: operator, notify: notion, smsalert:15555550100"
        Optional (0.12.0): "email: <the address of this person's Notion account>", read by
-       bdlc-inbox to resolve the Owner and Requested by person properties through
+       ledger-inbox to resolve the Owner and Requested by person properties through
        get-users; without it the match is by display name. Each person adds their own
-       phone with "add my phone number" (bdlc-inbox), which commits and pushes the line. -->
+       phone with "add my phone number" (ledger-inbox), which commits and pushes the line. -->
 - <name>: mentor, notify: notion
 - <name>: investor, notify: notion
   <!-- kind: mission uses the role word "funder" for this seat; "investor" is accepted as
        an alias and the skills say "funder" back. -->
 - machines:
   <!-- informational, one line per person: name, role, onboarded date. The mentor's line is
-       written by bdlc-setup's first run; every other line by its "Onboarding another
-       person (second machine)" path, run on that person's own machine. bdlc-doctor check 8
+       written by ledger-setup's first run; every other line by its "Onboarding another
+       person (second machine)" path, run on that person's own machine. ledger-doctor check 8
        reads it to say "this machine: <name> (<role>)". Accounts belong to the mentor,
        keyboards to the operator; no machine is precious because state is here and in Notion.
-       0.12.0: each line also carries "plugin <version>", the bdlc version that machine
-       last pulled (written by the onboarding path and refreshed by bdlc-doctor check 13
+       0.12.0: each line also carries "plugin <version>", the ledger version that machine
+       last pulled (written by the onboarding path and refreshed by ledger-doctor check 13
        after a pull), so the watchdog and the doctor can name which machine is behind.
-       Every person in People needs a line here by the deadline in bdlc-discovery's
+       Every person in People needs a line here by the deadline in ledger-discovery's
        "Onboarding before the interview" (operator before Stage 1, mentor before the first
-       spar, investor before the Phase 0 PRD spar); bdlc-doctor check 19 reports the gap.
+       spar, investor before the Phase 0 PRD spar); ledger-doctor check 19 reports the gap.
        Example:
        - Kira, operator, onboarded 2026-08-23, plugin 0.12.0
        - Avery, mentor, onboarded 2026-08-20, plugin 0.12.0 -->
@@ -113,7 +113,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
   - CFO: Marge
   - Skeptical Investor: Sterling
   - Operator's Advocate: Dee
-  <!-- The six board members' display names. bdlc-setup's interview asks "name your
+  <!-- The six board members' display names. ledger-setup's interview asks "name your
        board" (skippable; these shipped defaults stand). Every skill that voices a
        member writes the name with the seat in parentheses on EVERY mention (owner
        ruling 2026-08-24, matching references/cite-and-define.md's every-mention rule):
@@ -145,17 +145,17 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
   <!-- bridge mode only. backstop (default; houses-not-rooms): the venture lives in its
        OWN workspace, owned by the backstop, everyone else a member. operator (the
        owner-hosted bridge): the operator ALSO owns the business, so the venture lives
-       as a BDLC page tree in that operator-owner's personal workspace and every other
-       person is a page-level GUEST on the BDLC page, never a workspace member; the
-       integration is minted in the owner's workspace and shared only the BDLC page.
+       as a Ledger page tree in that operator-owner's personal workspace and every other
+       person is a page-level GUEST on the Ledger page, never a workspace member; the
+       integration is minted in the owner's workspace and shared only the Ledger page.
        Absent means backstop. Doctrine: references/information-architecture.md, "The
        owner-hosted bridge". -->
 - workspace_hosting: venture-workspace
-  <!-- bridge mode only. Which HOUSE holds the venture's BDLC page tree, independent of
+  <!-- bridge mode only. Which HOUSE holds the venture's Ledger page tree, independent of
        who owns it. venture-workspace (default when workspace_owner is backstop): the
        venture's own workspace, created for it, everyone a member. owner-hosted: a
-       person's PERSONAL workspace hosts the BDLC page tree and every other person is a
-       page-level guest on the BDLC page. The two knobs combine into three legal shapes:
+       person's PERSONAL workspace hosts the Ledger page tree and every other person is a
+       page-level guest on the Ledger page. The two knobs combine into three legal shapes:
        backstop + venture-workspace (houses-not-rooms, the default), operator +
        owner-hosted (the owner-hosted bridge: the operator owns the business and hosts
        it), and backstop + owner-hosted (the backstop hosts the venture in their own
@@ -164,7 +164,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        combination, operator + venture-workspace, is not a shape: an operator-owner who
        creates a separate workspace has simply become a backstop, write that. Absent:
        venture-workspace when workspace_owner is backstop, owner-hosted when it is
-       operator. bdlc-doctor check 6 reads BOTH knobs. Doctrine:
+       operator. ledger-doctor check 6 reads BOTH knobs. Doctrine:
        references/information-architecture.md, "The three hosting shapes". -->
 - notion_server: notion-venture
   <!-- 0.12.0. The NAME of the MCP server every skill writes venture state through, so a
@@ -172,7 +172,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        notion-venture (bridge mode; the server .mcp.json declares), notion-official
        (connector mode; the claude.ai Notion connector), notion-bridge (the hosted bridge,
        when the notion-bridge project ships). Derived from notion_mode when absent.
-       bdlc-doctor check 4 verifies this name answers, not any Notion server. -->
+       ledger-doctor check 4 verifies this name answers, not any Notion server. -->
 - workspace_name: <the workspace holding this venture, e.g. Harbor Lane>
   <!-- bridge mode, workspace_hosting venture-workspace: the venture's own workspace.
        bridge mode, workspace_hosting owner-hosted: the hosting person's personal
@@ -183,7 +183,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        the venture workspace's internal integration token (the robot key). The token
        itself lives in each person's shell env or ~/.claude env config, NEVER in the
        repo or this file; .mcp.json names this same variable. connector mode: none. -->
-- bdlc_page_id: <id of the BDLC top-level page inside the workspace above>
+- ledger_page_id: <id of the Ledger top-level page inside the workspace above>
 - ventures_db: <database id>
 - phases_db: <database id>
 - epics_db: <database id>
@@ -196,8 +196,8 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - intake_db: <database id>
 - coaching_tracks_db: <database id>
 - venture_page_id: <id of this venture's row/page in ventures_db>
-  <!-- all filled by bdlc-setup from templates/notion/workspace-setup.md; schema in the
-       plugin's references/notion-schema.md. One BDLC page can serve many ventures (a
+  <!-- all filled by ledger-setup from templates/notion/workspace-setup.md; schema in the
+       plugin's references/notion-schema.md. One Ledger page can serve many ventures (a
        personal workspace's solo ventures share one); a shared venture's workspace holds
        exactly that venture - every row is tagged with this venture either way. -->
 
@@ -210,7 +210,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 - calendar: <off | on, calendar_id=<id>>
   <!-- readout scheduling and time-box checks. -->
 - drive: <off | on, folder_id=<id>>
-  <!-- where intake found the pre-BDLC documents; where exported readouts are filed. -->
+  <!-- where intake found the pre-Ledger documents; where exported readouts are filed. -->
 
 ## NDLC (for Build epics - brief section 1; see the plugin's references/ndlc-integration.md)
 
@@ -221,7 +221,7 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
        accepts the merged result here. ndlc_wired=no means the Build epic's first task is
        ndlc-setup in that repo. No entries = this venture has no software yet. -->
 
-## Coaching tracks (brief section 4e; skill bdlc-coach)
+## Coaching tracks (brief section 4e; skill ledger-coach)
 
 - <slug>: mentee=<name>, mentor=<name>, observer=<name|none>, mode=<attached|standalone>, attached_to=<venture_slug|none>
   <!-- one line per track whose folder lives in this repo at docs/tracks/<slug>/. In a
@@ -232,11 +232,11 @@ connector itself (MCP) or in a cloud environment's env vars, never in this file.
 ## Watchdog (0.12.0; the escalation ladder for human gates, doctrine references/alerts.md)
 
 - watchdog_trigger: <trig id>, owner: <name>
-  <!-- written by bdlc-setup item 17 on the account that owns the shared bdlc-watchdog
+  <!-- written by ledger-setup item 17 on the account that owns the shared ledger-watchdog
        routine; other machines read it to say who can run the watchdog on demand. -->
 - watchdog_ladder_unit: hours
   <!-- hours (default). minutes ONLY during an end-to-end test, so the 1h/2h/4h/8h rungs
-       become 1/2/4/8 minutes; bdlc-doctor flags any value but hours as YELLOW. -->
+       become 1/2/4/8 minutes; ledger-doctor flags any value but hours as YELLOW. -->
 - sms_after_hours: 8
   <!-- the bump-only rungs (Notion mention at 1h, 2h, 4h) become bump plus a text to the
        OWNER once the gate is older than this, and on every daily rung after. -->

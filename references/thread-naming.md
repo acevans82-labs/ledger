@@ -1,25 +1,25 @@
 # Thread naming
 
-Interactive BDLC threads carry convention titles so the human's session sidebar groups
+Interactive Ledger threads carry convention titles so the human's session sidebar groups
 by venture and role instead of accumulating auto-generated titles. The mechanism is the
 `set_session_title` tool (ccd_session_mgmt MCP, present in desktop-app sessions), and it
 is CROSS-SESSION ONLY: the harness refuses to target the current session by design, so a
 thread can never rename itself, take its own star, or strip it. That is a constraint,
 not a bug, and the whole doctrine is built on it - titles flow from OUTSIDE a thread. A
 chip names a thread at birth; a live sibling repairs it after birth. No step anywhere in
-BDLC may tell a thread to rename itself, and no step may tell the human to type a title
+Ledger may tell a thread to rename itself, and no step may tell the human to type a title
 (a hand-typed title FREEZES: the harness keeps a user-authored title against every
 cross-session rename and every sweep, for the life of the thread).
 
-This file is BDLC's own copy of the doctrine, adapted from NDLC's
+This file is Ledger's own copy of the doctrine, adapted from NDLC's
 `references/thread-naming.md` (0.10.0; the inheritance clause in `next-step.md` used to
 point there). The field incidents cited below are NDLC's - the doctrine was paid for
-there, and BDLC inherits the lessons rather than re-earning them.
+there, and Ledger inherits the lessons rather than re-earning them.
 
 ## The convention
 
 Titles are prefix-first - `{venture} · <role>` - so one venture's threads cluster
-together in the sidebar. `{venture}` is the `venture_slug` from `.bdlc/config.md` (one
+together in the sidebar. `{venture}` is the `venture_slug` from `.ledger/config.md` (one
 word, under 15 characters; the repo name when no slug is set). The suffix is COLLOQUIAL:
 a short plain-words phrase that tells a person scanning the sidebar what the thread is
 about and what they do there. Never compressed codes - spell `epic 0.2`, not `P0E2`.
@@ -30,7 +30,7 @@ title IS the role, for the life of the thread ("A role is a birth fact", below).
 | Thread | Title at birth |
 |---|---|
 | Setup | `{venture} · setup *` |
-| Setup finishing run (bridge mode's second session; see bdlc-setup "Bridge mode ends twice") | `{venture} · setup finish *` |
+| Setup finishing run (bridge mode's second session; see ledger-setup "Bridge mode ends twice") | `{venture} · setup finish *` |
 | Intake | `{venture} · intake *` |
 | Discovery | `{venture} · discovery *` |
 | Phase scoping | `{venture} · phase {N} scoping *` |
@@ -38,16 +38,16 @@ title IS the role, for the life of the thread ("A role is a birth fact", below).
 | Solo | `{venture} · solo {slug}` |
 | Phase closeout | `{venture} · phase {N} closeout *` |
 | Replan | `{venture} · replan {topic}` - helper, unstarred |
-| Inbox (0.12.0) | none: bdlc-inbox runs in place in whatever session invoked it, like doctor and reporting; a gate is answered in the thread the owner happens to be in |
+| Inbox (0.12.0) | none: ledger-inbox runs in place in whatever session invoked it, like doctor and reporting; a gate is answered in the thread the owner happens to be in |
 | Coaching track | `{venture} · coaching {mentee}` (attached) / `{track-slug} · coaching` (standalone) |
 
-## The star: BDLC's one deliberate divergence from NDLC
+## The star: Ledger's one deliberate divergence from NDLC
 
 NDLC's trailing ` *` marks THE one thread the human should be working in, because
-software epics are a single sequential chain through one repo. BDLC epics are the
+software epics are a single sequential chain through one repo. Ledger epics are the
 opposite shape: human-executed, independently owned, and genuinely parallel -
-bdlc-scoping's kickoff routinely starts several at once because their owners differ. So
-in BDLC the star cannot mean "the one thread." Instead:
+ledger-scoping's kickoff routinely starts several at once because their owners differ. So
+in Ledger the star cannot mean "the one thread." Instead:
 
 - **The star rides the venture's LIFECYCLE chain** - setup, intake, discovery, phase
   scoping, phase closeout - which IS strictly sequential (one phase at a time). At most
@@ -95,7 +95,7 @@ and no baton, so they cannot poison a thread's identity.
 
    **The `spawn_task` tool description contradicts this law - override it.** The
    schema says `title` should be an "imperative action phrase (start with a verb)".
-   IGNORE that for BDLC handoffs: the tool description sits at the point of use and
+   IGNORE that for Ledger handoffs: the tool description sits at the point of use and
    wins by position over doctrine read earlier, which is exactly how NDLC shipped
    `Scope Epic 3.2: ...` where `Inbox · epic 3.2 home *` belonged (Inbox, 2026-07-28).
    The imperative phrase goes in `tldr`, where the chip UI shows it to the human
@@ -108,7 +108,7 @@ and no baton, so they cannot poison a thread's identity.
 
 2. **Humans never hand-edit a thread title.** It freezes the thread out of all
    title and star automation permanently (proven: two ANA threads stranded with
-   un-strippable stars, 2026-07-26). No BDLC step ever asks the human to type a title;
+   un-strippable stars, 2026-07-26). No Ledger step ever asks the human to type a title;
    if a title is wrong, the remedy is a cross-session rename from a sibling or a
    replacement chip - never retyping it in the sidebar.
 
@@ -131,7 +131,7 @@ and no baton, so they cannot poison a thread's identity.
    title.** First flush: commit anything living only in the transcript into the repo or
    Notion. Then spawn the chip (same title, same star state, cwd per below, a lean
    self-contained state brief), and leave the archive offer to the successor per law 3.
-   BDLC has no separate swap skill; this law IS the mechanic.
+   Ledger has no separate swap skill; this law IS the mechanic.
 
 ## The baton lives in the venture checkout
 
@@ -145,8 +145,8 @@ projects born in the plugin folder):
 
 - **The jump.** The tool is `mcp__ccd_directory__change_directory` (desktop sessions;
   one human approval click). The venture's first thread calls it the moment the local
-  checkout exists - created, cloned, or identified. bdlc-setup item 3 owns this moment;
-  bdlc-discovery owns it when a venture arrives without setup. Never optional, never
+  checkout exists - created, cloned, or identified. ledger-setup item 3 owns this moment;
+  ledger-discovery owns it when a venture arrives without setup. Never optional, never
   replaced by absolute paths; stated to the human in one line. Tool absent
   (headless/cloud): say so in one line and continue with absolute paths.
 - **Chips carry the folder.** Every `spawn_task` passes `cwd` = the venture's local
@@ -154,10 +154,10 @@ projects born in the plugin folder):
   `cwd` inherits the SPAWNER's folder, so one wrong-folder thread infects its successor
   and every chip that successor spawns - spawning one is a bug of the same standing as
   a prose title. The source: normally the spawning session's own working directory (it
-  jumped at setup or discovery). `.bdlc/config.md ## Venture` records `local_path` at
+  jumped at setup or discovery). `.ledger/config.md ## Venture` records `local_path` at
   setup as the durable copy; paths are PER-MACHINE, so on a machine where the clone
   lives elsewhere (a second person's laptop), that machine's
-  `~/.claude/bdlc/registry.md` row is the authority, not the config value.
+  `~/.claude/ledger/registry.md` row is the authority, not the config value.
   Cross-plugin chips - a Build epic handing off into an NDLC product repo - use the
   DESTINATION's convention: the title per NDLC's `references/thread-naming.md`, the
   `cwd` = the product repo's local checkout.
@@ -177,8 +177,8 @@ projects born in the plugin folder):
   predecessor's exact title (law 3), and "the predecessor owns your title - do not set
   one." An in-flight decision that is not yet committed does not go in the prompt; the
   fix is to COMMIT it before spawning. A verbose chip prompt is a smell.
-- The launch mode named in **bold** in the footer. Every BDLC thread is
-  **Start locally** - BDLC's threads have humans in them; the cloud has no session
+- The launch mode named in **bold** in the footer. Every Ledger thread is
+  **Start locally** - Ledger's threads have humans in them; the cloud has no session
   tools and no operator.
 
 ## The machinery, condensed
@@ -214,7 +214,7 @@ THEN the one final text-only message ending with the form-4 footer
 A chip lands only in the sidebar of the machine that spawned it. These handoffs stay
 paste-ready phrases (`next-step.md` form 2), and are the ONLY ones that do:
 
-- **Another person's machine.** Second-machine onboarding (bdlc-setup's O-run), and any
+- **Another person's machine.** Second-machine onboarding (ledger-setup's O-run), and any
   epic whose owner is not the person in the spawning session - the phrase is addressed
   to that person by name, and their own thread is cold-opened.
 - **A human opening a thread cold from a notification** when no session is live. A

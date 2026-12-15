@@ -1,6 +1,6 @@
 # Acceptance: epic {{N}}.{{M}} {{title}} - {{venture_name}}
 
-<!-- docs/phase-N/epic-M/acceptance.md. Written by bdlc-acceptance. Scored criteria
+<!-- docs/phase-N/epic-M/acceptance.md. Written by ledger-acceptance. Scored criteria
 (AUTOMATED) are computed by the agent with the query shown; reported criteria (REPORTED)
 are filled ONLY from what the operator said, quoted, with `answered by:`. The approver
 comes from the epic's type and tier. "accept" flips the Notion state to accepted. -->

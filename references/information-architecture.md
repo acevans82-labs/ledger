@@ -1,6 +1,6 @@
 # Information architecture: houses, not rooms
 
-How BDLC lays out Notion when there are multiple ventures, multiple people, and multiple
+How Ledger lays out Notion when there are multiple ventures, multiple people, and multiple
 accounts. This file is the doctrine every skill obeys when it decides WHERE something
 lives and WHO can see it. Owner rulings 2026-08-23.
 
@@ -15,7 +15,7 @@ in this file follows.
 | **Workspace** | A whole separate Notion with its own owner, its own member list, its own billing. Two workspaces share nothing unless a person belongs to both. | A house |
 | **Teamspace** | A section inside one workspace. Everyone in it is already inside that workspace; a teamspace only organizes the rooms. | A room |
 
-**BDLC uses houses, not rooms.** Teamspaces are not part of the architecture, at all. A
+**Ledger uses houses, not rooms.** Teamspaces are not part of the architecture, at all. A
 teamspace cannot hold a real boundary: its members are the workspace's members, its
 billing is the workspace's billing, and a guest fumbling in the sidebar can wander out of
 the room and into the rest of the house. When two humans share a venture, the venture
@@ -42,7 +42,7 @@ Two corollaries that hold without exception:
 - **Nothing about a venture is ever stored in anyone's personal workspace, except the
   owner's own under the owner-hosted bridge.** Not a draft, not a copy of the plan, not
   a private notes page about the venture. The venture's house holds all of it; in the
-  owner-hosted layout that house is the BDLC page tree in the OWNER's workspace, and
+  owner-hosted layout that house is the Ledger page tree in the OWNER's workspace, and
   even there nothing about the venture lives outside that tree, and nothing venture-
   related ever touches any OTHER person's personal workspace.
 - **Nothing personal is ever visible in a venture workspace.** A member of Harbor Lane
@@ -52,8 +52,8 @@ Two corollaries that hold without exception:
 
 Corrected 2026-08-24: an earlier version of this file listed ANA as a person and a
 Phoenix Foundation venture built around that premise. ANA is a PRODUCT Avery built - an app
-run under NDLC, a proof of concept, likely never a business (the belongs-in-BDLC gate:
-`references/belongs-in-bdlc.md`). Reid is a person who works on it with Avery. Neither gets
+run under NDLC, a proof of concept, likely never a business (the belongs-in-the-Ledger gate:
+`references/belongs-in-the-ledger.md`). Reid is a person who works on it with Avery. Neither gets
 a house here unless ANA graduates into a venture.
 
 Personal workspaces, one per person:
@@ -63,7 +63,7 @@ Personal workspaces, one per person:
 | Avery | Recall (the second brain) and Open Harbor (a solo hobby mission, a page tree under the one-link rule) |
 | Kira | Her own life: wedding planning, personal goals |
 | Sam | His own Recall |
-| Reid | His own life, and Echo Journal (an owner-hosted venture page tree; Avery a guest on its BDLC page only) |
+| Reid | His own life, and Echo Journal (an owner-hosted venture page tree; Avery a guest on its Ledger page only) |
 
 Shared venture workspaces, one per venture; a new house appears exactly when a new
 shared venture does, never sooner:
@@ -124,8 +124,8 @@ speaks to the venture's house; open a session anywhere else and it cannot.
 - Each person holds their own copy of the token in their own shell env or `~/.claude`
   env config; the owner shares it via a password manager or in person, never through
   chat, the repo, or Notion.
-- `.bdlc/config.md` records `notion_mode: bridge`, the workspace name, and the env var
-  name; bdlc-doctor probes all three.
+- `.ledger/config.md` records `notion_mode: bridge`, the workspace name, and the env var
+  name; ledger-doctor probes all three.
 
 ### The owner-hosted bridge (a shared venture in the operator-owner's house)
 
@@ -137,23 +137,23 @@ owner, that reasoning inverts: the operator is the person who stays, and a separ
 workspace would cost a second workspace's billing to put ownership with the person who
 leaves. So:
 
-- The venture lives as a **BDLC page tree in the operator-owner's personal workspace**,
+- The venture lives as a **Ledger page tree in the operator-owner's personal workspace**,
   same shape as a solo venture's tree.
-- Every other human (mentor, investor) is a **page-level GUEST on the BDLC page**, never
+- Every other human (mentor, investor) is a **page-level GUEST on the Ledger page**, never
   a workspace member. Teamspaces stay out of the architecture here as everywhere. A
-  guest sees the BDLC page tree and nothing else of the owner's house; the owner's life
+  guest sees the Ledger page tree and nothing else of the owner's house; the owner's life
   stays theirs. This is the standalone coaching track's pattern (the mentor as guest on
   the track's page tree), generalized to a venture.
 - The **internal integration is minted in the owner's workspace** and shared ONLY the
-  BDLC page, so the bridge cannot see anything personal even by accident. Token
+  Ledger page, so the bridge cannot see anything personal even by accident. Token
   handling, `.mcp.json`, and the env var are exactly the repo bridge above; the only
   difference is which house minted the token.
-- **One BDLC page and one integration per owner-hosted venture.** Guest scope is the
+- **One Ledger page and one integration per owner-hosted venture.** Guest scope is the
   page, so two owner-hosted ventures in the same owner's workspace get separate pages,
   separate integrations, separate tokens; venture A's guests never see venture B. (This
-  differs from connector mode, where one BDLC page serves every solo venture, because
+  differs from connector mode, where one Ledger page serves every solo venture, because
   solo ventures have no guests to scope.)
-- `.bdlc/config.md` records `notion_mode: bridge` plus `workspace_owner: operator` and
+- `.ledger/config.md` records `notion_mode: bridge` plus `workspace_owner: operator` and
   `workspace_hosting: owner-hosted`; `workspace_name` names the owner's personal
   workspace. (The same hosting with the backstop as host is its own named shape, "The
   three hosting shapes" below.)
@@ -167,35 +167,35 @@ in git. Houses-not-rooms stays the default for every backstop-owned venture; the
 owner-hosted bridge is chosen deliberately at setup, by the "who owns the venture"
 question, never by default.
 
-Worked example: Echo Journal. Reid (operator) owns the business, so the BDLC page tree
-lives in Reid's personal workspace; Avery (mentor and investor) is a guest on the BDLC
-page; the `bdlc-bridge` integration is minted in Reid's workspace and shared only that
+Worked example: Echo Journal. Reid (operator) owns the business, so the Ledger page tree
+lives in Reid's personal workspace; Avery (mentor and investor) is a guest on the Ledger
+page; the `ledger-bridge` integration is minted in Reid's workspace and shared only that
 page; both reach it through the repo bridge.
 
 ### The three hosting shapes (`workspace_owner` x `workspace_hosting`, 0.11.0)
 
 Harbor Lane surfaced a shape the two sections above did not name. On 2026-09-01 the
-mentor (the backstop) hosted the venture's BDLC page tree in HIS OWN personal workspace,
+mentor (the backstop) hosted the venture's Ledger page tree in HIS OWN personal workspace,
 with Kira (operator) and Sam (investor) as page-level guests, to avoid paying for a
 second workspace. That is the owner-hosted bridge's mechanics with the seats reversed:
 the host is the backstop, not the operator. Config could only say
 `workspace_owner: backstop`, which check 6 read as "must be its own workspace", and the
 doctor flagged the venture forever.
 
-So `.bdlc/config.md` now carries two knobs, and they are independent:
+So `.ledger/config.md` now carries two knobs, and they are independent:
 
 | Knob | Question it answers | Values |
 |---|---|---|
 | `workspace_owner` | WHO stays when the other leaves; whose account the state ultimately belongs to | `backstop` (default) or `operator` |
-| `workspace_hosting` | WHERE the BDLC page tree physically lives | `venture-workspace` or `owner-hosted` |
+| `workspace_hosting` | WHERE the Ledger page tree physically lives | `venture-workspace` or `owner-hosted` |
 
 The legal combinations:
 
 | `workspace_owner` | `workspace_hosting` | Shape | Host | Everyone else |
 |---|---|---|---|---|
 | backstop | venture-workspace | houses-not-rooms (the default) | the venture's own workspace, backstop owns it | workspace members |
-| operator | owner-hosted | the owner-hosted bridge | the operator-owner's personal workspace | page-level guests on the BDLC page |
-| backstop | owner-hosted | the backstop-hosted bridge (Harbor Lane) | the backstop's personal workspace | page-level guests on the BDLC page |
+| operator | owner-hosted | the owner-hosted bridge | the operator-owner's personal workspace | page-level guests on the Ledger page |
+| backstop | owner-hosted | the backstop-hosted bridge (Harbor Lane) | the backstop's personal workspace | page-level guests on the Ledger page |
 
 `operator` + `venture-workspace` is not a fourth shape: an operator who creates a
 separate workspace for the venture and owns it has become the backstop of that
@@ -206,23 +206,23 @@ every config written before 0.11.0 keeps its meaning.
 The backstop-hosted bridge trades exactly what the owner-hosted one trades, reversed:
 the backstop DOES own the Notion state (good), but the operator's venture pages live in
 someone else's house as a guest, so the operator cannot mint integrations there and
-everything the operator creates about the venture must be created under the BDLC page,
+everything the operator creates about the venture must be created under the Ledger page,
 where the guest share and the integration can see it. Its mechanics are the owner-hosted
-ones (one BDLC page, one integration minted in the host's workspace and shared only that
-page, guest shares by email, never Settings, People); bdlc-setup's items 7 and 8 run with
+ones (one Ledger page, one integration minted in the host's workspace and shared only that
+page, guest shares by email, never Settings, People); ledger-setup's items 7 and 8 run with
 the backstop driving; the doctor's check 6 reads both knobs and expects the page tree in
 the HOST's workspace with every other person a guest.
 
 ### The operator's space is not the venture's (0.11.0)
 
 Kira built Harbor Lane's homework table in her own Notion workspace. Neither the
-bridge (which sees only what the BDLC page shares with it) nor the mentor's personal
+bridge (which sees only what the Ledger page shares with it) nor the mentor's personal
 connector (which sees only the mentor's workspace) could read it; the session read it
 through the mentor's logged-in Chrome, which is not a method. The rule, stated once for
-every skill: **every artefact about a venture is created under the venture's BDLC page
+every skill: **every artefact about a venture is created under the venture's Ledger page
 or in the venture repo.** A homework table, a notes page, a copy of the plan, a list of
-contacts: under the BDLC page. Skills that hand the operator homework name the exact
-location (bdlc-discovery's homework handoff, bdlc-coach's epics); the doctor's check 6
+contacts: under the Ledger page. Skills that hand the operator homework name the exact
+location (ledger-discovery's homework handoff, ledger-coach's epics); the doctor's check 6
 lists venture pages it can see outside the tree and asks by name about the ones it
 cannot. Reading a personal page through a browser is never the fix; recreating it under
 the tree is.
@@ -235,8 +235,8 @@ integration token per venture workspace, with per-person auth in front, so acces
 venture is individually grantable and revocable without re-sharing tokens.
 
 The hosted bridge is SOFTWARE. It will be built and hardened as its own NDLC project
-(`notion-bridge`) before BDLC leverages it (decided 2026-08-23). BDLC never builds it;
-BDLC depends on it the way it depends on the Notion connector itself. Until it exists,
+(`notion-bridge`) before Ledger leverages it (decided 2026-08-23). Ledger never builds it;
+Ledger depends on it the way it depends on the Notion connector itself. Until it exists,
 shared ventures are Claude Code only, and that is stated plainly at setup.
 
 ### Mode summary
@@ -266,24 +266,24 @@ wrong house are a migration project; the same work in the right house is a morni
 The 15-minute test, run before any venture content exists:
 
 1. Create the venture workspace (owner: the backstop).
-2. Invite every member from `.bdlc/config.md`, each with their role noted.
+2. Invite every member from `.ledger/config.md`, each with their role noted.
 3. Verify each person's Claude can reach it (the bridge probe, per person, on their own
    machine).
-4. Run bdlc-setup to create the BDLC page and databases inside it.
+4. Run ledger-setup to create the Ledger page and databases inside it.
 5. Verify NOTHING landed in any personal workspace.
 
 The owner-hosted variant (no workspace to create):
 
-1. The owner creates the top-level `BDLC` page in their own workspace.
-2. The owner mints the internal integration there and connects it to the BDLC page.
-3. The owner shares the BDLC page with each other person from `.bdlc/config.md` by
+1. The owner creates the top-level `Ledger` page in their own workspace.
+2. The owner mints the internal integration there and connects it to the Ledger page.
+3. The owner shares the Ledger page with each other person from `.ledger/config.md` by
    email, as a page-level guest, with their role noted.
 4. Verify each person's Claude can reach it (the bridge probe, per person, on their own
    machine).
-5. Run bdlc-setup to create the databases under the BDLC page.
-6. Verify nothing landed OUTSIDE the BDLC page tree, and no guest became a workspace
+5. Run ledger-setup to create the databases under the Ledger page.
+6. Verify nothing landed OUTSIDE the Ledger page tree, and no guest became a workspace
    member.
 
-If the final verification fails in either variant, that is a BDLC bug: file it against
+If the final verification fails in either variant, that is a Ledger bug: file it against
 the skill that wrote the page, and fix the placement before writing anything else. The
 test is cheap precisely because it runs while the house is still empty.

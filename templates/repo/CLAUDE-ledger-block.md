@@ -1,12 +1,12 @@
-<!-- BDLC block v0.12.0. bdlc-setup appends this to the venture repo's CLAUDE.md. Do not
-remove. bdlc-doctor compares this version stamp to the stamp on the installed plugin's
+<!-- Ledger block v0.12.0. ledger-setup appends this to the venture repo's CLAUDE.md. Do not
+remove. ledger-doctor compares this version stamp to the stamp on the installed plugin's
 block template (the block's own revision, which trails the plugin version whenever a
 release leaves the block untouched; never the plugin version itself) and offers a sync
 when this copy lags; keep the stamp when editing. -->
 
-# BDLC
+# Ledger
 
-This repo is a VENTURE repo, not a software repo. It runs the BDLC (Business Development
+This repo is a VENTURE repo, not a software repo. It runs the Ledger (Business Development
 Life Cycle) methodology, the business-plan sibling of NDLC: canon docs, phases, a PRD per
 phase, typed epic prompts, an adversarial critic loop with a hard cycle cap, human
 acceptance, closeout with look-back/look-forward. A business is executed by people making
@@ -18,14 +18,14 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
 - **Content lives HERE** (authoritative markdown): `docs/canon/*`, `docs/governance/*`,
   `docs/phase-plan.md`, `docs/phase-N/prd-phase-N.md`, `docs/phase-N/epic-M/{epic-prompt,
   plan,acceptance,deviations}.md`, `docs/phase-N/closeout.md`, `docs/intake/inventory.md`.
-- **State lives in NOTION** (the venture's workspace; ids in `.bdlc/config.md`): epic and
+- **State lives in NOTION** (the venture's workspace; ids in `.ledger/config.md`): epic and
   phase states, decisions, assumptions, metrics, readouts, partners. Notion holds state and
   human-readable mirrors and links back to the file paths here. The day a plan gets pasted
   into a Notion page body as the source of truth, the copy-paste hop has been rebuilt.
 - Sessions write Notion; humans read it. Nobody hand-edits state (brief principle 1).
 - **Content is not real until it is on origin.** See "Sync discipline" below.
-- Notion is reached per `notion_mode` in `.bdlc/config.md`: `bridge` (a shared venture,
-  in its own workspace when `workspace_owner: backstop`, or as a guest-shared BDLC page
+- Notion is reached per `notion_mode` in `.ledger/config.md`: `bridge` (a shared venture,
+  in its own workspace when `workspace_owner: backstop`, or as a guest-shared Ledger page
   tree in the operator-owner's personal workspace when `workspace_owner: operator`;
   either way this repo's `.mcp.json` declares the venture's Notion MCP server, named
   `notion-venture`, keyed by the integration token in YOUR env under `integration_env_var`;
@@ -35,14 +35,14 @@ agent coaches, drafts, scores what it can observe, and never pretends to do the 
   venture state through a personal-workspace CONNECTOR in bridge mode, even when the
   workspace is the owner's own; the bridge is the venture path. Doctrine: the plugin's
   `references/information-architecture.md`.
-- `.bdlc/config.md` - the venture knobs: people, tiers, cycle cap, burn rate, Notion ids.
+- `.ledger/config.md` - the venture knobs: people, tiers, cycle cap, burn rate, Notion ids.
 - `kind:` in config (business | mission) swaps words only: investor/funder, investment thesis/impact thesis, Investable/Sustainable; profiles in the plugin's `references/kind-profiles.md`.
-- Coaching tracks live at `docs/tracks/<slug>/` (attached to this venture, listed under `## Coaching tracks` in config); they reference venture epics and never write venture canon, epics, or gate metrics. Skill: bdlc-coach.
+- Coaching tracks live at `docs/tracks/<slug>/` (attached to this venture, listed under `## Coaching tracks` in config); they reference venture epics and never write venture canon, epics, or gate metrics. Skill: ledger-coach.
 
 ## Sync discipline (every machine, every session)
 
 This venture runs on more than one machine. The repo on THIS laptop is a copy; origin is
-the venture. Doctrine: the plugin's `references/sync-discipline.md`; bdlc-doctor check 15
+the venture. Doctrine: the plugin's `references/sync-discipline.md`; ledger-doctor check 15
 enforces it, and a shared venture with unpushed commits is NOT READY.
 
 - **Pull at session start:** `git pull --ff-only origin main` before reading anything the
@@ -54,7 +54,7 @@ enforces it, and a shared venture with unpushed commits is NOT READY.
   `git status --short` first.
 - **Mirror Notion in the same step:** a Notion state write and its repo commit-and-push
   are one step, never two sessions.
-- **Venture artefacts live only under the BDLC page or in this repo.** Not in a personal
+- **Venture artefacts live only under the Ledger page or in this repo.** Not in a personal
   Notion space, a desktop folder, or a chat thread; a homework table in your own Notion is
   invisible to the bridge and to every other machine.
 - **One canon editor at a time:** the session that edits `docs/canon/` or
@@ -67,14 +67,14 @@ enforces it, and a shared venture with unpushed commits is NOT READY.
 ## Session claim (every session, before its own work)
 
 1. `git pull --ff-only origin main` (Sync discipline above).
-2. Run bdlc-doctor's QUICK MODE. Silent when healthy except its first two lines:
+2. Run ledger-doctor's QUICK MODE. Silent when healthy except its first two lines:
    `this machine: <name> (<role>)` and `waiting on you: N`, one line per gate owed to
    the person at this keyboard with the phrase that answers it. A finding never blocks
    the claim's real work; it names the fix and moves on.
 3. Reconcile on claim (brief principle 11): read the Notion deltas since the last session
    of record (task states, epic states, dates, notes) and fold them in. A gate a skill
    opened that is now answered means that skill's step continues from where it stopped.
-4. A gate that is yours is answered HERE with its phrase (skill bdlc-inbox: "approve epic
+4. A gate that is yours is answered HERE with its phrase (skill ledger-inbox: "approve epic
    0.3", "cast my gate vote for phase 0", "resolve the escalation on the thesis"). Nobody
    relays an approval by text, and nobody answers a gate owed to someone else.
 
@@ -105,7 +105,7 @@ epic. Only a skill flips a state, and it flips it as the last act of the step th
 There is no `escalated` state: a critic ESCALATE is `in-review` plus `Needs human` plus an
 escalation-door gate for the mentor.
 
-## The roles (from `.bdlc/config.md` People; brief section 3)
+## The roles (from `.ledger/config.md` People; brief section 3)
 
 - **Operator** - executes, accepts epics, writes readouts.
 - **Mentor** - reviews critic verdicts, approves `decide-with-review` decisions, runs
@@ -125,7 +125,7 @@ Verdicts are APPROVED / REVISE / ESCALATE (spoken: the Board approved it / sent 
 escalated), written to be read by a learner. Ruleset: the plugin's
 `references/critic-ruleset.md`. Never delete or edit an earlier pass.
 
-The critic convenes **the Board**: six named review personas (names in `.bdlc/config.md`
+The critic convenes **the Board**: six named review personas (names in `.ledger/config.md`
 under `board:`; defaults June (Customer), Marcus (Competitor), Priya (Regulator), Marge
 (CFO), Sterling (Skeptical Investor), Dee (Operator's Advocate)). Board members are
 written name plus seat on EVERY mention and sign their findings. Before drafting a PRD or
@@ -147,9 +147,9 @@ that writes a REPORTED value itself has broken the methodology; leave it blank a
 
 ## Build epics hand off to NDLC (brief section 1)
 
-BDLC owns the why and when; NDLC owns the how for anything that is software. An epic of
+Ledger owns the why and when; NDLC owns the how for anything that is software. An epic of
 type Build does not build here. Its plan is an NDLC brief; the session opens that product's
-own repo (listed under `product_repos` in `.bdlc/config.md`) and says `start discovery` or
+own repo (listed under `product_repos` in `.ledger/config.md`) and says `start discovery` or
 `run a solo` there. The Build epic moves to `waiting-external` while NDLC runs and is
 accepted here on NDLC merge plus the operator's walkthrough. Never duplicate NDLC's git, PR,
 label, or test machinery in this repo. Doctrine: the plugin's `references/ndlc-integration.md`.

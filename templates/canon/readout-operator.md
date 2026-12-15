@@ -1,6 +1,6 @@
 # Operator check-in + pipeline readout: {{venture_name}} - week of {{date}}
 
-<!-- Drafted by bdlc-readout (or the readout routine) from Notion + CRM + books. The
+<!-- Drafted by ledger-readout (or the readout routine) from Notion + CRM + books. The
 agent fills ONLY agent-observed lines; every operator line is blank until the operator
 answers, then quoted with `answered by:`. Audience: mentor. Logged to the Notion Readouts
 database with status drafted -> delivered | missed. Keep it to one screen. -->

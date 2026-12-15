@@ -1,7 +1,7 @@
 # Epic {{N}}.{{M}}: {{title}} - {{venture_name}}
 
-<!-- docs/phase-N/epic-M/epic-prompt.md. The epic's contract. Written by bdlc-discovery,
-bdlc-scoping, or bdlc-solo against the LOCKED Phase PRD. The plan (plan.md) is written
+<!-- docs/phase-N/epic-M/epic-prompt.md. The epic's contract. Written by ledger-discovery,
+ledger-scoping, or ledger-solo against the LOCKED Phase PRD. The plan (plan.md) is written
 against THIS file; the critic reviews plan.md against this file, the PRD, canon, and
 assumptions.md. Every field in brief section 7 is here; none may be blank. -->
 
@@ -27,7 +27,7 @@ assumptions.md. Every field in brief section 7 is here; none may be blank. -->
 
 <!-- Each tagged AUTOMATED (the agent observes it via a named connector, file, or URL) or
 REPORTED (the operator reports it; the mentor reads it). An agent never writes a REPORTED
-value. Source tags make bdlc-acceptance's scored-vs-reported split mechanical. -->
+value. Source tags make ledger-acceptance's scored-vs-reported split mechanical. -->
 
 | # | Criterion | Tag | Observed via / reported by |
 |---|---|---|---|
@@ -72,7 +72,7 @@ does alone, what the agent drafts, what the mentor reviews}}
   that must work; NDLC writes its own PRD/plan/tests from this}}
 - This epic moves to `waiting-external` when NDLC kicks off; accepted here on NDLC's
   merge (AUTOMATED: PR merged on {{repo}}) + operator walkthrough (REPORTED).
-- BDLC does not touch that repo's branches, labels, or tests. Doctrine: the plugin's
+- Ledger does not touch that repo's branches, labels, or tests. Doctrine: the plugin's
   `references/ndlc-integration.md`.
 
 ## Assumptions this epic leans on or tests

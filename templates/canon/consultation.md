@@ -1,11 +1,11 @@
 # Consultation: {{phase N | epic N.M}} - {{venture_name}}
 
 <!-- docs/phase-N/consultation.md (phase scale) or docs/phase-N/epic-M/consultation.md
-(epic scale). Written by bdlc-scoping (Step 8b) or bdlc-discovery (Stage 3, Phase 0)
+(epic scale). Written by ledger-scoping (Step 8b) or ledger-discovery (Stage 3, Phase 0)
 BEFORE the PRD or plan is drafted. The Board's pre-draft questioning: consult mode,
 non-binding, unbounded rounds, no verdict, no cycle. Attendees come from the convening
 matrix (references/critic-ruleset.md, "The Board"); names from the board: section of
-.bdlc/config.md. Every member is written name plus seat on EVERY mention (owner ruling
+.ledger/config.md. Every member is written name plus seat on EVERY mention (owner ruling
 2026-08-24): "Marge (CFO)". The per-member watchlist below is the load-bearing output:
 it is copied into the draft's header, the drafter addresses every item or flags why
 not, and board review pass 1 starts from it. -->

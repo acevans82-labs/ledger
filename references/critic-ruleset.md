@@ -1,4 +1,4 @@
-# The BDLC critic ruleset
+# The Ledger critic ruleset
 
 Adapted from NDLC's product-critic (the 7-check Approval Ruleset that gates every epic plan
 before code is written). Same shape: ordered checks, cheapest exit first, the file is the
@@ -10,9 +10,9 @@ coverage and file scope.
 
 | Document | Path | Who revises after REVISE | Who clears an ESCALATE |
 |---|---|---|---|
-| Canon (any doc in `docs/canon/` or `docs/governance/`) | the doc itself | bdlc-discovery, or the session | Mentor |
+| Canon (any doc in `docs/canon/` or `docs/governance/`) | the doc itself | ledger-discovery, or the session | Mentor |
 | Investment thesis | `docs/canon/investment-thesis.md` | the session with the operator | Mentor and investor |
-| Phase PRD | `docs/phase-N/prd-phase-N.md` | bdlc-scoping or bdlc-discovery | Mentor |
+| Phase PRD | `docs/phase-N/prd-phase-N.md` | ledger-scoping or ledger-discovery | Mentor |
 | Epic plan | `docs/phase-N/epic-M/plan.md` | the epic owner (coached) or the agent (drafting mode) | The epic's tier approver |
 
 The critic runs in-session by default ("spar the Phase 0 PRD") and optionally as a
@@ -21,7 +21,7 @@ revises.
 
 ## Context, every run
 
-1. Read `.bdlc/config.md` (cycle cap, default 6; roles; spend thresholds if overridden).
+1. Read `.ledger/config.md` (cycle cap, default 6; roles; spend thresholds if overridden).
 2. Read the document under review.
 3. Read what it leans on: canon, `docs/canon/assumptions.md`, `docs/governance/*`,
    `docs/phase-plan.md`, and for an epic plan its `epic-prompt.md` and the phase PRD.
@@ -46,7 +46,7 @@ CHECK 2: Does the plan lean on an unconfirmed assumption? (two steps)
   2a, find. Walk docs/canon/assumptions.md. Any number, claim, or dependency in the plan
   that maps to a register row with status unconfirmed, or that should be in the register
   and is not (register it). Sweep the ENTIRE document so the list is complete.
-  2b, research. Dispatch bdlc-validate on the whole list in one batch. Read the verdicts:
+  2b, research. Dispatch ledger-validate on the whole list in one batch. Read the verdicts:
     CONFIRMED (two or more dated independent sources) -> clears
     NARROWED (a different or tighter range) -> REVISE with the evidence; the author
       revises the number
@@ -56,8 +56,8 @@ CHECK 2: Does the plan lean on an unconfirmed assumption? (two steps)
   ALWAYS-FLAG: a kill criterion or a gate metric target derived from an assumption that
   validate could not CONFIRM escalates even if the plan calls it a placeholder.
   THESIS AND PHASE PRD ONLY: docs/canon/market.md carries a "Competitors and comparables
-  (refreshed by bdlc-validate)" section dated within validation_refresh_days (default 90).
-  IF absent or stale -> REVISE; bdlc-validate fills it.
+  (refreshed by ledger-validate)" section dated within validation_refresh_days (default 90).
+  IF absent or stale -> REVISE; ledger-validate fills it.
   IF any UNTESTABLE or escalating REFUTED -> ESCALATE, reason: assumption-unconfirmed
   BATCH THE ESCALATION: one escalation lists every remaining flag with its verdict, the
   evidence found, and the field test designed, so the human clears them in ONE sitting.
@@ -161,14 +161,14 @@ human-facing surface says **the Board**, **board members**, and **the board revi
 The formal adversarial sitting is THE BOARD REVIEW (the old name, "panel sitting", is
 retired; `references/plain-english.md` notes the rename). The pre-plan questioning
 phase, before a PRD or epic plan is drafted, is THE CONSULTATION (below). Knob:
-`critic_panel: standard | off | custom(<list>)` in `.bdlc/config.md`; `standard`
+`critic_panel: standard | off | custom(<list>)` in `.ledger/config.md`; `standard`
 convenes the document kind's subset below, `off` runs the bare ruleset, `custom` names
 the exact seats.
 
 ### Names, and the every-mention rule (owner ruling 2026-08-24, third feedback sitting)
 
-Every seat carries a display name from the `board:` section of `.bdlc/config.md`
-(bdlc-setup asks "name your board"; skippable, the shipped defaults below stand). A
+Every seat carries a display name from the `board:` section of `.ledger/config.md`
+(ledger-setup asks "name your board"; skippable, the shipped defaults below stand). A
 board member is ALWAYS written as the name with the seat in parentheses, on EVERY
 mention, not just the first, in every surface: board review passes, consultation
 documents, watchlists, disposition ledgers, escalations, and chat turns alike. "Marge
@@ -222,7 +222,7 @@ document, then a human. There is no separate Board limit, and none is needed: th
 ### The consultation feeds pass 1
 
 When the document's drafting was preceded by a consultation (the pre-plan questioning
-phase; mechanics in bdlc-scoping and bdlc-discovery, template
+phase; mechanics in ledger-scoping and ledger-discovery, template
 `templates/canon/consultation.md`), each convened member left a WATCHLIST of 2 to 4
 items in `docs/phase-N/consultation.md` (or the epic's folder for an epic-level
 consultation), and the draft's header carries the watchlist copied in. Board review
@@ -265,7 +265,7 @@ Only a human at the mentor or investor tier can overrule, the overrule is logged
 `docs/governance/decision-log.md` (what was overruled, whose finding, why, who
 decided), and EVERY overrule carries a **revisit trigger**: the default is the next
 phase closeout, or an explicit date, or a metric condition ("when 3 months of occupancy
-data exists"). No overrule is ever permanent by silence. At bdlc-closeout's OVERRULE
+data exists"). No overrule is ever permanent by silence. At ledger-closeout's OVERRULE
 DOCKET step, each overrule whose trigger has arrived comes back exactly once: the
 member re-raises it in voice with any new evidence, and the human either re-affirms
 (with a NEW revisit trigger, logged) or concedes (the finding reopens into the next
@@ -401,7 +401,7 @@ numbered item. Do not remove this pass."]
 
 [If ESCALATE: "ESCALATION: {{reason}}", what happened in 1-3 sentences, the most-blocking
 issue, the full batched list, and numbered options for the human, typically:
-[1] Confirm the assumptions listed and resume  [2] Patch canon (bdlc-replan)
+[1] Confirm the assumptions listed and resume  [2] Patch canon (ledger-replan)
 [3] Park or kill this epic. Close with: "Clear this with {{tier approver by name}} in this
 venture's session (say: triage {{epic or doc}})."]
 
@@ -409,12 +409,12 @@ VERDICT: APPROVED / REVISE / ESCALATE
 ```
 
 No check may be omitted or combined. A trivially passing check reads "PASS - no issues
-found." After writing, bdlc-critic updates the Notion Epics row (Critic cycle, Last
+found." After writing, ledger-critic updates the Notion Epics row (Critic cycle, Last
 verdict, State) and verifies the write landed.
 
 ## Written for a learner
 
-The audience of an NDLC critic pass is a builder agent. The audience of a BDLC critic pass
+The audience of an NDLC critic pass is a builder agent. The audience of a Ledger critic pass
 is an operator who may be running their first business. So every finding explains the why:
 
 - Not: "CHECK 5 fails, no cost." But: "CHECK 5 fails: the plan does not say what this
@@ -440,7 +440,7 @@ is an operator who may be running their first business. So every finding explain
 ### Investment thesis
 
 - Check 2 is the main event: the proof point and the repeatability claim must rest on
-  assumptions bdlc-validate confirmed with dated sources, or name the Phase 0 field-test
+  assumptions ledger-validate confirmed with dated sources, or name the Phase 0 field-test
   epics that will confirm them; and market.md's comparables section must be present and
   dated.
 - Check 5 adds deal terms: loan vs equity, rate, repayment trigger, Phase 0 failure outcome;

@@ -1,6 +1,6 @@
 # Venture: {{venture_name}}
 
-<!-- docs/canon/venture.md. Written by bdlc-discovery from checklist section 1 (plugin
+<!-- docs/canon/venture.md. Written by ledger-discovery from checklist section 1 (plugin
 references/business-plan-checklist.md). Canon: read-only during planning; changes only via
 a human-approved closeout patch or replan. Every answer records who gave it. -->
 

@@ -1,4 +1,4 @@
-# BDLC in diagrams
+# Ledger in diagrams
 
 Every diagram is Mermaid, so GitHub renders them. Read top to bottom: the whole venture,
 then one phase, then one epic, then the seams (NDLC, Notion, the humans).
@@ -7,20 +7,20 @@ then one phase, then one epic, then the seams (NDLC, Notion, the humans).
 
 ```mermaid
 flowchart TD
-    A([Idea, hobby, or inherited business]) --> B[bdlc-setup<br/>venture repo + .bdlc/config.md<br/>venture workspace + 10 databases]
+    A([Idea, hobby, or inherited business]) --> B[ledger-setup<br/>venture repo + .ledger/config.md<br/>venture workspace + 10 databases]
     B --> C{Prior material?}
-    C -- yes --> D[bdlc-intake<br/>inventory, classify, keep/merge/archive<br/>pre-answer the interview]
+    C -- yes --> D[ledger-intake<br/>inventory, classify, keep/merge/archive<br/>pre-answer the interview]
     C -- no --> E
-    D --> E[bdlc-discovery]
+    D --> E[ledger-discovery]
     E --> F[Phase 0 runs<br/>epics in parallel, people execute, agents score]
-    F --> G[bdlc-closeout Phase 0<br/>gate metrics vs targets, investor brief,<br/>3-button go/no-go, canon patches, graduation]
-    G -- GO --> H[bdlc-scoping Phase 1<br/>PRD, typed epics, critic spar, kickoff]
+    F --> G[ledger-closeout Phase 0<br/>gate metrics vs targets, investor brief,<br/>3-button go/no-go, canon patches, graduation]
+    G -- GO --> H[ledger-scoping Phase 1<br/>PRD, typed epics, critic spar, kickoff]
     H --> I[Phase 1 runs] --> J[closeout Phase 1] --> K[...Phase N]
-    G -- NO-GO / kill criteria hit --> L([Stop, or bdlc-replan])
+    G -- NO-GO / kill criteria hit --> L([Stop, or ledger-replan])
     J -- NO-GO --> L
-    F -.-> R[bdlc-readout<br/>weekly operator, monthly investor]
+    F -.-> R[ledger-readout<br/>weekly operator, monthly investor]
     I -.-> R
-    F -.-> Q[bdlc-reporting<br/>status, blocked, burn, missed readouts]
+    F -.-> Q[ledger-reporting<br/>status, blocked, burn, missed readouts]
     I -.-> Q
     style E fill:#fde68a,stroke:#b45309
     style G fill:#bfdbfe,stroke:#1d4ed8
@@ -41,15 +41,15 @@ stateDiagram-v2
     Stage1: Stage 1 - deep interview<br/>(business-plan-checklist.md, operator answers by name,<br/>intake pre-answers confirmed not re-asked)
     Stage1 --> Stage2: every checklist item answered or registered as an unconfirmed assumption
     Stage2: Stage 2 - canon + governance docs<br/>venture, goals, market, offer, economics, operations,<br/>legal, investment thesis, assumptions, KPIs,<br/>decision rights, operating rhythm, RACI, decision log
-    Stage2 --> Validate: bdlc-validate over the register (diagram 10)
-    Validate --> Spar1: bdlc-critic on researched canon + thesis
+    Stage2 --> Validate: ledger-validate over the register (diagram 10)
+    Validate --> Spar1: ledger-critic on researched canon + thesis
     Spar1 --> Stage2: REVISE (cap 6)
     Spar1 --> Mentor1: ESCALATE
     Mentor1: Mentor triage
     Mentor1 --> Stage2
     Spar1 --> Stage3: APPROVED
     Stage3: Stage 3 - phase plan (gate metrics, kill criteria, dates)<br/>+ Phase 0 PRD + typed epic prompts, self-checked
-    Stage3 --> Spar2: bdlc-critic on the PRD
+    Stage3 --> Spar2: ledger-critic on the PRD
     Spar2 --> Stage3: REVISE
     Spar2 --> Mentor2: ESCALATE
     Mentor2: Mentor triage
@@ -70,7 +70,7 @@ stateDiagram-v2
     in_review --> approved: critic APPROVED
     in_review --> planned: critic REVISE (cap 6)
     in_review --> in_review: critic ESCALATE (Needs human, escalation-door gate)
-    in_review --> planned: mentor resolves the escalation (bdlc-inbox)
+    in_review --> planned: mentor resolves the escalation (ledger-inbox)
     approved --> in_progress: kickoff
     in_progress --> waiting_external: a stranger has the ball<br/>(contractor, lawyer, NDLC build)
     waiting_external --> in_progress
@@ -146,7 +146,7 @@ flowchart LR
     L -. closeout asks: what graduated T2 -> T1? .-> G[the mentorship progress bar]
 ```
 
-The three tiers are fixed; the paperwork shape is not. `.bdlc/config.md`'s
+The three tiers are fixed; the paperwork shape is not. `.ledger/config.md`'s
 `decision_model` knob renders the roles doc as a DIC table (Decide / Inform / Consult,
 the default for the common case where the doer and the owner are the same person) or as
 a full RACI (real teams only). How the tiers map onto DIC:
@@ -156,7 +156,7 @@ a full RACI (real teams only). How the tiers map onto DIC:
 
 ```mermaid
 sequenceDiagram
-    participant B as BDLC (venture repo + Notion)
+    participant B as Ledger (venture repo + Notion)
     participant O as Operator / Mentor
     participant P as Product repo (NDLC)
     participant R as NDLC routines (cloud)
@@ -172,12 +172,12 @@ sequenceDiagram
     O->>B: "accept epic N.M"
     B->>B: AUTOMATED: merge happened (gh) - REPORTED: site live on the owned domain,<br/>CRM shows real leads, operator walked the result
     B->>B: accepted
-    Note over B,P: two repos, never one. NDLC checks the software. BDLC checks the business got what it paid for.
+    Note over B,P: two repos, never one. NDLC checks the software. Ledger checks the business got what it paid for.
 ```
 
 For a website or app Build epic the brief gets a design lane in front of it (owner
 ruling 2026-08-24; doctrine in `references/ndlc-integration.md`, "The design flow: BRD,
-design system, then NDLC"): BDLC writes the BRD, Claude Design produces the design
+design system, then NDLC"): Ledger writes the BRD, Claude Design produces the design
 system, a human picks the direction, and only then does the NDLC brief exist.
 
 ```mermaid
@@ -197,9 +197,9 @@ flowchart TB
         C2[docs/governance/*]
         C3[docs/phase-plan.md]
         C4[docs/phase-N/prd, epic-M/prompt, plan + Critic Passes, acceptance]
-        C5[.bdlc/config.md - people, roles, tiers, ids]
+        C5[.ledger/config.md - people, roles, tiers, ids]
     end
-    subgraph Notion[Venture workspace, BDLC page - authoritative STATE + human surface]
+    subgraph Notion[Venture workspace, Ledger page - authoritative STATE + human surface]
         N1[(Ventures)] --- N2[(Phases)] --- N3[(Epics)] --- N4[(Tasks)]
         N3 --- N5[(Decisions)]
         N3 --- N6[(Assumptions)]
@@ -246,7 +246,7 @@ flowchart LR
 ```
 
 A readout that does not land by its slot plus the grace window is marked `missed` by the
-watchdog routine and shows up in `bdlc-reporting`. Two missed investor readouts escalate.
+watchdog routine and shows up in `ledger-reporting`. Two missed investor readouts escalate.
 
 ## 9. The critic, in one picture
 
@@ -258,7 +258,7 @@ flowchart TD
     C0 -- yes --> C1{1 canon change proposed?}
     C1 -- yes --> ESC[ESCALATE to mentor<br/>batch every flag into one triage]
     C1 -- no --> C2{2 leans on an unconfirmed assumption?}
-    C2 -- yes --> V[bdlc-validate: research it<br/>batch every claim, dated sources]
+    C2 -- yes --> V[ledger-validate: research it<br/>batch every claim, dated sources]
     V -- CONFIRMED --> C3
     V -- NARROWED --> REV
     V -- REFUTED / UNTESTABLE --> ESC
@@ -292,7 +292,7 @@ The Board is a set of lenses, not a fourth routine: each document kind convenes 
 (the thesis gets all six), findings are written as the member with the name and seat on
 every mention ("Marcus (Competitor) says:") and signed with the name, the ordered checks
 stay the spine, and the verdict stays single ("the Board approved it / sent it back /
-escalated"). Knob: `critic_panel: standard | off | custom` in `.bdlc/config.md`; names
+escalated"). Knob: `critic_panel: standard | off | custom` in `.ledger/config.md`; names
 in config's `board:` section; the roster is in `references/critic-ruleset.md`,
 "The Board".
 
@@ -467,12 +467,12 @@ Project ASS, and nobody sees anyone's personal workspace. The shared row grows o
 per shared venture and no other way; a product like ANA (an app Avery built, run under NDLC)
 gets no house unless it graduates into a venture (diagram 14).
 
-## 14. The belongs-in-BDLC gate
+## 14. The belongs-in-the-Ledger gate
 
 Not every piece of software Avery builds is a venture, and most should never become one.
-bdlc-discovery runs this gate before Stage 0; a thing that fails it is politely declined
+ledger-discovery runs this gate before Stage 0; a thing that fails it is politely declined
 ("this is an NDLC project, not a venture"). Full doctrine and the worked examples:
-`references/belongs-in-bdlc.md`.
+`references/belongs-in-the-ledger.md`.
 
 ```mermaid
 flowchart TD
@@ -480,8 +480,8 @@ flowchart TD
     Q1 -- no --> Q2{Does someone other than you depend on it,<br/>AND do you intend to invest in growing it -<br/>money, a second person, or your committed time?}
     Q2 -- no --> N2([NDLC only, or nothing])
     Q2 -- yes --> Q3{Is the intent profit or outcome?}
-    Q3 -- profit --> B[BDLC, kind business<br/>e.g. Harbor Lane]
-    Q3 -- outcome --> M[BDLC, kind mission<br/>e.g. openharbor, solo]
+    Q3 -- profit --> B[Ledger, kind business<br/>e.g. Harbor Lane]
+    Q3 -- outcome --> M[Ledger, kind mission<br/>e.g. openharbor, solo]
     B --> Q4{Does it already have a proof point?}
     M --> Q4
     Q4 -- yes --> R1[Existing Business route,<br/>the proof point rides along]
@@ -534,7 +534,7 @@ raises can be lost. It is answered in the draft, resolved in review, or overrule
 human WITH a revisit trigger - and every trigger is heard at a closeout docket, where the
 overrule is re-affirmed (new trigger) or conceded (the concern reopens into the next
 phase's planning). Doctrine: `references/critic-ruleset.md`, "The Board";
-bdlc-closeout, "The overrule docket".
+ledger-closeout, "The overrule docket".
 
 ```mermaid
 flowchart TD

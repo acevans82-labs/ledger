@@ -1,4 +1,4 @@
-# BDLC
+# Ledger
 
 **Business Development Life Cycle.** The agentic methodology for taking a business from
 idea (or hobby) to a real, operating venture - planned, adversarially reviewed, executed by
@@ -10,7 +10,7 @@ different machinery.
 is a word or a button. Notion holds the state and is what people read; the venture repo
 holds the canon and the plans; agents write both. Nobody hand-edits a database.
 
-**The five things BDLC adds that NDLC never needed:**
+**The five things Ledger adds that NDLC never needed:**
 
 1. **Three humans, three gates.** An *operator* runs the business and accepts epics, a
    *mentor* reviews the critic's verdicts and approves with-review decisions, an
@@ -22,7 +22,7 @@ holds the canon and the plans; agents write both. Nobody hand-edits a database.
 4. **Done is not worked.** Epics close on acceptance; phases advance only on gate
    metrics, decided by the people who hold that tier.
 5. **Agents challenge before humans decide.** When a plan leans on a claim nobody has
-   proven, the plugin does not hand the mentor a homework list. `bdlc-validate`
+   proven, the plugin does not hand the mentor a homework list. `ledger-validate`
    researches comparables, competitors, pricing, regulations, demand signals, and cost
    benchmarks itself, with dated sources, and comes back with confirmed, narrowed to a
    range, or refuted. When a desk cannot answer (what a contractor will actually do),
@@ -85,16 +85,16 @@ reference venture epics, the check-in folds into the operator check-in, the vent
 graduation review is the track's headline) or stands **alone** (a son through a football
 season: the track is the thing, with its own goals, a short growth thesis, flexible
 phases, and an optional observer). One person can be the mentee in several tracks; tracks
-never pollute each other or a venture. Skill: `bdlc-coach`.
+never pollute each other or a venture. Skill: `ledger-coach`.
 
-Not everything built belongs here. **The belongs-in-BDLC gate**
-(`references/belongs-in-bdlc.md`) runs before discovery's Stage 0: software built for
+Not everything built belongs here. **The belongs-in-the-Ledger gate**
+(`references/belongs-in-the-ledger.md`) runs before discovery's Stage 0: software built for
 yourself or a friendly, with no intent to make it a business or mission, is an NDLC
 project and is politely declined ("this is an NDLC project, not a venture"). A venture
 needs someone besides you depending on it AND your decision to invest in growing it;
 then the intent (profit or outcome) picks the kind, and an existing proof point picks
 the Existing Business route with the proof point riding along. An NDLC product graduates
-into BDLC only when it shows a spark the owner decides to invest in.
+into Ledger only when it shows a spark the owner decides to invest in.
 
 ```mermaid
 stateDiagram-v2
@@ -104,7 +104,7 @@ stateDiagram-v2
     in_review --> approved: critic APPROVED
     in_review --> planned: critic REVISE (cap 6)
     in_review --> in_review: critic ESCALATE (Needs human, an escalation-door gate to the mentor)
-    in_review --> planned: mentor resolves the escalation (bdlc-inbox, from any machine)
+    in_review --> planned: mentor resolves the escalation (ledger-inbox, from any machine)
     approved --> in_progress: kickoff
     in_progress --> waiting_external: a stranger has the ball (or NDLC has it)
     waiting_external --> in_progress
@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Moment | Who | You say |
 |---|---|---|
-| Wire the venture (once) | mentor or operator | "set up bdlc for Harbor Lane" |
+| Wire the venture (once) | mentor or operator | "set up the ledger for Harbor Lane" |
 | Comb the old folders | operator, mentor coaching | "run intake" |
 | Discovery | operator answers, mentor may drive | "start business discovery" |
 | Attack a document | anyone | "spar the Phase 0 PRD", "critique the thesis" |
@@ -141,31 +141,31 @@ the canon reflects the operator's thinking.
 
 | Skill | Purpose |
 |---|---|
-| `bdlc-setup` | Venture repo scaffold, `.bdlc/config.md`, the venture's Notion workspace and bridge (shared ventures), the BDLC page and databases, registry |
-| `bdlc-doctor` | Preflight: config, Notion, connectors, stale state, origin sync (unpushed commits, behind, iCloud checkouts), plugin freshness with the changelog; auto-fixes plain state |
-| `bdlc-intake` | Inventory, classify, keep/merge/archive pre-existing content; pre-answer the interview |
-| `bdlc-discovery` | Route, sniff test, deep interview, canon + governance docs, critic spar, phase plan, Phase 0 PRD + epics, kickoff |
-| `bdlc-scoping` | Phase N PRD, typed epics with owners/dates/tiers, critic spar, Notion sync, NDLC handoff for Build epics, mid-phase gaps |
-| `bdlc-critic` | The adversarial review of any document: canon, thesis, PRD, epic plan; dispatches validate before escalating an assumption |
-| `bdlc-validate` | Researches a claim, an assumption, or a whole doc: comparables, competitors, pricing, regs, demand, benchmarks; verdicts with dated sources; designs the field test when a desk cannot answer |
-| `bdlc-acceptance` | Per-type acceptance; scored vs reported; approver per tier; "accept" |
-| `bdlc-readout` | Drafts every Operating Rhythm readout; flags misses |
-| `bdlc-closeout` | Phase gate, investor brief, canon patches, decision-rights graduation, look-back/forward |
-| `bdlc-reporting` | Read-only status, blocked, waiting-external, burn, readouts due, portfolio |
-| `bdlc-replan` | Roadmap surgery with hard pushback and renumber-and-reconcile |
-| `bdlc-solo` | One epic outside a phase through the same gates |
-| `bdlc-coach` | Coaching tracks, attached or standalone: short discovery, epics through the normal flow, check-ins, the graduation report, closeout per phase, attach/detach |
-| `bdlc-inbox` | Gate tasks: what is waiting on you, answering approvals, votes, rulings, and confirmations from your own machine; snooze, reassign, who is blocking whom |
+| `ledger-setup` | Venture repo scaffold, `.ledger/config.md`, the venture's Notion workspace and bridge (shared ventures), the Ledger page and databases, registry |
+| `ledger-doctor` | Preflight: config, Notion, connectors, stale state, origin sync (unpushed commits, behind, iCloud checkouts), plugin freshness with the changelog; auto-fixes plain state |
+| `ledger-intake` | Inventory, classify, keep/merge/archive pre-existing content; pre-answer the interview |
+| `ledger-discovery` | Route, sniff test, deep interview, canon + governance docs, critic spar, phase plan, Phase 0 PRD + epics, kickoff |
+| `ledger-scoping` | Phase N PRD, typed epics with owners/dates/tiers, critic spar, Notion sync, NDLC handoff for Build epics, mid-phase gaps |
+| `ledger-critic` | The adversarial review of any document: canon, thesis, PRD, epic plan; dispatches validate before escalating an assumption |
+| `ledger-validate` | Researches a claim, an assumption, or a whole doc: comparables, competitors, pricing, regs, demand, benchmarks; verdicts with dated sources; designs the field test when a desk cannot answer |
+| `ledger-acceptance` | Per-type acceptance; scored vs reported; approver per tier; "accept" |
+| `ledger-readout` | Drafts every Operating Rhythm readout; flags misses |
+| `ledger-closeout` | Phase gate, investor brief, canon patches, decision-rights graduation, look-back/forward |
+| `ledger-reporting` | Read-only status, blocked, waiting-external, burn, readouts due, portfolio |
+| `ledger-replan` | Roadmap surgery with hard pushback and renumber-and-reconcile |
+| `ledger-solo` | One epic outside a phase through the same gates |
+| `ledger-coach` | Coaching tracks, attached or standalone: short discovery, epics through the normal flow, check-ins, the graduation report, closeout per phase, attach/detach |
+| `ledger-inbox` | Gate tasks: what is waiting on you, answering approvals, votes, rulings, and confirmations from your own machine; snooze, reassign, who is blocking whom |
 
 ## Where things live
 
 - **Venture repo** - `docs/canon/*`, `docs/governance/*`, `docs/phase-plan.md`,
-  `docs/phase-N/...`, `.bdlc/config.md`. Authoritative *content*. Critic passes append
+  `docs/phase-N/...`, `.ledger/config.md`. Authoritative *content*. Critic passes append
   to the document they reviewed; the file is the cycle counter.
 - **Notion, houses not rooms** - each person keeps one personal workspace (nobody else
   inside); each shared venture gets its OWN workspace, owned by the backstop, everyone
   else a member; a solo venture may live as a page tree in the owner's personal
-  workspace. Inside the venture's workspace: a BDLC page holding Ventures, Phases, Epics,
+  workspace. Inside the venture's workspace: a Ledger page holding Ventures, Phases, Epics,
   Tasks, Decisions, Assumptions, Metrics, Readouts, Partners/People, Intake, Coaching
   Tracks. Authoritative *state* and the human reading surface. Isolated from every other
   Notion system the owner runs; one link in, nothing out. Architecture:
@@ -176,9 +176,9 @@ the canon reflects the operator's thinking.
 ## Getting started
 
 1. Install this plugin (it lives in the same local marketplace as `ndlc-v2`).
-2. In a new or existing venture repo: **"set up bdlc for <venture>."**
+2. In a new or existing venture repo: **"set up the ledger for <venture>."**
 3. **"run intake"** if there is prior material, then **"start business discovery."**
-4. Onboard each other person onto their own machine: **"onboard Kira's machine for Harbor Lane."** Setup runs once on the mentor's machine (the accounts are the mentor's); discovery and everything after run from the operator's keyboard. A fresh laptop has no plugin, so that phrase means nothing until the person has run the four-step bootstrap block: setup's final report prints it, and every venture repo's `README.md` carries it under "Working on this venture from a new machine" (`templates/repo/README-bdlc-block.md`). The plugin repo is private, in the `acevans82-labs` organization; collaborators get read access and never edit it. The install path on every machine is unchanged.
+4. Onboard each other person onto their own machine: **"onboard Kira's machine for Harbor Lane."** Setup runs once on the mentor's machine (the accounts are the mentor's); discovery and everything after run from the operator's keyboard. A fresh laptop has no plugin, so that phrase means nothing until the person has run the four-step bootstrap block: setup's final report prints it, and every venture repo's `README.md` carries it under "Working on this venture from a new machine" (`templates/repo/README-ledger-block.md`). The plugin repo is private, in the `acevans82-labs` organization; collaborators get read access and never edit it. The install path on every machine is unchanged.
 5. Pull at session start, push after every commit. Every skill step that commits pushes to `origin/main` in the same step, and the doctor's check 15 fails a shared venture with unpushed commits. Doctrine: `references/sync-discipline.md`. Keep venture clones at `~/Ventures/<slug>`, never under `~/Documents` or `~/Desktop` on a Mac with iCloud Desktop and Documents sync.
 
 ## Requirements
@@ -186,18 +186,18 @@ the canon reflects the operator's thinking.
 - Claude Code with the Notion connector authorized (required - state lives there); a
   shared venture also needs the repo bridge: the venture workspace's integration token in
   each person's local env, named by the venture repo's `.mcp.json` (written by
-  `bdlc-setup` from `templates/repo/mcp.json.md`)
+  `ledger-setup` from `templates/repo/mcp.json.md`)
 - Optional connectors that make agents able to *observe* more: Pipedrive (or your CRM),
   QuickBooks, Google Calendar, Google Drive
 - `gh` CLI if any Build epic will hand off to NDLC, and the `ndlc-v2` plugin for those repos
 
 ## Reference docs
 
-- `references/diagrams.md` - the whole methodology in fourteen Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks, the houses, the belongs-in-BDLC gate
-- `references/belongs-in-bdlc.md` - the front-door decision tree: NDLC only, or a venture, and how a product graduates
+- `references/diagrams.md` - the whole methodology in fourteen Mermaid diagrams: venture lifecycle, discovery, one epic, the three gates, decision rights, the NDLC handoff, where things live, the readout rhythm, the critic, validation, the stage ladder with its two tops, coaching tracks, the houses, the belongs-in-the-Ledger gate
+- `references/belongs-in-the-ledger.md` - the front-door decision tree: NDLC only, or a venture, and how a product graduates
 - `references/kind-profiles.md` - business and mission: what swaps per role, the impact thesis, the mission ladder
 - `references/design-brief.md` - the spec every skill is written against
-- `references/ndlc-integration.md` - the BDLC/NDLC contract
+- `references/ndlc-integration.md` - the Ledger/NDLC contract
 - `references/business-plan-checklist.md` - everything the interview must pull out
 - `references/governance.md` - decision rights, operating rhythm, RACI, registers, scored-vs-reported
 - `references/epic-types.md` - the six types and their acceptance shapes
@@ -208,7 +208,7 @@ the canon reflects the operator's thinking.
 - `references/notion-schema.md` - the databases
 - `references/plain-english.md` - the operator's answer bank
 - `references/cite-and-define.md` - no bare IDs, ever
-- `templates/` - everything `bdlc-setup` installs into a venture
+- `templates/` - everything `ledger-setup` installs into a venture
 
 ## Versioning + changelog
 

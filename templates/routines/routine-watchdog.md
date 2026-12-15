@@ -1,9 +1,9 @@
-# Routine: BDLC Watchdog (shared, account-level)
+# Routine: Ledger Watchdog (shared, account-level)
 
 ONE watchdog per account, not per venture. A scheduled routine can clone several
-repositories, so a single sweep covers every BDLC venture in the registry. Onboarding a
+repositories, so a single sweep covers every Ledger venture in the registry. Onboarding a
 venture = adding its repo to this routine's sources and its Notion token to the routine's
-environment (bdlc-setup item 17), never creating a second watchdog.
+environment (ledger-setup item 17), never creating a second watchdog.
 
 It does one job that matters and three that are housekeeping. The job that matters: a
 human gate is a Notion Tasks row with `Kind = gate`, an Owner, a Requested by person, and a
@@ -12,28 +12,28 @@ then back to the requester, then the mentor) until the row leaves `todo` or `doi
 Doctrine: the plugin's `references/alerts.md`. The housekeeping: external waits past their
 time-box, readouts overdue, and epics sitting in `in-review` with no critic pass.
 
-This is a SEPARATE dog from NDLC's watchdog. Different cloud environment (`bdlc-cheap`,
-not `ndlc-cheap`), different SMS sender name (`BDLC`), different people (a venture's
+This is a SEPARATE dog from NDLC's watchdog. Different cloud environment (`ledger-cheap`,
+not `ndlc-cheap`), different SMS sender name (`Ledger`), different people (a venture's
 operator, mentor, and investor, not a developer), different goals (a decision owed, not a
 PR label). One is never the other, and neither reads the other's config.
 
 ## Settings (create via `RemoteTrigger create`; claude.ai/code/routines is the fallback UI)
 
-- **Name:** `bdlc-watchdog` (no venture suffix; it is account-level, one per account)
-- **Repositories:** EVERY BDLC venture repo in `~/.claude/bdlc/registry.md`, as sources
+- **Name:** `ledger-watchdog` (no venture suffix; it is account-level, one per account)
+- **Repositories:** EVERY Ledger venture repo in `~/.claude/ledger/registry.md`, as sources
   (each is cloned at the start of a run). A new venture = `RemoteTrigger update` with the
-  whole sources array resent, plus its token on the environment (bdlc-setup item 17).
+  whole sources array resent, plus its token on the environment (ledger-setup item 17).
 - **Trigger:** Scheduled. Cron `23 12-23,0-2 * * *`, parsed in UTC: hourly through US
   daytime and evening, silent overnight. Business gates are measured in days, so hourly is
   plenty; the sleep window is the quiet-hours mechanism and there is no other.
-- **Environment:** `bdlc-cheap`, network Trusted (it must reach `api.notion.com` and
+- **Environment:** `ledger-cheap`, network Trusted (it must reach `api.notion.com` and
   `www.smsalert.co.in`). Environment variables, set by the human in the claude.ai
   environment editor (no API sets them):
   - `ANTHROPIC_MODEL=claude-haiku-4-5-20251001`
   - `SMSALERT_APIKEY` (the smsalert.co.in key)
-  - `SMSALERT_SENDER=BDLC`
+  - `SMSALERT_SENDER=Ledger`
   - one `NOTION_TOKEN_<SLUG>` per bridge-mode venture, named exactly as that venture's
-    `.bdlc/config.md` line `integration_env_var` says (for example
+    `.ledger/config.md` line `integration_env_var` says (for example
     `NOTION_TOKEN_HARBOR_LANE`)
 - **Connectors:** none for bridge-mode ventures; curl with the venture's token is the
   venture path. The Notion connector stays attached only when a solo venture runs with
@@ -44,7 +44,7 @@ PR label). One is never the other, and neither reads the other's config.
 
 ## Prompt (paste as the routine prompt)
 
-You are the shared BDLC watchdog for every BDLC venture on this account. Each venture repo is attached as a source and cloned at the start of the run. Sweep each independently, in the steps below, in order. A repo without `.bdlc/config.md` is not a BDLC venture; skip it silently. Do every step with commands you actually run in THIS run; never guess a number, a date, or an id.
+You are the shared Ledger watchdog for every Ledger venture on this account. Each venture repo is attached as a source and cloned at the start of the run. Sweep each independently, in the steps below, in order. A repo without `.ledger/config.md` is not a Ledger venture; skip it silently. Do every step with commands you actually run in THIS run; never guess a number, a date, or an id.
 
 Clock first, once per run:
 
@@ -71,13 +71,13 @@ For EACH venture repo:
 
 ### 0. Read the config and pick the path
 
-Read `.bdlc/config.md` for: `venture_slug`, `display_name`, `timezone`, `notion_mode`, `integration_env_var`, every `*_db` id (`tasks_db`, `epics_db`, `readouts_db`, `phases_db`) and `venture_page_id`, the People lines, `readout_overdue_grace_hours` (default 48), `critic_venue`, and the `## Watchdog` section: `watchdog_ladder_unit` (hours, or minutes only during a test), `sms_after_hours` (default 8), `requester_after_hours` (default 48), `mentor_after_hours` (default 96).
+Read `.ledger/config.md` for: `venture_slug`, `display_name`, `timezone`, `notion_mode`, `integration_env_var`, every `*_db` id (`tasks_db`, `epics_db`, `readouts_db`, `phases_db`) and `venture_page_id`, the People lines, `readout_overdue_grace_hours` (default 48), `critic_venue`, and the `## Watchdog` section: `watchdog_ladder_unit` (hours, or minutes only during a test), `sms_after_hours` (default 8), `requester_after_hours` (default 48), `mentor_after_hours` (default 96).
 
 A People line looks like `- <name>: <roles>, notify: notion, smsalert:<digits>, email: <address>`. The mentor is the line whose roles include `mentor`. A person's phone number is the `smsalert:<digits>` on their OWN line and nowhere else.
 
 Pick the path:
 
-- `notion_mode: bridge` (the normal case): `TOKEN="${!integration_env_var}"` (indirect expansion: if the config says `integration_env_var: NOTION_TOKEN_HARBOR_LANE`, that reads `$NOTION_TOKEN_HARBOR_LANE`). If `TOKEN` is empty, print exactly one line, `bdlc-watchdog: <slug> skipped, <var> not set on this environment`, and move on to the next venture. Every Notion call in this prompt is then:
+- `notion_mode: bridge` (the normal case): `TOKEN="${!integration_env_var}"` (indirect expansion: if the config says `integration_env_var: NOTION_TOKEN_HARBOR_LANE`, that reads `$NOTION_TOKEN_HARBOR_LANE`). If `TOKEN` is empty, print exactly one line, `ledger-watchdog: <slug> skipped, <var> not set on this environment`, and move on to the next venture. Every Notion call in this prompt is then:
   ```
   curl -s https://api.notion.com/v1/... -H "Authorization: Bearer $TOKEN" -H "Notion-Version: 2022-06-28" -H "Content-Type: application/json"
   ```
@@ -100,7 +100,7 @@ Before any other read or write, even when you will find nothing:
 curl -s -o /tmp/r.json -w '%{http_code}' -X PATCH https://api.notion.com/v1/pages/<venture_page_id> -H "Authorization: Bearer $TOKEN" -H "Notion-Version: 2022-06-28" -H "Content-Type: application/json" -d '{"properties":{"Watchdog heartbeat":{"date":{"start":"'"$NOW_ISO"'"}}}}'
 ```
 
-`200` means `heartbeat ok`. Anything else is `heartbeat failed` plus one output line naming the status: `400` with "property" in the body means the Ventures row has no `Watchdog heartbeat` property yet (the 0.12.0 migration, bdlc-setup item 16); `401` or `404` means the token is wrong or the BDLC page is not shared with the integration. A failed stamp never aborts the sweep; continue with step 2.
+`200` means `heartbeat ok`. Anything else is `heartbeat failed` plus one output line naming the status: `400` with "property" in the body means the Ventures row has no `Watchdog heartbeat` property yet (the 0.12.0 migration, ledger-setup item 16); `401` or `404` means the token is wrong or the Ledger page is not shared with the integration. A failed stamp never aborts the sweep; continue with step 2.
 
 Why the stamp exists: this routine's design is that no news is success, which makes a dead dog look exactly like a healthy venture, so the doctor's check 18 reads this stamp to tell the two apart.
 
@@ -133,7 +133,7 @@ When a chase is due:
 **The bump.** Post a FRESH comment on the task page, mentioning the Owner (the first person in the row's `Owner` property):
 
 ```
-curl -s -o /tmp/r.json -w '%{http_code}' -X POST https://api.notion.com/v1/comments -H "Authorization: Bearer $TOKEN" -H "Notion-Version: 2022-06-28" -H "Content-Type: application/json" -d '{"parent":{"page_id":"<task page id>"},"rich_text":[{"type":"mention","mention":{"user":{"id":"<owner user id>"}}},{"type":"text","text":{"content":" BDLC CHASE: <Gate type> on \"<task Name>\" (<display_name>) has needed you for <age>. Rung <N+1>; now <NOW_ISO>, since <T0 as ISO>. Say in any session in the venture repo: <Phrase>"}}]}'
+curl -s -o /tmp/r.json -w '%{http_code}' -X POST https://api.notion.com/v1/comments -H "Authorization: Bearer $TOKEN" -H "Notion-Version: 2022-06-28" -H "Content-Type: application/json" -d '{"parent":{"page_id":"<task page id>"},"rich_text":[{"type":"mention","mention":{"user":{"id":"<owner user id>"}}},{"type":"text","text":{"content":" Ledger CHASE: <Gate type> on \"<task Name>\" (<display_name>) has needed you for <age>. Rung <N+1>; now <NOW_ISO>, since <T0 as ISO>. Say in any session in the venture repo: <Phrase>"}}]}'
 ```
 
 A fresh comment is a fresh Notion push; never edit an old one. Then advance the count:
@@ -142,14 +142,14 @@ A fresh comment is a fresh Notion push; never edit an old one. Then advance the 
 curl -s -o /tmp/r.json -w '%{http_code}' -X PATCH https://api.notion.com/v1/pages/<task page id> -H "Authorization: Bearer $TOKEN" -H "Notion-Version: 2022-06-28" -H "Content-Type: application/json" -d '{"properties":{"Chase count":{"number":'"$(( N + 1 ))"'}}}'
 ```
 
-If the comments call returned `403` with `restricted_resource`, the integration cannot write comments: also PATCH the Ventures row `Watchdog note` (rich_text) to `comment capability missing on the integration: enable Insert comments (bdlc-setup item 17)`, and STILL advance Chase count, so later rungs fire once the capability is enabled.
+If the comments call returned `403` with `restricted_resource`, the integration cannot write comments: also PATCH the Ventures row `Watchdog note` (rich_text) to `comment capability missing on the integration: enable Insert comments (ledger-setup item 17)`, and STILL advance Chase count, so later rungs fire once the capability is enabled.
 
 **The text.** When `AGE -ge SMS_AT` (with the defaults that is the 8h rung and every daily rung after it), and the Owner's People line carries `smsalert:<digits>`, and `SMSALERT_APIKEY` is set:
 
 ```
-TEXT="BDLC: <display_name> - <Gate type>: <task Name> has needed you for <age>. Say: <Phrase>"
+TEXT="Ledger: <display_name> - <Gate type>: <task Name> has needed you for <age>. Say: <Phrase>"
 TEXT=$(printf '%s' "$TEXT" | python3 -c 'import sys,unicodedata;t=sys.stdin.read().translate({0x2018:39,0x2019:39,0x201c:34,0x201d:34,0x00b7:45,0x2013:45,0x2014:45});print(unicodedata.normalize("NFKD",t).encode("ascii","ignore").decode()[:157])')
-curl -s --max-time 20 https://www.smsalert.co.in/api/push.json -d "apikey=$SMSALERT_APIKEY" -d "sender=${SMSALERT_SENDER:-BDLC}" -d "mobileno=<digits>" --data-urlencode "text=$TEXT"
+curl -s --max-time 20 https://www.smsalert.co.in/api/push.json -d "apikey=$SMSALERT_APIKEY" -d "sender=${SMSALERT_SENDER:-Ledger}" -d "mobileno=<digits>" --data-urlencode "text=$TEXT"
 ```
 
 The second line forces GSM-7 and one segment: curly quotes, dashes, and the middle dot become plain ASCII, accents are stripped, and the text is cut to 157 characters. Use this line as written; do not substitute `iconv`, whose exit code and output differ by runner. The response is JSON; anything but `"status":"success"` gets one more comment on the task page: `SMS rung failed: <first 80 characters of the response>`. Skip the text silently when the line has no `smsalert:` or the key is not set; the Notion push remains the guarantee.
@@ -157,42 +157,42 @@ The second line forces GSM-7 and one segment: curly quotes, dashes, and the midd
 **Back to the requester.** When `AGE -ge REQ_AT`, the same chase also posts a SECOND comment on the task page mentioning the `Requested by` person, and texts them by the same rules (their own line's number, GSM-7, 157 characters, failure comment):
 
 ```
-BDLC STUCK: your gate to <owner name> (<Gate type>, "<task Name>") has been ignored for <age>. Say "assign <name> to <task Name>" or "snooze task <task Name> for <duration>", or ask in person.
+Ledger STUCK: your gate to <owner name> (<Gate type>, "<task Name>") has been ignored for <age>. Say "assign <name> to <task Name>" or "snooze task <task Name> for <duration>", or ask in person.
 ```
 
 When `Requested by` is empty, the mentor is the requester. When `AGE -ge MENTOR_AT` and the mentor is neither the Owner nor the Requested by person, add a mention of the mentor to that second comment and text the mentor too.
 
 The chase stops ONLY when the row leaves `todo` or `doing`, or is snoozed (Snoozed until in the future). Reads, replies, reactions, and archived notifications never stop it: attention is not observable, action is.
 
-**Unbridged epics.** Query Epics with `{"filter":{"and":[{"property":"Venture","relation":{"contains":"<venture_page_id>"}},{"property":"Needs human","checkbox":{"equals":true}}]}}`. For each epic, query Tasks with `{"filter":{"and":[{"property":"Kind","select":{"equals":"gate"}},{"or":[{"property":"Status","select":{"equals":"todo"}},{"property":"Status","select":{"equals":"doing"}}]},{"property":"Epic","relation":{"contains":"<epic page id>"}}]}}`. Zero results means the flag has no gate behind it. Then read your own prior comments, `GET /v1/comments?block_id=<epic page id>`; if the newest comment whose text starts with `BDLC UNBRIDGED:` has a `created_time` within the last 86400 seconds (subtract with `ts`), skip. If that GET returns `403`, guard on the epic page's `last_edited_time` instead (skip when it is within 86400 seconds). Otherwise post one comment on the epic page mentioning the mentor:
+**Unbridged epics.** Query Epics with `{"filter":{"and":[{"property":"Venture","relation":{"contains":"<venture_page_id>"}},{"property":"Needs human","checkbox":{"equals":true}}]}}`. For each epic, query Tasks with `{"filter":{"and":[{"property":"Kind","select":{"equals":"gate"}},{"or":[{"property":"Status","select":{"equals":"todo"}},{"property":"Status","select":{"equals":"doing"}}]},{"property":"Epic","relation":{"contains":"<epic page id>"}}]}}`. Zero results means the flag has no gate behind it. Then read your own prior comments, `GET /v1/comments?block_id=<epic page id>`; if the newest comment whose text starts with `Ledger UNBRIDGED:` has a `created_time` within the last 86400 seconds (subtract with `ts`), skip. If that GET returns `403`, guard on the epic page's `last_edited_time` instead (skip when it is within 86400 seconds). Otherwise post one comment on the epic page mentioning the mentor:
 
 ```
-BDLC UNBRIDGED: epic <Name> is flagged Needs human but no gate task exists. Say "run the doctor" in a session.
+Ledger UNBRIDGED: epic <Name> is flagged Needs human but no gate task exists. Say "run the doctor" in a session.
 ```
 
 No ladder and no text for this case: it is a bookkeeping gap, not a person ignoring a gate.
 
 ### 4. External waits past their time-box
 
-Query Epics for Venture contains `<venture_page_id>` and State equals `waiting-external`. For each: `END=$(ts "<Time-box end start>")` (fall back to the Time-box line of the epic prompt at `Plan path`'s folder when the property is empty). If `NOW -gt END`: overdue by `$(( (NOW - END) / 86400 ))` days. Guard once per 24h on your own prior `BDLC WAIT:` comments on the epic page (same GET as above). Post one comment mentioning the epic's Owner (and the mentor when overdue by more than 7 days):
+Query Epics for Venture contains `<venture_page_id>` and State equals `waiting-external`. For each: `END=$(ts "<Time-box end start>")` (fall back to the Time-box line of the epic prompt at `Plan path`'s folder when the property is empty). If `NOW -gt END`: overdue by `$(( (NOW - END) / 86400 ))` days. Guard once per 24h on your own prior `Ledger WAIT:` comments on the epic page (same GET as above). Post one comment mentioning the epic's Owner (and the mentor when overdue by more than 7 days):
 
 ```
-BDLC WAIT: epic <N.M> <title> (<display_name>) has been waiting on <Waiting on> for <days since Waiting since> days, <n> past its time-box; now <NOW_ISO>, end <Time-box end>. Say "accept epic <N.M>" to apply the done-enough rule, or "park epic <N.M>" to park it.
+Ledger WAIT: epic <N.M> <title> (<display_name>) has been waiting on <Waiting on> for <days since Waiting since> days, <n> past its time-box; now <NOW_ISO>, end <Time-box end>. Say "accept epic <N.M>" to apply the done-enough rule, or "park epic <N.M>" to park it.
 ```
 
 ### 5. Readouts overdue
 
-Query Readouts for Venture contains `<venture_page_id>`, Status equals `due` or `drafted`, and Due on_or_before `$NOW_ISO`. For each: `DUE_TS=$(ts "<Due start>")`; `LATE=$(( NOW - DUE_TS ))`. If `LATE` exceeds `readout_overdue_grace_hours * 3600`, post one comment per 24h (guard on your own `BDLC READOUT OVERDUE:` comments) on the readout page mentioning the operator (and the mentor for the investor readout):
+Query Readouts for Venture contains `<venture_page_id>`, Status equals `due` or `drafted`, and Due on_or_before `$NOW_ISO`. For each: `DUE_TS=$(ts "<Due start>")`; `LATE=$(( NOW - DUE_TS ))`. If `LATE` exceeds `readout_overdue_grace_hours * 3600`, post one comment per 24h (guard on your own `Ledger READOUT OVERDUE:` comments) on the readout page mentioning the operator (and the mentor for the investor readout):
 
 ```
-BDLC READOUT OVERDUE: <Readout> for <display_name> was due <Due> (<age> ago; now <NOW_ISO>). Say "draft the <Readout>" in a session.
+Ledger READOUT OVERDUE: <Readout> for <display_name> was due <Due> (<age> ago; now <NOW_ISO>). Say "draft the <Readout>" in a session.
 ```
 
 If a NEWER row for the same `Readout` already exists (the next slot has arrived), PATCH the old row `{"properties":{"Status":{"select":{"name":"missed"}}}}` and tell the mentor in the comment that it was marked missed. This is the one state write this routine makes, and only on a Readouts row.
 
 ### 6. Epics in review with no pass
 
-Query Epics for Venture contains `<venture_page_id>` and State equals `in-review`. For each: read the file at `Plan path` in the clone and count lines matching `^## Critic Pass` (`grep -c '^## Critic Pass' <path>`). If the count is not larger than the row's `Critic passes`, and `$(( NOW - $(ts "<last_edited_time>") ))` exceeds 86400: post one comment per 24h (guard on your own `BDLC STALL:` comments) on the epic page mentioning the mentor. When `critic_venue` is `routine`: `BDLC STALL: epic <N.M> <title> (<display_name>) has sat in review for <age> with no critic pass. Open the critic routine and Run now, or say "spar the plan for epic <N.M>" in a session.` When `critic_venue` is `session`: the same line without the routine clause; a session critic is a human's act.
+Query Epics for Venture contains `<venture_page_id>` and State equals `in-review`. For each: read the file at `Plan path` in the clone and count lines matching `^## Critic Pass` (`grep -c '^## Critic Pass' <path>`). If the count is not larger than the row's `Critic passes`, and `$(( NOW - $(ts "<last_edited_time>") ))` exceeds 86400: post one comment per 24h (guard on your own `Ledger STALL:` comments) on the epic page mentioning the mentor. When `critic_venue` is `routine`: `Ledger STALL: epic <N.M> <title> (<display_name>) has sat in review for <age> with no critic pass. Open the critic routine and Run now, or say "spar the plan for epic <N.M>" in a session.` When `critic_venue` is `session`: the same line without the routine clause; a session critic is a human's act.
 
 ### 7. Nothing to report
 

@@ -2,8 +2,8 @@
 
 How a venture's content and state stay identical across every machine that runs it. Every
 skill that writes to the venture repo obeys this file; the venture's CLAUDE block carries a
-short copy under "Sync discipline"; bdlc-doctor check 15 enforces it. Owner ruling
-2026-09-28, from the Harbor Lane run (acevans82-labs/bdlc issue #1, item 1).
+short copy under "Sync discipline"; ledger-doctor check 15 enforces it. Owner ruling
+2026-09-28, from the Harbor Lane run (acevans82-labs/ledger issue #1, item 1).
 
 ## Why this file exists
 
@@ -29,11 +29,11 @@ real to anyone but one laptop. The repo is the venture's memory only when origin
    are one step. A skill never flips a Notion state and leaves the matching file
    uncommitted, and never commits a file whose state change has not landed in Notion.
    Repo-only ventures skip the Notion half with the standard loud warning.
-4. **Venture artefacts live in exactly two places:** under the venture's BDLC page in
+4. **Venture artefacts live in exactly two places:** under the venture's Ledger page in
    Notion, or in the venture repo. Never in anyone's personal Notion space, a desktop
    folder, a chat thread, or a spreadsheet nobody committed. A homework table the operator
    builds in their own Notion is invisible to the bridge and to every other machine; it
-   goes under the BDLC page (`references/information-architecture.md`, "The operator's
+   goes under the Ledger page (`references/information-architecture.md`, "The operator's
    space").
 5. **One canon editor at a time.** Canon and governance files are edited by one machine
    in one sitting; the session that opens a canon-editing stage says so in its first turn
@@ -68,7 +68,7 @@ git status -sb
   run `git pull --rebase origin main`, resolve any conflict with the human, push again,
   and say in one line which files the other machine had changed.
 - No network: the commit lands, the step reports "committed, NOT pushed, origin
-  unreachable", and bdlc-doctor check 15 carries the debt until the next push. The stage
+  unreachable", and ledger-doctor check 15 carries the debt until the next push. The stage
   boundary is still not crossed until the push succeeds.
 
 ## The iCloud guard
@@ -81,7 +81,7 @@ missing. A git checkout under either folder on such a Mac is a slow-motion corru
 - **Detection:** the directory
   `~/Library/Mobile Documents/com~apple~CloudDocs/Documents` exists on a Mac with the sync
   on. Skills check for it with `test -d`, never by asking.
-- **Default clone path:** `~/Ventures/<slug>`. bdlc-setup's second-machine path and its
+- **Default clone path:** `~/Ventures/<slug>`. ledger-setup's second-machine path and its
   first-run repo item both default there (0.11.0; earlier releases said
   `~/Documents/Ventures/<slug>`, which is where Harbor Lane's mentor clone lives; that
   clone is grandfathered, warned about at every doctor run, and moved when the mentor

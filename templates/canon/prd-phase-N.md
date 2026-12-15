@@ -1,6 +1,6 @@
 # Phase {{N}} PRD: {{phase_name}} - {{venture_name}}
 
-<!-- docs/phase-N/prd-phase-N.md. Written by bdlc-discovery (Phase 0) or bdlc-scoping
+<!-- docs/phase-N/prd-phase-N.md. Written by ledger-discovery (Phase 0) or ledger-scoping
 (N > 0). Locked after the critic APPROVEs; epics are scoped against the LOCKED version.
 Every criterion is tagged AUTOMATED (agent-observable) or REPORTED (operator reports,
 mentor reads). Critic passes append at the bottom. -->

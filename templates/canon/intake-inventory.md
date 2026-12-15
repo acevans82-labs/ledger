@@ -1,6 +1,6 @@
 # Intake inventory: {{venture_name}}
 
-<!-- docs/intake/inventory.md. Written by bdlc-intake. What existed before BDLC and where
+<!-- docs/intake/inventory.md. Written by ledger-intake. What existed before Ledger and where
 it went. Sources: the folders, docs, spreadsheets, CRM exports, and notes the operator
 points at (config `drive`, local paths, pasted text). Each item is classified, then
 kept / merged / archived, and the interview is PRE-ANSWERED from it so discovery asks

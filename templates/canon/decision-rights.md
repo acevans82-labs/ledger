@@ -1,8 +1,8 @@
 # Decision rights: {{venture_name}}
 
 <!-- docs/governance/decision-rights.md. Brief section 4. Three tiers; spend thresholds
-and categories per tier mirror .bdlc/config.md (config is the machine copy, this is the
-human one - bdlc-doctor diffs them). Every epic and every decision-log entry carries a
+and categories per tier mirror .ledger/config.md (config is the machine copy, this is the
+human one - ledger-doctor diffs them). Every epic and every decision-log entry carries a
 tier. Closeout asks what graduated from decide-with-review to decide-and-inform: that
 table at the bottom is the mentorship progress bar. -->
 

@@ -2,7 +2,7 @@
 
 The four governance docs NDLC does not have (decision rights, operating rhythm, RACI, the
 investment thesis) plus the two registers the critic attacks. This reference defines the
-formats; bdlc-discovery writes the first versions, bdlc-closeout patches them, bdlc-critic
+formats; ledger-discovery writes the first versions, ledger-closeout patches them, ledger-critic
 attacks them.
 
 ## Decision Rights (`docs/governance/decision-rights.md`)
@@ -12,7 +12,7 @@ attacks them.
 | Tier | Who | When it applies | What happens |
 |---|---|---|---|
 | `decide-and-inform` | Operator alone | Routine execution inside an approved epic | Operator acts, logs it in the Decision Log, mentor reads the log |
-| `decide-with-review` | Operator proposes, mentor approves | Anything that changes how the business presents itself or commits money above the operator's threshold | Nothing goes live until the mentor says so; bdlc-acceptance routes the approval. The mentor's yes is a gate task the mentor answers (bdlc-inbox), in the session or from their own machine; never a message the operator relays (0.12.0) |
+| `decide-with-review` | Operator proposes, mentor approves | Anything that changes how the business presents itself or commits money above the operator's threshold | Nothing goes live until the mentor says so; ledger-acceptance routes the approval. The mentor's yes is a gate task the mentor answers (ledger-inbox), in the session or from their own machine; never a message the operator relays (0.12.0) |
 | `escalate` | Mentor and investor together | Capital, deal terms, phase gates, kill criteria, canon changes | Decision recorded with both names; investor readout references it |
 
 The investor seat is the third seat, whatever the venture's kind (brief section 4d). For
@@ -43,11 +43,11 @@ threshold is itself an `escalate` decision the critic will name.
 | Tool purchases (CRM, books, domains) | decide-and-inform under threshold | |
 | Hiring or contracting a person | escalate | Worker status is a legal question |
 | Canon changes | escalate | Same as NDLC: canon is the expensive exit |
-| Spending the phase budget past 80 percent | escalate | bdlc-reporting flags it before it happens |
+| Spending the phase budget past 80 percent | escalate | ledger-reporting flags it before it happens |
 
 ### Graduation at closeout
 
-bdlc-closeout asks one question per with-review category: "Did the operator make this call
+ledger-closeout asks one question per with-review category: "Did the operator make this call
 correctly, unprompted, at least twice this phase?" A yes moves the category to
 `decide-and-inform` with a dated entry in the Decision Log. This is the mentorship progress
 bar; the count of graduated categories per phase appears in the investor readout.
@@ -58,7 +58,7 @@ kill-criteria miss returns to with-review at the next closeout.
 
 The six named review personas the critic convenes (full doctrine:
 `references/critic-ruleset.md`, "The Board"). Six seats in a fixed outside-in order,
-each with a display name from the `board:` section of `.bdlc/config.md` (shipped
+each with a display name from the `board:` section of `.ledger/config.md` (shipped
 defaults; renameable at setup with "name your board"): June (Customer), Marcus
 (Competitor), Priya (Regulator), Marge (CFO), Sterling (Skeptical Investor), Dee
 (Operator's Advocate). A member is always written name plus seat, on every mention
@@ -81,7 +81,7 @@ Two sittings, one boundary:
 **Overrule sunsets.** A human (mentor or investor tier) may overrule a member's
 standing finding; the overrule is a decision-log entry and ALWAYS carries a revisit
 trigger (default the next phase closeout, or a date or metric condition). At
-bdlc-closeout's overrule docket, each arrived trigger brings the finding back once, in
+ledger-closeout's overrule docket, each arrived trigger brings the finding back once, in
 the member's voice with new evidence; the human re-affirms with a new trigger or
 concedes, and a concession reopens the finding into the next phase's planning. No
 overrule is ever buried by silence.
@@ -104,7 +104,7 @@ it earns (`earns_stage`, or `none` for a hardening phase) in the phase plan and 
 | Sustainable | (mission, in place of Investable) Recurring funding covers operations at the delivered outcome volume with runway held across a funding cycle; funding terms and governance exist | funding coverage >= 1.0 for two consecutive periods; cost per outcome at or under target; a written recurring commitment | funder tier (explicit button) |
 | Endowed | (mission, optional sixth rung) A capital base or multi-year commitment covers operations without an annual ask | endowment or pledged years x annual cost >= the stated horizon | funder tier (explicit button) |
 
-Rules the critic and bdlc-closeout enforce:
+Rules the critic and ledger-closeout enforce:
 
 - A phase whose `earns_stage` names a stage must have gate metrics that cover that stage's
   "what must be true" column. Otherwise the critic's Check 9 returns REVISE.
@@ -131,7 +131,7 @@ venture's, with the mentee in the operator seat and the mentor in the mentor sea
   its own: categories are the mentee's (a training plan, a schedule, spend from their own
   money, who to ask for help).
 - **Graduation is the primary report.** The graduation review (above) runs for every
-  track: at the venture's closeout for an attached track (bdlc-closeout writes the report
+  track: at the venture's closeout for an attached track (ledger-closeout writes the report
   to the track), at the track's own phase closeout for a standalone one. The report: what
   the mentee now decides alone, since when (the dated entry), on what evidence (the
   with-review decisions approved without changes, cited by id). Regressions are recorded
@@ -174,7 +174,7 @@ venture's, with the mentee in the operator seat and the mentor in the mentor sea
 ### How misses are flagged
 
 A readout is `missed` when its due date passes without a Readouts row in Notion marked
-`delivered`. bdlc-readout drafts each readout two days before due; bdlc-reporting lists
+`delivered`. ledger-readout drafts each readout two days before due; ledger-reporting lists
 every missed readout by name and days overdue on every status query, and the weekly
 operator check-in agenda opens with the list. Two consecutive missed investor readouts
 escalate to the mentor as a decision-log entry; the operator is told this rule exists.
@@ -183,7 +183,7 @@ escalate to the mentor as a decision-log entry; the operator is told this rule e
 
 ### The decision model: DIC by default, RACI for real teams
 
-The roles doc has two shapes, chosen by `decision_model` in `.bdlc/config.md` (owner
+The roles doc has two shapes, chosen by `decision_model` in `.ledger/config.md` (owner
 ruling 2026-08-24: a full RACI is overkill when the accountable person and the
 responsible person are the same person, which is the common case). The filename stays
 `raci.md` either way so nothing that cites it breaks; the doc is titled "Roles and
@@ -205,7 +205,7 @@ and "who answers for it" genuinely diverge. Switching a venture's model later is
 governance patch at `decide-with-review` with the doc regenerated in the new shape;
 history stays in the revision log.
 
-bdlc-discovery and bdlc-scoping generate and patch the doc in the configured shape.
+ledger-discovery and ledger-scoping generate and patch the doc in the configured shape.
 Epic-owner derivation is shape-neutral: in DIC the epic's owner is the domain's Decides
 name (and the acceptance approver is the tier's approver); in RACI the owner is the
 domain's R and the approver its A, as below.
@@ -250,7 +250,7 @@ Reversible: yes, before the first lease is signed
 ```
 
 Fields: id, date, tier, what, why, who decided (every name), epic or phase, reversible.
-An entry at `escalate` with one name is a format error bdlc-doctor reports.
+An entry at `escalate` with one name is a format error ledger-doctor reports.
 
 ## Assumptions Register (`docs/canon/assumptions.md`)
 
@@ -265,7 +265,7 @@ Mirrored to Notion's Assumptions database; the repo row is authoritative content
 
 Status is one of `unconfirmed | confirmed | refuted`. A refuted assumption is never
 deleted; the row stays with its evidence and every doc in "leaned on by" gets a canon patch
-at the next closeout (or sooner via bdlc-replan if a phase depends on it).
+at the next closeout (or sooner via ledger-replan if a phase depends on it).
 
 ## "Agents score, humans report": the metric-source rule
 
@@ -297,5 +297,5 @@ The rule the critic enforces: an acceptance criterion that reads "partner agrees
 tagged AUTOMATED is a format error, because no agent can observe agreement. Tag it REPORTED,
 or restate it as something observable ("partner record in CRM has stage = Agreed and a
 dated note," which is AUTOMATED but measures the record, not the agreement; the plan should
-say which it means). An agent that fills a REPORTED value is a bug; bdlc-acceptance refuses
+say which it means). An agent that fills a REPORTED value is a bug; ledger-acceptance refuses
 to close an epic whose REPORTED criteria have no operator entry.

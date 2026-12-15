@@ -1,7 +1,7 @@
-# Notion schema: the BDLC databases
+# Notion schema: the Ledger databases
 
-Notion is BDLC's state store and the surface humans read. It plays the role Linear plays in
-NDLC, widened: Linear in NDLC holds pointers and status; Notion in BDLC holds status AND
+Notion is Ledger's state store and the surface humans read. It plays the role Linear plays in
+NDLC, widened: Linear in NDLC holds pointers and status; Notion in Ledger holds status AND
 human-readable mirrors of the repo's content, so the operator, mentor, and investor can read
 without opening a repo.
 
@@ -14,7 +14,7 @@ without opening a repo.
 2. **Notion is authoritative state.** An epic's current state, a readout's delivered date,
    an assumption's status, a metric's latest value: these are read from Notion. Skills
    write state to Notion via the Notion MCP connector as they act. Nobody hand-edits a
-   state property; if a human changes one by hand, bdlc-doctor reports the drift and the
+   state property; if a human changes one by hand, ledger-doctor reports the drift and the
    session asks which is right.
 
 A venture with no Notion connected runs repo-only: state lives in front-matter on the
@@ -24,12 +24,12 @@ repo files and every skill prints a loud warning that the human surface is missi
 
 Where these databases live is the information architecture's call
 (`references/information-architecture.md`, houses not rooms): a shared venture's
-databases live under the BDLC top-level page of the venture's OWN workspace; a solo
-venture's live under the BDLC page of the owner's personal workspace. No BDLC database
+databases live under the Ledger top-level page of the venture's OWN workspace; a solo
+venture's live under the Ledger page of the owner's personal workspace. No Ledger database
 lives inside the owner's other systems; Avery's Recall databases are never touched. Exactly
 one inbound link exists: a URL property on the owner's Ventures record (in Recall or
-wherever the owner tracks ventures) pointing at the venture's BDLC Ventures row. Nothing
-links outward from BDLC. Every BDLC database carries a `Venture` relation so one BDLC
+wherever the owner tracks ventures) pointing at the venture's Ledger Ventures row. Nothing
+links outward from Ledger. Every Ledger database carries a `Venture` relation so one Ledger
 page can serve many ventures where several share a workspace (solo ventures).
 
 ## Databases
@@ -42,23 +42,23 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Property | Type | Notes |
 |---|---|---|
 | Name | title | |
-| Slug | rich text | Matches `.bdlc/config.md` and the repo name |
+| Slug | rich text | Matches `.ledger/config.md` and the repo name |
 | Repo | url | GitHub URL of the venture repo |
-| kind | select | business, mission. The vocabulary profile (brief section 4d; `references/kind-profiles.md`); written by bdlc-discovery before the route |
+| kind | select | business, mission. The vocabulary profile (brief section 4d; `references/kind-profiles.md`); written by ledger-discovery before the route |
 | Route | select | Fresh Idea, Existing Business, Takeover, Turnaround |
 | Operator | person | |
 | Mentor | person | |
 | Investor | person | The third seat; labelled Funder in every human-facing turn when kind = mission |
 | Current phase | relation -> Phases | Single |
 | State | select | discovery, active, paused, closed |
-| stage | select | hobby, Hypothesis, Proof, Repeatable, Scalable, Investable, Sustainable, Endowed. The maturity stage (business ladder ends Investable; mission ladder ends Sustainable with Endowed optional) (brief section 4b); written only by bdlc-closeout (promote / demote) and by bdlc-discovery when it lands the venture at Hypothesis |
+| stage | select | hobby, Hypothesis, Proof, Repeatable, Scalable, Investable, Sustainable, Endowed. The maturity stage (business ladder ends Investable; mission ladder ends Sustainable with Endowed optional) (brief section 4b); written only by ledger-closeout (promote / demote) and by ledger-discovery when it lands the venture at Hypothesis |
 | Stage earned at | relation -> Phases | The phase whose closeout set the current stage; blank at hobby |
 | Budget (total) | number | Currency |
 | Burn to date | rollup | Sum of Phases.Burn |
 | Canon summary | rich text | Mirror of venture.md first section |
 | Phases | relation -> Phases | |
 | Coaching tracks | relation -> Coaching Tracks | Tracks attached to this venture |
-| Watchdog heartbeat | date | 0.12.0; stamped by the bdlc-watchdog routine on every run, before any analysis; bdlc-doctor check 18 reads its age |
+| Watchdog heartbeat | date | 0.12.0; stamped by the ledger-watchdog routine on every run, before any analysis; ledger-doctor check 18 reads its age |
 | Watchdog note | rich text | 0.12.0; the watchdog's one-line problem report (a missing comment capability, a missing token); empty when healthy |
 | Kickoff date | date | |
 
@@ -72,11 +72,11 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | State | status | scoped, active, gate-pending, closed |
 | Target date | date | |
 | Budget | number | |
-| Burn | number | Operator hours x rate plus spend; written by bdlc-readout |
+| Burn | number | Operator hours x rate plus spend; written by ledger-readout |
 | Gate metrics | relation -> Metrics | The metrics this phase advances on |
 | Kill criteria | rich text | Mirror from phase-plan.md, with date |
 | earns_stage | select | Optional: Hypothesis, Proof, Repeatable, Scalable, Investable, none. The stage this phase promotes to when its gate passes; `none` is a hardening phase |
-| Stage decision | select | promote, hold, demote. Written by bdlc-closeout with the gate decision |
+| Stage decision | select | promote, hold, demote. Written by ledger-closeout with the gate decision |
 | Gate decision | relation -> Decisions | The escalate-tier entry that closed the phase |
 | PRD | url | Repo path to prd-phase-N.md |
 | Epics | relation -> Epics | |
@@ -108,9 +108,9 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Waiting on | rich text | Party name; required in waiting-external |
 | Chase date | date | Required in waiting-external |
 | Blocked by | relation -> Epics (self) | 0.12.0; two-way, back-relation `Blocks`; written by scoping from the PRD's critical path and by replan's reconcile |
-| Needs human | checkbox | DERIVED (0.12.0): true while any Tasks row with Kind = gate and Status todo or doing points at this epic; set and cleared by bdlc-inbox's create-gate helper and answer flow, never by hand |
-| Escalation reason | rich text | written by bdlc-critic on ESCALATE |
-| Critic cycle | number | Count of `## Critic Pass N` headings; written by bdlc-critic |
+| Needs human | checkbox | DERIVED (0.12.0): true while any Tasks row with Kind = gate and Status todo or doing points at this epic; set and cleared by ledger-inbox's create-gate helper and answer flow, never by hand |
+| Escalation reason | rich text | written by ledger-critic on ESCALATE |
+| Critic cycle | number | Count of `## Critic Pass N` headings; written by ledger-critic |
 | Last verdict | select | APPROVED, REVISE, ESCALATE |
 | Prompt | url | Repo path |
 | Plan | url | Repo path |
@@ -135,11 +135,11 @@ number, checkbox, url, person, relation, rollup, formula, created time, last edi
 | Kind | select | 0.12.0: action (default; a pending action), gate (something a named person owes before a skill's step can finish) |
 | Gate type | select | 0.12.0: approve-epic, escalation-door, gate-vote, stage-decision, overrule-ruling, canon-patch, graduation, confirm-answers, confirm-terms, tier-decision, other; blank when Kind = action |
 | Phrase | rich text | 0.12.0; the exact phrase that answers the gate, as the doctor prints it (`approve epic 0.3`) |
-| Blocked by | relation -> Tasks (self) | 0.12.0; two-way, back-relation `Blocks`; bdlc-inbox computes who blocks whom across it |
+| Blocked by | relation -> Tasks (self) | 0.12.0; two-way, back-relation `Blocks`; ledger-inbox computes who blocks whom across it |
 | Due | date | |
 | Gate since | date | 0.12.0; set at creation; T0 of the watchdog's ladder |
 | Answered | date | 0.12.0; set when the answer lands |
-| Snoozed until | date | 0.12.0; written by bdlc-inbox's snooze phrase; the watchdog skips the row until then, and an expired snooze restarts the ladder |
+| Snoozed until | date | 0.12.0; written by ledger-inbox's snooze phrase; the watchdog skips the row until then, and an expired snooze restarts the ladder |
 | Chase count | number | 0.12.0; the watchdog's one Tasks write: the rung reached |
 | Source | select | plan, acceptance, pending-action, readout, critic, closeout, discovery, replan, validate, coach, solo, scoping, inbox (the skill that created the row) |
 | Notes | rich text | what is owed, in two plain lines; after the answer, the answer verbatim with `answered by:` |
@@ -151,7 +151,7 @@ A Tasks row with Kind = gate is a GATE (0.12.0): something a named person owes t
 before a skill's step can finish (an approval, a vote, a ruling, a confirmation). Gates are
 created by the skill that needs the answer, at the moment it is owed, owned by the person
 who owes it, chased by the watchdog on the escalation ladder (`references/alerts.md`), and
-answered by that person with the row's Phrase from their own machine (skill bdlc-inbox).
+answered by that person with the row's Phrase from their own machine (skill ledger-inbox).
 The epic stays in its working state while a gate is open; `waiting-external` is for third
 parties only, never for an absent mentor or investor. Any number of people can hold gates
 at once: the inbox and the doctor's `waiting on you` line are per person.
@@ -205,7 +205,7 @@ at once: the inbox and the doctor's `waiting on you` line are per person.
 | Moved by | relation -> Epics | |
 | History | rich text | Dated values, newest last |
 
-A Metrics row with Source = agent-observed and Observed by = operator is a drift bdlc-doctor
+A Metrics row with Source = agent-observed and Observed by = operator is a drift ledger-doctor
 reports; a row with Source = operator-reported and Observed by = agent is a bug.
 
 ### Readouts
@@ -248,7 +248,7 @@ one; the CRM is the system of record for pipeline counts when connected.
 | Property | Type | Notes |
 |---|---|---|
 | Name | title | "Kira on Harbor Lane", "Mason, fall season" |
-| Slug | rich text | Matches `docs/tracks/<slug>/` and the `## Coaching tracks` line in `.bdlc/config.md` |
+| Slug | rich text | Matches `docs/tracks/<slug>/` and the `## Coaching tracks` line in `.ledger/config.md` |
 | Mentee | person | The operator seat |
 | Mentor | person | |
 | Observer | person | Standalone only, optional; holds no gate |
@@ -267,7 +267,7 @@ one; the CRM is the system of record for pipeline counts when connected.
 
 Goals, decision rights, and the decision log live in the track's repo folder, never in Notion
 page bodies. A person may appear as Mentee on several rows; nothing joins those rows except
-the person, and bdlc-reporting's per-mentee view is the only place they are shown together.
+the person, and ledger-reporting's per-mentee view is the only place they are shown together.
 
 ### Intake
 
@@ -313,13 +313,13 @@ Every venture-scoped database -> Ventures (the per-venture tag); Coaching Tracks
 | Mentor review queue | Epics plus Decisions | Epics with Last verdict = ESCALATE or State = in-review and Tier = with-review; Decisions at with-review with one name | Mentor |
 | Investor view | Phases, Metrics, Readouts | Active phase; Metrics where Gate for = active phase; Readouts Kind = investor; Decisions at escalate | Investor, monthly |
 | Waiting-external | Epics | State = waiting-external, sorted by Chase date; shows Waiting on | Operator and mentor |
-| Missed readouts | Readouts | State = missed or (State != delivered and Due < today), sorted by Days overdue | Everyone; bdlc-reporting reads it |
+| Missed readouts | Readouts | State = missed or (State != delivered and Due < today), sorted by Days overdue | Everyone; ledger-reporting reads it |
 | Assumptions board | Assumptions | Board by Status | Mentor, before every critic spar |
 | Time-box watch | Epics | Time-box expires within 7 days and State != accepted | Operator |
 | Tracks by mentee | Coaching Tracks | Group by Mentee; shows Mode, attached_to, Status, Graduated categories | Mentor |
 | Coaching epics | Epics | coaching_track is not empty; group by coaching_track; shows references_epic | Mentor and mentee |
-| My inbox | Tasks | Kind = gate, Status in (todo, doing), group by Owner, sorted by Gate since; shows Gate type, Phrase, Requested by, Chase count | Everyone; bdlc-doctor check 16 reads the same filter (0.12.0) |
+| My inbox | Tasks | Kind = gate, Status in (todo, doing), group by Owner, sorted by Gate since; shows Gate type, Phrase, Requested by, Chase count | Everyone; ledger-doctor check 16 reads the same filter (0.12.0) |
 | Blocked | Tasks and Epics | Blocked by is not empty, or an open gate points at the row; shows Owner and the blocker's owner | Operator and mentor (0.12.0) |
 
-bdlc-setup creates every database and view; bdlc-doctor verifies them by name and reports
+ledger-setup creates every database and view; ledger-doctor verifies them by name and reports
 any missing property or view as a fix-it item.

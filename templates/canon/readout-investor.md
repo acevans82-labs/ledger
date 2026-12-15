@@ -1,6 +1,6 @@
 # Investor readout: {{venture_name}} - {{month or "Phase N gate"}}
 
-<!-- ONE PAGE. Drafted by bdlc-readout / the readout routine; the operator owns and
+<!-- ONE PAGE. Drafted by ledger-readout / the readout routine; the operator owns and
 delivers it with the mentor present. Audience: investor. Four sections, in this order:
 burn vs budget, KPIs vs gate metrics, decisions needing the investor, asks. Every number
 carries its source; no agent-invented figures. Logged to the Notion Readouts database. -->

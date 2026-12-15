@@ -1,6 +1,6 @@
 # Phase {{N}} closeout: {{phase_name}} - {{venture_name}}
 
-<!-- docs/phase-N/closeout.md. Written by bdlc-closeout when every epic of the phase is
+<!-- docs/phase-N/closeout.md. Written by ledger-closeout when every epic of the phase is
 accepted, parked, or killed. The phase GATE is decided here by its holders (mentor +
 investor, tier escalate) on gate metrics, never on epic count. Produces: the gate
 decision, the investor brief, canon patches for human approval, decision-rights
@@ -81,12 +81,12 @@ explicit button. Recorded in the decision log at escalate and in Notion Ventures
 - What the mentor would coach differently: {{...}}
 - Missed readouts this phase: {{n}} (from Notion Readouts)
 
-## Look-forward (feeds bdlc-scoping for Phase {{N+1}})
+## Look-forward (feeds ledger-scoping for Phase {{N+1}})
 
 - Proof the next phase must produce: {{...}}
 - Bottleneck that will break first: {{from operations.md}}
 - Capital needed and what it buys: {{from investment-thesis.md}}
-- Replan needed? {{no | yes: ...}} -> {{bdlc-replan}}
+- Replan needed? {{no | yes: ...}} -> {{ledger-replan}}
 
 ## Investor readout
 

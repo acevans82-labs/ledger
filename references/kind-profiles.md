@@ -3,13 +3,13 @@
 Every venture has a `kind`. A kind is a vocabulary profile, nothing more: the machinery
 (discovery, canon, the critic, typed epics, acceptance, readouts, closeout, the stage
 ladder, decision rights, money as first-class) is identical for both. Skills read
-`kind:` from `.bdlc/config.md` (mirrored to Notion `Ventures.kind`), load the matching
+`kind:` from `.ledger/config.md` (mirrored to Notion `Ventures.kind`), load the matching
 profile below, and use its words everywhere a human reads. Owner ruling 2026-08-23: a
 philanthropy is not a different process; it is the same process with a funder in the
 investor seat and outcomes where revenue sits.
 
-Default is `business`. bdlc-discovery asks for the kind before the route; nothing else
-in BDLC asks again.
+Default is `business`. ledger-discovery asks for the kind before the route; nothing else
+in Ledger asks again.
 
 ## The two profiles side by side
 
@@ -38,7 +38,7 @@ other nine checks, `agents score, humans report`, the epic states, the phase sta
 
 ## How a skill loads a profile
 
-1. Read `kind:` from `.bdlc/config.md`. Missing means `business` (and bdlc-doctor reports
+1. Read `kind:` from `.ledger/config.md`. Missing means `business` (and ledger-doctor reports
    the missing knob with its default; it never silently adds it).
 2. Substitute the profile's words for the following tokens wherever a skill or template
    uses them: `{{third_role}}` (Investor | Funder), `{{thesis_doc}}`
@@ -58,7 +58,7 @@ other nine checks, `agents score, humans report`, the epic states, the phase sta
 The funder seat is whoever the venture answers to for money: a single donor, a grant
 maker, a board that approves budgets, or the founder funding it personally. One person
 may hold operator, mentor, and funder (a founder-funded foundation); every gate still
-runs. `.bdlc/config.md` People lines use the role word `funder`; skills accept `investor`
+runs. `.ledger/config.md` People lines use the role word `funder`; skills accept `investor`
 as an alias for the same seat so a config copied from a business venture still parses,
 and they say the profile's word back to the human.
 

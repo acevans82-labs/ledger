@@ -3,7 +3,7 @@
 <!-- docs/canon/economics.md. From checklist section 5. Unit economics, budget, burn,
 runway. The critic treats vagueness here as its own smell; fake precision is a named
 smell too - show the arithmetic and the source of every input. Currency and the
-operator's rate come from .bdlc/config.md. -->
+operator's rate come from .ledger/config.md. -->
 
 - Status: {{draft | sparred | locked}}
 - Currency: {{currency}}

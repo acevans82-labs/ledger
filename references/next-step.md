@@ -1,9 +1,9 @@
 # The next-step footer
 
-Every BDLC skill ends every human-facing turn with a next-step footer: the single
+Every Ledger skill ends every human-facing turn with a next-step footer: the single
 thing the human should do next, as the ABSOLUTE LAST content of the message.
 Nothing after it - no sign-off, no "let me know", no trailing context. The reason
-is ergonomic and hard-won: BDLC reports carry a lot of intel, and when the one
+is ergonomic and hard-won: Ledger reports carry a lot of intel, and when the one
 required action sits at the top or middle of a wall of status, the human starts
 inferring extra obligations that do not exist. The last thing they read must be
 the one thing they actually need to do.
@@ -49,7 +49,7 @@ launch mode in bold:
 **Next:** click the new **totalrecall · discovery** chip below and choose **Start locally**.
 ```
 
-BDLC's form-4 endings (0.10.0): bdlc-setup's bridge handoff (the `{venture} · setup
+Ledger's form-4 endings (0.10.0): ledger-setup's bridge handoff (the `{venture} · setup
 finish` chip - the finishing run MUST be a new session because `.mcp.json` loads at
 session start); setup's finishing (the intake or discovery chip); intake into discovery;
 closeout into the next phase's scoping; scoping's and discovery's kickoff (one unstarred
@@ -64,7 +64,7 @@ human opening a thread cold from a notification when no session is live, and hea
 cloud sessions with no chip tool. Never send a human to hand-open-and-name a thread when
 the skill running the handoff can spawn the chip instead.
 
-An approval, vote, ruling, or confirmation owed by a person who is not in the session is never a form-2 footer (0.12.0): it is a gate task in Notion (bdlc-inbox's create-gate helper), and the footer is form 3, naming the gate and who owes it; the watchdog and the person's own `waiting on you` line carry it from there.
+An approval, vote, ruling, or confirmation owed by a person who is not in the session is never a form-2 footer (0.12.0): it is a gate task in Notion (ledger-inbox's create-gate helper), and the footer is form 3, naming the gate and who owes it; the watchdog and the person's own `waiting on you` line carry it from there.
 
 ## The rules
 
@@ -84,7 +84,7 @@ An approval, vote, ruling, or confirmation owed by a person who is not in the se
    Never make the human retype a phrase that appears in prose.
 6. **Structured blocks keep their own conventions** (the hardening brief's
    `NEXT STEP (human):` line inside the HARDENING-LOG, the acceptance
-   checklist's BDLC GATE block, escalation option lists): those are
+   checklist's Ledger GATE block, escalation option lists): those are
    machine-readable or PR-facing artifacts. The footer is ADDITIONAL - the
    in-session message that delivers such a block still ends with the footer,
    restating the human step in footer form.

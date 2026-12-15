@@ -26,7 +26,7 @@ answered by: {{name}}
 
 ## Tools
 
-| Purpose | Product | Administered by | Connected to BDLC |
+| Purpose | Product | Administered by | Connected to Ledger |
 |---|---|---|---|
 | CRM | {{Pipedrive | none}} | {{name}} | {{yes (config pipedrive) | no}} |
 | Books | {{QuickBooks | none}} | {{...}} | {{...}} |

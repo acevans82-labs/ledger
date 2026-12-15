@@ -1,6 +1,6 @@
-# Plain English: what every BDLC word means
+# Plain English: what every Ledger word means
 
-The answer bank for the operator. BDLC's operator may be new to business and new to agents;
+The answer bank for the operator. Ledger's operator may be new to business and new to agents;
 when a human asks any question this file covers ("what is canon?", "what does the critic
 want from me?", "where does my plan actually live?"), answer FROM this file, in these terms,
 and point at it. Every word gets a translation the first time it appears, and no answer
@@ -8,13 +8,13 @@ assumes the reader has run a business or seen a repo.
 
 ## The one mental model: a plan you can argue with
 
-A business plan is usually a document you write once and never open again. BDLC makes it a
+A business plan is usually a document you write once and never open again. Ledger makes it a
 set of living files that an agent argues with, a person executes, and three humans check at
 three different gates. The words below are just the parts of that loop.
 
 ## The venture
 
-Your business, as BDLC tracks it. One venture has one repo (a folder of files with a full
+Your business, as Ledger tracks it. One venture has one repo (a folder of files with a full
 history, stored on GitHub) and one page in Notion. "Harbor Lane" is a venture.
 
 ## Kind
@@ -210,7 +210,7 @@ plan you then draft must answer every watchlist item or say why not.
 
 The formal sitting where the Board reads a finished draft and the critic issues one
 verdict: the Board approved it, sent it back, or escalated. One board review is one
-critic pass; the checks stay the spine and the Board never votes. (Earlier BDLC releases
+critic pass; the checks stay the spine and the Board never votes. (Earlier Ledger releases
 called this a "panel sitting"; same thing, renamed.)
 
 ## A watchlist
@@ -270,7 +270,7 @@ Who gets to decide. `decide-and-inform`: you decide, you write it down, your men
 it later. `decide-with-review`: you propose, your mentor approves before it goes live.
 `escalate`: your mentor and investor decide together. Spend amounts and categories map to
 tiers in the Decision Rights doc. Over time categories graduate from with-review to
-decide-and-inform; that graduation is how BDLC measures your growth as an operator.
+decide-and-inform; that graduation is how Ledger measures your growth as an operator.
 
 ## A readout
 
@@ -323,7 +323,7 @@ Notion by hand.
 
 ## A second machine
 
-BDLC is set up once, on the mentor's computer, because the accounts (Notion, GitHub, the
+Ledger is set up once, on the mentor's computer, because the accounts (Notion, GitHub, the
 connectors) belong to the mentor as the person who stays. Everyone else gets the venture
 on their own computer: say "onboard Kira's machine for Harbor Lane" at Kira's
 keyboard and the agent fetches the plugin and the venture, checks that her Notion can see
@@ -334,7 +334,7 @@ nothing is lost: the words are in the repo and the state is in Notion.
 ## A clone
 
 A full copy of a repo on one computer, kept in step with the original by "pulling" the
-latest changes. Your copy of the venture is a clone; so is the BDLC plugin itself. Two
+latest changes. Your copy of the venture is a clone; so is the Ledger plugin itself. Two
 clones of the same repo on two machines are how two people work on one venture.
 
 ## A collaborator
@@ -378,7 +378,7 @@ house; open one anywhere else and you are not.
 
 A password that belongs to a program instead of a person, minted inside the venture's
 workspace (Notion calls it an internal integration token). It opens only what the
-workspace explicitly shared with it, which for BDLC is the one BDLC page and everything
+workspace explicitly shared with it, which for Ledger is the one Ledger page and everything
 under it. Each person keeps their copy in their own environment on their own machine. It
 travels by password manager or in person, never through chat, the repo, or Notion, and it
 never appears inside any file in the repo.
@@ -389,23 +389,23 @@ The future version of the bridge for claude.ai chat and Cowork, where there is n
 carry an `.mcp.json`: a small server the owner runs that holds one robot key per venture
 and checks who you are before using it, so access to each venture can be granted and
 revoked per person. It is software, so it will be built as its own NDLC project
-(`notion-bridge`) before BDLC relies on it. Until then, shared ventures run from Claude
+(`notion-bridge`) before Ledger relies on it. Until then, shared ventures run from Claude
 Code only.
 
 
 Same as NDLC: a borrowed computer in a data center does one job and is thrown away. In
-BDLC that job is almost always a scheduled critic pass or a readout draft: it reads the
+Ledger that job is almost always a scheduled critic pass or a readout draft: it reads the
 repo and Notion, writes its findings to the repo and its state to Notion, and ends. Your
 laptop contributes nothing. It never executes business work; no agent calls a contractor.
 
 ## What happens when a Build epic hands off to NDLC
 
-A Build epic is software. BDLC does not write software; NDLC does. So the epic's plan is a
+A Build epic is software. Ledger does not write software; NDLC does. So the epic's plan is a
 brief: who the software is for, what it must do, how you will know. The agent hands that
 brief to NDLC in the software's own repo ("start discovery" for something new, "run a
 solo" for a change). NDLC runs its own plan, critic, build, and test loop; you accept the
-result there with NDLC's acceptance skill. When NDLC reports the merge, the BDLC epic moves
-to acceptance: you walk the live thing and report it does the job. BDLC tracks the why and
+result there with NDLC's acceptance skill. When NDLC reports the merge, the Ledger epic moves
+to acceptance: you walk the live thing and report it does the job. Ledger tracks the why and
 the when; NDLC owns the how.
 
 ## Parked vs killed
@@ -434,7 +434,7 @@ no phase machinery.
 
 | You want | Say |
 |---|---|
-| Start a venture | "start bdlc" or "new venture" |
+| Start a venture | "start the ledger" or "new venture" |
 | Run the interview | "begin business discovery" |
 | Pull in old files | "run intake" |
 | Get a critic pass | "spar the Phase 0 PRD", "critique the thesis", or "run the board review" |

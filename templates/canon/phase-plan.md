@@ -4,7 +4,7 @@
 section 11. Phases, gate metrics, kill criteria, target dates, critical path, external
 waits, contingencies. Phases ADVANCE on gate metrics decided by the tier that holds the
 phase gate (escalate: mentor + investor), never on "the epics are done". Mirrored to the
-Notion Phases database. Renumbering is bdlc-replan's job only. -->
+Notion Phases database. Renumbering is ledger-replan's job only. -->
 
 - Status: {{draft | sparred | locked}}
 - Phase gate holders: {{mentor}} + {{investor}} (tier escalate)

@@ -1,6 +1,6 @@
 # Epic types: six kinds of business work, each with its own plan, critic lens, and acceptance
 
-A BDLC epic is a bounded piece of business work with one owner, one target date, and an
+A Ledger epic is a bounded piece of business work with one owner, one target date, and an
 acceptance gate. Unlike NDLC, the work is done by a person (or handed to NDLC), so the plan
 describes what the person will do and how anyone will know it was done.
 
@@ -35,7 +35,7 @@ critic's owner-and-tier check and time check fail on any blank.
 - `waiting-external`: the owner has done everything on their side and is waiting on a
   party outside the team (a carrier, a city office, a contractor's callback). Entering
   this state requires naming the party, the date asked, and the date to chase. The
-  time-box keeps running; bdlc-reporting lists every waiting-external epic with its age
+  time-box keeps running; ledger-reporting lists every waiting-external epic with its age
   and chase date. An epic may enter and leave this state more than once.
 - `accepted`: acceptance ran and the approver said "accept."
 - `parked`: stopped on purpose with a reason; may resume.
@@ -54,7 +54,7 @@ epic forever. So every epic carries two clocks and a floor:
    time-box expires. It must be measurable with the same AUTOMATED/REPORTED tags as the
    full criteria.
 
-When the time-box expires: bdlc-reporting flags it; the owner runs acceptance against the
+When the time-box expires: ledger-reporting flags it; the owner runs acceptance against the
 done-enough rule. If it passes, the epic is accepted with `deviations.md` recording the
 shortfall and the gate contribution is recalculated. If it fails, the epic is parked or
 killed by whoever holds its tier, with a Decision Log entry. A plan with no done-enough
@@ -85,7 +85,7 @@ Software. The epic does not build anything; it hands a brief to NDLC.
   hosting and tools; what the operator learns (usually: how to write a brief and accept
   software without reading code).
 - **Acceptance looks like:** NDLC reports the PR merged (agent-observed from GitHub), then
-  the operator walks the live thing with bdlc-acceptance and reports it does the job.
+  the operator walks the live thing with ledger-acceptance and reports it does the job.
 - **Example criteria:**
   - `AUTOMATED` The NDLC phase or solo PR for `harbor-lane-site` is merged to main.
   - `AUTOMATED` `https://harborlane.example` returns 200 and renders a listing page.
@@ -117,9 +117,9 @@ with a script and a threshold, a listing posted at the proposed price, an adjust
 one question in person, a conversation with the city clerk that no web page replaces.
 
 Desk research is not an epic. Looking up competitor rates, comparables, regulations,
-demand signals, and cost benchmarks is bdlc-validate's job, and it runs inside whichever
+demand signals, and cost benchmarks is ledger-validate's job, and it runs inside whichever
 skill needs the answer (discovery, scoping, the critic's Check 2). An epic may be typed
-Research only when bdlc-validate returned UNTESTABLE-NEEDS-FIELD-TEST for the assumption
+Research only when ledger-validate returned UNTESTABLE-NEEDS-FIELD-TEST for the assumption
 it targets; the designed test is the plan.
 
 - **Plan looks like:** the assumption id and the validate report that sent it here, the
@@ -148,7 +148,7 @@ Tools and processes: the CRM, lease templates, a direct-bill procedure.
 - **Critic looks for:** recurring cost named and under the right tier; a walkthrough
   checklist the operator can run without the agent; an owner who is not "the agent."
 - **Acceptance looks like:** the operator runs the walkthrough checklist live in
-  bdlc-acceptance; each item passes or is fixed on the spot.
+  ledger-acceptance; each item passes or is fixed on the spot.
 - **Example criteria:**
   - `AUTOMATED` Pipedrive has the 5 pipeline stages named in the plan.
   - `AUTOMATED` QuickBooks has a customer record for each carrier in the partner list.

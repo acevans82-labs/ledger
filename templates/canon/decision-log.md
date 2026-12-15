@@ -3,9 +3,9 @@
 <!-- docs/governance/decision-log.md. Brief section 4. What, why, tier, who decided,
 date. Append-only; never rewrite an entry - add a new one that supersedes it. Mirrored
 to the Notion Decisions database (one row per entry; file authoritative), by
-bdlc-discovery Stage 2 step 8 for the seed entries and by whichever skill writes a later
-entry in the same step it writes it (bdlc-critic on an escalation, bdlc-acceptance on an
-approval, bdlc-closeout, bdlc-replan, and bdlc-inbox for every gate answered from a
+ledger-discovery Stage 2 step 8 for the seed entries and by whichever skill writes a later
+entry in the same step it writes it (ledger-critic on an escalation, ledger-acceptance on an
+approval, ledger-closeout, ledger-replan, and ledger-inbox for every gate answered from a
 person's own machine). The `Category:` line (0.11.0) must match an option
 of the Decisions database's Category select so the mirrored row is never blank. The operator
 learns from reading this, so the "why" is written for a learner, not as a receipt. -->

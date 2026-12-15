@@ -1,4 +1,4 @@
-# Releasing BDLC updates
+# Releasing Ledger updates
 
 How a change to the methodology reaches every venture and every person running it. Same
 model as NDLC (`ndlc-v2/RELEASING.md`): **every install is a git clone of this repo**
@@ -12,15 +12,15 @@ so a pull is a complete update - nothing to reinstall or restart.
    or behavior changes, major at a generation boundary.
 3. Write the CHANGELOG entry: what shipped AND why (the why is how the next person
    inherits the thought process; owner rulings are cited by date). No em-dashes. Since
-   0.11.0 the entry is also user-facing: bdlc-doctor check 13 prints every entry between
+   0.11.0 the entry is also user-facing: ledger-doctor check 13 prints every entry between
    a machine's installed version and origin before it offers the pull, so the heading
    line and the first paragraph are what Paul, Reid, and Kira read when prompted.
    Write the first paragraph for them.
-4. If `templates/repo/CLAUDE-bdlc-block.md` changed, bump its version stamp (first line)
+4. If `templates/repo/CLAUDE-ledger-block.md` changed, bump its version stamp (first line)
    to the new version in the same commit. A release that does not touch the block leaves
    the stamp alone - it marks the block's own revision, not the plugin's.
 5. Mirror the version into `../.claude-plugin/marketplace.json` (the local marketplace
-   entry for `bdlc`).
+   entry for `ledger`).
 6. Commit and push to `main`. Check `git status` first: another session may be
    mid-release with uncommitted edits - never sweep in work you did not do, and take the
    next free version number if one is already claimed in the working tree.
@@ -29,28 +29,28 @@ so a pull is a complete update - nothing to reinstall or restart.
 
 | Layer | What | Mechanism |
 |---|---|---|
-| Plugin install (per machine) | skills, templates, references | bdlc-doctor check 13: fetch, compare to origin/main, print the CHANGELOG entries between the installed version and origin, prompt to `git pull --ff-only`. Declining writes a 3-day machine-level snooze (`~/.claude/bdlc/update-snooze`); a snooze is never broken by a newer release; pulling clears it and refreshes the machine's `plugin version` in `~/.claude/bdlc/registry.md`. |
-| Venture repo content (per machine) | everything under `docs/`, the config, the logs | `references/sync-discipline.md`: every skill step that commits pushes; bdlc-doctor check 15 fails a shared venture with unpushed commits and prompts a pull when behind. |
-| Venture-committed copies (per venture repo) | the CLAUDE.md BDLC block, `.bdlc/config.md` knobs that gained a field | bdlc-doctor check 3 compares the block's stamp against the stamp on the installed plugin's block template (never the plugin version; the two differ whenever a release leaves the block untouched, per step 4 above) and offers a sync; new config knobs are reported with their defaults, never silently added. |
+| Plugin install (per machine) | skills, templates, references | ledger-doctor check 13: fetch, compare to origin/main, print the CHANGELOG entries between the installed version and origin, prompt to `git pull --ff-only`. Declining writes a 3-day machine-level snooze (`~/.claude/ledger/update-snooze`); a snooze is never broken by a newer release; pulling clears it and refreshes the machine's `plugin version` in `~/.claude/ledger/registry.md`. |
+| Venture repo content (per machine) | everything under `docs/`, the config, the logs | `references/sync-discipline.md`: every skill step that commits pushes; ledger-doctor check 15 fails a shared venture with unpushed commits and prompts a pull when behind. |
+| Venture-committed copies (per venture repo) | the CLAUDE.md Ledger block, `.ledger/config.md` knobs that gained a field | ledger-doctor check 3 compares the block's stamp against the stamp on the installed plugin's block template (never the plugin version; the two differ whenever a release leaves the block untouched, per step 4 above) and offers a sync; new config knobs are reported with their defaults, never silently added. |
 | Optional cloud routines | critic, readout, watchdog prompts | cloned at setup from `templates/routines/`; updated by hand when a template materially changes - note it in the CHANGELOG entry when required. |
 
 Net effect: push once, and every venture offers to bring itself current at its next
 doctor run; every machine offers to pull at its next kickoff. Nobody is force-updated
 mid-phase.
 
-## Building the plugin is NOT a BDLC venture (inherited ruling, 2026-07-27)
+## Building the plugin is NOT a Ledger venture (inherited ruling, 2026-07-27)
 
-BDLC is the process for building BUSINESSES. It is not the process for building itself.
+Ledger is the process for building BUSINESSES. It is not the process for building itself.
 No phase plan, no PRD, no epics, no critic loop, no Notion venture for the plugin. The
 owner is the author, the CHANGELOG is the record. Work directly in the plugin clone on
-`main` - no feature branch, no PR, no merge wait. `acevans82-labs/bdlc` has no branch
+`main` - no feature branch, no PR, no merge wait. `acevans82-labs/ledger` has no branch
 protection precisely so this is allowed.
 
 **The one rule: one plugin session at a time.** If a second session must run, it pulls
 before it pushes and takes the next version number. Since 2026-09-28 the plugin lives at
-`acevans82-labs/bdlc`, a private organization repo, because a personal private repo
+`acevans82-labs/ledger`, a private organization repo, because a personal private repo
 refuses read-only grants: every other person holds READ (`gh api -X PUT
-repos/acevans82-labs/bdlc/collaborators/<login> -f permission=pull`), only the owner can
+repos/acevans82-labs/ledger/collaborators/<login> -f permission=pull`), only the owner can
 push, and "one session at a time" is a rule for the owner alone. Branch protection is
 not available on a free-plan private repo and is not needed while nobody else has write.
 
@@ -60,7 +60,7 @@ every skill after the first shared-venture run deserved a reviewable diff mapped
 issue that motivated it. The rule above stands for ordinary releases.
 
 **Where plugin work happens.** In a session rooted at the plugin directory, titled
-`bdlc · <what you are doing>`. Not from a venture thread.
+`ledger · <what you are doing>`. Not from a venture thread.
 
 ## Feedback from a running venture becomes a release
 

@@ -1,13 +1,13 @@
-# The belongs-in-BDLC gate
+# The belongs-in-the-Ledger gate
 
 Not everything someone builds deserves a venture around it, and pretending otherwise is
 how a methodology gets ignored. Most of what Avery builds is software for himself or a
 friend: DeeperCut, ANA, Inbox-for-Miller. Those are NDLC projects, full stop. They carry
-no thesis, no operator, no investor, no gate metrics, and wrapping BDLC machinery around
+no thesis, no operator, no investor, no gate metrics, and wrapping Ledger machinery around
 them would produce paperwork nobody reads about a business nobody intends to run (owner
 ruling 2026-08-24).
 
-This gate is the front door. bdlc-discovery runs it BEFORE Stage 0, before the kind
+This gate is the front door. ledger-discovery runs it BEFORE Stage 0, before the kind
 question, before the route: a candidate that fails is politely declined with "this is an
 NDLC project, not a venture" and pointed at the product's own repo. Nothing about
 failing is a demotion; NDLC-only is the right lifecycle for most software, forever.
@@ -35,9 +35,9 @@ plan with no user is investment without dependence. Neither is a venture.
 
 **Q3. Is the intent profit or outcome?**
 
-- Profit (sells something, keeps the margin) -> **BDLC, kind `business`**.
+- Profit (sells something, keeps the margin) -> **Ledger, kind `business`**.
 - Outcome (a philanthropy, a cause; delivers an outcome and must keep being funded) ->
-  **BDLC, kind `mission`**. Kinds are vocabulary profiles, brief section 4d.
+  **Ledger, kind `mission`**. Kinds are vocabulary profiles, brief section 4d.
 
 **Q4. Does it already have a proof point?**
 
@@ -57,8 +57,8 @@ paying customer, a placement, a partner who came back unprompted.
 | DeeperCut | built for Avery himself | NDLC only today |
 | ANA | a product Avery built; an app in NDLC, a proof of concept, likely never a business. Reid is a person who works on it with Avery, not a stakeholder demanding a venture | NDLC only today |
 | Inbox-for-Miller | built for a friendly | NDLC only today |
-| Harbor Lane | people depend on it, capital and a second person invested, profit intent, placements already happened | BDLC, business, Existing Business route |
-| openharbor.example | outcome intent, Avery invests his own time, solo | BDLC, mission, solo venture in the personal workspace |
+| Harbor Lane | people depend on it, capital and a second person invested, profit intent, placements already happened | Ledger, business, Existing Business route |
+| openharbor.example | outcome intent, Avery invests his own time, solo | Ledger, mission, solo venture in the personal workspace |
 
 Mission-kind examples elsewhere in the plugin stay generic (openharbor.example, an
 IVF foundation) and never name partners.
@@ -78,12 +78,12 @@ path: product to venture".
 
 ## Where the gate is enforced
 
-- **bdlc-discovery** runs it as the first act of route detection, before Stage 0. A
+- **ledger-discovery** runs it as the first act of route detection, before Stage 0. A
   venture that fails the gate is declined in one short, kind paragraph naming which
   question it failed and what to do instead ("run NDLC in that repo"); nothing is
   created, not even a parked Ventures row.
-- **bdlc-setup and bdlc-solo** do not run it (setup wires what discovery will vet; a
-  solo needs an existing venture), but a session asked to "set up bdlc" for something
+- **ledger-setup and ledger-solo** do not run it (setup wires what discovery will vet; a
+  solo needs an existing venture), but a session asked to "set up the ledger" for something
   that obviously fails Q1 should say so and point here before scaffolding anything.
 - The gate is about intent, which only the owner can report. The agent asks the four
   questions plainly and records the answers; it never infers a "no intent to invest"

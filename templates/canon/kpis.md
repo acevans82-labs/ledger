@@ -19,7 +19,7 @@ fills it). Mirrored to the Notion Metrics database; readouts read from there. --
 | K5 | {{e.g. partner satisfaction / anecdote}} | {{...}} | {{...}} | operator-reported | - | monthly | - |
 
 <!-- Rules:
-- A metric is agent-observed ONLY if the connector in .bdlc/config.md is `on` and the
+- A metric is agent-observed ONLY if the connector in .ledger/config.md is `on` and the
   query is written below. Otherwise it is operator-reported, whatever the intent.
 - A target without a date is not a target.
 - Every phase gate metric in phase-plan.md must appear here. -->

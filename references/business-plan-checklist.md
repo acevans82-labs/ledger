@@ -1,4 +1,4 @@
-# Business plan checklist: the deep interview bdlc-discovery must complete
+# Business plan checklist: the deep interview ledger-discovery must complete
 
 This is Stage 1 of discovery. Canon cannot be generated until every section below has
 either a recorded answer or a recorded "unconfirmed" assumption. The interview produces
@@ -155,7 +155,7 @@ and for whom, cost per outcome, who pays and why they keep paying, funding terms
 deal terms, sustainability instead of payback. The third person asked to confirm terms is
 the funder. `references/kind-profiles.md` has the full mapping.
 
-## Coaching track variant (standalone tracks; bdlc-coach)
+## Coaching track variant (standalone tracks; ledger-coach)
 
 A standalone coaching track (brief section 4e) runs a short discovery, not this whole
 checklist. The items that apply, in the mentee's terms, with the mentee answering by name:
@@ -175,7 +175,7 @@ checklist. The items that apply, in the mentee's terms, with the mentee answerin
 | Section 8 (investment thesis) | replaced | the growth thesis: where they are, where they are going, why this path |
 
 An attached track skips the checklist entirely: its goals sit beside the venture's, its
-thesis is the venture's, and its discovery is the bdlc-coach short path (referenced venture
+thesis is the venture's, and its discovery is the ledger-coach short path (referenced venture
 epics, watched decision categories, the folded check-in).
 
 ## Worked example: Harbor Lane (midterm rentals)
