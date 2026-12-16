@@ -962,3 +962,16 @@ def test_doctor_run_fixes_2_0_7():
     assert "coaching-check-in and observer (2.0.7)" in doc
     assert "counted from the Phase 0 kickoff date" in doc
     assert "no `~/.claude/ledger/registry.md` on this machine at all" in doc
+
+
+def test_profile_first_question_forms_enablement_2_0_7():
+    j = (REPO / "references/journey.md").read_text()
+    assert "## The profile comes first (J0b)" in j and "1A, 2C, 3B" in j
+    assert "Never\n     several open questions in one turn" in j or "Never several open questions" in j.replace("\n     ", " ")
+    e = (REPO / "references/enablement.md").read_text()
+    assert "Stand up the Ledger" in e and "one a week" in e
+    d = (REPO / "skills/ledger-discovery/SKILL.md").read_text()
+    assert "### Stage 3b: The goal tree in Notion" in d and "Several project streams" in d
+    m = (REPO / "skills/ledger-migrate/SKILL.md").read_text()
+    assert "**Helpers, last**" in m and "The enablement project" in m
+    assert "**the profile**" in (REPO / "skills/ledger-setup/SKILL.md").read_text()
