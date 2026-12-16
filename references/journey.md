@@ -14,22 +14,28 @@ path and the session-start check in the CLAUDE block.
    the ledger", "onboard my machine for <venture>"), they never have to type a skill phrase.
    Every turn ends with ONE question, or the next step offered as buttons, the recommended
    one first and marked.
-2. **How the Ledger asks** (Avery, 2026-12-15). Two forms, nothing in between:
-   - **Multiple choice** for anything with a short answer: the recommended option first and
-     marked "(Recommended)", the rest after. Several questions may go in one turn when each
-     has an ID and each option a letter, so a person dictating can answer "1A, 2C, 3B":
+2. **How the Ledger asks** (Avery, 2026-12-15). Three kinds of question, nothing in between:
+   - **One choice.** A single multiple-choice question in ask mode (the ask tool's buttons in
+     Claude Code; lettered options where there are no buttons), the recommended option first
+     and marked "(Recommended)". Used when one decision matters right now ("Write it?",
+     "Start discovery now?", "Which route fits?").
+   - **Quick batch.** Several quick-hit questions in one turn, each with an ID, so a person
+     dictating answers them all in one reply ("1A, 2C, 3: Dana Ruiz, 4B"). A question with
+     options gives letters and marks the recommended one; a question with a short answer
+     says how short ("a few words", "a number"). Never a story question inside a batch.
 
      ```text
      1. What is it today?
         A. An idea, nothing sold yet
         B. Early: some market feedback or first sales
         ...
+     2. Your name, as people should see it? (a few words)
      ```
-     In Claude Code the ask tool (buttons) is used when it is available; the ID'd text form
-     is the same questions where it is not.
-   - **One open question** when the Ledger needs a story, reasons or context: "Dictate this as
-     long as you like; the more detail the better. Cover: <three to five points>." Never
-     several open questions in one turn.
+   - **Story.** One open question, essay format, alone in its turn, when the Ledger needs
+     reasons, history or context: "Dictate this; be as verbose as you like, the more detail
+     the better. Cover: <three to five points>." Never two story questions in one turn.
+   Choose the lightest kind that gets the answer: one choice before a batch, a batch before a
+   story. Every kind offers **I don't know** where a fact may be unknown, and **Later**.
 3. **Later is always a button.** Choosing it creates a gate row owned by this person (Kind
    gate, Gate type other, Phrase = the step's phrase below, Source helper) and says when it
    will come back as a date ("I'll ask again at your next session, or on Monday 2026-12-21 if
@@ -51,12 +57,13 @@ path and the session-start check in the CLAUDE block.
 | J0 | Machine | "Whose machine is this, and which seat do you hold?" | ledger-setup (main run or second machine) | config `machines:` has a line for this person | `onboard my machine for <venture>` |
 | J1 | Context | "What do you already have?" (Context first, ledger-discovery) | ledger-discovery, ledger-intake | `docs/intake/inventory.md` exists, or `docs/discovery/venture-config.md` says `context: idea only` | `start the ledger` |
 | J2 | What changed | "Your newest source is from <date>. What has changed since?" | ledger-discovery | `docs/discovery/interview-transcript.md` has a `## What changed since <date>` section | `start the ledger` |
+| J1b | First goals and scenarios | a quick batch: the six-month goal and the three-year goal; then one or two things that could realistically happen in the next six months (below) | ledger-setup config interview (idea, or nothing written); ledger-discovery Context first step 6 (sources, confirming what they say); ledger-migrate Step 4b | `first_goals:` and `first_scenarios:` lines in `docs/discovery/venture-config.md`, with the Goals and Scenarios rows written on yes | `set my first goals` |
 | J3 | Gap interview | only the checklist items no source answered | ledger-discovery Stages 0 and 1 | the checklist in the transcript is complete | `start the ledger` |
 | J4 | People and contacts | "Who else is involved?" then "Shall I pull your contacts from <source>?" | ledger-setup, ledger-intake | config `## People` confirmed; Partners/People rows exist, or `contacts: declined` in venture-config | `pull in my contacts` |
 | J5 | Connectors | "Connect <system> now? It lets me watch <metric> for you." | ledger-setup item 14 | each system in config is `on`, `off` (declined) or `listed` | `connect my systems` |
 | J6 | Goals, milestones, projects | proposes the goal tree from the interview; the person edits | ledger-discovery Stages 2 and 3, ledger-migrate Step 4b | Goals rows exist with owners and Due dates | `plan my goals` |
 | J7 | Decision rights | proposes a decider for each decision type; the person edits | ledger-migrate Step 4b, ledger-convene | every Decision Types row has a Decider (solo: the three tier rows) | `convene the ledger` |
-| J8 | Scenarios | "What is coming in the next 90 days that could change the plan?" | ledger-scenarios | Scenarios has Base plus every named scenario the person gave, or `scenarios: none yet` in venture-config | `plan the scenarios` |
+| J8 | Scenarios | builds on J1b's scenarios: sharpens each trigger, adds a Down and an Up case, offers the full pass | ledger-scenarios, ledger-discovery Stage 3b | Scenarios has Base plus every J1b scenario with a dated trigger, and Up and Down (multi-operator) | `plan the scenarios` |
 | J9 | Rhythm | proposes the convene day and the first convene date; offers to draft the invite | ledger-setup 5b, ledger-migrate Step 4b | config `convene:` set and a first-convene gate row exists (multi-operator) or the convene day is set (solo) | `set my rhythm` |
 | J10 | Helpers (last; one a week through the enablement project, `references/enablement.md`) | at each helper milestone: two sentences on what it does, then **Turn it on** / **Not now** | ledger-helpers | every helper milestone of `Stand up the Ledger` is met or dropped | `turn on my helpers` |
 | J11 | Running | the session-start check | ledger-helpers, ledger-doctor quick | every step above done | none |
@@ -89,6 +96,59 @@ Questions 2 to 4 are skipped when 1 is A. The answers set:
 - **Default spend tiers:** scaled to revenue (4C: $1k / $10k; 4D: $5k / $50k; 4E: $25k /
   $250k), shown for **Keep** / **Change**.
 
+## First goals and scenarios (J1b)
+
+Avery's ruling, 2026-12-15: during onboarding every person answers at least a short-term goal,
+a long-term goal, and one or two tangible scenarios for the next six months, so goal and
+scenario planning are seeded before discovery's full interview. Asked once, early; refined
+later by discovery's goal tree (Stage 3b) and ledger-scenarios. When the person's sources
+already say it, the Ledger proposes their wording as the recommended option and asks only
+"Still right?".
+
+**Goals, one quick batch.** Options are tailored to the profile; the recommended one is the
+likeliest for this stage. For an idea (1A):
+
+```text
+1. Six months from now, what has to be true for you to say this is working?
+   A. A first paying customer (Recommended)
+   B. Proof people want it: sign-ups, letters of intent or a waiting list
+   C. Launched and covering its own costs
+   D. Something else (say it in a few words)
+2. The number that proves it? (a number and a date, for example "3 families by June 30";
+   I don't know is fine)
+3. Three years from now, what does it look like? (a sentence: size, who it serves, what it
+   pays you)
+```
+
+For a running business (1B to 1E) question 1 offers growth, margin, a new line, a hire or a
+sale, and question 3 asks where the business is in three years against today's numbers.
+
+**Scenarios, one choice then one quick batch.** "What could realistically happen in the next
+six months that would change the plan? Pick one or two; one that hurts and one that helps is
+best." A multi-select tailored to the profile; for an idea: A. Nobody pays at the price you
+need. B. A license, rule or partner takes longer than planned. C. Your own time or money runs
+short. D. It takes off faster than you can handle. E. Something else (say it). For a running
+business: a key customer leaves; a big contract lands; costs jump; a key person leaves; a
+competitor or a rule changes. Then, for each one picked, a quick batch:
+
+```text
+1. How would you know it is happening? (the sign, and where you would see it)
+2. By when would you know? (a month)
+3. What would you do first? (a few words; I don't know is fine)
+```
+
+At least one scenario is required to leave onboarding; the Ledger recommends a second.
+A person who cannot name one picks from the menu; **Later** is allowed only after one is
+named.
+
+**What is written (shown first, on yes):** `first_goals:` and `first_scenarios:` lines in
+`docs/discovery/venture-config.md`; Notion Goals rows (Level goal, the six-month goal due on
+its date, the three-year goal due three years out, Owner seat the person's) and one Scenarios
+row per scenario (Name, Triggers = the sign and the month, Effect on goals = the goal it
+moves, Response = the first move, or "to decide at the first convene"), beside the Base row.
+Rows the person answered with I don't know carry Review checked. Discovery's goal tree and
+ledger-scenarios build on these rows; they never ask the same question again.
+
 ## Where you are is read, never stored
 
 Each step's "done when" is read from the venture: files, config and Notion rows. No journey
@@ -105,9 +165,9 @@ and is not offered here.
 
 ## Routes through the map
 
-- **New venture, idea only:** J0, J1 (answer "just an idea"), J3, J4, J5, J6, J8, J9, J10.
-- **New venture with context or a council run:** J0, J1, J2, J3 (gaps only), then as above.
+- **New venture, idea only:** J0, J1 (answer "just an idea"), J1b, J3, J4, J5, J6, J8, J9, J10.
+- **New venture with context or a council run:** J0, J1, J2, J1b (confirming what the sources say), J3 (gaps only), then as above.
 - **1.x venture migrating:** ledger-migrate Steps 1 to 4 then Step 4b walks J4 to J10; J1 to
-  J3 are already done by the venture's 1.x discovery.
+  J3 are already done by the venture's 1.x discovery; J1b's scenarios are asked in Step 4b.
 - **A second person joining:** J0, then J4 (their contacts), J5 (their connectors), J7 (the
   rows that wait for them), J10.

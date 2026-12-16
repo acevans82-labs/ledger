@@ -966,8 +966,10 @@ def test_doctor_run_fixes_2_0_7():
 
 def test_profile_first_question_forms_enablement_2_0_7():
     j = (REPO / "references/journey.md").read_text()
-    assert "## The profile comes first (J0b)" in j and "1A, 2C, 3B" in j
-    assert "Never\n     several open questions in one turn" in j or "Never several open questions" in j.replace("\n     ", " ")
+    assert "## The profile comes first (J0b)" in j
+    flat = " ".join(j.split())
+    assert "Three kinds of question" in flat and "**One choice.**" in flat and "**Quick batch.**" in flat and "**Story.**" in flat
+    assert "Never two story questions in one turn" in flat
     e = (REPO / "references/enablement.md").read_text()
     assert "Stand up the Ledger" in e and "one a week" in e
     d = (REPO / "skills/ledger-discovery/SKILL.md").read_text()
@@ -975,3 +977,19 @@ def test_profile_first_question_forms_enablement_2_0_7():
     m = (REPO / "skills/ledger-migrate/SKILL.md").read_text()
     assert "**Helpers, last**" in m and "The enablement project" in m
     assert "**the profile**" in (REPO / "skills/ledger-setup/SKILL.md").read_text()
+
+
+def test_first_goals_and_scenarios_2_0_7():
+    j = " ".join((REPO / "references/journey.md").read_text().split())
+    assert "## First goals and scenarios (J1b)" in j and "| J1b |" in j
+    assert "At least one scenario is required to leave onboarding" in j
+    assert "Six months from now" in j and "Three years from now" in j
+    for f in ("ledger-setup", "ledger-discovery", "ledger-migrate", "ledger-intake"):
+        s = " ".join((REPO / f"skills/{f}/SKILL.md").read_text().split())
+        assert "Three kinds of question only" in s, f
+        assert "Two kinds of question only" not in s, f
+    assert "first goals and scenarios" in (REPO / "skills/ledger-setup/SKILL.md").read_text()
+    d = (REPO / "skills/ledger-discovery/SKILL.md").read_text()
+    assert "- **Scenarios** beside the tree" in d and "First goals and scenarios" in d
+    assert "first_scenarios:" in (REPO / "skills/ledger-migrate/SKILL.md").read_text()
+    assert "J1b" in (REPO / "skills/ledger-scenarios/SKILL.md").read_text()

@@ -19,22 +19,43 @@ it, asks what changed, interviews the gaps and steps them through planning. Plan
    citations, asks what has changed since the newest one, and the interview asks only the
    gaps. Intake gains the plan, council and contacts classes. Setup now always hands to
    discovery.
-3. **The migration interview** (ledger-migrate Step 4b): after the seeds, one question per
-   turn, each with Later: other operators (name, role, email, GitHub login), the 2.0
-   choices, decision rights with a proposed decider per row, the goal tree, the scenarios
-   coming in the next 90 days, the council tether, helpers, connectors and contacts, and the
-   first convene date. The migration decision is mirrored to a Decisions row.
-4. **Connectors are offered**, one per turn, saying what each lets the Ledger watch (setup
-   item 14). Solo ventures are still asked their convene day.
+3. **The migration interview** (ledger-migrate Step 4b): after the seeds, each question with
+   Later, helpers last: other operators (name, role, email, GitHub login), the 2.0
+   choices, decision rights with a proposed decider per row, the goal tree (a six-month and a
+   three-year goal asked for when missing), one or two tangible six-month scenarios, the
+   council tether, connectors and contacts, the first convene date, then helpers. The migration decision is mirrored to a Decisions
+   row.
+4. **Connectors are offered** as one multi-select, skipped for just an idea (setup item 14).
+   Solo ventures are still asked their convene day. Setup asks the person's own name, never
+   taking it from git or the machine.
 5. **The second person's path** walks the journey from their seat instead of handing them a
    phrase.
-6. **Fixes from the 2.0.6 full doctor run on the Harbor Lane copy:** setup item 16 adds Epics
-   `Needs human` and `Escalation reason` and offers to convert epics stuck in `escalated`
-   (removed in 0.12.0; one had waited 43 days with no gate, invisible to the inbox and the
-   watchdog); the doctor flags state values the schema does not list; the Watchdog helper row
-   matches by prefix; Readouts gains coaching-check-in and observer; readouts are owed from
-   Phase 0 kickoff, not setup; a `crm:` choice that contradicts the connected systems is
-   flagged; a machine with no registry is told so and offered one.
+6. **Profile first** (`references/journey.md` J0b): right after the name, one multiple-choice
+   batch on stage, years running, people, revenue and anything unusual, so the Ledger never
+   talks to an established business as if it were an idea. It sets the route, the voice,
+   what is asked for first, and spend tiers scaled to revenue.
+7. **Three kinds of question** ("How the Ledger asks"): one choice in ask mode with the
+   recommended option first; a quick batch of quick-hit questions with IDs, answered by
+   dictation in one reply ("1A, 2C, 3: Dana"); a story question, alone, asking the person to
+   dictate at length and listing what to cover.
+8. **First goals and scenarios in onboarding** (J1b): every person gives a six-month goal, a
+   three-year goal and at least one tangible scenario for the next six months (two
+   recommended: one that hurts, one that helps), each with its sign, month and first move.
+   Written as Goals and Scenarios rows on yes; discovery and ledger-scenarios refine them and
+   never ask again.
+9. **The goal tree on new ventures** (ledger-discovery Stage 3b): before kickoff, goals by
+   horizon, several project streams rolling up through branch goals, bets, milestones, the
+   scenarios (Base, the J1b cases sharpened, Up and Down), and the enablement project.
+10. **Stand up the Ledger** (`references/enablement.md`): every venture gets an enablement
+    project with weekly milestones; helpers come last, one a week, each explained in two
+    sentences when its week comes.
+11. **Fixes from the 2.0.6 full doctor run on the Harbor Lane copy:** setup item 16 adds Epics
+    `Needs human` and `Escalation reason` and offers to convert epics stuck in `escalated`
+    (removed in 0.12.0; one had waited 43 days with no gate, invisible to the inbox and the
+    watchdog); the doctor flags state values the schema does not list; the Watchdog helper row
+    matches by prefix; Readouts gains coaching-check-in and observer; readouts are owed from
+    Phase 0 kickoff, not setup; a `crm:` choice that contradicts the connected systems is
+    flagged; a machine with no registry is told so and offered one.
 
 ## 2.0.6 - 2026-12-15 - Found by the live Notion test of 2.0.5
 

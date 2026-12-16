@@ -15,6 +15,8 @@ Plans fail along predictable lines. Naming them before they happen, with a trigg
 
 ## Build or refresh the cases
 
+Start from the rows onboarding already wrote (`references/journey.md` J1b: `first_scenarios:` in `docs/discovery/venture-config.md` and their Scenarios rows). Refine them; never ask the person to name them again.
+
 1. **Base** is the plan of record. Copy its assumptions (each bet's metric value and each model input) by id, with the source of each number. No new numbers in base.
 2. **Down.** Ask the operator(s): which two bets are most likely wrong, and how wrong? Default: the two bets with the weakest evidence in the assumptions register, each moved to its kill line. Every value cites an assumption id or is registered as a new unconfirmed assumption.
 3. **Up.** Which bet could beat plan, and what would that let the venture do? One or two moves only.
