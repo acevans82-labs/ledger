@@ -37,6 +37,8 @@ answer cold.
 
 ## Section 2: Goals by horizon (`docs/canon/goals.md`)
 
+When `docs/discovery/venture-config.md` has `first_goals:` (onboarding J1b, `references/journey.md`), the six-month and three-year goals and the success picture are proposed from it as the recommended options, never asked fresh; only the missing horizons are asked, and the real goal defaults to the six-month goal.
+
 Every horizon gets a financial goal AND an anecdotal one (the story you want to be able
 to tell). Horizons: 30 days, 90 days, 1 year, 3 to 5 years.
 

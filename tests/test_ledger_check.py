@@ -993,3 +993,10 @@ def test_first_goals_and_scenarios_2_0_7():
     assert "- **Scenarios** beside the tree" in d and "First goals and scenarios" in d
     assert "first_scenarios:" in (REPO / "skills/ledger-migrate/SKILL.md").read_text()
     assert "J1b" in (REPO / "skills/ledger-scenarios/SKILL.md").read_text()
+
+
+def test_journey_round_fixes_2_0_7():
+    j = " ".join((REPO / "references/journey.md").read_text().split())
+    assert "every batch included, not only the first" in j and "never as a word to type" in j
+    assert "**Played back in full before the write.**" in j and "**Never asked again.**" in j
+    assert "first_goals:" in (REPO / "references/business-plan-checklist.md").read_text()

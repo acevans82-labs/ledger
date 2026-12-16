@@ -35,7 +35,11 @@ path and the session-start check in the CLAUDE block.
      reasons, history or context: "Dictate this; be as verbose as you like, the more detail
      the better. Cover: <three to five points>." Never two story questions in one turn.
    Choose the lightest kind that gets the answer: one choice before a batch, a batch before a
-   story. Every kind offers **I don't know** where a fact may be unknown, and **Later**.
+   story. Every kind offers **I don't know** where a fact may be unknown, and every turn that
+   asks anything ends with the Later line and its date ("Or say **Later**: I'll ask again at
+   your next session, or on Sunday 2026-12-20"), every batch included, not only the first.
+   Defaults are offered as a lettered option ("Z. Use the recommended answers for 2 to 5"),
+   never as a word to type.
 3. **Later is always a button.** Choosing it creates a gate row owned by this person (Kind
    gate, Gate type other, Phrase = the step's phrase below, Source helper) and says when it
    will come back as a date ("I'll ask again at your next session, or on Monday 2026-12-21 if
@@ -140,6 +144,17 @@ competitor or a rule changes. Then, for each one picked, a quick batch:
 At least one scenario is required to leave onboarding; the Ledger recommends a second.
 A person who cannot name one picks from the menu; **Later** is allowed only after one is
 named.
+
+**Played back in full before the write.** The setup playback (or discovery's, or migrate's)
+shows the goals and each scenario as written, not only a file name: the six-month goal with
+its number and date, the three-year goal, and per scenario the sign, the month and the first
+move. The yes covers what the person read.
+
+**Never asked again.** Discovery's checklist section 2 (goals by horizon) starts from these
+rows: the six-month and three-year lines and the success picture are proposed from them as
+the recommended options ("A. Three families book a second weekend by 2027-06-15, from your
+first goals (Recommended)"), and only the horizons not yet recorded (30 days, 90 days, one
+year) are asked. "Which is the real goal" recommends the six-month goal.
 
 **What is written (shown first, on yes):** `first_goals:` and `first_scenarios:` lines in
 `docs/discovery/venture-config.md`; Notion Goals rows (Level goal, the six-month goal due on
