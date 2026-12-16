@@ -17,7 +17,9 @@ path and the session-start check in the CLAUDE block.
 2. **One question per turn**, with a default wherever one exists.
 3. **Later is always a button.** Choosing it creates a gate row owned by this person (Kind
    gate, Gate type other, Phrase = the step's phrase below, Source helper) and says when it
-   will come back: at the next session start, and through the watchdog's chase.
+   will come back as a date ("I'll ask again at your next session, or on Monday 2026-12-21 if
+   you have not opened one"): the gate's Due is the next convene day, or two days out when
+   none is set.
 4. **Ask what they have before asking anything else** (J1), read only what they point at,
    then ask what has changed since the newest source (J2), then interview only the gaps.
 5. **Dates come from the Ledger.** The convene day, the first convene, readout days and the

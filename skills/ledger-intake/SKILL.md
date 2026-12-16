@@ -5,6 +5,8 @@ description: Comb a venture's pre-existing content before or during discovery. L
 
 # Ledger-Intake Skill
 
+> **The Ledger leads (2.0.7; overrides anything below where they differ; `references/journey.md`).** One question per turn, a proposed answer first, and **Later** always offered with the date it comes back. Never hand the person a phrase to type or a new thread to open in order to continue: offer the next step as a yes ("Start discovery now? **Yes** / **Later**") and run it in this session on yes; a chip or a new thread only when the person asks for one. A gate below that names a phrase (for example "ready to generate canon") is passed by the person's yes to the offered question. Show what will be written, then write on yes. When the person answers only "OK" or "what now", restate the pending question in one line with its default. Never number a list of questions for the person to answer together.
+
 > **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
 
 ## Purpose

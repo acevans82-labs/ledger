@@ -5,6 +5,8 @@ description: Run the discovery sequence for a new Ledger venture, once per ventu
 
 # Ledger-Discovery Skill
 
+> **The Ledger leads (2.0.7; overrides anything below where they differ; `references/journey.md`).** One question per turn, a proposed answer first, and **Later** always offered with the date it comes back. Never hand the person a phrase to type or a new thread to open in order to continue: offer the next step as a yes ("Start discovery now? **Yes** / **Later**") and run it in this session on yes; a chip or a new thread only when the person asks for one. A gate below that names a phrase (for example "ready to generate canon") is passed by the person's yes to the offered question. Show what will be written, then write on yes. When the person answers only "OK" or "what now", restate the pending question in one line with its default. Never number a list of questions for the person to answer together.
+
 > **Layout first (2.0).** Read `references/layout.md` before anything else. On a 1.x venture (`.bdlc/config.md`, no `.ledger/`) read every `.ledger/` path in this skill as `.bdlc/` and `~/.claude/ledger/` as `~/.claude/bdlc/` when the former is absent, and run exactly the 0.12.0 behavior: no 2.0 database, no DCI regeneration, no forecast ladder, no vaults.
 
 ## Purpose
@@ -55,7 +57,7 @@ The kind swaps words only. Every stage below runs identically; where this skill 
 
 Right after the kind, before the route, the Ledger asks what the person already has, goes and gets it, and asks what has changed since. The route below is then inferred from what came back and confirmed in one line. Avery's ruling 2026-12-15: "It should say, 'What context do you have? Do you have any business plans? Have you run any councils?' Then I'll tell it where to get all this stuff."
 
-1. **What do you already have?** One multi-select question, "Just an idea" its own button: a business plan or deck; council runs; a customer or client list; books (QuickBooks or a spreadsheet); contacts; project plans or a task list; meeting recordings; a website or listings; contracts or leases; just an idea. "Just an idea" writes `context: idea only` to `docs/discovery/venture-config.md` and goes to the route.
+1. **What do you already have?** (Skipped when setup already asked it and `docs/discovery/venture-config.md` records the answer; start at step 2.) One multi-select question, "Just an idea" its own button: a business plan or deck; council runs; a customer or client list; books (QuickBooks or a spreadsheet); contacts; project plans or a task list; meeting recordings; a website or listings; contracts or leases; just an idea. "Just an idea" writes `context: idea only` to `docs/discovery/venture-config.md` and goes to the route.
 2. **Where is it?** For each item picked, one per turn: a file or folder path, a connector (QuickBooks, Drive, Granola, Attio, Calendar, a contacts source), a URL, or a council workspace. Never search for a source the person did not point at. A council run: the person names the workspace (or its path), the Ledger lists that workspace's efforts with their newest round date, and the person picks (`references/council-tether.md`, "Detecting the council"). A connector not yet connected: offer it then (ledger-setup item 14's prompt), or Later.
 3. **Read and inventory.** Run ledger-intake on every source named (its council class reads the effort's brief, each round's ledger and dashboard, and its consults). Verdicts and scores from a council are claims for the interview to confirm, never facts; they are cited as `(source: council <effort> <round>, <date>)`.
 4. **Play it back** in one screen: per checklist section of `references/business-plan-checklist.md`, what the sources say, one line each with its citation, then the date of the newest source and the sections no source touched.
@@ -143,7 +145,7 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 3. **Tell the operator what to have open,** by route: Fresh Idea needs nothing but notes; Existing Business needs bank statements or books, the customer list, any partner contacts, and anything signed; Takeover needs the purchase or handoff documents, leases, contracts, the books, and the prior owner's phone number; Turnaround needs the books, the pipeline, the original plan if any, and a current list of obligations.
 
-4. **Run the checklist interview.** Work through `references/business-plan-checklist.md` (plugin root) top to bottom. It is the source of truth for what must be asked; this skill adds the mechanics:
+4. **Run the checklist interview, one question per turn (2.0.7).** Each turn asks one checklist item, with a proposed answer when the sources or earlier answers suggest one, and **I don't know** / **Later** as buttons; never a numbered batch. Say where the person is ("section 3 of 9, money") every few turns. Work through `references/business-plan-checklist.md` (plugin root) top to bottom. It is the source of truth for what must be asked; this skill adds the mechanics:
 
    - **Goals by horizon, financial AND anecdotal.** For 30 days, 90 days, 1 year, and 3-5 years, ask for a number (revenue, units, margin, hours the operator works) AND a sentence that would make the operator say "it worked" (the first referral that arrives without a phone call; the month the operator does not touch a listing). Both are canon. Anecdotal goals become REPORTED metrics; financial goals become AUTOMATED where a connected system can observe them.
    - **Target dates.** Every goal gets a date. Every date gets a "what if we miss it by a month" answer. This is the first draft of the contingencies.
@@ -164,7 +166,7 @@ This mode is written into `docs/discovery/venture-config.md` and every downstrea
 
 **Output:** `docs/discovery/interview-transcript.md`, updated `docs/discovery/venture-config.md`, seed entries in `docs/canon/assumptions.md`, all on origin.
 
-**Hard stop:** Do NOT proceed to canon generation until the user explicitly says "ready to generate canon." In driver-≠-operator mode, first list any question the operator has not personally answered and get a button: "Proceed anyway, mark them unconfirmed" / "Ask the operator to confirm from their machine" (a confirm-answers gate listing every question with the driver's pre-answer, phrase `confirm my answers`; the answers land in the transcript and the register through ledger-inbox, and this stage resumes on the next claim).
+**Hard stop:** Do NOT proceed to canon generation until the user says yes to "The interview is complete. Write the plan documents now?" (2.0.7; the phrase "ready to generate canon" still works). In driver-≠-operator mode, first list any question the operator has not personally answered and get a button: "Proceed anyway, mark them unconfirmed" / "Ask the operator to confirm from their machine" (a confirm-answers gate listing every question with the driver's pre-answer, phrase `confirm my answers`; the answers land in the transcript and the register through ledger-inbox, and this stage resumes on the next claim).
 
 ### Stage 2: Canon and governance generation, then the critic spar
 
