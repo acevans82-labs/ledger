@@ -37,7 +37,8 @@ it, asks what changed, interviews the gaps and steps them through planning. Plan
 7. **Three kinds of question** ("How the Ledger asks"): one choice in ask mode with the
    recommended option first; a quick batch of quick-hit questions with IDs, answered by
    dictation in one reply ("1A, 2C, 3: Dana"); a story question, alone, asking the person to
-   dictate at length and listing what to cover.
+   dictate at length and listing what to cover. Later, with its date, ends every turn that
+   asks anything; defaults are a lettered option, never a word to type.
 8. **First goals and scenarios in onboarding** (J1b): every person gives a six-month goal, a
    three-year goal and at least one tangible scenario for the next six months (two
    recommended: one that hurts, one that helps), each with its sign, month and first move.
