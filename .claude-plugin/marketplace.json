@@ -5,14 +5,14 @@
     "description": "The Ledger (BDLC renamed): one canonical plan for a venture, from a solo idea to a 100+ person organization."
   },
   "owner": {
-    "name": "Avery Evans"
+    "name": "acevans82-labs"
   },
   "plugins": [
     {
       "name": "ledger",
       "description": "Ledger: an interactive venture session (intake, discovery, scoping, critic, acceptance, readouts, closeout, replan) with Notion as the state store and human surface, three-role governance (operator, mentor, investor), money and time as first-class canon, and a handoff to NDLC for anything that is software.",
       "author": {
-        "name": "Avery Evans"
+        "name": "acevans82-labs"
       },
       "source": "./",
       "category": "workflow",
